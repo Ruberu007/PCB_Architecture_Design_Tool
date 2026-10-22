@@ -1,0 +1,677 @@
+use ai_providers::{
+    AiProvider, AiResponse, ConnectionTest, ProviderConfig, ProviderError, ProviderKind,
+    StructuredRequest,
+};
+use async_trait::async_trait;
+use axum::{
+    Router,
+    body::{Body, to_bytes},
+    http::{Request, StatusCode},
+};
+use pcb_domain::{VerificationState, requirements::*};
+use pcb_server::{AppState, app, requirements::RequirementExtractionService, store::ProjectStore};
+use serde_json::{Value, json};
+use std::sync::Arc;
+use tower::ServiceExt;
+const INPUT: &str = include_str!("fixtures/input.txt");
+const OUTPUT: &str = include_str!("fixtures/extraction-v1.json");
+struct MockProvider {
+    output: String,
+    error: bool,
+}
+#[async_trait]
+impl AiProvider for MockProvider {
+    async fn complete(&self, _: &str) -> Result<AiResponse, ProviderError> {
+        panic!("Extraction must use structured output")
+    }
+    async fn test_connection(&self) -> Result<ConnectionTest, ProviderError> {
+        Ok(ConnectionTest {
+            connected: true,
+            message: "mock",
+        })
+    }
+    async fn structured(
+        &self,
+        request: StructuredRequest<'_>,
+    ) -> Result<AiResponse, ProviderError> {
+        assert!(
+            request
+                .system_prompt
+                .contains("Do not recommend components")
+        );
+        assert_eq!(request.schema["additionalProperties"], false);
+        assert!(!request.prompt.is_empty());
+        if self.error {
+            return Err(ProviderError::Authentication);
+        }
+        Ok(AiResponse {
+            text: self.output.clone(),
+            verification_state: VerificationState::Unverified,
+        })
+    }
+}
+fn provider(output: &str) -> Arc<MockProvider> {
+    Arc::new(MockProvider {
+        output: output.into(),
+        error: false,
+    })
+}
+async fn application() -> Router {
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let config = ProviderConfig {
+        provider: ProviderKind::OpenAiCompatible,
+        model: "mock-model".into(),
+        base_url: "http://127.0.0.1:1/v1".into(),
+        structured_output: Default::default(),
+    };
+    app(AppState::with_provider(store, config, provider(OUTPUT)))
+}
+async fn request(app: &Router, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(method)
+                .uri(path)
+                .header("host", "127.0.0.1")
+                .header("x-pcb-client", "desktop-v1")
+                .header("content-type", "application/json")
+                .body(Body::from(body.to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let status = response.status();
+    let bytes = to_bytes(response.into_body(), 2_000_000).await.unwrap();
+    (status, serde_json::from_slice(&bytes).unwrap())
+}
+async fn project(app: &Router) -> String {
+    let (status, p) = request(
+        app,
+        "POST",
+        "/api/projects",
+        json!({"name":"Wearable","description":"test","natural_language_requirements":INPUT}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    p["id"].as_str().unwrap().into()
+}
+fn manual() -> Value {
+    json!({"content":{"category":"MECHANICAL","title":"PCB width","description":"PCB width scalar constraint","requirement_type":"NUMERIC","target":null,"unit":"mm","tolerance":null,"minimum":null,"maximum":30,"priority":"MANDATORY"}})
+}
+#[tokio::test]
+async fn structured_service_handles_valid_gaps_ambiguity_and_inference() {
+    let x = RequirementExtractionService::extract(provider(OUTPUT).as_ref(), INPUT)
+        .await
+        .unwrap();
+    assert_eq!(x.requirements.len(), 9);
+    assert_eq!(x.missing_information.len(), 2);
+    assert_eq!(x.ambiguities.len(), 1);
+    assert_eq!(x.assumptions.len(), 1);
+    assert_eq!(x.requirements[8].origin, RequirementOrigin::AiInferred);
+    assert_eq!(x.requirements[8].content.priority, Priority::Unresolved);
+}
+#[tokio::test]
+async fn malformed_empty_and_forged_output_is_controlled() {
+    for output in ["", "not JSON", "{}", "[]", "```json\n{}\n```"] {
+        let error = RequirementExtractionService::extract(provider(output).as_ref(), INPUT)
+            .await
+            .err()
+            .unwrap();
+        assert_eq!(error.1, "INVALID_EXTRACTION");
+    }
+    for mutation in [0, 1, 2, 3, 4] {
+        let mut value: Value = serde_json::from_str(OUTPUT).unwrap();
+        match mutation {
+            0 => {
+                value["requirements"] = json!([]);
+            }
+            1 => {
+                value["requirements"][0]["id"] = json!("AI-ID");
+            }
+            2 => {
+                value["requirements"][0]["source_text"] = json!("fabricated");
+            }
+            3 => {
+                value["requirements"][0]["origin"] = json!("ENGINEER_ADDED");
+            }
+            _ => {
+                value["requirements"][0]["content"]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove("target");
+            }
+        }
+        let error =
+            RequirementExtractionService::extract(provider(&value.to_string()).as_ref(), INPUT)
+                .await
+                .err()
+                .unwrap();
+        assert_eq!(error.1, "INVALID_EXTRACTION");
+    }
+    let error = RequirementExtractionService::extract(
+        &MockProvider {
+            output: String::new(),
+            error: true,
+        },
+        INPUT,
+    )
+    .await
+    .err()
+    .unwrap();
+    assert_eq!(error.1, "PROVIDER_AUTHENTICATION");
+}
+#[tokio::test]
+async fn extraction_drafts_review_edit_and_baseline_are_persisted_and_unverified() {
+    let app = application().await;
+    let pid = project(&app).await;
+    let root = format!("/api/projects/{pid}/requirements");
+    let (status, result) = request(
+        &app,
+        "POST",
+        &format!("{root}/analyze"),
+        json!({"text":INPUT}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(result["requirements"][0]["id"], "REQ-001");
+    assert_eq!(result["requirements"][0]["review_status"], "PENDING_REVIEW");
+    assert_eq!(
+        result["requirements"][0]["verification_status"],
+        "UNVERIFIED"
+    );
+    assert_eq!(result["analyses"][0]["source_text"], INPUT);
+    assert_eq!(
+        request(&app, "GET", &format!("{root}/baseline"), Value::Null)
+            .await
+            .1,
+        json!([])
+    );
+    let r = &result["requirements"][0];
+    let mut c = r["content"].clone();
+    c["description"] = json!("Edited by engineer");
+    let (_, edited) = request(
+        &app,
+        "PATCH",
+        &format!("{root}/REQ-001"),
+        json!({"content":c,"expected_revision":1}),
+    )
+    .await;
+    assert_eq!(
+        edited["requirements"][0]["review_status"],
+        "MODIFIED_BY_ENGINEER"
+    );
+    assert_eq!(edited["requirements"][0]["origin"], "USER_STATED");
+    assert_eq!(edited["requirements"][0]["source_text"], r["source_text"]);
+    assert_eq!(edited["requirements"][0]["analysis_id"], r["analysis_id"]);
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/REQ-001/approve"),
+            json!({"expected_revision":1})
+        )
+        .await
+        .0,
+        StatusCode::CONFLICT
+    );
+    let (status, approved) = request(
+        &app,
+        "POST",
+        &format!("{root}/REQ-001/approve"),
+        json!({"expected_revision":2}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(approved["requirements"][0]["review_status"], "APPROVED");
+    assert_eq!(
+        approved["requirements"][0]["verification_status"],
+        "UNVERIFIED"
+    );
+    assert_eq!(
+        request(&app, "GET", &format!("{root}/baseline"), Value::Null)
+            .await
+            .1
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/REQ-009/approve"),
+            json!({"expected_revision":1})
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/REQ-002/reject"),
+            json!({"expected_revision":1})
+        )
+        .await
+        .1["requirements"][1]["review_status"],
+        "REJECTED"
+    );
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/REQ-003/review"),
+            json!({"expected_revision":1,"status":"NEEDS_CLARIFICATION"})
+        )
+        .await
+        .1["requirements"][2]["review_status"],
+        "NEEDS_CLARIFICATION"
+    );
+    let (_, again) = request(
+        &app,
+        "POST",
+        &format!("{root}/analyze"),
+        json!({"text":INPUT}),
+    )
+    .await;
+    assert_eq!(again["requirements"][0]["review_status"], "APPROVED");
+    assert_eq!(again["requirements"][9]["id"], "REQ-010");
+}
+#[tokio::test]
+async fn manual_ids_soft_delete_and_project_isolation() {
+    let app = application().await;
+    let a = project(&app).await;
+    let b = project(&app).await;
+    let root = format!("/api/projects/{a}/requirements");
+    let other = format!("/api/projects/{b}/requirements");
+    for expected in ["REQ-001", "REQ-002"] {
+        let (status, data) = request(&app, "POST", &root, manual()).await;
+        assert_eq!(status, StatusCode::CREATED);
+        let r = data["requirements"].as_array().unwrap().last().unwrap();
+        assert_eq!(r["id"], expected);
+        assert_eq!(r["origin"], "ENGINEER_ADDED");
+    }
+    assert_eq!(
+        request(&app, "GET", &other, Value::Null).await.1["requirements"],
+        json!([])
+    );
+    for (method, suffix, body) in [
+        (
+            "PATCH",
+            "REQ-001",
+            json!({"content":manual()["content"],"expected_revision":1}),
+        ),
+        ("POST", "REQ-001/approve", json!({"expected_revision":1})),
+        ("POST", "REQ-001/reject", json!({"expected_revision":1})),
+        ("DELETE", "REQ-001", json!({"expected_revision":1})),
+    ] {
+        assert_eq!(
+            request(&app, method, &format!("{other}/{suffix}"), body)
+                .await
+                .0,
+            StatusCode::NOT_FOUND
+        );
+    }
+    assert_eq!(
+        request(
+            &app,
+            "DELETE",
+            &format!("{root}/REQ-001"),
+            json!({"expected_revision":1})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    let (_, data) = request(&app, "POST", &root, manual()).await;
+    assert_eq!(data["requirements"][0]["id"], "REQ-002");
+    assert_eq!(data["requirements"][1]["id"], "REQ-003");
+    assert_eq!(
+        request(
+            &app,
+            "GET",
+            "/api/projects/invalid/requirements",
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(
+            &app,
+            "GET",
+            &format!("/api/projects/{}/requirements", uuid::Uuid::new_v4()),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::NOT_FOUND
+    );
+    let mut forged = manual();
+    forged["origin"] = json!("USER_STATED");
+    assert_eq!(
+        request(&app, "POST", &root, forged).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+}
+#[tokio::test]
+async fn detects_conflicts_and_blocks_approval_until_engineer_resolves() {
+    let app = application().await;
+    let pid = project(&app).await;
+    let root = format!("/api/projects/{pid}/requirements");
+    request(&app, "POST", &root, manual()).await;
+    let mut minimum = manual();
+    minimum["content"]["minimum"] = json!(40);
+    minimum["content"]["maximum"] = Value::Null;
+    let (_, data) = request(&app, "POST", &root, minimum).await;
+    assert_eq!(data["conflicts"].as_array().unwrap().len(), 1);
+    assert_eq!(data["conflicts"][0]["method"], "RULE_DETECTED");
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/REQ-001/approve"),
+            json!({"expected_revision":1})
+        )
+        .await
+        .0,
+        StatusCode::CONFLICT
+    );
+    request(
+        &app,
+        "POST",
+        &format!("{root}/REQ-002/reject"),
+        json!({"expected_revision":1}),
+    )
+    .await;
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/REQ-001/approve"),
+            json!({"expected_revision":1})
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+}
+#[tokio::test]
+async fn issues_answers_and_assumption_acceptance_preserve_provenance() {
+    let app = application().await;
+    let pid = project(&app).await;
+    let root = format!("/api/projects/{pid}");
+    let (_, data) = request(
+        &app,
+        "POST",
+        &format!("{root}/requirements/analyze"),
+        json!({"text":INPUT}),
+    )
+    .await;
+    let issue = data["missing_information"][0]["id"].as_str().unwrap();
+    let (_, data) = request(
+        &app,
+        "PATCH",
+        &format!("{root}/requirement-issues/{issue}"),
+        json!({"status":"ANSWERED","answer":"−20 to +60 °C"}),
+    )
+    .await;
+    assert_eq!(data["missing_information"][0]["status"], "ANSWERED");
+    let iid = data["assumptions"][0]["id"].as_str().unwrap();
+    let (_, data) = request(
+        &app,
+        "POST",
+        &format!("{root}/requirement-issues/{iid}/accept"),
+        manual(),
+    )
+    .await;
+    assert_eq!(data["assumptions"][0]["status"], "ACCEPTED");
+    let r = data["requirements"].as_array().unwrap().last().unwrap();
+    assert_eq!(r["origin"], "AI_INFERRED");
+    assert_eq!(r["review_status"], "PENDING_REVIEW");
+    assert_eq!(r["verification_status"], "UNVERIFIED");
+    assert!(r["analysis_id"].is_string());
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/requirement-issues/{iid}/accept"),
+            manual()
+        )
+        .await
+        .0,
+        StatusCode::NOT_FOUND
+    );
+}
+#[tokio::test]
+async fn missing_configuration_and_invalid_analysis_do_not_save() {
+    let app = app(AppState::new(
+        ProjectStore::connect("sqlite::memory:").await.unwrap(),
+    ));
+    let pid = project(&app).await;
+    let root = format!("/api/projects/{pid}/requirements");
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/analyze"),
+            json!({"text":INPUT})
+        )
+        .await
+        .0,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        request(
+            &app,
+            "POST",
+            &format!("{root}/analyze"),
+            json!({"text":" "})
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(&app, "GET", &root, Value::Null).await.1["analyses"],
+        json!([])
+    );
+}
+#[tokio::test]
+async fn requirements_and_counters_survive_database_reopening() {
+    let path = std::env::temp_dir().join(format!("pcb-m2-{}.db", uuid::Uuid::new_v4()));
+    let url = format!("sqlite://{}", path.display());
+    let pid;
+    {
+        let store = ProjectStore::connect(&url).await.unwrap();
+        let p = pcb_domain::Project::new(pcb_domain::CreateProject {
+            name: "Persist".into(),
+            description: String::new(),
+            natural_language_requirements: INPUT.into(),
+        })
+        .unwrap();
+        pid = p.id;
+        store.insert(&p).await.unwrap();
+        let content: RequirementContent =
+            serde_json::from_value(manual()["content"].clone()).unwrap();
+        let id = store.create_requirement(pid, content).await.unwrap();
+        store
+            .review_requirement(pid, &id, 1, ReviewStatus::Approved)
+            .await
+            .unwrap();
+        store
+            .persist_analysis(
+                pid,
+                INPUT,
+                "mock",
+                "model",
+                serde_json::from_str(OUTPUT).unwrap(),
+            )
+            .await
+            .unwrap();
+    }
+    {
+        let store = ProjectStore::connect(&url).await.unwrap();
+        let workspace = store.requirement_workspace(pid).await.unwrap();
+        assert_eq!(workspace.requirements.len(), 10);
+        assert_eq!(
+            workspace.requirements[0].review_status,
+            ReviewStatus::Approved
+        );
+        assert_eq!(workspace.missing_information.len(), 2);
+        let content: RequirementContent =
+            serde_json::from_value(manual()["content"].clone()).unwrap();
+        assert_eq!(
+            store.create_requirement(pid, content).await.unwrap(),
+            "REQ-011"
+        );
+    }
+    std::fs::remove_file(path).unwrap();
+}
+
+#[tokio::test]
+async fn invalid_extraction_rolls_back_every_record_and_does_not_consume_ids() {
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let project = pcb_domain::Project::new(pcb_domain::CreateProject {
+        name: "Atomic".into(),
+        description: String::new(),
+        natural_language_requirements: INPUT.into(),
+    })
+    .unwrap();
+    store.insert(&project).await.unwrap();
+    let mut extraction: RequirementExtractionResult = serde_json::from_str(OUTPUT).unwrap();
+    extraction.requirements[1].content.title = String::new();
+    assert!(
+        store
+            .persist_analysis(project.id, INPUT, "mock", "model", extraction)
+            .await
+            .is_err()
+    );
+    let workspace = store.requirement_workspace(project.id).await.unwrap();
+    assert!(workspace.requirements.is_empty());
+    assert!(workspace.analyses.is_empty());
+    assert!(workspace.missing_information.is_empty());
+    assert_eq!(
+        store
+            .create_requirement(
+                project.id,
+                serde_json::from_value(manual()["content"].clone()).unwrap()
+            )
+            .await
+            .unwrap(),
+        "REQ-001"
+    );
+}
+
+#[tokio::test]
+async fn dependencies_and_ai_conflict_suggestions_are_scoped_to_original_content() {
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let project = pcb_domain::Project::new(pcb_domain::CreateProject {
+        name: "Relationships".into(),
+        description: String::new(),
+        natural_language_requirements: INPUT.into(),
+    })
+    .unwrap();
+    store.insert(&project).await.unwrap();
+    let mut extraction: RequirementExtractionResult = serde_json::from_str(OUTPUT).unwrap();
+    extraction.requirements[0].dependencies = vec![1];
+    extraction.conflicts = vec![DraftConflict {
+        requirement_indices: vec![0, 1],
+        reason: "AI suggestion requiring review".into(),
+    }];
+    store
+        .persist_analysis(project.id, INPUT, "mock", "model", extraction)
+        .await
+        .unwrap();
+    let workspace = store.requirement_workspace(project.id).await.unwrap();
+    assert_eq!(workspace.requirements[0].dependencies, vec!["REQ-002"]);
+    assert_eq!(workspace.conflicts[0].method, ConflictMethod::AiSuggested);
+    store
+        .review_requirement(project.id, "REQ-001", 1, ReviewStatus::Approved)
+        .await
+        .unwrap();
+    assert_eq!(
+        store
+            .requirement_workspace(project.id)
+            .await
+            .unwrap()
+            .conflicts
+            .len(),
+        1
+    );
+    let mut content = workspace.requirements[0].content.clone();
+    content.description = "Engineer changed the constraint".into();
+    store
+        .edit_requirement(project.id, "REQ-001", 2, content)
+        .await
+        .unwrap();
+    assert!(
+        store
+            .requirement_workspace(project.id)
+            .await
+            .unwrap()
+            .conflicts
+            .is_empty()
+    );
+}
+
+#[tokio::test]
+async fn simultaneous_manual_creations_reserve_unique_monotonic_ids() {
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let project = pcb_domain::Project::new(pcb_domain::CreateProject {
+        name: "Concurrent".into(),
+        description: String::new(),
+        natural_language_requirements: INPUT.into(),
+    })
+    .unwrap();
+    store.insert(&project).await.unwrap();
+    let content: RequirementContent = serde_json::from_value(manual()["content"].clone()).unwrap();
+    let (a, b) = tokio::join!(
+        store.create_requirement(project.id, content.clone()),
+        store.create_requirement(project.id, content)
+    );
+    let mut ids = vec![a.unwrap(), b.unwrap()];
+    ids.sort();
+    assert_eq!(ids, vec!["REQ-001", "REQ-002"]);
+}
+
+struct FailingProvider(u8);
+#[async_trait]
+impl AiProvider for FailingProvider {
+    async fn complete(&self, _: &str) -> Result<AiResponse, ProviderError> {
+        unreachable!()
+    }
+    async fn test_connection(&self) -> Result<ConnectionTest, ProviderError> {
+        unreachable!()
+    }
+    async fn structured(&self, _: StructuredRequest<'_>) -> Result<AiResponse, ProviderError> {
+        Err(match self.0 {
+            0 => ProviderError::Timeout,
+            1 => ProviderError::RateLimited,
+            2 => ProviderError::Connection,
+            3 => ProviderError::StructuredUnsupported,
+            _ => ProviderError::InvalidResponse,
+        })
+    }
+}
+#[tokio::test]
+async fn provider_failure_classes_are_controlled_without_raw_output() {
+    for (kind, code, status) in [
+        (0, "PROVIDER_TIMEOUT", 504),
+        (1, "PROVIDER_RATE_LIMITED", 503),
+        (2, "PROVIDER_ERROR", 502),
+        (3, "STRUCTURED_OUTPUT_UNSUPPORTED", 422),
+        (4, "INVALID_EXTRACTION", 502),
+    ] {
+        let error = RequirementExtractionService::extract(&FailingProvider(kind), INPUT)
+            .await
+            .err()
+            .unwrap();
+        assert_eq!(error.1, code);
+        assert_eq!(error.0.as_u16(), status);
+    }
+}

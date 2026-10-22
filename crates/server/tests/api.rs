@@ -1,0 +1,183 @@
+use axum::{
+    Router,
+    body::{Body, to_bytes},
+    http::{Request, StatusCode},
+};
+use pcb_server::{AppState, app, store::ProjectStore};
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+async fn application() -> Router {
+    app(AppState::new(
+        ProjectStore::connect("sqlite::memory:").await.unwrap(),
+    ))
+}
+
+async fn request(app: &Router, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
+    let request = Request::builder()
+        .method(method)
+        .uri(path)
+        .header("host", "127.0.0.1:3030")
+        .header("x-pcb-client", "desktop-v1")
+        .header("content-type", "application/json")
+        .body(Body::from(body.to_string()))
+        .unwrap();
+    let response = app.clone().oneshot(request).await.unwrap();
+    let status = response.status();
+    let bytes = to_bytes(response.into_body(), 1_048_576).await.unwrap();
+    (status, serde_json::from_slice(&bytes).unwrap())
+}
+
+#[tokio::test]
+async fn project_round_trip_and_validation() {
+    let app = application().await;
+    let input = json!({"name":" Tracker ","description":"Prototype","natural_language_requirements":"Battery powered"});
+    let (status, created) = request(&app, "POST", "/api/projects", input.clone()).await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(created["name"], "Tracker");
+    assert_eq!(created["verification_state"], "UNVERIFIED");
+    let path = format!("/api/projects/{}", created["id"].as_str().unwrap());
+    assert_eq!(request(&app, "GET", &path, Value::Null).await.1, created);
+    let (_, list) = request(&app, "GET", "/api/projects", Value::Null).await;
+    assert_eq!(list.as_array().unwrap().len(), 1);
+    let mut forged = input;
+    forged["verification_state"] = "VERIFIED".into();
+    assert_eq!(
+        request(&app, "POST", "/api/projects", forged).await.0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        request(&app, "GET", "/api/projects/invalid", Value::Null)
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(
+            &app,
+            "GET",
+            &format!("/api/projects/{}", uuid::Uuid::new_v4()),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::NOT_FOUND
+    );
+}
+
+#[tokio::test]
+async fn configuration_is_write_only_and_failed_updates_are_atomic() {
+    let app = application().await;
+    assert_eq!(
+        request(&app, "POST", "/api/ai/test", json!({})).await.0,
+        StatusCode::CONFLICT
+    );
+    let input = json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"http://127.0.0.1:11434/v1","model":"test-model"},"api_key":"private-test-credential"});
+    let (status, response) = request(&app, "PUT", "/api/ai/config", input.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(response["has_api_key"], true);
+    assert!(!response.to_string().contains("private-test-credential"));
+    let (_, stored) = request(&app, "GET", "/api/ai/config", Value::Null).await;
+    assert_eq!(stored, response);
+    let mut invalid = input.clone();
+    invalid["config"]["provider"] = "ANTHROPIC".into();
+    assert_eq!(
+        request(&app, "PUT", "/api/ai/config", invalid).await.0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        request(&app, "GET", "/api/ai/config", Value::Null).await.1,
+        stored
+    );
+    let mut clear = input;
+    clear["api_key"] = "".into();
+    assert_eq!(
+        request(&app, "PUT", "/api/ai/config", clear).await.1["has_api_key"],
+        false
+    );
+}
+
+#[tokio::test]
+async fn malformed_config_errors_do_not_echo_credentials() {
+    let app = application().await;
+    let (status, response) = request(&app, "PUT", "/api/ai/config", json!({
+        "config":{"provider":"private-test-credential","model":"test","base_url":"https://example.com"},
+        "api_key":"private-test-credential"
+    })).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(!response.to_string().contains("private-test-credential"));
+}
+
+#[tokio::test]
+async fn rejects_untrusted_origins_hosts_and_simple_browser_requests() {
+    let app = application().await;
+    for (host, origin, client) in [
+        ("evil.example:3030", "http://localhost:5173", "desktop-v1"),
+        ("127.0.0.1:3030", "https://evil.example", "desktop-v1"),
+        ("127.0.0.1:3030", "http://localhost:5173", ""),
+    ] {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/api/ai/config")
+                    .header("host", host)
+                    .header("origin", origin)
+                    .header("x-pcb-client", client)
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::FORBIDDEN);
+    }
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("OPTIONS")
+                .uri("/api/projects")
+                .header("host", "127.0.0.1:3030")
+                .header("origin", "http://localhost:5173")
+                .header("access-control-request-method", "POST")
+                .header(
+                    "access-control-request-headers",
+                    "content-type,x-pcb-client",
+                )
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        response.headers()["access-control-allow-origin"],
+        "http://localhost:5173"
+    );
+}
+
+#[tokio::test]
+async fn sqlite_projects_survive_reopening() {
+    let path = std::env::temp_dir().join(format!("pcb-test-{}.db", uuid::Uuid::new_v4()));
+    let url = format!("sqlite://{}", path.display());
+    let project = pcb_domain::Project::new(pcb_domain::CreateProject {
+        name: "Persistence".into(),
+        description: String::new(),
+        natural_language_requirements: "Keep requirements".into(),
+    })
+    .unwrap();
+    {
+        let store = ProjectStore::connect(&url).await.unwrap();
+        store.insert(&project).await.unwrap();
+    }
+    let store = ProjectStore::connect(&url).await.unwrap();
+    assert_eq!(
+        store
+            .get(project.id)
+            .await
+            .unwrap()
+            .unwrap()
+            .natural_language_requirements,
+        "Keep requirements"
+    );
+    drop(store);
+    std::fs::remove_file(path).unwrap();
+}

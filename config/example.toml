@@ -1,0 +1,10 @@
+# Copy to config/local.toml. API keys belong in PCB_AI_API_KEY, never this file.
+# Omit [ai] entirely to start without an AI provider.
+[ai]
+provider = "OPENAI_COMPATIBLE"
+# Supply the API root INCLUDING /v1 if your service requires it.
+base_url = "http://127.0.0.1:11434/v1"
+model = "replace-with-your-installed-model"
+
+# Preferred extraction mode; use JSON_OBJECT only when the endpoint lacks schema support.
+structured_output = "JSON_SCHEMA"

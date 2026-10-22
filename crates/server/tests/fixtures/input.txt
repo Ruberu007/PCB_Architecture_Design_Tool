@@ -1,0 +1,1 @@
+Design a wearable panic button for the US market. It must support LTE Cat-1 bis, GNSS positioning and BLE for Apple Find My. Use a rechargeable Li-Po battery with USB-C charging. The device should operate for at least 72 hours between charges. The PCB must fit within 45 mm x 35 mm. The final enclosure should meet IP67. Use low power consumption.

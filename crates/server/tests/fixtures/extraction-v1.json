@@ -1,0 +1,244 @@
+{
+  "requirements": [
+    {
+      "content": {
+        "category": "CELLULAR",
+        "title": "LTE connectivity technology",
+        "description": "Support LTE Cat-1 bis",
+        "requirement_type": "ENUM",
+        "target": {
+          "kind": "TEXT",
+          "value": "LTE Cat-1 bis"
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "It must support LTE Cat-1 bis, GNSS positioning and BLE for Apple Find My.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "GNSS",
+        "title": "GNSS positioning",
+        "description": "Provide GNSS positioning",
+        "requirement_type": "BOOLEAN",
+        "target": {
+          "kind": "BOOLEAN",
+          "value": true
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "It must support LTE Cat-1 bis, GNSS positioning and BLE for Apple Find My.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "BLE",
+        "title": "BLE capability",
+        "description": "BLE supporting the stated Apple Find My intent; qualification remains unknown",
+        "requirement_type": "BOOLEAN",
+        "target": {
+          "kind": "BOOLEAN",
+          "value": true
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "It must support LTE Cat-1 bis, GNSS positioning and BLE for Apple Find My.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "BATTERY",
+        "title": "Rechargeable battery chemistry",
+        "description": "Use rechargeable Li-Po",
+        "requirement_type": "ENUM",
+        "target": {
+          "kind": "TEXT",
+          "value": "Li-Po"
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "Use a rechargeable Li-Po battery with USB-C charging.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "CHARGING",
+        "title": "Charging interface",
+        "description": "Use USB-C charging",
+        "requirement_type": "INTERFACE",
+        "target": {
+          "kind": "TEXT",
+          "value": "USB-C"
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "Use a rechargeable Li-Po battery with USB-C charging.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "BATTERY",
+        "title": "Battery runtime",
+        "description": "Minimum operating time between charges",
+        "requirement_type": "DURATION",
+        "target": null,
+        "unit": "h",
+        "minimum": 72,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "HIGH"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "The device should operate for at least 72 hours between charges.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "MECHANICAL",
+        "title": "Maximum PCB dimensions",
+        "description": "PCB maximum dimensions in ordered width and height axes",
+        "requirement_type": "DIMENSION",
+        "target": {
+          "kind": "DIMENSIONS",
+          "value": [
+            45,
+            35
+          ]
+        },
+        "unit": "mm",
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "The PCB must fit within 45 mm x 35 mm.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "ENVIRONMENTAL",
+        "title": "Ingress protection",
+        "description": "Final enclosure should meet IP67",
+        "requirement_type": "ENUM",
+        "target": {
+          "kind": "TEXT",
+          "value": "IP67"
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "HIGH"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "rationale": "Directly stated product constraint",
+      "source_text": "The final enclosure should meet IP67.",
+      "assumptions": [],
+      "dependencies": []
+    },
+    {
+      "content": {
+        "category": "POWER",
+        "title": "Sleep behavior",
+        "description": "Consider a sleep mode; behavior and limits need clarification",
+        "requirement_type": "TEXT",
+        "target": null,
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "UNRESOLVED"
+      },
+      "origin": "AI_INFERRED",
+      "confidence": "LOW",
+      "rationale": "Possible interpretation for engineer review, not a user constraint",
+      "source_text": "Use low power consumption.",
+      "assumptions": [],
+      "dependencies": []
+    }
+  ],
+  "missing_information": [
+    {
+      "category": "ENVIRONMENTAL",
+      "source_text": "",
+      "question": "What operating temperature range is required?",
+      "reason": "Environmental constraints affect later selection.",
+      "importance": "HIGH"
+    },
+    {
+      "category": "GNSS",
+      "source_text": "",
+      "question": "What positioning accuracy is required?",
+      "reason": "GNSS performance target is not specified.",
+      "importance": "HIGH"
+    }
+  ],
+  "ambiguities": [
+    {
+      "category": "POWER",
+      "source_text": "Use low power consumption.",
+      "question": "What quantitative power limit is required?",
+      "reason": "Low power is not quantitatively defined.",
+      "importance": "HIGH"
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "POWER",
+      "source_text": "Use low power consumption.",
+      "question": "Should the system enter a sleep state between events?",
+      "reason": "Duty cycle behavior was not specified.",
+      "importance": "HIGH"
+    }
+  ],
+  "conflicts": [],
+  "summary": "Wearable connectivity, battery, mechanical, and environmental constraints extracted for human review."
+}

@@ -1,0 +1,392 @@
+{
+  "type": "object",
+  "properties": {
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "PROCESSING",
+                  "CELLULAR",
+                  "GNSS",
+                  "BLE",
+                  "WIFI",
+                  "RF",
+                  "POWER",
+                  "BATTERY",
+                  "CHARGING",
+                  "PROTECTION",
+                  "INTERFACE",
+                  "SENSOR",
+                  "STORAGE",
+                  "SECURITY",
+                  "CLOCK",
+                  "RESET",
+                  "DEBUG",
+                  "USER_INTERFACE",
+                  "ACTUATOR",
+                  "ANALOG",
+                  "DIGITAL",
+                  "ISOLATION",
+                  "COMMUNICATION",
+                  "MECHANICAL_INTERFACE",
+                  "OTHER"
+                ]
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "PRIMARY_FUNCTION",
+                    "SUPPORTING_FUNCTION",
+                    "INTERFACE_FUNCTION",
+                    "PROTECTION_FUNCTION",
+                    "INFRASTRUCTURE_FUNCTION"
+                  ]
+                }
+              },
+              "necessity": {
+                "type": "string",
+                "enum": [
+                  "REQUIRED",
+                  "CONDITIONALLY_REQUIRED",
+                  "OPTIONAL"
+                ]
+              },
+              "integration": {
+                "type": "string",
+                "enum": [
+                  "INTEGRATED",
+                  "EXTERNAL",
+                  "UNDECIDED"
+                ]
+              },
+              "integrated_into": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "parent_block_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "requirement_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "capability_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "category",
+              "roles",
+              "necessity",
+              "integration",
+              "integrated_into",
+              "parent_block_id",
+              "reason",
+              "requirement_ids",
+              "evidence_ids",
+              "capability_ids",
+              "assumptions",
+              "limitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "key",
+          "input"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_block_id": {
+            "type": "string"
+          },
+          "target_block_id": {
+            "type": "string"
+          },
+          "dependency_type": {
+            "type": "string",
+            "enum": [
+              "REQUIRES",
+              "SUPPLIES",
+              "CONTROLS",
+              "COMMUNICATES_WITH",
+              "CLOCKS",
+              "RESETS",
+              "PROTECTS",
+              "MEASURES",
+              "OTHER"
+            ]
+          },
+          "necessity": {
+            "type": "string",
+            "enum": [
+              "REQUIRED",
+              "CONDITIONALLY_REQUIRED",
+              "OPTIONAL"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "source_block_id",
+          "target_block_id",
+          "dependency_type",
+          "necessity",
+          "reason",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_block_id": {
+            "type": "string"
+          },
+          "target_block_id": {
+            "type": "string"
+          },
+          "interface_type": {
+            "type": "string",
+            "enum": [
+              "UART",
+              "SPI",
+              "I2C",
+              "USB",
+              "CAN",
+              "CAN_FD",
+              "ETHERNET",
+              "GPIO",
+              "PWM",
+              "ADC",
+              "DAC",
+              "I2S",
+              "SDIO",
+              "PCIE",
+              "LVDS",
+              "RF",
+              "ANALOG",
+              "DIGITAL",
+              "POWER",
+              "CLOCK",
+              "RESET",
+              "SWD",
+              "JTAG",
+              "OTHER"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "INPUT",
+              "OUTPUT",
+              "BIDIRECTIONAL",
+              "UNSPECIFIED"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "null"
+                },
+                "unit": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "unit",
+                "evidence_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "source_block_id",
+          "target_block_id",
+          "interface_type",
+          "direction",
+          "description",
+          "parameters",
+          "evidence_ids",
+          "assumptions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requirement_allocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string"
+          },
+          "requirement_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "block_id",
+          "requirement_id",
+          "reason",
+          "partial",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "missing_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "blocks",
+    "dependencies",
+    "interfaces",
+    "requirement_allocations",
+    "missing_capabilities",
+    "assumptions",
+    "risks"
+  ],
+  "additionalProperties": false
+}

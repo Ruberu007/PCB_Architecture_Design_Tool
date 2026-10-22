@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "functional_block_id": {
+      "type": "string"
+    },
+    "recommended_component_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "functional_block_id",
+    "recommended_component_ids",
+    "rationale",
+    "strengths",
+    "weaknesses",
+    "risks",
+    "missing_information",
+    "evidence_ids"
+  ],
+  "additionalProperties": false
+}

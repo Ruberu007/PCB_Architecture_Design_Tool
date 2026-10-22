@@ -1,0 +1,118 @@
+# Deterministic publisher-domain registry. Domain classification is not claim verification.
+# More-specific community hosts override manufacturer suffix rules.
+[[sources]]
+publisher = "Texas Instruments"
+manufacturer = "Texas Instruments"
+domains = ["ti.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Analog Devices"
+manufacturer = "Analog Devices"
+domains = ["analog.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Nordic Semiconductor"
+manufacturer = "Nordic Semiconductor"
+domains = ["nordicsemi.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "STMicroelectronics"
+manufacturer = "STMicroelectronics"
+domains = ["st.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "NXP"
+manufacturer = "NXP"
+domains = ["nxp.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Microchip"
+manufacturer = "Microchip"
+domains = ["microchip.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Infineon"
+manufacturer = "Infineon"
+domains = ["infineon.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "u-blox"
+manufacturer = "u-blox"
+domains = ["u-blox.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Quectel"
+manufacturer = "Quectel"
+domains = ["quectel.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Murata"
+manufacturer = "Murata"
+domains = ["murata.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Qorvo"
+manufacturer = "Qorvo"
+domains = ["qorvo.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Silicon Labs"
+manufacturer = "Silicon Labs"
+domains = ["silabs.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Renesas"
+manufacturer = "Renesas"
+domains = ["renesas.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Lattice Semiconductor"
+manufacturer = "Lattice Semiconductor"
+domains = ["latticesemi.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "AMD"
+manufacturer = "AMD"
+domains = ["amd.com", "xilinx.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "Monolithic Power Systems"
+manufacturer = "Monolithic Power Systems"
+domains = ["monolithicpower.com"]
+tier = "TIER_1_MANUFACTURER"
+[[sources]]
+publisher = "DigiKey"
+domains = ["digikey.com"]
+tier = "TIER_2_AUTHORIZED_DISTRIBUTOR"
+[[sources]]
+publisher = "Mouser"
+domains = ["mouser.com"]
+tier = "TIER_2_AUTHORIZED_DISTRIBUTOR"
+[[sources]]
+publisher = "Farnell / Newark"
+domains = ["farnell.com", "newark.com"]
+tier = "TIER_2_AUTHORIZED_DISTRIBUTOR"
+[[sources]]
+publisher = "RS"
+domains = ["rs-online.com"]
+tier = "TIER_2_AUTHORIZED_DISTRIBUTOR"
+[[sources]]
+publisher = "Arrow"
+domains = ["arrow.com"]
+tier = "TIER_2_AUTHORIZED_DISTRIBUTOR"
+[[sources]]
+publisher = "Avnet"
+domains = ["avnet.com"]
+tier = "TIER_2_AUTHORIZED_DISTRIBUTOR"
+[[sources]]
+publisher = "FCC"
+domains = ["fcc.gov"]
+tier = "TIER_3_AUTHORITATIVE_ENGINEERING_SOURCE"
+[[sources]]
+publisher = "ETSI / IEEE / USB-IF"
+domains = ["etsi.org", "ieee.org", "usb.org"]
+tier = "TIER_3_AUTHORITATIVE_ENGINEERING_SOURCE"
+[[sources]]
+publisher = "Engineering community"
+domains = ["github.com", "stackoverflow.com", "reddit.com", "devzone.nordicsemi.com", "community.st.com", "e2e.ti.com", "ez.analog.com", "community.infineon.com", "community.nxp.com", "community.silabs.com"]
+tier = "TIER_4_COMMUNITY"

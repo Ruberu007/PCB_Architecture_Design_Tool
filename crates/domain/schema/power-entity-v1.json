@@ -1,0 +1,4032 @@
+{
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "SOURCE"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "BATTERY",
+                "USB",
+                "DC_INPUT",
+                "POE",
+                "AC_DC_SUPPLY",
+                "SOLAR",
+                "SUPERCAPACITOR",
+                "OTHER"
+              ]
+            },
+            "voltage": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "nominal": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "maximum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "minimum",
+                "nominal",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "current_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "peak_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "pulse_duration": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "power_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "source_type",
+            "voltage",
+            "current_limit",
+            "peak_limit",
+            "pulse_duration",
+            "power_limit",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "RAIL"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "voltage": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "nominal": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "maximum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "minimum",
+                "nominal",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "current_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "peak_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "tolerance": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "voltage",
+            "current_limit",
+            "peak_limit",
+            "tolerance",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "STAGE"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "input_node_id": {
+              "type": "string"
+            },
+            "output_rail_id": {
+              "type": "string"
+            },
+            "conversion_type": {
+              "type": "string",
+              "enum": [
+                "BUCK",
+                "BOOST",
+                "BUCK_BOOST",
+                "LDO",
+                "CHARGE_PUMP",
+                "ISOLATED_DC_DC",
+                "DIRECT",
+                "OTHER"
+              ]
+            },
+            "efficiency_model": {
+              "type": "string",
+              "enum": [
+                "CONSTANT_EFFICIENCY",
+                "LOAD_DEPENDENT_EFFICIENCY",
+                "UNKNOWN"
+              ]
+            },
+            "efficiency": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "efficiency_points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "current": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "V",
+                          "mV",
+                          "A",
+                          "mA",
+                          "uA",
+                          "W",
+                          "mW",
+                          "uW",
+                          "Wh",
+                          "mWh",
+                          "Ah",
+                          "mAh",
+                          "h",
+                          "min",
+                          "s",
+                          "%",
+                          "ratio"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string",
+                        "enum": [
+                          "MANUFACTURER_EVIDENCE",
+                          "ENGINEER_ENTERED",
+                          "AI_SUGGESTED",
+                          "ASSUMED"
+                        ]
+                      },
+                      "evidence_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "rationale": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "origin",
+                      "evidence_ids",
+                      "rationale"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "efficiency": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "V",
+                          "mV",
+                          "A",
+                          "mA",
+                          "uA",
+                          "W",
+                          "mW",
+                          "uW",
+                          "Wh",
+                          "mWh",
+                          "Ah",
+                          "mAh",
+                          "h",
+                          "min",
+                          "s",
+                          "%",
+                          "ratio"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string",
+                        "enum": [
+                          "MANUFACTURER_EVIDENCE",
+                          "ENGINEER_ENTERED",
+                          "AI_SUGGESTED",
+                          "ASSUMED"
+                        ]
+                      },
+                      "evidence_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "rationale": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "origin",
+                      "evidence_ids",
+                      "rationale"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "current",
+                  "efficiency"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "input_voltage": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "nominal": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "maximum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "minimum",
+                "nominal",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "output_current_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "output_power_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "peak_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "pulse_duration": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "quiescent_current": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "shutdown_current": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "dropout": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "transient_characterized": {
+              "type": "boolean"
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "input_node_id",
+            "output_rail_id",
+            "conversion_type",
+            "efficiency_model",
+            "efficiency",
+            "efficiency_points",
+            "input_voltage",
+            "output_current_limit",
+            "output_power_limit",
+            "peak_limit",
+            "pulse_duration",
+            "quiescent_current",
+            "shutdown_current",
+            "dropout",
+            "transient_characterized",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "LOAD"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "functional_block_id": {
+              "type": "string"
+            },
+            "rail_id": {
+              "type": "string"
+            },
+            "voltage": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "nominal": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "maximum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "minimum",
+                "nominal",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "functional_block_id",
+            "rail_id",
+            "voltage",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "MODE"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode_type": {
+              "type": "string",
+              "enum": [
+                "OFF",
+                "SHUTDOWN",
+                "SLEEP",
+                "IDLE",
+                "ACTIVE",
+                "TRANSMIT",
+                "RECEIVE",
+                "STARTUP",
+                "CHARGING",
+                "CUSTOM"
+              ]
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "mode_type",
+            "description"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "PROFILE"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "load_id": {
+              "type": "string"
+            },
+            "mode_id": {
+              "type": "string"
+            },
+            "typical": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "maximum": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "peak": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "peak_duration": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "inrush": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "load_id",
+            "mode_id",
+            "typical",
+            "maximum",
+            "peak",
+            "peak_duration",
+            "inrush",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "SCENARIO"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "load_id": {
+                    "type": "string"
+                  },
+                  "mode_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "load_id",
+                  "mode_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "active_stage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "active_path_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "stage_quiescent_overrides": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "stage_id": {
+                    "type": "string"
+                  },
+                  "current": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "V",
+                          "mV",
+                          "A",
+                          "mA",
+                          "uA",
+                          "W",
+                          "mW",
+                          "uW",
+                          "Wh",
+                          "mWh",
+                          "Ah",
+                          "mAh",
+                          "h",
+                          "min",
+                          "s",
+                          "%",
+                          "ratio"
+                        ]
+                      },
+                      "origin": {
+                        "type": "string",
+                        "enum": [
+                          "MANUFACTURER_EVIDENCE",
+                          "ENGINEER_ENTERED",
+                          "AI_SUGGESTED",
+                          "ASSUMED"
+                        ]
+                      },
+                      "evidence_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "rationale": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "origin",
+                      "evidence_ids",
+                      "rationale"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "stage_id",
+                  "current"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "duty_percent": {
+              "type": "number"
+            },
+            "peak_policy": {
+              "type": "string",
+              "enum": [
+                "UNKNOWN",
+                "SIMULTANEOUS",
+                "EXPLICIT_GROUPS"
+              ]
+            },
+            "peak_groups": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "concurrency_reason": {
+              "type": "string"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "assignments",
+            "active_stage_ids",
+            "active_path_ids",
+            "stage_quiescent_overrides",
+            "duty_percent",
+            "peak_policy",
+            "peak_groups",
+            "concurrency_reason",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "PATH"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "source_id": {
+              "type": "string"
+            },
+            "selection_group": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "number"
+            },
+            "condition": {
+              "type": "string"
+            },
+            "power_path_block_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transition_requirement": {
+              "type": "string"
+            },
+            "expected_behavior": {
+              "type": "string"
+            },
+            "hold_up_time": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "transition_time": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "source_id",
+            "selection_group",
+            "priority",
+            "condition",
+            "power_path_block_id",
+            "transition_requirement",
+            "expected_behavior",
+            "hold_up_time",
+            "transition_time",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "SEQUENCE"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "predecessor_rail_id": {
+              "type": "string"
+            },
+            "successor_rail_id": {
+              "type": "string"
+            },
+            "condition": {
+              "type": "string"
+            },
+            "delay": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "predecessor_rail_id",
+            "successor_rail_id",
+            "condition",
+            "delay",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "BATTERY"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "source_id": {
+              "type": "string"
+            },
+            "chemistry": {
+              "type": "string",
+              "enum": [
+                "LI_PO",
+                "LI_ION",
+                "LI_FE_PO4",
+                "PRIMARY_LITHIUM",
+                "NIMH",
+                "LEAD_ACID",
+                "OTHER"
+              ]
+            },
+            "configuration": {
+              "type": "string"
+            },
+            "voltage": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "nominal": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "maximum": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "V",
+                        "mV",
+                        "A",
+                        "mA",
+                        "uA",
+                        "W",
+                        "mW",
+                        "uW",
+                        "Wh",
+                        "mWh",
+                        "Ah",
+                        "mAh",
+                        "h",
+                        "min",
+                        "s",
+                        "%",
+                        "ratio"
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "MANUFACTURER_EVIDENCE",
+                        "ENGINEER_ENTERED",
+                        "AI_SUGGESTED",
+                        "ASSUMED"
+                      ]
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "origin",
+                    "evidence_ids",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "minimum",
+                "nominal",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "rated_capacity": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "usable_fraction": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "energy": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "continuous_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "peak_limit": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "pulse_duration": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "temperature_constraints": {
+              "type": "string"
+            },
+            "runtime_requirement_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "target_runtime": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "source_id",
+            "chemistry",
+            "configuration",
+            "voltage",
+            "rated_capacity",
+            "usable_fraction",
+            "energy",
+            "continuous_limit",
+            "peak_limit",
+            "pulse_duration",
+            "temperature_constraints",
+            "runtime_requirement_id",
+            "target_runtime",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "CHARGING"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "input_source_id": {
+              "type": "string"
+            },
+            "battery_id": {
+              "type": "string"
+            },
+            "functional_block_id": {
+              "type": "string"
+            },
+            "charge_voltage": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "charge_current": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "termination_requirement": {
+              "type": "string"
+            },
+            "temperature_monitoring": {
+              "type": "string"
+            },
+            "charge_time_target": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "V",
+                    "mV",
+                    "A",
+                    "mA",
+                    "uA",
+                    "W",
+                    "mW",
+                    "uW",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "h",
+                    "min",
+                    "s",
+                    "%",
+                    "ratio"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "MANUFACTURER_EVIDENCE",
+                    "ENGINEER_ENTERED",
+                    "AI_SUGGESTED",
+                    "ASSUMED"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "origin",
+                "evidence_ids",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "power_path_requirement": {
+              "type": "string"
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "input_source_id",
+            "battery_id",
+            "functional_block_id",
+            "charge_voltage",
+            "charge_current",
+            "termination_requirement",
+            "temperature_monitoring",
+            "charge_time_target",
+            "power_path_requirement",
+            "evidence_ids",
+            "assumptions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "input"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

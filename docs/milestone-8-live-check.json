@@ -1,0 +1,68 @@
+{
+  "recorded_at": "2026-10-21T17:44:59.582229+00:00",
+  "scope": "React/jsdom with actual Axum API and previously retrieved official identities; incomplete synthetic projects; no hardware verification",
+  "projects": [
+    {
+      "project": "High-Speed DAQ \u2014 SYNTHETIC SOFTWARE TEST",
+      "components": [
+        {
+          "id": "COMP-001",
+          "manufacturer": "Texas Instruments",
+          "exact_mpn": "ADS127L11IPWR",
+          "identity_status": "IDENTITY_CONFIRMED"
+        }
+      ],
+      "baseline_id": "COMPBASE-001",
+      "version": 2,
+      "current_baseline_status": "STALE",
+      "frozen_physical_quantity": 2,
+      "current_physical_quantity_after_edit": 3,
+      "controlled_exceptions": 16,
+      "preserved_versions": [
+        {
+          "version": 1,
+          "quantity": 2
+        },
+        {
+          "version": 2,
+          "quantity": 2
+        }
+      ],
+      "full_functional_coverage_established": false,
+      "current_can_approve_after_edit": false,
+      "power_fingerprint": "34994321eeae523aebe95e12c7a3edfcbab8eebe496d68914a29249e67ff4368",
+      "upstream_power_baseline_id": "PBASE-001"
+    },
+    {
+      "project": "Wearable LTE GNSS Panic Button \u2014 SYNTHETIC SOFTWARE TEST",
+      "components": [
+        {
+          "id": "COMP-001",
+          "manufacturer": "u-blox",
+          "exact_mpn": "MAX-M10S-00B",
+          "identity_status": "IDENTITY_CONFIRMED"
+        }
+      ],
+      "baseline_id": "COMPBASE-001",
+      "version": 2,
+      "current_baseline_status": "STALE",
+      "frozen_physical_quantity": 1,
+      "current_physical_quantity_after_edit": 2,
+      "controlled_exceptions": 11,
+      "preserved_versions": [
+        {
+          "version": 1,
+          "quantity": 1
+        },
+        {
+          "version": 2,
+          "quantity": 1
+        }
+      ],
+      "full_functional_coverage_established": false,
+      "current_can_approve_after_edit": false,
+      "power_fingerprint": "a7321f4ff2c1b5b0c6762ad0cbd90e515384a2f259fda857a55242101e65e568",
+      "upstream_power_baseline_id": "PBASE-001"
+    }
+  ]
+}

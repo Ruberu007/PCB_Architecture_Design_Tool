@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "architecture_type": {
+      "type": "string",
+      "enum": [
+        "CUSTOM_PROPOSED",
+        "COMPOSITE_REFERENCE"
+      ]
+    },
+    "reference_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "PROCESSING",
+              "CELLULAR",
+              "GNSS",
+              "BLE",
+              "WIFI",
+              "POWER",
+              "CHARGING",
+              "BATTERY",
+              "USB",
+              "SENSORS",
+              "STORAGE",
+              "SECURITY",
+              "RF",
+              "DEBUG",
+              "USER_INTERFACE",
+              "OTHER"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "description",
+          "requirement_ids",
+          "evidence_ids",
+          "assumptions",
+          "limitations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "name",
+    "description",
+    "architecture_type",
+    "reference_ids",
+    "capabilities",
+    "assumptions",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+[package]
+name = "pcb-architect-desktop"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+pcb-server = { path = "../crates/server" }
+axum = "0.8"
+tokio = { version = "1", features = ["net", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"

@@ -1,0 +1,109 @@
+[
+  {
+    "project": "Wearable",
+    "component_id": "COMP-001",
+    "manufacturer": "u-blox",
+    "exact_mpn": "MAX-M10S-00B",
+    "identity_status": "IDENTITY_CONFIRMED",
+    "linked_source_ids": [
+      "CSRC-002"
+    ],
+    "prerequisites_preserved": true,
+    "power_baseline_unchanged": true,
+    "sources": [
+      {
+        "id": "CSRC-001",
+        "url": "https://www.u-blox.com/en/product/max-m10-series",
+        "type": "PRODUCT_PAGE",
+        "hash": "017ea74bb7190af070b5b69bce42ee2dec289569558d0099a65b27969c189fb3",
+        "trust": "TIER_1_MANUFACTURER"
+      },
+      {
+        "id": "CSRC-002",
+        "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+        "type": "DATASHEET",
+        "hash": "e36d9c8585809c0dc486804d2634c66cd1888ad71af0f28ce0b830ffa8df6bec",
+        "trust": "TIER_1_MANUFACTURER"
+      },
+      {
+        "id": "CSRC-003",
+        "url": "https://content.u-blox.com/sites/default/files/MAX-M10_ProductSummary_UBX-20017987.pdf",
+        "type": "OTHER",
+        "hash": "8a643ab29d9deaf04bb85e62d2f70e5d70faba242cb124ac01f7752533b20a77",
+        "trust": "TIER_1_MANUFACTURER"
+      },
+      {
+        "id": "CSRC-004",
+        "url": "https://content.u-blox.com/sites/default/files/documents/MAX-M10M-00B_DataSheet_UBX-22028884.pdf",
+        "type": "DATASHEET",
+        "hash": "5b621eb5f98f88c8b735a1a9fd9d486d87338bd414a1507ca2c45cf7aa8fe9ef",
+        "trust": "TIER_1_MANUFACTURER"
+      }
+    ],
+    "sessions": [
+      {
+        "status": "REVIEW_REQUIRED",
+        "sources": 4,
+        "confirmed": 1,
+        "errors": []
+      }
+    ],
+    "parameter_count": 0,
+    "evaluation_statuses": [
+      {
+        "status": "CURRENT",
+        "suitability": "INSUFFICIENT_EVIDENCE"
+      }
+    ]
+  },
+  {
+    "project": "High-Speed DAQ",
+    "component_id": "COMP-001",
+    "manufacturer": "Texas Instruments",
+    "exact_mpn": "ADS127L11IPWR",
+    "identity_status": "IDENTITY_CONFIRMED",
+    "linked_source_ids": [
+      "CSRC-001"
+    ],
+    "prerequisites_preserved": true,
+    "power_baseline_unchanged": true,
+    "sources": [
+      {
+        "id": "CSRC-001",
+        "url": "https://www.ti.com/product/ADS127L11/part-details/ADS127L11IPWR",
+        "type": "PRODUCT_PAGE",
+        "hash": "09eeb429ef13c106ca8e40902f5fb27cf94d6dfe4f2295eaec774a775a1cb518",
+        "trust": "TIER_1_MANUFACTURER"
+      },
+      {
+        "id": "CSRC-002",
+        "url": "https://www.ti.com/lit/ds/symlink/ads127l11.pdf",
+        "type": "DATASHEET",
+        "hash": "1c4bd9a4a675a3c54ed6651029258783a1b145c75d8679fcf7cc4bee6f191da7",
+        "trust": "TIER_1_MANUFACTURER"
+      },
+      {
+        "id": "CSRC-003",
+        "url": "https://www.ti.com/lit/fs/sffs167c/sffs167c.pdf?ts=1792547829114",
+        "type": "OTHER",
+        "hash": "4b615579682a0cb88c5ae48f63f04fc4dd2c577ccd34b35868ad14f5b6a4ff63",
+        "trust": "TIER_1_MANUFACTURER"
+      }
+    ],
+    "sessions": [
+      {
+        "status": "REVIEW_REQUIRED",
+        "sources": 4,
+        "confirmed": 1,
+        "errors": []
+      }
+    ],
+    "parameter_count": 0,
+    "evaluation_statuses": [
+      {
+        "status": "CURRENT",
+        "suitability": "INSUFFICIENT_EVIDENCE"
+      }
+    ]
+  }
+]
