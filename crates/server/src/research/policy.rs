@@ -1,8 +1,8 @@
 use pcb_domain::research::{SourceType, TrustTier};
 use reqwest::Url;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::net::{IpAddr, Ipv4Addr};
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct SourceRule {
     pub publisher: String,
@@ -10,7 +10,7 @@ pub struct SourceRule {
     pub domains: Vec<String>,
     pub tier: TrustTier,
 }
-#[derive(Clone, Deserialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct TrustedSourceRegistry {
     pub sources: Vec<SourceRule>,

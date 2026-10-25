@@ -38,7 +38,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .parse::<u16>()?;
     let listener =
         tokio::net::TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, port))).await?;
-    tracing::info!(address = %listener.local_addr()?, "PCB Architect AI Milestone 8 development server started");
+    tracing::info!(address = %listener.local_addr()?, "PCB Architect AI Milestone 12 development server started");
     axum::serve(listener, app(state))
         .with_graceful_shutdown(shutdown())
         .await?;

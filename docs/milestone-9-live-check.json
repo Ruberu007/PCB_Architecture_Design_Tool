@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-22",
+  "scope": "Isolated synthetic software test; no real manufacturer capability or physical test claim",
+  "project_id": "aa1ec213-0a93-47a8-a780-77c13b85c9c2",
+  "database": "/private/tmp/pcb-m9-synthetic-f05b80c4-bbfd-4582-8d0d-6308933c5871.db",
+  "test": "React workbench against real Axum/SQLite API",
+  "result": "PASSED",
+  "workflow": [
+    "generate plans",
+    "review plan",
+    "run deterministic verification",
+    "retain NOT_VERIFIED",
+    "record explicit exception",
+    "approve report with exceptions",
+    "reload persisted baseline",
+    "change assumption",
+    "mark result and approval STALE"
+  ],
+  "coverage_after_change": {
+    "total_requirements": 1,
+    "with_plans": 1,
+    "with_evidence": 0,
+    "evaluated": 0,
+    "pass": 0,
+    "fail": 0,
+    "warning": 0,
+    "not_verified": 0,
+    "stale": 1,
+    "planning_percent": 100.0,
+    "evaluation_percent": 0.0,
+    "pass_percent": 0.0,
+    "success_rate_percent": 0.0
+  },
+  "latest_report_status": "STALE",
+  "frozen_original_outcomes": [
+    "NOT_VERIFIED"
+  ],
+  "current_execution_states": [
+    "STALE"
+  ],
+  "manual_evidence_records": 0,
+  "native_browser_visual_acceptance": "PENDING: browser inventory returned no browser surfaces",
+  "full_real_part_wearable_daq_acceptance": "PENDING"
+}

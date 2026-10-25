@@ -24,6 +24,10 @@ sha2 = "0.10"
 zeroize.workspace = true
 scraper = "0.27"
 pdf-extract = "0.12"
+resvg = "0.45"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+pdf-writer = "0.12"
+time = { version = "0.3", features = ["formatting"] }
 
 [dev-dependencies]
 async-trait.workspace = true

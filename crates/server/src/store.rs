@@ -24,6 +24,12 @@ impl ProjectStore {
         sqlx::migrate!("./migrations").run(&pool).await?;
         sqlx::query("UPDATE research_sessions SET status='PARTIAL',error_summary='Research interrupted by server restart',completed_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE status IN ('QUEUED','PLANNING','SEARCHING','PROCESSING')").execute(&pool).await?;
         sqlx::query("UPDATE component_research_sessions SET status='PARTIAL' WHERE status IN ('QUEUED','SEARCHING','FETCHING','EXTRACTING','EVALUATING')").execute(&pool).await?;
+        sqlx::query(
+            "UPDATE verification_runs SET status='PARTIAL' WHERE status IN ('QUEUED','RUNNING')",
+        )
+        .execute(&pool)
+        .await?;
+        sqlx::query("UPDATE engineering_design_packages SET snapshot=json_set(snapshot,'$.generation_status','FAILED','$.error','Generation interrupted by server restart') WHERE json_extract(snapshot,'$.generation_status') IN ('QUEUED','RUNNING')").execute(&pool).await?;
         Ok(Self { pool })
     }
 

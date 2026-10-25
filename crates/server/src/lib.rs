@@ -1,6 +1,8 @@
 pub mod comparison;
+pub mod completeness;
 pub mod components;
 pub mod config;
+pub mod diagrams;
 pub mod error;
 pub mod functional;
 pub mod power;
@@ -9,6 +11,8 @@ pub mod requirements;
 pub mod research;
 pub mod selection;
 pub mod store;
+pub mod traceability;
+pub mod verification;
 
 use ai_providers::{AiProvider, ApiKey, ProviderConfig, ProviderKind, build_provider};
 use axum::{
@@ -47,6 +51,8 @@ pub struct AppState {
     ai: Arc<RwLock<Option<ActiveProvider>>>,
     probe_slots: Arc<Semaphore>,
     analysis_slots: Arc<Semaphore>,
+    verification_slots: Arc<Semaphore>,
+    diagram_slots: Arc<Semaphore>,
     research: Arc<research::ResearchRuntime>,
 }
 
@@ -57,6 +63,8 @@ impl AppState {
             ai: Arc::new(RwLock::new(None)),
             probe_slots: Arc::new(Semaphore::new(1)),
             analysis_slots: Arc::new(Semaphore::new(1)),
+            verification_slots: Arc::new(Semaphore::new(1)),
+            diagram_slots: Arc::new(Semaphore::new(1)),
             research: Arc::new(research::ResearchRuntime::default()),
         }
     }
@@ -108,9 +116,13 @@ pub fn app(state: AppState) -> Router {
         .merge(power::routes())
         .merge(components::routes())
         .merge(selection::routes())
+        .merge(verification::routes())
+        .merge(completeness::routes())
+        .merge(traceability::routes())
+        .merge(diagrams::routes())
         .route(
             "/api/health",
-            get(|| async { Json(serde_json::json!({"status":"ok", "milestone":8})) }),
+            get(|| async { Json(serde_json::json!({"status":"ok", "milestone":12})) }),
         )
         .route("/api/projects", get(list_projects).post(create_project))
         .route("/api/projects/{id}", get(get_project))

@@ -15,6 +15,10 @@ pub(crate) fn valid(value: &Value, schema: &Value) -> bool {
                 | "anyOf"
                 | "enum"
                 | "minimum"
+                | "minLength"
+                | "maxLength"
+                | "minItems"
+                | "maxItems"
         )
     }) {
         return false;
@@ -51,10 +55,13 @@ pub(crate) fn valid(value: &Value, schema: &Value) -> bool {
                 .iter()
                 .all(|(key, v)| properties.get(key).is_some_and(|s| valid(v, s)))
         }
-        Some("array") => value
-            .as_array()
-            .is_some_and(|values| values.iter().all(|v| valid(v, &schema["items"]))),
-        Some("string") => value.is_string(),
+        Some("array") => value.as_array().is_some_and(|values| {
+            bounded(values.len(), schema, "minItems", "maxItems")
+                && values.iter().all(|v| valid(v, &schema["items"]))
+        }),
+        Some("string") => value
+            .as_str()
+            .is_some_and(|s| bounded(s.chars().count(), schema, "minLength", "maxLength")),
         Some("number") => value.as_f64().is_some_and(f64::is_finite),
         Some("boolean") => value.is_boolean(),
         Some("null") => value.is_null(),
@@ -68,10 +75,31 @@ pub(crate) fn valid(value: &Value, schema: &Value) -> bool {
     }
 }
 
+fn bounded(n: usize, schema: &Value, min: &str, max: &str) -> bool {
+    let minimum = schema.get(min).map(Value::as_u64);
+    let maximum = schema.get(max).map(Value::as_u64);
+    minimum.is_none_or(|v| v.is_some_and(|v| n as u64 >= v))
+        && maximum.is_none_or(|v| v.is_some_and(|v| n as u64 <= v))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn advisory_lengths_and_array_limits_are_enforced() {
+        let text = json!({"type":"string","minLength":1,"maxLength":2});
+        assert!(valid(&json!("éé"), &text));
+        assert!(!valid(&json!(""), &text));
+        assert!(!valid(&json!("abc"), &text));
+        let array = json!({"type":"array","maxItems":1,"items":{"type":"string"}});
+        assert!(valid(&json!(["a"]), &array));
+        assert!(!valid(&json!(["a", "b"]), &array));
+        assert!(!valid(
+            &json!("a"),
+            &json!({"type":"string","maxLength":"bad"})
+        ));
+    }
     #[test]
     fn closed_schema_rejects_missing_extra_and_unsupported_constraints() {
         let schema = json!({"type":"object","properties":{"value":{"type":"string"}},"required":["value"],"additionalProperties":false});

@@ -1,0 +1,40 @@
+{
+  "scenario": "Disposable synthetic M2\u2013M10 React/Rust workflow",
+  "synthetic": true,
+  "project_id": "3a6c9047-ada8-4744-bd6d-c91444c924bc",
+  "api_port": 3140,
+  "no_manufacturer_capability_claims": true,
+  "normal_paid_ai_calls": 0,
+  "completed_runs": 1,
+  "functions": 2,
+  "findings": [
+    {
+      "id": "GAP-001",
+      "determination": "NOT_VERIFIED",
+      "origin": "RULE_DETECTED"
+    },
+    {
+      "id": "GAP-002",
+      "determination": "NOT_VERIFIED",
+      "origin": "VERIFICATION_DERIVED"
+    }
+  ],
+  "human_review_records": 2,
+  "resolution_plans": 1,
+  "frozen_baseline": {
+    "id": "HCBASE-001",
+    "version": 1,
+    "approval_status": "APPROVED_WITH_EXCEPTIONS"
+  },
+  "integration_assertions": {
+    "frontend_remount_persists_approval": true,
+    "proposed_resolution_does_not_resolve": true,
+    "accepted_risk_does_not_resolve": true,
+    "verification_assumption_change_projects_run_and_baseline_stale": true
+  },
+  "native_visual_review": "PENDING: CUA inventory returned browsers: []",
+  "limits": [
+    "Synthetic TEST part only",
+    "No bench, schematic, RF or production readiness claim"
+  ]
+}

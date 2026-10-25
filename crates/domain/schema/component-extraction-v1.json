@@ -360,7 +360,21 @@
                     "ratio",
                     "%",
                     "count",
-                    "none"
+                    "none",
+                    "min",
+                    "h",
+                    "day",
+                    "ns",
+                    "J",
+                    "Wh",
+                    "mWh",
+                    "Ah",
+                    "mAh",
+                    "byte/s",
+                    "MB/s",
+                    "MiB/s",
+                    "K",
+                    "F"
                   ]
                 },
                 "conditions": {

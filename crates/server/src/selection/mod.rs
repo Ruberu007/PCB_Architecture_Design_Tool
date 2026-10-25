@@ -1,7 +1,7 @@
 //! Human component selection, distinct from research and electrical verification.
 mod ai;
 pub mod service;
-mod store;
+pub(crate) mod store;
 use crate::{AppState, error::ApiError, parse_body, store::ProjectStore};
 use axum::{
     Json, Router,

@@ -105,3 +105,10 @@ pub mod power;
 
 pub mod components;
 pub mod selection;
+pub mod verification;
+
+pub mod completeness;
+
+pub mod traceability;
+
+pub mod diagram;

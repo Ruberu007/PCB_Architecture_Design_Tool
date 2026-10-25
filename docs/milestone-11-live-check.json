@@ -1,0 +1,159 @@
+{
+  "scenario": "Disposable synthetic M2\u2013M11 React/Rust traceability workflow",
+  "synthetic": true,
+  "project_id": "1f5bbe05-60b0-4620-ab72-d71cbe62a068",
+  "database": "/private/tmp/pcb-m11-synthetic-5b97b377-243d-4f42-89a2-7c6bf9dbce58.db",
+  "api_port": 3141,
+  "normal_paid_ai_calls": 0,
+  "no_real_manufacturer_capability_claims": true,
+  "source_baselines": {
+    "architecture": {
+      "id": "SEL-001",
+      "revision": 1,
+      "status": "CURRENT"
+    },
+    "completeness": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "HCBASE-001",
+      "version": 1
+    },
+    "component": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "COMPBASE-001",
+      "version": 1
+    },
+    "consistent": true,
+    "requirements": {
+      "architecture_id": "SYSARCH-001",
+      "component_baseline_id": "COMPBASE-001",
+      "component_baseline_version": 1,
+      "functional_baseline_id": "FBASE-001",
+      "power_baseline_id": "PBASE-001",
+      "requirements_baseline": "REQBASE:9a7aff84903ebb9723782b6ab3aa1b194b66fa9f8ef08e66675adf8d83230123"
+    },
+    "source_fingerprint": "9be1ff5d6dae0d4f7c51d1dffe0b4f61b600d7c25d6a3f315f999dc8bd8af200",
+    "verification": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "VBASE-001",
+      "version": 1
+    }
+  },
+  "frozen_assessment": {
+    "id": "TRACEBASE-001",
+    "version": 1,
+    "approval_status": "APPROVED_WITH_EXCEPTIONS",
+    "nodes": 44,
+    "edges": 66,
+    "coverage": {
+      "approved_requirements": 1,
+      "with_functional_allocation": 1,
+      "with_implementation": 1,
+      "with_evidence": 1,
+      "with_verification": 1,
+      "with_current_verification": 1,
+      "traceable": 0,
+      "partial": 0,
+      "untraceable": 0,
+      "review_required": 1,
+      "stale": 0,
+      "orphan_components": 0,
+      "broken_links": 0,
+      "stale_links": 0,
+      "open_issues": 0,
+      "allocation_percent": 100.0,
+      "implementation_percent": 100.0,
+      "evidence_percent": 100.0,
+      "verification_percent": 100.0,
+      "current_traceability_percent": 0.0
+    },
+    "verification_outcomes": [
+      [
+        "VER-001",
+        "NOT_VERIFIED"
+      ]
+    ]
+  },
+  "manual_relationships": [
+    {
+      "id": "TRACE-001",
+      "origin": "ENGINEER_CREATED",
+      "revision": 1
+    },
+    {
+      "id": "TRACE-002",
+      "origin": "ENGINEER_CREATED",
+      "revision": 1
+    }
+  ],
+  "link_reviews": [
+    {
+      "edge_id": "TRACE-001",
+      "status": "APPROVED"
+    },
+    {
+      "edge_id": "TRACE-002",
+      "status": "REJECTED"
+    }
+  ],
+  "impact_analyses": [
+    {
+      "id": "IMPACT-001",
+      "status": "DRY_RUN_REVIEW_REQUIRED",
+      "source": "COMPONENT_SELECTION:SEL-002",
+      "affected_requirements": [
+        "REQ-001"
+      ],
+      "affected_artifacts": 37,
+      "truncated": true
+    }
+  ],
+  "export_records": [
+    {
+      "id": "TEXPORT-001",
+      "project_id": "1f5bbe05-60b0-4620-ab72-d71cbe62a068",
+      "format": "json",
+      "report": "matrix",
+      "fingerprint": "3d47820be7f60d0ed0eed4d3690897a38cabc6da0cc633cb20c83800b9ac8fc3",
+      "baseline_version": 1,
+      "generated_at": "1792826573 s since Unix epoch UTC",
+      "content_hash": "7a437c9e376f74409687b17357da89af2f1a38f94f57384d9b672e6daa35c478"
+    },
+    {
+      "id": "TEXPORT-002",
+      "project_id": "1f5bbe05-60b0-4620-ab72-d71cbe62a068",
+      "format": "csv",
+      "report": "matrix",
+      "fingerprint": "3d47820be7f60d0ed0eed4d3690897a38cabc6da0cc633cb20c83800b9ac8fc3",
+      "baseline_version": 1,
+      "generated_at": "1792826573 s since Unix epoch UTC",
+      "content_hash": "492fbdb91e84830dc7d84cae6702199e4f180b9c4ea4372a125e26fc40507719"
+    }
+  ],
+  "component_change": {
+    "approved_quantities": [
+      [
+        "SEL-002",
+        2
+      ]
+    ],
+    "current_quantities": [
+      [
+        "SEL-002",
+        3
+      ]
+    ],
+    "latest_cached_graph_status": "STALE"
+  },
+  "integration_assertions": {
+    "forward_paths_and_focused_graph": true,
+    "approve_and_reject_relationships": true,
+    "dry_run_does_not_change_verification_outcomes": true,
+    "explicit_traceability_issue_exceptions": true,
+    "approve_and_export_immutable_json_and_csv": true,
+    "reload_preserves_baseline": true,
+    "selected_component_change_projects_assessment_and_baseline_stale": true,
+    "frozen_assessment_unchanged_after_component_change": true
+  },
+  "sqlite_foreign_key_violations": 0,
+  "native_visual_review": "PENDING: CUA inventory returned browsers: []"
+}

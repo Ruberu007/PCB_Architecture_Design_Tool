@@ -26,8 +26,27 @@ Implemented: typed power planning, graph validation, source paths, load profiles
 
 ## Milestone 7: component recommendations — in development
 
-Live candidate research, exact identity, typed grounded parameters, conservative compatibility, ranking, AI recommendation guards, human review and frozen candidate baselines are implemented. Full sign-off remains pending the remaining mappings and validation listed in the [37-point status report](milestone-7-report.md). See [operation](milestone-7.md). No Milestone 8 final selection is implemented.
+Live candidate research, exact identity, typed grounded parameters, conservative compatibility, ranking, AI recommendation guards, human review and frozen candidate baselines are implemented. Full sign-off remains pending the remaining mappings and validation listed in the [37-point status report](milestone-7-report.md). See [operation](milestone-7.md). Milestone 8 selection is available below.
 
 ## Milestone 8: human component selection — implemented, acceptance verification pending
 
-Live reviewed-candidate selections, quantities/instances, many-to-many functional allocations, alternatives, engineering decisions, integration review, deterministic power/completeness/issues, controlled exceptions and versioned transactional human approval. Prior M7 unknowns stay visible. Native-browser verification and a full real-part walkthrough for every wearable/DAQ block remain pending. See [operation](milestone-8.md) and [34-point report](milestone-8-report.md). Milestone 9 has not been implemented.
+Live reviewed-candidate selections, quantities/instances, many-to-many functional allocations, alternatives, engineering decisions, integration review, deterministic power/completeness/issues, controlled exceptions and versioned transactional human approval. Prior M7 unknowns stay visible. Native-browser verification and a full real-part walkthrough for every wearable/DAQ block remain pending. See [operation](milestone-8.md) and [34-point report](milestone-8-report.md). The Milestone 9 verification implementation is now available; see below.
+
+## Milestone 9: requirement verification — implementation available, full acceptance pending
+
+Live approved requirement/component revisions, scoped plans/mappings, deterministic M7/M6 checks, evidence/calculations, real coverage, reviewed manual records, asynchronous runs, controlled human exceptions, immutable VBASE revisions and stale/incremental re-verification. Native-browser visual acceptance and complete real-part wearable/DAQ walkthroughs remain pending. See [operation](milestone-9.md) and [38-point report](milestone-9-report.md). Milestone 10 implementation is available below.
+
+
+## Milestone 10: hardware completeness — implementation available, full acceptance pending
+
+Live Hardware Completeness within Verification, approved-baseline inventory, integrated implementations, classified manufacturer dependencies, power/interface/RF investigations, M9 cause review, human decisions and resolution proposals, stable GAP identities, immutable HCBASE revisions and stale-input handling. Normal tests use synthetic data. Native-browser and complete real-part wearable/DAQ acceptance remain pending; queued workers and fine-grained reuse across changed baselines remain limitations. See [operation](milestone-10.md) and [40-point report](milestone-10-report.md). Milestone 11 is available below.
+
+
+## Milestone 11: engineering traceability — implementation available, full acceptance pending
+
+Live matrix, typed graph over existing M2–M10 records, bounded forward/backward paths, component justification, separate traceability coverage, orphan/broken/stale diagnostics, dry-run change impact, human relationship/issue review, immutable TRACEBASE revisions and CSV/JSON export. Same-source link changes reuse authoritative graph sections; upstream changes are conservatively invalidated. Full real-part wearable/DAQ and native visual acceptance remain pending. See [operation](milestone-11.md) and [43-point report](milestone-11-report.md). Milestone 12 is available below.
+
+
+## Milestone 12: interactive diagrams and engineering handoff — implementation available, full acceptance pending
+
+Deterministic source-backed system/functional/component/power/interface diagrams; versioned layouts; hierarchy navigation; source/status inspection; validated presentation review and explicit diagram/final approval; immutable baseline snapshots; SVG/PNG/JSON/CSV exports; background PDF/ZIP packages with manifest checksums and stored historical payloads. Existing local-only security remains in force. Full native-browser and complete wearable/DAQ engineering acceptance remain outstanding. See [operation](milestone-12.md) and [52-point report](milestone-12-report.md). No schematic capture, routing or Gerber generation is implemented.

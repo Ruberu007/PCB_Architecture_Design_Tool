@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "requirement_id": {
+      "type": "string"
+    },
+    "suggested_methods": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ANALYSIS",
+          "INSPECTION",
+          "TEST",
+          "DEMONSTRATION",
+          "CERTIFICATION",
+          "OTHER"
+        ]
+      }
+    },
+    "suggested_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engineering_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "requirement_id",
+    "suggested_methods",
+    "suggested_checks",
+    "missing_information",
+    "evidence_requirements",
+    "engineering_risks",
+    "explanation",
+    "evidence_ids"
+  ],
+  "additionalProperties": false
+}

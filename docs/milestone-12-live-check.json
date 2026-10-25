@@ -1,0 +1,61 @@
+{
+  "fixture": "Disposable synthetic M2\u2013M11 approvals; not real manufacturer or physical validation",
+  "project_id": "43402f5e-fb21-4360-aa9a-74a5ed40dee8",
+  "final_architecture_baseline_id": "FINAL-fa82de1e-a3df-4418-bf44-9349d5701b60",
+  "approval_status": "APPROVED_WITH_EXCEPTIONS",
+  "package_version": 1,
+  "manifest_entries_verified": 16,
+  "diagram_revisions": [
+    {
+      "diagram_type": "SYSTEM_OVERVIEW",
+      "id": "DIAG-d349340c-f48d-4da1-870a-2e893690bf1d",
+      "revision": 1
+    },
+    {
+      "diagram_type": "FUNCTIONAL_ARCHITECTURE",
+      "id": "DIAG-48b3affc-29c3-4045-895c-deb2c72f420a",
+      "revision": 1
+    },
+    {
+      "diagram_type": "COMPONENT_ARCHITECTURE",
+      "id": "DIAG-f9ab00b2-a776-4b44-b5b8-1fd28b80c9a3",
+      "revision": 1
+    },
+    {
+      "diagram_type": "POWER_DISTRIBUTION",
+      "id": "DIAG-83b93d26-626d-44a9-9a1c-dd2d698f4b66",
+      "revision": 1
+    },
+    {
+      "diagram_type": "INTERFACE_ARCHITECTURE",
+      "id": "DIAG-7b9513b4-006b-4660-865e-23869d0630f6",
+      "revision": 1
+    }
+  ],
+  "pdf_bytes": 40776,
+  "png_dimensions": [
+    2440,
+    500
+  ],
+  "rust_regression": {
+    "passed": 183,
+    "failed": 0,
+    "ignored": 5
+  },
+  "latest_focused_domain": 11,
+  "latest_focused_api": 3,
+  "frontend_regular": {
+    "passed": 90,
+    "skipped": 12
+  },
+  "live_react_rust": {
+    "passed": 1,
+    "fresh_fixture_project_id": "a347171c-61ba-4f5d-b916-4f9c08f428c0"
+  },
+  "visual_review": "Rendered PDF cover/control and complete-node landscape sheets plus full PNG inspected",
+  "remaining_acceptance": [
+    "Native-browser 48-step walkthrough; no controllable browser surface",
+    "Complete approved real-part wearable/DAQ project scenarios"
+  ],
+  "fixture_servers_stopped": true
+}

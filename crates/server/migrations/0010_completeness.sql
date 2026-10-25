@@ -1,0 +1,10 @@
+-- Snapshots reference existing baselines/evidence; no duplicate M8 integration records.
+CREATE TABLE completeness_dependencies(project_id TEXT NOT NULL REFERENCES projects(id),id TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id));
+CREATE TABLE completeness_runs(project_id TEXT NOT NULL REFERENCES projects(id),id TEXT NOT NULL,fingerprint TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id));
+CREATE TABLE completeness_findings(project_id TEXT NOT NULL,id TEXT NOT NULL,finding_key TEXT NOT NULL,PRIMARY KEY(project_id,id),UNIQUE(project_id,finding_key),FOREIGN KEY(project_id) REFERENCES projects(id));
+CREATE TABLE completeness_reviews(project_id TEXT NOT NULL,id TEXT NOT NULL,finding_id TEXT NOT NULL,run_id TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id),FOREIGN KEY(project_id,finding_id) REFERENCES completeness_findings(project_id,id),FOREIGN KEY(project_id,run_id) REFERENCES completeness_runs(project_id,id));
+CREATE TABLE completeness_resolutions(project_id TEXT NOT NULL,id TEXT NOT NULL,finding_id TEXT NOT NULL,run_id TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id),FOREIGN KEY(project_id,finding_id) REFERENCES completeness_findings(project_id,id),FOREIGN KEY(project_id,run_id) REFERENCES completeness_runs(project_id,id));
+CREATE TABLE completeness_baselines(project_id TEXT NOT NULL REFERENCES projects(id),id TEXT NOT NULL,version INTEGER NOT NULL,run_id TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id,version),UNIQUE(project_id,version),FOREIGN KEY(project_id,run_id) REFERENCES completeness_runs(project_id,id));
+CREATE TABLE completeness_ai_suggestions(project_id TEXT NOT NULL REFERENCES projects(id),id TEXT NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id));
+
+CREATE TABLE completeness_dependency_revisions(project_id TEXT NOT NULL,id TEXT NOT NULL,revision INTEGER NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(project_id,id,revision),FOREIGN KEY(project_id,id) REFERENCES completeness_dependencies(project_id,id));

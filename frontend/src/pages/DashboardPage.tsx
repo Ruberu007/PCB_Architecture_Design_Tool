@@ -1,3 +1,7 @@
+import { useDiagramWorkspace } from '../hooks/useDiagramWorkspace';
+import { useTraceabilityWorkspace } from '../hooks/useTraceabilityWorkspace';
+import { useCompletenessWorkspace } from '../hooks/useCompletenessWorkspace';
+import { useVerificationWorkspace } from '../hooks/useVerificationWorkspace';
 import { SelectionSummary } from '../components/selection/SelectionSummary';
 import { useComponentsWorkspace } from '../hooks/useComponentsWorkspace';
 import { ComponentSummary } from '../components/components/ComponentSummary';
@@ -32,6 +36,10 @@ export function DashboardPage() {
   const functional = useFunctionalWorkspace(isDemo ? null : project?.id || null);
   const components = useComponentsWorkspace(isDemo ? null : project?.id || null);
   const power = usePowerWorkspace(isDemo ? null : project?.id || null);
+  const diagrams = useDiagramWorkspace(isDemo ? null : project?.id || null);
+  const traceability = useTraceabilityWorkspace(isDemo ? null : project?.id || null);
+  const completeness = useCompletenessWorkspace(isDemo ? null : project?.id || null);
+  const verification = useVerificationWorkspace(isDemo ? null : project?.id || null);
   const hasFunctionalBlocks = !isDemo && functional.data.blocks.length > 0;
   const hasArchitectures = !isDemo && comparison.data.workspace.architectures.length > 0;
   const selected = Object.values(decisions).filter((v) => v === 'SELECTED_BY_HUMAN').length;
@@ -42,6 +50,21 @@ export function DashboardPage() {
   return (
     <>
       {isDemo && <DemoBanner />}
+      {!isDemo && (
+        <Panel title="Final architecture and handoff">
+          <p>
+            {diagrams.error ||
+              (diagrams.data
+                ? `Diagrams: ${diagrams.data.diagrams.length} · Final architecture: ${String(diagrams.data.final_baselines.at(-1)?.approval_status || 'Not approved')} · Latest package: ${diagrams.data.packages.at(-1)?.package_version || 'None'}`
+                : 'Loading architecture status…')}
+          </p>
+          <p>
+            Handoff readiness:{' '}
+            {String(diagrams.data?.final_baselines.at(-1)?.handoff_readiness || 'REVIEW_REQUIRED')}
+          </p>
+          <Link to="/system-diagram">Open system diagrams and engineering package</Link>
+        </Panel>
+      )}
       <Panel className="project-overview">
         <div className="project-overview-main">
           <div className="project-id mono">
@@ -94,6 +117,54 @@ export function DashboardPage() {
           </span>
         </div>
       </Panel>
+      {!isDemo && project && (
+        <Panel title="Hardware Completeness">
+          {completeness.error ? (
+            <p role="alert">{completeness.error}</p>
+          ) : completeness.data ? (
+            <>
+              <StatusBadge status={completeness.data.metrics.status} />
+              <p>
+                Confirmed missing: {completeness.data.metrics.confirmed_missing} · Unverified
+                dependencies: {completeness.data.metrics.unverified_dependencies} · Critical open:{' '}
+                {completeness.data.metrics.open_critical} · Resolved findings:{' '}
+                {completeness.data.metrics.resolved}
+              </p>
+              <p>
+                Baseline: {completeness.data.baselines.at(-1)?.approval_status || 'Not approved'}
+              </p>
+            </>
+          ) : (
+            <p>Loading assessment…</p>
+          )}
+          <Link to="/verification">Review hardware completeness</Link>
+        </Panel>
+      )}
+      {!isDemo && project && (
+        <Panel title="Engineering Traceability">
+          {traceability.error ? (
+            <p role="alert">{traceability.error}</p>
+          ) : traceability.data ? (
+            <>
+              <p>
+                Current coverage: {traceability.data.assessment.coverage.traceable}/
+                {traceability.data.assessment.coverage.approved_requirements} · Untraceable:{' '}
+                {traceability.data.assessment.coverage.untraceable} · Orphan components:{' '}
+                {traceability.data.assessment.coverage.orphan_components} · Broken links:{' '}
+                {traceability.data.assessment.coverage.broken_links} · Stale links:{' '}
+                {traceability.data.assessment.coverage.stale_links} · Open issues:{' '}
+                {traceability.data.assessment.coverage.open_issues}
+              </p>
+              <p>
+                Baseline: {traceability.data.baselines.at(-1)?.approval_status || 'Not approved'}
+              </p>
+            </>
+          ) : (
+            <p>Loading traceability…</p>
+          )}
+          <Link to="/traceability">Review engineering traceability</Link>
+        </Panel>
+      )}
       <div className="summary-grid">
         <Panel title="Requirements" actions={<FileCheck2 size={16} className="muted" />}>
           <div className="summary-value">
@@ -278,7 +349,12 @@ export function DashboardPage() {
           <Panel
             title="Verification summary"
             description={
-              isDemo ? 'Sample outcomes · verifier has not run' : 'No verification run available'
+              isDemo
+                ? 'Sample outcomes · verifier has not run'
+                : verification.error ||
+                  (verification.data
+                    ? `${verification.data.coverage.evaluated}/${verification.data.coverage.total_requirements} evaluated · ${verification.data.coverage.evaluation_percent.toFixed(1)}% coverage · latest ${verification.data.runs.at(-1)?.status ?? 'NOT RUN'} · ${verification.data.baselines.at(-1)?.approval_status ?? 'No approved report'}`
+                    : 'Loading verification…')
             }
           >
             <div className="verification-metrics">
@@ -286,7 +362,20 @@ export function DashboardPage() {
                 <Metric
                   key={result}
                   label={result.replace('_', ' ')}
-                  value={isDemo ? demoVerification.filter((v) => v.result === result).length : '—'}
+                  value={
+                    isDemo
+                      ? demoVerification.filter((v) => v.result === result).length
+                      : (verification.data?.coverage[
+                          (
+                            {
+                              PASS: 'pass',
+                              FAIL: 'fail',
+                              WARNING: 'warning',
+                              NOT_VERIFIED: 'not_verified',
+                            } as const
+                          )[result]
+                        ] ?? '—')
+                  }
                   tone={
                     result === 'PASS'
                       ? 'metric-green'

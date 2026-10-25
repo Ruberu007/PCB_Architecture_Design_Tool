@@ -134,6 +134,34 @@ pub enum Unit {
     Percent,
     #[serde(rename = "count")]
     Count,
+    #[serde(rename = "min")]
+    Minute,
+    #[serde(rename = "h")]
+    Hour,
+    #[serde(rename = "day")]
+    Day,
+    #[serde(rename = "ns")]
+    Ns,
+    #[serde(rename = "J")]
+    J,
+    #[serde(rename = "Wh")]
+    Wh,
+    #[serde(rename = "mWh")]
+    Mwh,
+    #[serde(rename = "Ah")]
+    Ah,
+    #[serde(rename = "mAh")]
+    Mah,
+    #[serde(rename = "byte/s")]
+    BytesPerSecond,
+    #[serde(rename = "MB/s")]
+    MegabytesPerSecond,
+    #[serde(rename = "MiB/s")]
+    MebibytesPerSecond,
+    #[serde(rename = "K")]
+    Kelvin,
+    #[serde(rename = "F")]
+    Fahrenheit,
     #[serde(rename = "none")]
     None,
 }
@@ -175,6 +203,20 @@ impl Unit {
             Self::Ratio => "ratio",
             Self::Percent => "%",
             Self::Count => "count",
+            Self::Minute => "min",
+            Self::Hour => "h",
+            Self::Day => "day",
+            Self::Ns => "ns",
+            Self::J => "J",
+            Self::Wh => "Wh",
+            Self::Mwh => "mWh",
+            Self::Ah => "Ah",
+            Self::Mah => "mAh",
+            Self::BytesPerSecond => "byte/s",
+            Self::MegabytesPerSecond => "MB/s",
+            Self::MebibytesPerSecond => "MiB/s",
+            Self::Kelvin => "K",
+            Self::Fahrenheit => "F",
             Self::None => "none",
         }
     }
@@ -185,17 +227,26 @@ impl Unit {
             Self::W | Self::Mw => "power",
             Self::Hz | Self::Khz | Self::Mhz | Self::Ghz => "frequency",
             Self::Sps | Self::Ksps | Self::Msps | Self::Gsps => "sampling",
-            Self::Bps | Self::Mbps | Self::Gbps => "data_rate",
+            Self::Bps
+            | Self::Mbps
+            | Self::Gbps
+            | Self::BytesPerSecond
+            | Self::MegabytesPerSecond
+            | Self::MebibytesPerSecond => "data_rate",
             Self::Mm | Self::Cm | Self::M => "length",
-            Self::C => "temperature",
+            Self::C | Self::Kelvin | Self::Fahrenheit => "temperature",
             Self::Bit => "resolution",
             Self::Byte | Self::Kib | Self::Mib => "memory",
-            Self::S | Self::Ms | Self::Us => "time",
+            Self::S | Self::Ms | Self::Us | Self::Minute | Self::Hour | Self::Day | Self::Ns => {
+                "time"
+            }
             Self::Ohm => "impedance",
             Self::Dbm => "rf_power",
             Self::Db => "gain",
             Self::Ratio | Self::Percent => "fraction",
             Self::Count => "count",
+            Self::J | Self::Wh | Self::Mwh => "energy",
+            Self::Ah | Self::Mah => "capacity",
             Self::None => "none",
         }
     }
@@ -207,13 +258,29 @@ impl Unit {
             Self::Mhz | Self::Msps | Self::Mbps => 1e6,
             Self::Ghz | Self::Gsps | Self::Gbps => 1e9,
             Self::Cm | Self::Percent => 0.01,
+            Self::Minute => 60.,
+            Self::Hour => 3600.,
+            Self::Day => 86400.,
+            Self::Ns => 1e-9,
+            Self::Wh => 3600.,
+            Self::Mwh => 3.6,
+            Self::Ah => 3600.,
+            Self::Mah => 3.6,
+            Self::BytesPerSecond => 8.,
+            Self::MegabytesPerSecond => 8e6,
+            Self::MebibytesPerSecond => 8388608.,
+            Self::Fahrenheit => 5. / 9.,
             Self::Kib => 1024.,
             Self::Mib => 1048576.,
             _ => 1.,
         }
     }
     pub fn normalize(self, v: f64) -> Option<f64> {
-        let x = v * self.factor();
+        let x = match self {
+            Self::Kelvin => v - 273.15,
+            Self::Fahrenheit => (v - 32.) * 5. / 9.,
+            _ => v * self.factor(),
+        };
         (v.is_finite() && x.is_finite()).then_some(x)
     }
 }
@@ -275,7 +342,8 @@ impl Value {
         if self.numbers().len() > 256
             || self.numbers().iter().any(|v| {
                 unit.normalize(*v).is_none()
-                    || (*v < 0. && !matches!(unit, Unit::C | Unit::Dbm | Unit::Db))
+                    || (*v < 0.
+                        && !matches!(unit, Unit::C | Unit::Fahrenheit | Unit::Dbm | Unit::Db))
             })
         {
             return Err(DomainError(

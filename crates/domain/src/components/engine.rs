@@ -1,5 +1,8 @@
 use super::*;
-fn effective<'a>(constraint: &Constraint, parameters: &'a [Parameter]) -> Vec<&'a Parameter> {
+pub fn applicable_parameters<'a>(
+    constraint: &Constraint,
+    parameters: &'a [Parameter],
+) -> Vec<&'a Parameter> {
     parameters
         .iter()
         .filter(|p| {
@@ -66,11 +69,17 @@ fn words(v: &Value) -> Option<Vec<String>> {
     })
 }
 fn check(c: &Constraint, p: &Parameter) -> Option<bool> {
-    if c.unit.dimension() != p.input.unit.dimension() {
+    compare_value(c, &p.input.value, p.input.unit)
+}
+/// Shared deterministic value comparison for downstream verification and manual measurements.
+pub fn compare_value(c: &Constraint, v: &Value, u: Unit) -> Option<bool> {
+    if c.unit.dimension() != u.dimension()
+        || c.required.validate(c.unit).is_err()
+        || v.validate(u).is_err()
+    {
         return None;
     }
-    let v = &p.input.value;
-    let u = p.input.unit;
+
     match c.operation {
         Operation::ContainsRange => {
             let (a, b) = limits(&c.required, c.unit)?;
@@ -128,7 +137,7 @@ pub fn evaluate(
     let mut results = vec![];
     let mut warnings = vec![];
     for c in constraints {
-        let p = effective(c, parameters);
+        let p = applicable_parameters(c, parameters);
         let mut ids = vec![];
         let mut outcomes = vec![];
         for param in &p {
