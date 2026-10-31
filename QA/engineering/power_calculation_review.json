@@ -1,0 +1,1285 @@
+{
+  "scope": "Controlled QA arithmetic vectors, not product specifications",
+  "formula": "Psource = Vrail * Iload / efficiency + Vsource * Iquiescent",
+  "checks": [
+    {
+      "id": "ENG-POWER-AVG",
+      "expected": 0.3716666666666667,
+      "actual": 0.3716666666666667,
+      "unit": "W",
+      "status": "PASS"
+    },
+    {
+      "id": "ENG-POWER-PEAK",
+      "expected": 1.1049999999999998,
+      "actual": 1.1049999999999998,
+      "unit": "W",
+      "status": "PASS"
+    },
+    {
+      "id": "ENG-RUNTIME-UNKNOWN",
+      "status": "PASS",
+      "actual": "No product battery capacity was invented"
+    }
+  ],
+  "calculation": {
+    "id": "PBUDGET-002",
+    "architecture_id": "PWR-001",
+    "fingerprint": "6deb2ab6d5b4f9cbadd8008dea1c2da132a3c11e14c12062bb6691b553f863a2",
+    "status": "CURRENT",
+    "calculated_at": "1792937205 s since Unix epoch UTC",
+    "scenarios": [
+      {
+        "id": "SCENARIO-001",
+        "name": "QA arithmetic vector SCENARIO",
+        "duty_percent": 100.0,
+        "sources": [
+          {
+            "id": "SOURCE-001",
+            "power": {
+              "typical": 0.3716666666666667,
+              "maximum": 0.7383333333333334,
+              "peak": 1.1049999999999998
+            },
+            "current": {
+              "typical": 0.07433333333333333,
+              "maximum": 0.14766666666666667,
+              "peak": 0.22099999999999995
+            },
+            "loss": {
+              "typical": 0.0,
+              "maximum": 0.0,
+              "peak": 0.0
+            },
+            "margin_w": 9.261666666666667,
+            "power_margin_percent": 92.61666666666667,
+            "power_margin_status": "PASS_WITH_ASSUMPTIONS",
+            "margin_a": 1.8523333333333334,
+            "margin_percent": 92.61666666666667,
+            "margin_status": "PASS_WITH_ASSUMPTIONS"
+          }
+        ],
+        "rails": [
+          {
+            "id": "RAIL-001",
+            "power": {
+              "typical": 0.33,
+              "maximum": 0.66,
+              "peak": 0.9899999999999999
+            },
+            "current": {
+              "typical": 0.1,
+              "maximum": 0.2,
+              "peak": 0.3
+            },
+            "loss": {
+              "typical": 0.0,
+              "maximum": 0.0,
+              "peak": 0.0
+            },
+            "margin_w": 2.6399999999999997,
+            "power_margin_percent": 80.0,
+            "power_margin_status": "PASS_WITH_ASSUMPTIONS",
+            "margin_a": 0.8,
+            "margin_percent": 80.0,
+            "margin_status": "PASS_WITH_ASSUMPTIONS"
+          }
+        ],
+        "stages": [
+          {
+            "id": "STAGE-001",
+            "power": {
+              "typical": 0.33,
+              "maximum": 0.66,
+              "peak": 0.9899999999999999
+            },
+            "current": {
+              "typical": 0.1,
+              "maximum": 0.2,
+              "peak": 0.3
+            },
+            "loss": {
+              "typical": 0.041666666666666685,
+              "maximum": 0.07833333333333337,
+              "peak": 0.11499999999999988
+            },
+            "margin_w": null,
+            "power_margin_percent": null,
+            "power_margin_status": "NOT_VERIFIED",
+            "margin_a": null,
+            "margin_percent": null,
+            "margin_status": "NOT_VERIFIED"
+          }
+        ],
+        "total_source_power": {
+          "typical": 0.3716666666666667,
+          "maximum": 0.7383333333333334,
+          "peak": 1.1049999999999998
+        },
+        "total_conversion_loss": {
+          "typical": 0.041666666666666685,
+          "maximum": 0.07833333333333337,
+          "peak": 0.11499999999999988
+        },
+        "completeness_percent": 100.0
+      }
+    ],
+    "average_power_w": 0.3716666666666667,
+    "peak_power_w": 1.1049999999999998,
+    "runtimes": [],
+    "traces": [
+      {
+        "id": "CALC-0001",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "SOURCE-001",
+        "calculation_type": "NODE_POWER",
+        "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+        "inputs": {
+          "current_typical_a": 0.07433333333333333,
+          "power_typical_w": 0.3716666666666667
+        },
+        "result": 0.3716666666666667,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0002",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "SOURCE-001",
+        "calculation_type": "CURRENT_MARGIN",
+        "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+        "inputs": {
+          "margin_percent": 92.61666666666667,
+          "required_a": 0.14766666666666667
+        },
+        "result": 1.8523333333333334,
+        "unit": "A",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0003",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "RAIL-001",
+        "calculation_type": "NODE_POWER",
+        "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+        "inputs": {
+          "current_typical_a": 0.1,
+          "power_typical_w": 0.33
+        },
+        "result": 0.33,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0004",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "RAIL-001",
+        "calculation_type": "CURRENT_MARGIN",
+        "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+        "inputs": {
+          "margin_percent": 80.0,
+          "required_a": 0.2
+        },
+        "result": 0.8,
+        "unit": "A",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0005",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "STAGE-001",
+        "calculation_type": "NODE_POWER",
+        "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+        "inputs": {
+          "current_typical_a": 0.1,
+          "power_typical_w": 0.33
+        },
+        "result": 0.33,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0006",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "STAGE-001",
+        "calculation_type": "CURRENT_MARGIN",
+        "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+        "inputs": {
+          "margin_percent": null,
+          "required_a": 0.2
+        },
+        "result": null,
+        "unit": "A",
+        "status": "NOT_VERIFIED",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": [
+          "Required input, unit-compatible path or characterized efficiency range is unknown"
+        ]
+      },
+      {
+        "id": "CALC-0007",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "STAGE-001",
+        "calculation_type": "CONVERSION_LOSS",
+        "formula": "P_input=P_output/eta + Vin*Iq; P_loss=P_input-P_output",
+        "inputs": {
+          "output_w": 0.33
+        },
+        "result": 0.041666666666666685,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0008",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "LOAD-001",
+        "calculation_type": "LOAD_POWER",
+        "formula": "P = Vrail * Iprofile (SI volts and amps)",
+        "inputs": {
+          "rail_v": 3.3
+        },
+        "result": 0.33,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0009",
+        "scenario_id": null,
+        "entity_id": "PWR-001",
+        "calculation_type": "AVERAGE_POWER",
+        "formula": "Pavg = sum(Pscenario_source * duty_percent/100); losses included once",
+        "inputs": {
+          "SCENARIO-001": 0.3716666666666667
+        },
+        "result": 0.3716666666666667,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      }
+    ],
+    "issues": [
+      {
+        "id": "SOURCE_SELECTION:PATH-001:Power-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed",
+        "category": "SOURCE_SELECTION",
+        "severity": "HIGH",
+        "description": "Power-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed",
+        "related_ids": [
+          "PATH-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PEAK_TRANSIENT:STAGE-001:Converter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient",
+        "category": "PEAK_TRANSIENT",
+        "severity": "HIGH",
+        "description": "Converter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PEAK_TRANSIENT:SOURCE-001:Source pulse-current/duration capability remains NOT_VERIFIED",
+        "category": "PEAK_TRANSIENT",
+        "severity": "HIGH",
+        "description": "Source pulse-current/duration capability remains NOT_VERIFIED",
+        "related_ids": [
+          "SOURCE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PULSE_DURATION:SOURCE-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "category": "PULSE_DURATION",
+        "severity": "HIGH",
+        "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "related_ids": [
+          "SOURCE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PULSE_DURATION:STAGE-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "category": "PULSE_DURATION",
+        "severity": "HIGH",
+        "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "CONVERTER_INPUT_VOLTAGE:STAGE-001:Converter input range fails containment or is UNKNOWN",
+        "category": "CONVERTER_INPUT_VOLTAGE",
+        "severity": "HIGH",
+        "description": "Converter input range fails containment or is UNKNOWN",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "STARTUP_INRUSH:PROFILE-001:Startup/inrush current UNKNOWN; nominal operation does not establish startup feasibility",
+        "category": "STARTUP_INRUSH",
+        "severity": "HIGH",
+        "description": "Startup/inrush current UNKNOWN; nominal operation does not establish startup feasibility",
+        "related_ids": [
+          "PROFILE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "POWER_MARGIN:STAGE-001:Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+        "category": "POWER_MARGIN",
+        "severity": "HIGH",
+        "description": "Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "CURRENT_MARGIN:STAGE-001:Current capacity is UNKNOWN or below the configured warning margin",
+        "category": "CURRENT_MARGIN",
+        "severity": "HIGH",
+        "description": "Current capacity is UNKNOWN or below the configured warning margin",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-002",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "BLE communication has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-002"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-003",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "Rechargeable battery has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-003"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-004",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "USB-C charging has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-004"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-005",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "Power regulation has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-005"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-006",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "BLE antenna implementation has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-006"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-007",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "Battery protection has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-007"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "ALLOCATION:BLOCK-008",
+        "category": "MISSING_LOAD_ALLOCATION",
+        "severity": "HIGH",
+        "description": "Programming/debug has no approved load; declare non-consuming/support rationale in review if appropriate",
+        "related_ids": [
+          "BLOCK-008"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      }
+    ],
+    "feasibility": "CONDITIONALLY_FEASIBLE",
+    "inputs": [
+      {
+        "id": "SOURCE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "SOURCE",
+          "input": {
+            "name": "QA arithmetic vector SOURCE",
+            "source_type": "BATTERY",
+            "voltage": {
+              "minimum": {
+                "value": 5.0,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "nominal": {
+                "value": 5.0,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "maximum": {
+                "value": 5.0,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              }
+            },
+            "current_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak_limit": {
+              "value": 3.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "power_limit": {
+              "value": 10.0,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "SOURCE",
+          "input": {
+            "name": "QA arithmetic vector SOURCE",
+            "source_type": "BATTERY",
+            "voltage": {
+              "minimum": {
+                "value": 5.0,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "nominal": {
+                "value": 5.0,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "maximum": {
+                "value": 5.0,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              }
+            },
+            "current_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak_limit": {
+              "value": 3.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "power_limit": {
+              "value": 10.0,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937204 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "RAIL-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "RAIL",
+          "input": {
+            "name": "QA arithmetic vector RAIL",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              }
+            },
+            "current_limit": {
+              "value": 1.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "tolerance": {
+              "value": null,
+              "unit": "ratio",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "RAIL",
+          "input": {
+            "name": "QA arithmetic vector RAIL",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              }
+            },
+            "current_limit": {
+              "value": 1.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "tolerance": {
+              "value": null,
+              "unit": "ratio",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "STAGE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "STAGE",
+          "input": {
+            "name": "QA arithmetic vector STAGE",
+            "input_node_id": "SOURCE-001",
+            "output_rail_id": "RAIL-001",
+            "conversion_type": "BUCK",
+            "efficiency_model": "CONSTANT_EFFICIENCY",
+            "efficiency": {
+              "value": 90.0,
+              "unit": "%",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "efficiency_points": [],
+            "input_voltage": {
+              "minimum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "nominal": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "maximum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              }
+            },
+            "output_current_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "output_power_limit": {
+              "value": null,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "peak_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "quiescent_current": {
+              "value": 1.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "shutdown_current": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "dropout": {
+              "value": null,
+              "unit": "V",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transient_characterized": false,
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "STAGE",
+          "input": {
+            "name": "QA arithmetic vector STAGE",
+            "input_node_id": "SOURCE-001",
+            "output_rail_id": "RAIL-001",
+            "conversion_type": "BUCK",
+            "efficiency_model": "CONSTANT_EFFICIENCY",
+            "efficiency": {
+              "value": 90.0,
+              "unit": "%",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "efficiency_points": [],
+            "input_voltage": {
+              "minimum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "nominal": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "maximum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              }
+            },
+            "output_current_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "output_power_limit": {
+              "value": null,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "peak_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "quiescent_current": {
+              "value": 1.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "shutdown_current": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "dropout": {
+              "value": null,
+              "unit": "V",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transient_characterized": false,
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "LOAD-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "LOAD",
+          "input": {
+            "name": "QA arithmetic vector LOAD",
+            "functional_block_id": "BLOCK-001",
+            "rail_id": "RAIL-001",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              }
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "LOAD",
+          "input": {
+            "name": "QA arithmetic vector LOAD",
+            "functional_block_id": "BLOCK-001",
+            "rail_id": "RAIL-001",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+              }
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "MODE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "MODE",
+          "input": {
+            "name": "QA arithmetic vector MODE",
+            "mode_type": "OFF",
+            "description": ""
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "MODE",
+          "input": {
+            "name": "QA arithmetic vector MODE",
+            "mode_type": "OFF",
+            "description": ""
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "PROFILE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "PROFILE",
+          "input": {
+            "name": "QA arithmetic vector PROFILE",
+            "load_id": "LOAD-001",
+            "mode_id": "MODE-001",
+            "typical": {
+              "value": 100.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "maximum": {
+              "value": 200.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak": {
+              "value": 300.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "inrush": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "PROFILE",
+          "input": {
+            "name": "QA arithmetic vector PROFILE",
+            "load_id": "LOAD-001",
+            "mode_id": "MODE-001",
+            "typical": {
+              "value": 100.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "maximum": {
+              "value": 200.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak": {
+              "value": 300.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "Controlled QA arithmetic test vector only; NOT a measured product specification"
+            },
+            "peak_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "inrush": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "PATH-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "PATH",
+          "input": {
+            "name": "QA arithmetic vector PATH",
+            "source_id": "SOURCE-001",
+            "selection_group": "",
+            "priority": 0,
+            "condition": "QA controlled external power path",
+            "power_path_block_id": null,
+            "transition_requirement": "",
+            "expected_behavior": "",
+            "hold_up_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transition_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "PATH",
+          "input": {
+            "name": "QA arithmetic vector PATH",
+            "source_id": "SOURCE-001",
+            "selection_group": "",
+            "priority": 0,
+            "condition": "QA controlled external power path",
+            "power_path_block_id": null,
+            "transition_requirement": "",
+            "expected_behavior": "",
+            "hold_up_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transition_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      },
+      {
+        "id": "SCENARIO-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "SCENARIO",
+          "input": {
+            "name": "QA arithmetic vector SCENARIO",
+            "description": "",
+            "assignments": [
+              {
+                "load_id": "LOAD-001",
+                "mode_id": "MODE-001"
+              }
+            ],
+            "active_stage_ids": [
+              "STAGE-001"
+            ],
+            "active_path_ids": [
+              "PATH-001"
+            ],
+            "stage_quiescent_overrides": [],
+            "duty_percent": 100.0,
+            "peak_policy": "SIMULTANEOUS",
+            "peak_groups": [],
+            "concurrency_reason": "One controlled QA load; not the full device budget",
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "SCENARIO",
+          "input": {
+            "name": "QA arithmetic vector SCENARIO",
+            "description": "",
+            "assignments": [
+              {
+                "load_id": "LOAD-001",
+                "mode_id": "MODE-001"
+              }
+            ],
+            "active_stage_ids": [
+              "STAGE-001"
+            ],
+            "active_path_ids": [
+              "PATH-001"
+            ],
+            "stage_quiescent_overrides": [],
+            "duty_percent": 100.0,
+            "peak_policy": "SIMULTANEOUS",
+            "peak_groups": [],
+            "concurrency_reason": "One controlled QA load; not the full device budget",
+            "assumptions": []
+          }
+        },
+        "created_at": "1792937205 s since Unix epoch UTC",
+        "updated_at": "1792937205 s since Unix epoch UTC"
+      }
+    ]
+  }
+}

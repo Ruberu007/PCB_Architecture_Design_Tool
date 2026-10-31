@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "proxy": "http://127.0.0.1:3142",
+  "checks": [
+    {
+      "type": "SYSTEM_OVERVIEW",
+      "pass": true,
+      "scope": "Real synthetic baseline; inspector selection and fit view"
+    },
+    {
+      "type": "FUNCTIONAL_ARCHITECTURE",
+      "pass": true,
+      "scope": "Real synthetic baseline; inspector selection and fit view"
+    },
+    {
+      "type": "COMPONENT_ARCHITECTURE",
+      "pass": true,
+      "scope": "Real synthetic baseline; inspector selection and fit view"
+    },
+    {
+      "type": "POWER_DISTRIBUTION",
+      "pass": true,
+      "scope": "Real synthetic baseline; inspector selection and fit view"
+    },
+    {
+      "type": "INTERFACE_ARCHITECTURE",
+      "pass": true,
+      "scope": "Real synthetic baseline; inspector selection and fit view"
+    },
+    {
+      "type": "mobile populated diagram",
+      "pass": true
+    },
+    {
+      "type": "Dedicated final package view",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation, Link } from 'react-router-dom';
+import { Outlet, useLocation, Link } from 'react-router-dom';
 import {
   ChevronRight,
   CircuitBoard,
@@ -11,10 +11,9 @@ import {
   RefreshCw,
   ShieldCheck,
 } from 'lucide-react';
-import { useState } from 'react';
-import { navigation } from '../../routes/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { navigation, workflowGroups } from '../../routes/navigation';
 import { useWorkspace } from '../../hooks/workspace-context';
-import { useRequirementWorkspace } from '../../hooks/useRequirementWorkspace';
 import { useAi } from '../../hooks/ai-context';
 import { runtime } from '../../config';
 import { DEMO_PROJECT_ID } from '../../data/demo/workspace';
@@ -25,13 +24,32 @@ import { Button } from '../common/Button';
 export function AppShell() {
   const workspace = useWorkspace();
   const ai = useAi();
-  const liveRequirements = useRequirementWorkspace();
-  const { pathname } = useLocation();
-  const active = navigation.find((item) => item.path === pathname) || navigation[0];
+  const { pathname, search } = useLocation();
+  const currentPath = pathname + search;
+  const currentGroup = workflowGroups.find((g) => g.paths.includes(currentPath));
+  const active = navigation.find((item) => item.path === currentPath) || navigation[0];
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [narrow, setNarrow] = useState(() => window.innerWidth <= 820);
+  useEffect(() => {
+    const resize = () => {
+      setNarrow(window.innerWidth <= 820);
+    };
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
+  const sidebarRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    sidebarRef.current?.querySelector<HTMLElement>('button, summary, a')?.focus();
+    return () => {
+      if (previous?.isConnected) previous.focus();
+    };
+  }, [sidebarOpen]);
+  const [collapsed, setCollapsed] = useState(false);
   const selectedId = workspace.project?.id || 'new';
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${collapsed ? 'shell-collapsed' : ''}`}>
       <a
         className="skip-link"
         href="#workspace-main"
@@ -105,64 +123,84 @@ export function AppShell() {
           </Link>
         </Button>
       </header>
+      {sidebarOpen && (
+        <button
+          className="nav-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
       <aside
+        ref={sidebarRef}
+        inert={narrow && !sidebarOpen}
         className={`app-sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}
         aria-label="Application sidebar"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setSidebarOpen(false);
+          if (event.key === 'Tab' && sidebarOpen) {
+            const controls = [
+              ...(sidebarRef.current?.querySelectorAll<HTMLElement>('button, summary, a[href]') ||
+                []),
+            ].filter((el) => el.getClientRects().length);
+            const first = controls[0],
+              last = controls.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }
+        }}
       >
+        <button className="drawer-close" onClick={() => setSidebarOpen(false)}>
+          Close navigation
+        </button>
+        <button
+          className="sidebar-collapse"
+          onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={!collapsed}
+        >
+          {collapsed ? '→' : '← Collapse navigation'}
+        </button>
         <div className="sidebar-project">
           <span className="sidebar-overline">ENGINEERING WORKSPACE</span>
           <strong>{workspace.project?.name || 'Untitled project'}</strong>
           <span>
             {workspace.isDemo
               ? 'Demo session · synthetic data'
-              : 'Local project · draft requirements'}
+              : 'Local project · engineer review required'}
           </span>
         </div>
         <nav aria-label="Engineering navigation">
-          {['overview', 'workflow', 'system'].map((group) => (
-            <div className="nav-group" key={group}>
-              {group !== 'overview' && (
-                <div className="nav-group-label">
-                  {group === 'workflow' ? 'ENGINEERING WORKFLOW' : 'SYSTEM'}
-                </div>
-              )}
-              {navigation
-                .filter((item) => item.group === group)
+          {workflowGroups.map((group) => (
+            <details
+              className="nav-group"
+              key={group.label}
+              open={collapsed || group === currentGroup || undefined}
+            >
+              <summary className="nav-group-label" title={group.label}>
+                {collapsed ? group.label.split('.')[0] : group.label}
+              </summary>
+              {group.paths
+                .map((path) => navigation.find((item) => item.path === path))
+                .filter((item) => item !== undefined)
                 .map((item) => (
-                  <NavLink
-                    end={item.path === '/'}
+                  <Link
                     key={item.path}
                     to={item.path}
-                    className={({ isActive }) => `nav-item ${isActive ? 'nav-active' : ''}`}
+                    title={item.label}
+                    aria-current={currentPath === item.path ? 'page' : undefined}
+                    className={`nav-item ${currentPath === item.path ? 'nav-active' : ''}`}
                     onClick={() => setSidebarOpen(false)}
                   >
                     <item.icon size={16} aria-hidden="true" />
-                    {item.number && <span className="nav-number">{item.number}</span>}
                     <span className="nav-label">{item.label}</span>
-                    {item.group === 'workflow' &&
-                      (workspace.isDemo ||
-                        ![
-                          '/reference-architectures',
-                          '/architecture-comparison',
-                          '/functional-blocks',
-                        ].includes(item.path)) && (
-                        <StatusBadge
-                          status={
-                            item.path === '/requirements' &&
-                            workspace.draft.natural_language_requirements
-                              ? 'REVIEW_REQUIRED'
-                              : item.path === '/engineering-requirements' &&
-                                  !workspace.isDemo &&
-                                  liveRequirements.data.requirements.length
-                                ? 'REVIEW_REQUIRED'
-                                : 'NOT_STARTED'
-                          }
-                          compact
-                        />
-                      )}
-                  </NavLink>
+                  </Link>
                 ))}
-            </div>
+            </details>
           ))}
         </nav>
         <div className="sidebar-bottom">
@@ -170,7 +208,7 @@ export function AppShell() {
             <HardDrive size={15} />
             <span>{runtime.demoMode ? 'Frontend preview' : 'Local engineering workspace'}</span>
           </div>
-          <small>Milestone 5 · functional architecture</small>
+          <small>Evidence-backed engineering</small>
           <div className="sidebar-principle">
             <ShieldCheck size={15} />
             <span>Engineer-controlled decisions</span>
@@ -179,9 +217,11 @@ export function AppShell() {
       </aside>
       <main className="app-main" id="workspace-main" tabIndex={-1}>
         <div className="workspace-breadcrumb">
-          Workspace
+          <Link to="/">Project</Link>
           <ChevronRight size={12} />
           <span>{workspace.project?.name || 'New project'}</span>
+          <ChevronRight size={12} />
+          <span>{currentGroup?.label}</span>
           <ChevronRight size={12} />
           <strong>{active.label}</strong>
         </div>
@@ -189,7 +229,7 @@ export function AppShell() {
           <div>
             <div className="page-eyebrow">
               {active.number
-                ? `ENGINEERING STAGE ${active.number}`
+                ? currentGroup?.label.toUpperCase() || `ENGINEERING STAGE ${active.number}`
                 : active.group === 'system'
                   ? 'WORKSPACE CONFIGURATION'
                   : 'PROJECT OVERVIEW'}
@@ -239,15 +279,36 @@ export function AppShell() {
             </Button>
           </div>
         )}
+        <div className="stage-context" aria-label="Engineering context">
+          <span>
+            Project verification:{' '}
+            <StatusBadge status={workspace.project?.verification_state || 'NOT_AVAILABLE'} />
+          </span>
+          <span>Baseline approval: inspect the recorded stage review.</span>
+          <Link to="/project-settings">Project actions</Link>
+        </div>
         <div className="page-content" key={selectedId}>
           <Outlet />
         </div>
+        <nav className="workflow-links" aria-label="Related engineering workspaces">
+          {(currentGroup?.paths || [])
+            .filter((path) => path !== currentPath)
+            .map((path) => (
+              <Link key={path} to={path}>
+                {navigation.find((item) => item.path === path)?.label}
+              </Link>
+            ))}
+          {pathname !== '/traceability' && (
+            <Link to="/traceability">Inspect traceability relationships</Link>
+          )}
+          {pathname !== '/system-diagram' && (
+            <Link to="/system-diagram">Inspect system diagrams</Link>
+          )}
+        </nav>
         <footer className="workspace-footer">
           <span>
             <span className="connection-dot" />
-            {runtime.demoMode
-              ? 'Preview · no backend requests'
-              : 'Milestone 5 · functional architecture APIs'}
+            {runtime.demoMode ? 'Preview · no backend requests' : 'Local engineering services'}
           </span>
           <span>AI suggestions require evidence and engineer review.</span>
         </footer>

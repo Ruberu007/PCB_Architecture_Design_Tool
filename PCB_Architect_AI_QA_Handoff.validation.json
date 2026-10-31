@@ -1,0 +1,12 @@
+{
+  "zip": "PCB_Architect_AI_QA_Handoff.zip",
+  "sha256": "d6bc9149dea53b1515d8775beb900090007d4f353587da9a8dd29f5453b228fe",
+  "bytes": 39911332,
+  "crc_check": "PASS",
+  "all_manifest_sha256_checks": "PASS",
+  "payloads_verified": 230,
+  "report_pdf_pages": 19,
+  "indexed_screenshots": 111,
+  "png_files_in_package": 150,
+  "credential_scan": "PASS"
+}

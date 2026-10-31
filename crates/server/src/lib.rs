@@ -125,9 +125,10 @@ pub fn app(state: AppState) -> Router {
             get(|| async { Json(serde_json::json!({"status":"ok", "milestone":12})) }),
         )
         .route("/api/projects", get(list_projects).post(create_project))
-        .route("/api/projects/{id}", get(get_project))
+        .route("/api/projects/{id}", get(get_project).patch(update_project))
         .route("/api/ai/providers", get(providers))
         .route("/api/ai/config", get(get_config).put(set_config))
+        .route("/api/ai/usage", get(get_usage))
         .route("/api/ai/test", post(test_provider))
         .route(
             "/api/projects/{id}/requirements",
@@ -267,6 +268,55 @@ async fn get_project(
     ))
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct UpdateProject {
+    name: String,
+    description: String,
+    expected_revision: i64,
+}
+
+async fn update_project(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+    body: Result<Json<UpdateProject>, JsonRejection>,
+) -> Result<Json<Project>, ApiError> {
+    let id = Uuid::parse_str(&id).map_err(|_| ApiError::bad_request("Invalid project ID"))?;
+    let input = parse_body(body)?;
+    let current = state.store.get(id).await?.ok_or(ApiError(
+        StatusCode::NOT_FOUND,
+        "PROJECT_NOT_FOUND",
+        "Project not found".into(),
+    ))?;
+    let validated = Project::new(CreateProject {
+        name: input.name,
+        description: input.description,
+        natural_language_requirements: current.natural_language_requirements.clone(),
+    })
+    .map_err(|e| ApiError::bad_request(e.to_string()))?;
+    if !state
+        .store
+        .update_identity(
+            id,
+            &validated.name,
+            &validated.description,
+            input.expected_revision,
+        )
+        .await?
+    {
+        return Err(ApiError(
+            StatusCode::CONFLICT,
+            "PROJECT_REVISION_CONFLICT",
+            "Project changed. Reload before saving identity.".into(),
+        ));
+    }
+    Ok(Json(state.store.get(id).await?.ok_or(ApiError(
+        StatusCode::NOT_FOUND,
+        "PROJECT_NOT_FOUND",
+        "Project not found".into(),
+    ))?))
+}
+
 #[derive(Serialize)]
 struct ProviderInfo {
     provider: ProviderKind,
@@ -327,6 +377,17 @@ async fn set_config(
     // Replace credentials explicitly, never carry a key over to a new provider/host.
     state.configure(input.config, input.api_key).await?;
     Ok(get_config(State(state)).await)
+}
+
+async fn get_usage(State(state): State<AppState>) -> Json<Option<ai_providers::UsageTelemetry>> {
+    Json(
+        state
+            .ai
+            .read()
+            .await
+            .as_ref()
+            .and_then(|ai| ai.provider.telemetry()),
+    )
 }
 
 async fn test_provider(

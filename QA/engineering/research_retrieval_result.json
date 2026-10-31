@@ -1,0 +1,103 @@
+{
+  "extraction_reports": [],
+  "sessions": [
+    {
+      "id": "RS-001",
+      "project_id": "9915d10e-1a53-473f-bbff-8fe9f66d915c",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "status": "PARTIAL",
+      "search_provider": "MANUAL_URLS",
+      "provider": null,
+      "model": null,
+      "started_at": "2026-10-25T14:22:52.574Z",
+      "completed_at": "2026-10-25T14:22:58.287Z",
+      "query_count": 0,
+      "sources_discovered": 1,
+      "sources_accepted": 1,
+      "extraction_calls": 0,
+      "error_summary": "Some sources or extraction steps were unavailable. Review individual records; source import remains usable without AI.",
+      "queries": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "project_id": "9915d10e-1a53-473f-bbff-8fe9f66d915c",
+      "title": "BQ2407x Standalone 1-Cell 1.5-A Linear Battery Charger with PowerPath datasheet (Rev. N)",
+      "publisher": "Texas Instruments",
+      "manufacturer": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/bq24074.pdf",
+      "canonical_url": "https://www.ti.com/lit/ds/symlink/bq24074.pdf",
+      "domain": "www.ti.com",
+      "source_type": "DATASHEET",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "2026-10-25T14:22:58.283Z",
+      "content_hash": "4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1",
+      "status": "REVIEW_REQUIRED",
+      "error_summary": null,
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "revision": 2,
+      "created_at": "2026-10-25T14:22:52.577Z",
+      "updated_at": "2026-10-25T14:22:58.283Z"
+    }
+  ],
+  "evidence": [],
+  "architectures": [],
+  "coverage": [
+    {
+      "requirement_id": "REQ-001",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-002",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-003",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-004",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-005",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-006",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    }
+  ]
+}

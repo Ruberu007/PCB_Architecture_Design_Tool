@@ -1,0 +1,2391 @@
+{
+  "registered_method_route_patterns": [
+    {
+      "method": "GET",
+      "route": "/api/health",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/health\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        201,
+        422
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        400
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/ai/providers",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/ai/providers\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/ai/config",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/ai/config\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "PUT",
+      "route": "/api/ai/config",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/ai/config\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        400
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/ai/test",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/ai/test\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        503
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/requirements",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/requirements",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        201
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/requirements/analyze",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/analyze\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        503
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/requirements/baseline",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/baseline\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{id}/requirements/{rid}",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/projects/{id}/requirements/{rid}",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/requirements/{rid}/approve",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/{rid}/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/requirements/{rid}/reject",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/{rid}/reject\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/requirements/{rid}/review",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirements/{rid}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{id}/requirement-issues/{iid}",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirement-issues/{iid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/requirement-issues/{iid}/accept",
+      "source": "crates/server/src/lib.rs",
+      "route_expression": "\"/api/projects/{id}/requirement-issues/{iid}/accept\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/research/config",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/research/config\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/research",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/research\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/research",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/research\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/research/{sid}",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/research/{sid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/sources",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/sources\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/sources/import",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/sources/import\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        202,
+        400
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/sources/{rid}",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/sources/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/sources/{rid}/review",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/sources/{rid}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/evidence",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/evidence\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/evidence/{rid}",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/evidence/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{id}/evidence/{rid}",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/evidence/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/evidence/{rid}/approve",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/evidence/{rid}/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/evidence/{rid}/reject",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/evidence/{rid}/reject\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/architectures",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/architectures\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{id}/architectures/{rid}",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/architectures/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/architectures/{rid}/approve",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/architectures/{rid}/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{id}/architectures/{rid}/reject",
+      "source": "crates/server/src/research/mod.rs",
+      "route_expression": "\"/api/projects/{id}/architectures/{rid}/reject\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-workspace",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-workspace\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-architecture",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-architecture",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200,
+        400
+      ]
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/power-architecture",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-records",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-records\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-records",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-records\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/power-records/{id}",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-records/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/projects/{p}/power-records/{id}",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-records/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-records/{id}/review",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-records/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-records/{id}/history",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-records/{id}/history\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-architecture/calculate",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/calculate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-architecture/validate",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/validate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-architecture/approve",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-architecture/suggest",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/suggest\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-architecture/budget",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/budget\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-architecture/battery-runtime",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/battery-runtime\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-architecture/issues",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/issues\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/power-architecture/issues/{id}/review",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/issues/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/power-architecture/baseline",
+      "source": "crates/server/src/power/mod.rs",
+      "route_expression": "\"/api/projects/{p}/power-architecture/baseline\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/diagrams",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/diagrams/generate",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/generate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200,
+        400
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/diagrams/{id}",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200,
+        400
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/diagrams/{id}/history",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/history\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/diagrams/{id}/layout",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/layout\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/diagrams/{id}/auto-layout",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/auto-layout\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/diagrams/{id}/presentation-ai",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/presentation-ai\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/diagrams/{id}/validate",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/validate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/diagrams/{id}/review",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/diagrams/{id}/approve",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        400
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/diagrams/{id}/export",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/diagrams/{id}/export\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/architecture/finalize",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/architecture/finalize\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/architecture/final-baseline",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/architecture/final-baseline\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/engineering-package",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/engineering-package\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/engineering-package/generate",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/engineering-package/generate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        400
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/engineering-package/{id}",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/engineering-package/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/engineering-package/{id}/cancel",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/engineering-package/{id}/cancel\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/engineering-package/{id}/download",
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_expression": "\"/api/projects/{p}/engineering-package/{id}/download\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/relationships",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/relationships\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/traceability/relationships/{id}",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/relationships/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/relationships/{id}/review",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/relationships/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/issues/review",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/issues/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/impact/analyze",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/impact/analyze\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/impact/{id}/review",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/impact/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/artifacts/{kind}/{id}",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/artifacts/{kind}/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/forward/{kind}/{id}",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/forward/{kind}/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/backward/{kind}/{id}",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/backward/{kind}/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/rebuild",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/rebuild\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/analyze-ai",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/analyze-ai\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/traceability/approve",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/export",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "\"/api/projects/{p}/traceability/export\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/workspace",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/graph",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/matrix",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/coverage",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/issues",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/baseline",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/history",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/traceability/impact/history",
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/traceability/{name}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/workspace",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/workspace\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/plans",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/plans\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/plans",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/plans\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/plans/generate",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/plans/generate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/verification/plans/{id}",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/plans/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/links",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/links\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/links",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/links\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/verification/links/{id}",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/links/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/checks",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/checks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/run",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/run\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/runs",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/runs\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/runs/{id}",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/runs/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/runs/{id}/cancel",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/runs/{id}/cancel\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/runs/{id}/inputs",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/runs/{id}/inputs\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/results",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/results\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/results/{id}",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/results/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/coverage",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/coverage\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/issues",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/issues\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/evidence",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/evidence\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/verification/evidence/{id}",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/evidence/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/evidence/{id}/review",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/evidence/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/assumptions",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/assumptions\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/verification/assumptions/{id}",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/assumptions/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/review",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/approve",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/baseline",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/baseline\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/verification/history",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/history\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/verification/analyze-ai",
+      "source": "crates/server/src/verification/mod.rs",
+      "route_expression": "\"/api/projects/{p}/verification/analyze-ai\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-workspace",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-workspace\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-search-plans",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-search-plans\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-research",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-research\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-research/{id}",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-research/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-research/{id}/cancel",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-research/{id}/cancel\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/components/import",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/import\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/components",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/components/{id}",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/components/{id}/parameters",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}/parameters\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/components/{id}/parameters",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}/parameters\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/components/{id}/parameters/{parameter_id}",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}/parameters/{parameter_id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-parameters/{id}/review",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-parameters/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/components/{id}/evidence",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}/evidence\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-sources/{id}/chunks",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-sources/{id}/chunks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/components/{id}/compatibility",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}/compatibility\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/components/{id}/evaluate",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/components/{id}/evaluate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-candidates",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-candidates\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-candidates/{id}/review",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-candidates/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-comparison",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-comparison\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/projects/{p}/component-ranking",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-ranking\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-recommendations",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-recommendations\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-recommendations/generate",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-recommendations/generate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-candidate-baselines",
+      "source": "crates/server/src/components/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-candidate-baselines\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/completeness/dependencies/{id}",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/dependencies/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/completeness/analyze",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/analyze\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/completeness/dependencies",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/dependencies\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/completeness/dependencies",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/dependencies\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/completeness/findings/{id}/review",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/findings/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/completeness/findings/{id}/resolution",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/findings/{id}/resolution\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/completeness/approve",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/completeness/analyze-ai",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/analyze-ai\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/completeness/runs/{id}",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/runs/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/completeness/findings/{id}",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "\"/api/projects/{p}/completeness/findings/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/completeness/{path}",
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_expression": "&format!(\"/api/projects/{{p}}/completeness/{path}\")",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selection/workspace",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/workspace\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-selection/records/{kind}",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/records/{kind}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/component-selection/records/{kind}/{id}",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/records/{kind}/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/projects/{p}/component-selection/records/{kind}/{id}",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/records/{kind}/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-selection/replace/{id}",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/replace/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-selection/validate",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/validate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-selection/approve",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selection/baseline",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/baseline\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selection/history",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/history\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selection/issues",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/issues\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selection/completeness",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/completeness\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selection/power-impact",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/power-impact\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/component-selection/review-ai",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selection/review-ai\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/component-selections",
+      "source": "crates/server/src/selection/mod.rs",
+      "route_expression": "\"/api/projects/{p}/component-selections\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/comparison-workspace",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparison-workspace\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/system-architectures",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/system-architectures",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        201
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/system-architectures/from-references",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/from-references\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/system-architectures/generate",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/generate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/system-architectures/selected",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/selected\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/system-architectures/{id}",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/system-architectures/{id}",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/system-architectures/{id}/status",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/status\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/system-architectures/{id}/coverage",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/coverage\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/system-architectures/{id}/risks",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/risks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/system-architectures/{id}/risks",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/risks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/system-architectures/{id}/risks/{rid}",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/risks/{rid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/system-architectures/{id}/risks/{rid}/review",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/risks/{rid}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/system-architectures/{id}/assumptions/{aid}",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/assumptions/{aid}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/system-architectures/{id}/select",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/system-architectures/{id}/select\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "PUT",
+      "route": "/api/projects/{p}/comparison-risk-bands",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparison-risk-bands\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/comparisons",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/comparisons",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/comparisons/{id}",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/projects/{p}/comparisons/{id}/criteria",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}/criteria\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/projects/{p}/comparisons/{id}/ratings",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}/ratings\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/comparisons/{id}/evaluate",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}/evaluate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/comparisons/{id}/ai-analysis",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}/ai-analysis\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/comparisons/{id}/recommendations/{rid}/risks",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}/recommendations/{rid}/risks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/comparisons/{id}/recommendations/{rid}/review",
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_expression": "\"/api/projects/{p}/comparisons/{id}/recommendations/{rid}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-workspace",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-workspace\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-blocks",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-blocks",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-blocks/generate",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/generate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-blocks/derive",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/derive\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-blocks/{id}",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        404
+      ]
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/functional-blocks/{id}",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/projects/{p}/functional-blocks/{id}",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-blocks/{id}/approve",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-blocks/{id}/reject",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}/reject\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-blocks/{id}/review",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-blocks/{id}/history",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-blocks/{id}/history\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-dependencies",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-dependencies\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-dependencies",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-dependencies\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/functional-dependencies/{id}",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-dependencies/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-dependencies/{id}/review",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-dependencies/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-interfaces",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-interfaces\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-interfaces",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-interfaces\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/projects/{p}/functional-interfaces/{id}",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-interfaces/{id}\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-interfaces/{id}/review",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-interfaces/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-allocations",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-allocations\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/projects/{p}/functional-allocations",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-allocations\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-allocations/{id}/review",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-allocations/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-issues",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-issues\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-issues/{id}/review",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-issues/{id}/review\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-architecture/validate",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-architecture/validate\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/{p}/functional-architecture/approve",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-architecture/approve\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "EXECUTED",
+      "observed_http_statuses": [
+        200
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/{p}/functional-architecture/baseline",
+      "source": "crates/server/src/functional/mod.rs",
+      "route_expression": "\"/api/projects/{p}/functional-architecture/baseline\"",
+      "authentication": "Local-only Host/Origin/X-PCB-Client; unauthenticated single-user",
+      "expected_request": "Typed Rust extractor and deny_unknown_fields model in source",
+      "expected_response": "JSON or typed export bytes",
+      "test_status": "NOT_RUN"
+    }
+  ],
+  "note": "Balanced source-route parser; runtime expressions are explicitly preserved, not falsely claimed as concrete tested URLs."
+}

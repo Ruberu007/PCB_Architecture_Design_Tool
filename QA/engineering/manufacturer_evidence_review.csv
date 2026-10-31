@@ -1,0 +1,5 @@
+Test_ID,Manufacturer,Component,Claim,Source,Locator,Status,Limitation
+MFR-001,Sensirion,SHT40,Product-family supply 1.08–3.6 V and I2C,https://sensirion.com/products/catalog/SHT40,Generic table,PASS,Independent family check only; exact orderable variant not qualified
+MFR-002,Texas Instruments,BQ24074,Operating input 4.35–10.2 V,https://www.ti.com/lit/ds/symlink/bq24074.pdf,SLUS810N section 8.3 printed page 10,PASS,Independent document check; no configured charger circuit verified
+MFR-003,Sensirion,SHT4x,Older datasheet retrieval,https://sensirion.com/media/documents/33FD6951/662A593A/HT_DS_Datasheet_SHT4x.pdf,Unavailable,BLOCKED,Document inaccessible through browsing tool; not verified
+MFR-004,Multiple,QA selected component architecture,Exact selected-variant electrical compatibility,N/A,No approved component baseline,BLOCKED,Live AI recommendations blocked by exhausted OpenAI credit

@@ -3,7 +3,10 @@ use async_trait::async_trait;
 use pcb_domain::VerificationState;
 use reqwest::{Client, Url, header::HeaderValue};
 use serde::{Deserialize, Serialize};
-use std::{sync::Arc, time::Duration};
+use std::{
+    sync::{Arc, Mutex},
+    time::Duration,
+};
 use zeroize::Zeroizing;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -85,6 +88,10 @@ pub enum ProviderError {
     Connection,
     #[error("Provider rejected the API key")]
     Authentication,
+    #[error("Provider credit is exhausted. Check provider billing and quota before retrying.")]
+    InsufficientQuota,
+    #[error("Provider rejected the configured model. Check model availability and access.")]
+    UnsupportedModel,
     #[error("Provider rate limit reached")]
     RateLimited,
     #[error("Provider returned an unsuccessful HTTP status ({0})")]
@@ -105,8 +112,24 @@ pub struct ConnectionTest {
     pub message: &'static str,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TokenUsage {
+    pub prompt_tokens: Option<u64>,
+    pub completion_tokens: Option<u64>,
+    pub total_tokens: Option<u64>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct UsageTelemetry {
+    pub model: String,
+    pub request_status: &'static str,
+    pub usage: Option<TokenUsage>,
+}
+
 #[async_trait]
 pub trait AiProvider: Send + Sync {
+    fn telemetry(&self) -> Option<UsageTelemetry> {
+        None
+    }
     async fn complete(&self, prompt: &str) -> Result<AiResponse, ProviderError>;
     async fn test_connection(&self) -> Result<ConnectionTest, ProviderError>;
     async fn structured(
@@ -129,6 +152,7 @@ pub fn build_provider(
 }
 
 struct OpenAiCompatible {
+    telemetry: Mutex<Option<UsageTelemetry>>,
     client: Client,
     endpoint: Url,
     model: String,
@@ -180,6 +204,7 @@ impl OpenAiCompatible {
             .build()
             .map_err(|_| ProviderError::Connection)?;
         Ok(Self {
+            telemetry: Mutex::new(None),
             client,
             endpoint: url,
             model: config.model.trim().into(),
@@ -194,6 +219,42 @@ impl OpenAiCompatible {
         probe: bool,
         structured: Option<StructuredRequest<'_>>,
     ) -> Result<String, ProviderError> {
+        if let Ok(mut state) = self.telemetry.lock() {
+            *state = Some(UsageTelemetry {
+                model: if self.key.is_empty() {
+                    self.model.clone()
+                } else {
+                    self.model.replace(self.key.0.as_str(), "[REDACTED]")
+                },
+                request_status: "IN_PROGRESS",
+                usage: None,
+            });
+        }
+        let result = self.inner_request(prompt, probe, structured).await;
+        if let Ok(mut state) = self.telemetry.lock() {
+            *state = Some(UsageTelemetry {
+                model: if self.key.is_empty() {
+                    self.model.clone()
+                } else {
+                    self.model.replace(self.key.0.as_str(), "[REDACTED]")
+                },
+                request_status: if result.is_ok() {
+                    "SUCCEEDED"
+                } else {
+                    "FAILED"
+                },
+                usage: result.as_ref().ok().and_then(|(_, usage)| usage.clone()),
+            });
+        }
+        result.map(|(text, _)| text)
+    }
+
+    async fn inner_request(
+        &self,
+        prompt: &str,
+        probe: bool,
+        structured: Option<StructuredRequest<'_>>,
+    ) -> Result<(String, Option<TokenUsage>), ProviderError> {
         let is_structured = structured.is_some();
         let mut body = serde_json::json!({
             "model": self.model,
@@ -230,11 +291,36 @@ impl OpenAiCompatible {
             request = request.header(reqwest::header::AUTHORIZATION, header);
         }
         let mut response = request.send().await.map_err(network_error)?;
-        match response.status().as_u16() {
-            200..=299 => {}
-            401 | 403 => return Err(ProviderError::Authentication),
-            429 => return Err(ProviderError::RateLimited),
-            status => return Err(ProviderError::Http(status)),
+        let status = response.status().as_u16();
+        if status == 401 || status == 403 {
+            return Err(ProviderError::Authentication);
+        }
+        if !(200..=299).contains(&status) {
+            // Read only a bounded error envelope; never return provider messages or URLs.
+            let mut bytes = Vec::new();
+            while let Some(chunk) = response.chunk().await.map_err(network_error)? {
+                if bytes.len() + chunk.len() > 16_384 {
+                    break;
+                }
+                bytes.extend_from_slice(&chunk);
+            }
+            let error: serde_json::Value = serde_json::from_slice(&bytes).unwrap_or_default();
+            let code = error.pointer("/error/code").and_then(|v| v.as_str());
+            let kind = error.pointer("/error/type").and_then(|v| v.as_str());
+            if code == Some("credit_balance_exhausted")
+                || code == Some("insufficient_quota")
+                || kind == Some("insufficient_quota")
+            {
+                return Err(ProviderError::InsufficientQuota);
+            }
+            if code == Some("model_not_found") || code == Some("unsupported_model") {
+                return Err(ProviderError::UnsupportedModel);
+            }
+            return Err(if status == 429 {
+                ProviderError::RateLimited
+            } else {
+                ProviderError::Http(status)
+            });
         }
         // Bound even chunked responses. Never forward upstream error bodies or reqwest URLs.
         const LIMIT: usize = 1_048_576;
@@ -263,11 +349,14 @@ impl OpenAiCompatible {
             }
         }
         // A provider must not be able to echo the configured credential to the frontend.
-        Ok(if self.key.is_empty() {
-            text
-        } else {
-            text.replace(self.key.0.as_str(), "[REDACTED]")
-        })
+        Ok((
+            if self.key.is_empty() {
+                text
+            } else {
+                text.replace(self.key.0.as_str(), "[REDACTED]")
+            },
+            value.usage,
+        ))
     }
 }
 
@@ -292,6 +381,8 @@ fn network_error(error: reqwest::Error) -> ProviderError {
 
 #[derive(Deserialize)]
 struct Completion {
+    #[serde(default)]
+    usage: Option<TokenUsage>,
     choices: Vec<Choice>,
 }
 #[derive(Deserialize)]
@@ -305,6 +396,9 @@ struct Message {
 
 #[async_trait]
 impl AiProvider for OpenAiCompatible {
+    fn telemetry(&self) -> Option<UsageTelemetry> {
+        self.telemetry.lock().ok().and_then(|state| state.clone())
+    }
     async fn structured(
         &self,
         request: StructuredRequest<'_>,

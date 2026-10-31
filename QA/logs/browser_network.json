@@ -1,0 +1,404 @@
+[
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/comparison-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/functional-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9e8c3830-5af2-4a24-87de-f66f5da6a7cd/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/comparison-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/functional-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/reference-architectures",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/research",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/reference-architectures",
+    "url": "http://127.0.0.1:3150/api/research/config",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/architecture-comparison",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/comparison-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/architecture-comparison",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/research",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/functional-blocks",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/functional-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/power-architecture",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/components",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/component-selection",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/verification",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/verification",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/traceability",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/system-diagram",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/comparison-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/functional-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/system-diagram",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/comparison-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/functional-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/functional-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/power-workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/traceability/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/completeness/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/verification/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/engineering-requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/component-selection/workspace",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/system-diagram",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  },
+  {
+    "route": "/requirements",
+    "url": "http://127.0.0.1:3150/api/projects/9915d10e-1a53-473f-bbff-8fe9f66d915c/diagrams",
+    "failure": "net::ERR_ABORTED",
+    "expected_cancellation": true
+  }
+]

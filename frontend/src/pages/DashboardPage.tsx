@@ -2,7 +2,7 @@ import { useDiagramWorkspace } from '../hooks/useDiagramWorkspace';
 import { useTraceabilityWorkspace } from '../hooks/useTraceabilityWorkspace';
 import { useCompletenessWorkspace } from '../hooks/useCompletenessWorkspace';
 import { useVerificationWorkspace } from '../hooks/useVerificationWorkspace';
-import { SelectionSummary } from '../components/selection/SelectionSummary';
+import { useSelectionWorkspace } from '../hooks/useSelectionWorkspace';
 import { useComponentsWorkspace } from '../hooks/useComponentsWorkspace';
 import { ComponentSummary } from '../components/components/ComponentSummary';
 import { usePowerWorkspace } from '../hooks/usePowerWorkspace';
@@ -25,6 +25,7 @@ import {
 import { DemoBanner } from '../components/engineering/DemoBoundary';
 import { Metric, Panel } from '../components/common/Panel';
 import { StatusBadge } from '../components/common/StatusBadge';
+import { WorkflowProgress } from '../components/engineering/WorkflowProgress';
 import { navigation } from '../routes/navigation';
 export function DashboardPage() {
   const live = useRequirementWorkspace();
@@ -34,6 +35,7 @@ export function DashboardPage() {
     useWorkspace();
   const comparison = useComparisonWorkspace(isDemo ? null : project?.id || null);
   const functional = useFunctionalWorkspace(isDemo ? null : project?.id || null);
+  const selection = useSelectionWorkspace(isDemo ? null : project?.id || null);
   const components = useComponentsWorkspace(isDemo ? null : project?.id || null);
   const power = usePowerWorkspace(isDemo ? null : project?.id || null);
   const diagrams = useDiagramWorkspace(isDemo ? null : project?.id || null);
@@ -47,9 +49,251 @@ export function DashboardPage() {
   const selectedBlocks = new Set(
     demoComponents.filter((c) => decisions[c.id] === 'SELECTED_BY_HUMAN').map((c) => c.blockId),
   );
+  const baselineState = (status: unknown, started: boolean, unavailable: boolean) =>
+    unavailable
+      ? 'NOT_AVAILABLE'
+      : typeof status === 'string' && status
+        ? status
+        : started
+          ? 'PENDING_REVIEW'
+          : 'NOT_STARTED';
+  const states: Record<string, string> = {
+    '/requirements': project ? 'PENDING_REVIEW' : 'NOT_STARTED',
+    '/engineering-requirements': baselineState(
+      undefined,
+      live.data.requirements.length > 0,
+      !!live.error || live.loading,
+    ),
+    '/reference-architectures': baselineState(
+      undefined,
+      hasArchitectures,
+      !!comparison.error || comparison.loading,
+    ),
+    '/architecture-comparison': baselineState(
+      comparison.data.workspace.selections.at(-1)?.status,
+      hasArchitectures,
+      !!comparison.error || comparison.loading,
+    ),
+    '/functional-blocks': baselineState(
+      functional.data.baselines.at(-1)?.status,
+      hasFunctionalBlocks,
+      !!functional.error || functional.loading,
+    ),
+    '/power-architecture': baselineState(
+      power.data.baselines[0]?.status,
+      !!power.data.architecture,
+      !!power.error || power.loading,
+    ),
+    '/components': baselineState(
+      undefined,
+      components.data.candidates.length > 0,
+      !!components.error || components.loading,
+    ),
+    '/component-selection': baselineState(
+      selection.data?.baselines.at(-1)?.approval_status,
+      !!selection.data?.selections.length,
+      !!selection.error || selection.loading,
+    ),
+    '/verification': baselineState(
+      verification.data?.baselines.at(-1)?.approval_status,
+      !!verification.data?.runs.length,
+      !!verification.error || verification.loading,
+    ),
+    '/verification?view=completeness': baselineState(
+      completeness.data?.baselines.at(-1)?.approval_status,
+      !!completeness.data?.findings.length,
+      !!completeness.error || completeness.loading,
+    ),
+    '/traceability': baselineState(
+      undefined,
+      !!traceability.data?.assessment.coverage.traceable,
+      !!traceability.error || traceability.loading,
+    ),
+    '/system-diagram': baselineState(
+      diagrams.data?.final_baselines.at(-1)?.approval_status,
+      !!diagrams.data?.diagrams.length,
+      !!diagrams.error || !diagrams.data,
+    ),
+  };
+  const pendingRequirements = live.data.requirements.filter(
+    (r) => !['APPROVED', 'REJECTED'].includes(r.review_status),
+  );
+  const nextAction = !project
+    ? {
+        path: '/requirements',
+        label: 'Capture project intent',
+        reason: 'A saved project is required for engineering records.',
+      }
+    : live.loading || live.error
+      ? {
+          path: '/engineering-requirements',
+          label: 'Inspect requirements status',
+          reason: 'Current requirement data is unavailable.',
+        }
+      : !live.data.requirements.length || pendingRequirements.length
+        ? {
+            path: '/engineering-requirements',
+            label: 'Review structured requirements',
+            reason: `${pendingRequirements.length} stored requirements await a review decision; unresolved targets remain unverified.`,
+          }
+        : !functional.data.selection_current
+          ? {
+              path: '/architecture-comparison',
+              label: 'Review architecture selection',
+              reason: 'A current selected architecture is required by system design.',
+            }
+          : !functional.data.baselines.some((b) => b.status === 'APPROVED')
+            ? {
+                path: '/functional-blocks',
+                label: 'Review functional baseline',
+                reason: 'An approved functional baseline is required by downstream engineering.',
+              }
+            : !power.data.architecture
+              ? {
+                  path: '/power-architecture',
+                  label: 'Complete power assumptions',
+                  reason: 'Power architecture has not been recorded.',
+                }
+              : !selection.data?.selections.length
+                ? {
+                    path: '/component-selection',
+                    label: 'Review component allocation',
+                    reason: 'No component selections are available in the current workspace.',
+                  }
+                : (verification.data?.coverage.fail || 0) > 0
+                  ? {
+                      path: '/verification',
+                      label: 'Resolve verification failures',
+                      reason: 'Recorded verification failures require engineering investigation.',
+                    }
+                  : !completeness.data?.baselines.length
+                    ? {
+                        path: '/verification?view=completeness',
+                        label: 'Review hardware completeness',
+                        reason: 'No completeness assessment baseline is available.',
+                      }
+                    : {
+                        path: '/final-engineering-package',
+                        label: 'Inspect package readiness',
+                        reason:
+                          'Final approval requires current compatible baselines and explicit human review.',
+                      };
+  const recentActivity = [
+    ...(project?.updated_at
+      ? [
+          {
+            id: project.id,
+            title: 'Project identity updated',
+            at: project.updated_at,
+            path: '/project-settings',
+          },
+        ]
+      : []),
+    ...functional.data.blocks.map((block) => ({
+      id: block.id,
+      title: `Functional block ${block.id} updated`,
+      at: block.updated_at,
+      path: '/functional-blocks',
+    })),
+  ]
+    .filter((event) => Number.isFinite(Date.parse(event.at)))
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, 5);
   return (
     <>
       {isDemo && <DemoBanner />}
+      {!isDemo && (
+        <Panel
+          title="Engineering health"
+          description="Current backend records. Counts describe stored results, not physical hardware validation."
+        >
+          <div className="metrics-row">
+            <Metric label="Total requirements" value={liveCount} />
+            <Metric
+              label="Approved requirements"
+              value={
+                !live.projectId || live.error || live.loading
+                  ? 'NOT_AVAILABLE'
+                  : live.data.requirements.filter((r) => r.review_status === 'APPROVED').length
+              }
+            />
+            <Metric
+              label="Selected component types"
+              value={selection.data?.validation.summary.component_types ?? 'NOT_AVAILABLE'}
+            />
+            <Metric
+              label="Verification failures"
+              value={verification.data ? verification.data.coverage.fail : 'NOT_AVAILABLE'}
+            />
+            <Metric
+              label="Approved functional blocks"
+              value={
+                !project || functional.loading || functional.error
+                  ? 'NOT_AVAILABLE'
+                  : functional.data.blocks.filter((block) => block.status === 'APPROVED').length
+              }
+            />
+            <Metric
+              label="Verification PASS"
+              value={verification.data?.coverage.pass ?? 'NOT_AVAILABLE'}
+            />
+            <Metric
+              label="Verification NOT_VERIFIED"
+              value={verification.data?.coverage.not_verified ?? 'NOT_AVAILABLE'}
+            />
+            <Metric
+              label="Traceable / approved requirements"
+              value={
+                traceability.data
+                  ? `${traceability.data.assessment.coverage.traceable}/${traceability.data.assessment.coverage.approved_requirements}`
+                  : 'NOT_AVAILABLE'
+              }
+            />
+            <Metric
+              label="Critical hardware gaps"
+              value={completeness.data?.metrics.open_critical ?? 'NOT_AVAILABLE'}
+            />
+          </div>
+        </Panel>
+      )}
+      {!isDemo && (
+        <div className="dashboard-grid">
+          <Panel
+            title="Next recommended action"
+            description="Guidance from available prerequisites; this does not approve engineering decisions."
+          >
+            <h3>{nextAction.label}</h3>
+            <p>{nextAction.reason}</p>
+            <Link className="panel-link" to={nextAction.path}>
+              Open engineering workspace <ArrowRight size={14} />
+            </Link>
+            <p>
+              Pending requirement decisions:{' '}
+              {live.loading || live.error || !project
+                ? 'NOT_AVAILABLE'
+                : pendingRequirements.length}
+            </p>
+          </Panel>
+          <Panel
+            title="Recent activity"
+            description="Persisted identity and functional-block updates only."
+          >
+            {recentActivity.length ? (
+              recentActivity.map((event) => (
+                <p key={event.id}>
+                  <Link to={event.path}>{event.title}</Link> ·{' '}
+                  <time dateTime={event.at}>{new Date(event.at).toLocaleString()}</time>
+                </p>
+              ))
+            ) : (
+              <p>
+                No timestamped activity available from these records. Review stage history for other
+                engineering actions.
+              </p>
+            )}
+          </Panel>
+        </div>
+      )}
       {!isDemo && (
         <Panel title="Final architecture and handoff">
           <p>
@@ -62,7 +306,7 @@ export function DashboardPage() {
             Handoff readiness:{' '}
             {String(diagrams.data?.final_baselines.at(-1)?.handoff_readiness || 'REVIEW_REQUIRED')}
           </p>
-          <Link to="/system-diagram">Open system diagrams and engineering package</Link>
+          <Link to="/final-engineering-package">Open final engineering package</Link>
         </Panel>
       )}
       <Panel className="project-overview">
@@ -101,7 +345,9 @@ export function DashboardPage() {
                   : '01 · Requirements'}
           </strong>
           <small>
-            {isDemo ? '0 of 11 stages completed' : 'Review each stage in its workspace'}
+            {isDemo
+              ? 'Demonstration workflow · synthetic data'
+              : 'Review each stage in its workspace'}
           </small>
           <div className="progress-track">
             <span style={{ width: '0%' }} />
@@ -137,7 +383,7 @@ export function DashboardPage() {
           ) : (
             <p>Loading assessment…</p>
           )}
-          <Link to="/verification">Review hardware completeness</Link>
+          <Link to="/verification?view=completeness">Review hardware completeness</Link>
         </Panel>
       )}
       {!isDemo && project && (
@@ -274,7 +520,12 @@ export function DashboardPage() {
         )}
         {!isDemo && project && (
           <Panel title="Component selection">
-            <SelectionSummary projectId={project.id} />
+            <p>
+              {selection.error ||
+                (selection.data
+                  ? `${selection.data.validation.summary.component_types} selected component types · ${selection.data.validation.summary.physical_components} physical components · ${selection.data.baselines.at(-1)?.approval_status || 'No approved baseline'}`
+                  : 'NOT_AVAILABLE')}
+            </p>
             <Link className="panel-link" to="/component-selection">
               Review component architecture
             </Link>
@@ -303,47 +554,26 @@ export function DashboardPage() {
       <div className="dashboard-grid">
         <Panel
           title="Engineering workflow"
-          description="Capture → review → evidence → human architecture decisions. Later design stages remain pending."
-          actions={<StatusBadge status="NOT_STARTED" label="Verification pending" />}
+          description="Twelve milestones. Status comes from recorded backend state; unavailable data is explicit."
         >
-          <ol className="workflow-grid">
-            {navigation
-              .filter((s) => s.group === 'workflow')
-              .map((stage, index) => (
-                <li key={stage.path}>
-                  <Link to={stage.path}>
-                    <span className={`workflow-number ${index === 0 ? 'workflow-current' : ''}`}>
-                      {stage.number}
-                    </span>
-                    <div>
-                      <strong>{stage.label}</strong>
-                      <small>
-                        {!isDemo && stage.path === '/architecture-comparison'
-                          ? comparison.data.workspace.comparisons
-                              .at(-1)
-                              ?.status.replaceAll('_', ' ') || 'Not started'
-                          : !isDemo && stage.path === '/functional-blocks'
-                            ? 'Open functional review'
-                            : !isDemo && stage.path === '/power-architecture'
-                              ? power.data.baselines[0]?.status ||
-                                power.data.architecture?.status ||
-                                'Not started'
-                              : !isDemo && stage.path === '/reference-architectures'
-                                ? 'Open research workspace'
-                                : !isDemo &&
-                                    stage.path === '/engineering-requirements' &&
-                                    live.data.requirements.length
-                                  ? 'Review requirements'
-                                  : index === 0 && project
-                                    ? 'Review required'
-                                    : 'Not started'}
-                      </small>
-                    </div>
-                    <ArrowRight size={14} />
-                  </Link>
-                </li>
-              ))}
-          </ol>
+          <WorkflowProgress
+            steps={navigation
+              .filter(
+                (stage) =>
+                  stage.group === 'workflow' && stage.path !== '/final-engineering-package',
+              )
+              .sort((a, b) => Number(a.number) - Number(b.number))
+              .map((stage) => ({
+                number: stage.number || '',
+                label: stage.label,
+                path: stage.path,
+                status: isDemo ? 'DEMO_DATA' : states[stage.path] || 'NOT_AVAILABLE',
+                action:
+                  states[stage.path] === 'NOT_AVAILABLE'
+                    ? 'Open workspace to inspect prerequisites'
+                    : 'Review evidence and recorded decisions',
+              }))}
+          />
         </Panel>
         <div className="dashboard-side">
           <Panel

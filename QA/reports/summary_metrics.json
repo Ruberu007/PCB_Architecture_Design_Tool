@@ -1,0 +1,32 @@
+{
+  "total_test_cases": 227,
+  "PASS": 188,
+  "FAIL": 5,
+  "NOT_APPLICABLE": 4,
+  "BLOCKED": 25,
+  "NOT_RUN": 5,
+  "pass_rate_percent": 97.41,
+  "pass_rate_denominator": "PASS + FAIL only; excludes BLOCKED, NOT_RUN and NOT_APPLICABLE",
+  "defects_found": 5,
+  "critical_defects": 0,
+  "high_defects": 1,
+  "live_openai_requests": 4,
+  "estimated_cost_usd": null,
+  "rust_tests": {
+    "passed": 183,
+    "failed": 0,
+    "ignored": 5
+  },
+  "frontend_tests": {
+    "passed": 90,
+    "skipped": 12
+  },
+  "frontend_routes_discovered": 14,
+  "frontend_routes_visited": 14,
+  "screenshots_indexed": 111,
+  "api_method_route_patterns": 224,
+  "unique_actual_api_method_route_patterns_exercised": 50,
+  "registered_inventory_patterns_matched": 47,
+  "release_readiness": "BLOCKED",
+  "test_duration_seconds": 2423
+}

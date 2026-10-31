@@ -14,6 +14,8 @@ export type RequirementStatus =
 
 /** Exact Milestone 1 Rust DTO. Frontend-only metadata is kept separately. */
 export interface Project {
+  identity_revision?: number;
+  updated_at?: string | null;
   id: string;
   name: string;
   description: string;

@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import { useAi } from '../hooks/ai-context';
+import { providerNames } from '../types/ai';
 import { useState, type FormEvent } from 'react';
 import { Save, Sparkles, Eraser, History, FileText } from 'lucide-react';
 import { useWorkspace } from '../hooks/workspace-context';
@@ -12,6 +15,7 @@ import { requirementsApi } from '../api/requirements';
 import { RequirementWorkbench } from '../components/requirements/RequirementWorkbench';
 import { formatTime } from '../utils/format';
 export function RequirementsPage() {
+  const ai = useAi();
   const workspace = useWorkspace();
   const session = useRequirementWorkspace();
   const { draft, updateDraft, isDemo } = workspace;
@@ -154,7 +158,7 @@ export function RequirementsPage() {
             <span>
               {isDemo
                 ? 'Changes stay in this demo session.'
-                : 'Analyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; project identity updates are not available.'}
+                : 'Analyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; edit project identity in Project Settings.'}
             </span>
           </div>
           {!isDemo && (
@@ -184,6 +188,42 @@ export function RequirementsPage() {
           </small>
         </Panel>
         <div>
+          <Panel
+            title="Analysis readiness"
+            description="Review product intent before requesting extraction."
+          >
+            <dl className="detail-dl">
+              <div>
+                <dt>Provider</dt>
+                <dd>
+                  {ai.config?.config ? providerNames[ai.config.config.provider] : 'NOT_CONFIGURED'}
+                </dd>
+              </div>
+              <div>
+                <dt>Model</dt>
+                <dd className="mono">{ai.config?.config?.model || 'NOT_AVAILABLE'}</dd>
+              </div>
+              <div>
+                <dt>Connection</dt>
+                <dd>
+                  <StatusBadge status={ai.connection} />
+                </dd>
+              </div>
+              <div>
+                <dt>Input length</dt>
+                <dd>
+                  {draft.natural_language_requirements.length.toLocaleString()} / 30,000 characters
+                </dd>
+              </div>
+            </dl>
+            <p>
+              Include functions, constraints, operating conditions, and known uncertainties.
+              Extraction remains unverified until reviewed.
+            </p>
+            <Link to="/ai-settings">Configure provider</Link> ·{' '}
+            <Link to="/engineering-requirements">Open structured requirements</Link> ·{' '}
+            <Link to="/project-settings">Edit project identity</Link>
+          </Panel>
           <Panel
             title="Requirement history"
             description="Versions captured during this session"

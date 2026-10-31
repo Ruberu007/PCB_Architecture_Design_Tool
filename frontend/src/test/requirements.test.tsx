@@ -217,8 +217,13 @@ describe('Live Milestone 2 requirements', () => {
     expect(await within(row).findByText('Approved')).toBeInTheDocument();
     expect(within(row).getByText('Unverified')).toBeInTheDocument();
     await user.click(
-      within(screen.getByRole('navigation')).getByRole('link', {
-        name: /02 Engineering Requirements/,
+      within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByText(
+        '01. Requirements',
+      ),
+    );
+    await user.click(
+      within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByRole('link', {
+        name: /Structured Requirements/,
       }),
     );
     expect(screen.getByText('Engineer revised cellular intent')).toBeInTheDocument();

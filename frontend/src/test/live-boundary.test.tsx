@@ -86,7 +86,14 @@ describe('Production/demo boundary', () => {
     );
     const user = userEvent.setup();
     await user.click(
-      within(screen.getByRole('navigation')).getByRole('link', { name: /07 Components/ }),
+      within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByText(
+        '04. Component Engineering',
+      ),
+    );
+    await user.click(
+      within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByRole('link', {
+        name: /Component Recommendations/,
+      }),
     );
     expect(await screen.findByRole('heading', { name: 'Functional blocks' })).toBeInTheDocument();
     expect(screen.queryByText('Processing candidate A')).not.toBeInTheDocument();

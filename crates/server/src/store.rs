@@ -41,6 +41,17 @@ impl ProjectStore {
         Ok(())
     }
 
+    pub async fn update_identity(
+        &self,
+        id: Uuid,
+        name: &str,
+        description: &str,
+        revision: i64,
+    ) -> Result<bool, sqlx::Error> {
+        Ok(sqlx::query("UPDATE projects SET name=?, description=?, identity_revision=identity_revision+1, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND identity_revision=?")
+            .bind(name).bind(description).bind(id.to_string()).bind(revision).execute(&self.pool).await?.rows_affected() == 1)
+    }
+
     pub async fn list(&self) -> Result<Vec<Project>, sqlx::Error> {
         let rows = sqlx::query("SELECT * FROM projects ORDER BY created_at DESC, id LIMIT 100")
             .fetch_all(&self.pool)
@@ -70,6 +81,8 @@ fn decode(row: &sqlx::sqlite::SqliteRow) -> Result<Project, sqlx::Error> {
         _ => return Err(sqlx::Error::Decode("Invalid verification state".into())),
     };
     Ok(Project {
+        identity_revision: row.try_get("identity_revision")?,
+        updated_at: row.try_get("updated_at")?,
         id: Uuid::parse_str(&id).map_err(|e| sqlx::Error::Decode(Box::new(e)))?,
         name: row.try_get("name")?,
         description: row.try_get("description")?,

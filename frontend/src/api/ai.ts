@@ -6,5 +6,6 @@ export const aiApi = {
   configuration: () => apiRequest<ConfigView>('/ai/config'),
   save: (config: ProviderConfig, api_key: string) =>
     apiRequest<ConfigView>('/ai/config', { method: 'PUT', body: { config, api_key } }),
+  usage: () => apiRequest<import('../types/ai').UsageTelemetry | null>('/ai/usage'),
   test: () => apiRequest<ConnectionTest>('/ai/test', { method: 'POST' }),
 };

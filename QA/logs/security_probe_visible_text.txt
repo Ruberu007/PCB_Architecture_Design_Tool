@@ -1,0 +1,150 @@
+Skip to engineering workspace
+PCB Architect AI
+v0.1
+PROJECT
+New project / draft
+QA project isolation target
+Battery-Powered BLE Environmental Monitoring Device
+DEMO · Wearable GPS Tracker
+OpenAI / gpt-4.1-mini
+Disconnected / not tested
+ENGINEERING WORKSPACE
+QA project isolation target
+Local project · draft requirements
+Dashboard
+ENGINEERING WORKFLOW
+01
+Requirements
+Review required
+02
+Engineering Requirements
+Review required
+03
+Reference Architectures
+04
+Architecture Comparison
+05
+Functional Blocks
+06
+Power Architecture
+Not started
+07
+Components
+Not started
+08
+Component Selection
+Not started
+09
+Verification
+Not started
+10
+Traceability
+Not started
+11
+System Diagram
+Not started
+SYSTEM
+AI Settings
+Project Settings
+Local engineering workspace
+Milestone 5 · functional architecture
+Engineer-controlled decisions
+Workspace
+QA project isolation target
+Engineering Requirements
+ENGINEERING STAGE 02
+Engineering requirements
+
+Review measurable targets, uncertainty, and provenance.
+
+ENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.
+Project requirements
+1
+Engineer approved
+0
+Awaiting decision
+0
+Engineering verified
+0
+Project requirements register
+
+Edit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.
+
+Add requirement
+Approved baseline only
+Reload
+0 approved · persisted in this project
+All category
+SYSTEM
+FUNCTIONAL
+PROCESSING
+POWER
+BATTERY
+CHARGING
+CELLULAR
+GNSS
+BLE
+WIFI
+RF
+INTERFACE
+SENSOR
+STORAGE
+SECURITY
+MECHANICAL
+ENVIRONMENTAL
+THERMAL
+REGULATORY
+MANUFACTURING
+COST
+FIRMWARE
+USER INTERFACE
+RELIABILITY
+TEST
+OTHER
+All priority
+MANDATORY
+HIGH
+MEDIUM
+LOW
+OPTIONAL
+UNRESOLVED
+All origin
+USER STATED
+AI INFERRED
+ENGINEER ADDED
+All review
+PENDING REVIEW
+APPROVED
+REJECTED
+NEEDS CLARIFICATION
+MODIFIED BY ENGINEER
+0 results
+Persisted project engineering requirements
+ID	CATEGORY	REQUIREMENT	TARGET / TYPE	UNIT	PRIORITY	ORIGIN / CONFIDENCE	HUMAN REVIEW	VERIFICATION	ACTIONS
+No engineer-approved requirements yet. Turn off the baseline filter to review drafts.
+Missing engineering information
+
+AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+
+No items reported.
+
+Ambiguities
+
+AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+
+No items reported.
+
+AI assumptions
+
+AI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.
+
+No items reported.
+
+Requirement conflicts
+
+Rule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.
+
+No obvious conflicts reported. This does not establish engineering feasibility.
+
+Milestone 5 · functional architecture APIs
+AI suggestions require evidence and engineer review.

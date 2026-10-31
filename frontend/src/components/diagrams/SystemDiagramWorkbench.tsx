@@ -27,7 +27,11 @@ import {
 type PresentationNode = Node<{ label: string; kind: string; status: string }, 'artifact'>;
 function Artifact({ data, selected }: NodeProps<PresentationNode>) {
   return (
-    <div className="engineering-node" style={{ width: '100%', height: '100%' }}>
+    <div
+      className="engineering-node"
+      data-node-kind={data.kind}
+      style={{ width: '100%', height: '100%' }}
+    >
       <NodeResizer isVisible={selected} minWidth={180} minHeight={80} />
       <Handle type="target" position={Position.Left} />
       <small>{data.kind}</small>
@@ -271,7 +275,13 @@ function Canvas({
     </>
   );
 }
-export default function SystemDiagramWorkbench({ projectId }: { projectId: string }) {
+export default function SystemDiagramWorkbench({
+  projectId,
+  packageOnly = false,
+}: {
+  projectId: string;
+  packageOnly?: boolean;
+}) {
   const w = useDiagramWorkspace(projectId);
   const [type, setType] = useState<string>('SYSTEM_OVERVIEW');
   const [detail, setDetail] = useState<DiagramDetail | null>(null);
@@ -326,8 +336,8 @@ export default function SystemDiagramWorkbench({ projectId }: { projectId: strin
       </section>
     );
   return (
-    <section>
-      <h1>System Diagram &amp; Engineering Handoff</h1>
+    <section className="diagram-workbench">
+      <h2>{packageOnly ? 'Engineering handoff workspace' : 'System diagram workspace'}</h2>
       <p>
         {w.data.project_name} ·{' '}
         {w.data.prerequisite_met ? 'CURRENT SOURCE BASELINES' : 'REVIEW REQUIRED'}
@@ -341,279 +351,340 @@ export default function SystemDiagramWorkbench({ projectId }: { projectId: strin
         Engineer label
         <input value={actor} onChange={(e) => setActor(e.target.value)} />
       </label>
-      <div className="toolbar">
-        <label>
-          Diagram type
-          <select
-            value={type}
-            onChange={(e) => {
-              setType(e.target.value);
-              setDetail(null);
-              setLayout(null);
-            }}
-          >
-            {diagramTypes.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </label>
-        <button
-          disabled={busy || !actor.trim()}
-          onClick={() =>
-            void run(async () => {
-              const result = (await diagramApi.mutate(projectId, 'diagrams/generate', {
-                ...body({ diagram_type: type, diagram_id: current?.id || null }),
-                expected_revision: current?.revision ?? null,
-              })) as Diagram;
-              await load(result.id);
-            }, 'Diagram generated from source artifacts.')
-          }
-        >
-          {current ? 'Regenerate Diagram' : 'Generate Diagram'}
-        </button>
-        {current && (
-          <button onClick={() => void run(() => load(current.id), 'Diagram loaded.')}>
-            Open current revision {current.revision}
-          </button>
-        )}
-      </div>
-      {(error || w.error) && <p role="alert">{error || w.error}</p>}
-      {message && <p role="status">{message}</p>}
-      {d && (
+      {!packageOnly && (
         <>
-          <h2>
-            {d.name} · revision {d.revision}
-          </h2>
-          <p>
-            {detail.validation.status} · {d.lifecycle_status}
-          </p>
-          {detail.validation.issues.map((i) => (
-            <p key={i}>{i}</p>
-          ))}
-          <label>
-            Status overlay
-            <select value={overlay} onChange={(e) => setOverlay(e.target.value)}>
-              {[
-                'Verification',
-                'Completeness',
-                'Traceability',
-                'Evidence',
-                'Power',
-                'Lifecycle',
-              ].map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </label>
-          <Canvas
-            key={`${d.id}:${d.revision}`}
-            d={d}
-            overlay={overlay}
-            onSelect={setSelected}
-            onLayout={setLayout}
-          />
           <div className="toolbar">
-            {['LEFT_TO_RIGHT', 'TOP_TO_BOTTOM', 'HIERARCHICAL', 'POWER_TREE'].map((mode) => (
+            <label>
+              Diagram type
+              <select
+                value={type}
+                onChange={(e) => {
+                  setType(e.target.value);
+                  setDetail(null);
+                  setLayout(null);
+                }}
+              >
+                {diagramTypes.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              disabled={busy || !actor.trim()}
+              onClick={() =>
+                void run(async () => {
+                  const result = (await diagramApi.mutate(projectId, 'diagrams/generate', {
+                    ...body({ diagram_type: type, diagram_id: current?.id || null }),
+                    expected_revision: current?.revision ?? null,
+                  })) as Diagram;
+                  await load(result.id);
+                }, 'Diagram generated from source artifacts.')
+              }
+            >
+              {current ? 'Regenerate Diagram' : 'Generate Diagram'}
+            </button>
+            {current && (
+              <button onClick={() => void run(() => load(current.id), 'Diagram loaded.')}>
+                Open current revision {current.revision}
+              </button>
+            )}
+          </div>
+          {(error || w.error) && <p role="alert">{error || w.error}</p>}
+          {message && <p role="status">{message}</p>}
+          {d && (
+            <>
+              <h2>
+                {d.name} · revision {d.revision}
+              </h2>
+              <p>
+                {detail.validation.status} · {d.lifecycle_status}
+              </p>
+              {detail.validation.issues.map((i) => (
+                <p key={i}>{i}</p>
+              ))}
+              <label>
+                Status overlay
+                <select value={overlay} onChange={(e) => setOverlay(e.target.value)}>
+                  {[
+                    'Verification',
+                    'Completeness',
+                    'Traceability',
+                    'Evidence',
+                    'Power',
+                    'Lifecycle',
+                  ].map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </label>
+              <div className="diagram-panels">
+                <aside className="diagram-layers" aria-label="Diagram artifacts">
+                  <h3>Artifacts</h3>
+                  {d.nodes.length ? (
+                    d.nodes.map((node) => (
+                      <button
+                        key={node.id}
+                        aria-pressed={selected === node.id}
+                        onClick={() => setSelected(node.id)}
+                      >
+                        <span className="mono">{node.node_type}</span>
+                        <strong>{node.artifact.title}</strong>
+                      </button>
+                    ))
+                  ) : (
+                    <p>No source artifacts available.</p>
+                  )}
+                </aside>
+                <div className="diagram-canvas-column">
+                  <Canvas
+                    key={`${d.id}:${d.revision}`}
+                    d={d}
+                    overlay={overlay}
+                    onSelect={setSelected}
+                    onLayout={setLayout}
+                  />
+                </div>
+                <aside
+                  className="diagram-inspector-column"
+                  aria-label="Selected engineering artifact"
+                >
+                  {selected ? (
+                    <DiagramInspector detail={detail} selected={selected} />
+                  ) : (
+                    <p>Select an artifact or connection to inspect recorded evidence and status.</p>
+                  )}
+                </aside>
+              </div>
+              <div className="toolbar">
+                {['LEFT_TO_RIGHT', 'TOP_TO_BOTTOM', 'HIERARCHICAL', 'POWER_TREE'].map((mode) => (
+                  <button
+                    key={mode}
+                    disabled={busy || !actor}
+                    onClick={() =>
+                      void run(async () => {
+                        await diagramApi.mutate(
+                          projectId,
+                          `diagrams/${d.id}/auto-layout`,
+                          body(mode),
+                        );
+                        await load(d.id);
+                      }, 'Automatic layout saved as new revision.')
+                    }
+                  >
+                    Auto Layout {mode}
+                  </button>
+                ))}
+                <button
+                  disabled={busy || !actor || !layout}
+                  onClick={() =>
+                    void run(async () => {
+                      await diagramApi.mutate(
+                        projectId,
+                        `diagrams/${d.id}/layout`,
+                        body(layout),
+                        'PATCH',
+                      );
+                      await load(d.id);
+                    }, 'Layout saved as a new immutable revision.')
+                  }
+                >
+                  Save Layout
+                </button>
+                <button
+                  onClick={() =>
+                    void run(async () => {
+                      const v = (await diagramApi.mutate(
+                        projectId,
+                        `diagrams/${d.id}/validate`,
+                        undefined,
+                      )) as DiagramDetail['validation'];
+                      setDetail({ ...detail, validation: v });
+                    }, 'References validated.')
+                  }
+                >
+                  Validate Diagram
+                </button>
+              </div>
+              <p>
+                Legend: FUNCTIONAL_BLOCK · SELECTED_COMPONENT · POWER_SOURCE · POWER_RAIL ·
+                INTERFACE. Dashed links are allocation/presentation associations. Status labels
+                preserve underlying results.
+              </p>
+              <h3>Inspect artifact or relationship</h3>
+              <select
+                aria-label="Inspect source record"
+                value={selected}
+                onChange={(e) => setSelected(e.target.value)}
+              >
+                <option value="">Select a node or edge</option>
+                {d.nodes.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.artifact.title}
+                  </option>
+                ))}
+                {d.edges.map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {e.label} {e.id}
+                  </option>
+                ))}
+              </select>
+
+              {selected && (
+                <details>
+                  <summary>Raw source record</summary>
+                  <pre style={{ maxHeight: 400, overflow: 'auto', whiteSpace: 'pre-wrap' }}>
+                    {JSON.stringify(
+                      d.nodes.find((n) => n.id === selected) ||
+                        d.edges.find((e) => e.id === selected),
+                      null,
+                      2,
+                    )}
+                  </pre>
+                </details>
+              )}
+              <p>
+                <Link to="/functional-blocks">Open functional architecture</Link> ·{' '}
+                <Link to="/power-architecture">Open power calculations</Link> ·{' '}
+                <Link to="/component-selection">Open component allocations</Link>
+              </p>
+              <p>
+                <Link to="/traceability">Open engineering traceability</Link> ·{' '}
+                <Link to="/verification">Open verification and completeness</Link> ·{' '}
+                <Link to="/components">Open components</Link>
+              </p>
+              <details>
+                <summary>Source evidence, requirements, verification and findings</summary>
+                <pre style={{ maxHeight: 400, overflow: 'auto' }}>
+                  {JSON.stringify(detail.source, null, 2)}
+                </pre>
+              </details>
+              <details>
+                <summary>Advanced layout: groups, routing, styles and engineering notes</summary>
+                <p>
+                  Presentation only. Group parents must be acyclic; artifact IDs must exist. Styles:
+                  DEFAULT, EMPHASIS, MUTED. Routes: BEZIER, SMOOTH_STEP, STRAIGHT.
+                </p>
+                <textarea
+                  aria-label="Advanced layout JSON"
+                  style={{ width: '100%', height: 240 }}
+                  defaultValue={JSON.stringify(layout || d.layout, null, 2)}
+                  onBlur={(e) => {
+                    try {
+                      setLayout(JSON.parse(e.target.value) as DiagramLayout);
+                      setError('');
+                    } catch {
+                      setError('Invalid layout JSON');
+                    }
+                  }}
+                />
+              </details>
               <button
-                key={mode}
                 disabled={busy || !actor}
                 onClick={() =>
-                  void run(async () => {
-                    await diagramApi.mutate(projectId, `diagrams/${d.id}/auto-layout`, body(mode));
-                    await load(d.id);
-                  }, 'Automatic layout saved as new revision.')
+                  void run(
+                    async () =>
+                      setAdvice(
+                        await diagramApi.mutate(
+                          projectId,
+                          `diagrams/${d.id}/presentation-ai`,
+                          body({}),
+                        ),
+                      ),
+                    'Presentation suggestion requires human review.',
+                  )
                 }
               >
-                Auto Layout {mode}
+                Suggest Presentation (AI)
               </button>
-            ))}
-            <button
-              disabled={busy || !actor || !layout}
-              onClick={() =>
-                void run(async () => {
-                  await diagramApi.mutate(
-                    projectId,
-                    `diagrams/${d.id}/layout`,
-                    body(layout),
-                    'PATCH',
-                  );
-                  await load(d.id);
-                }, 'Layout saved as a new immutable revision.')
-              }
-            >
-              Save Layout
-            </button>
-            <button
-              onClick={() =>
-                void run(async () => {
-                  const v = (await diagramApi.mutate(
-                    projectId,
-                    `diagrams/${d.id}/validate`,
-                    undefined,
-                  )) as DiagramDetail['validation'];
-                  setDetail({ ...detail, validation: v });
-                }, 'References validated.')
-              }
-            >
-              Validate Diagram
-            </button>
-          </div>
-          <p>
-            Legend: FUNCTIONAL_BLOCK · SELECTED_COMPONENT · POWER_SOURCE · POWER_RAIL · INTERFACE.
-            Dashed links are allocation/presentation associations. Status labels preserve underlying
-            results.
-          </p>
-          <h3>Inspect artifact or relationship</h3>
-          <select
-            aria-label="Inspect source record"
-            value={selected}
-            onChange={(e) => setSelected(e.target.value)}
-          >
-            <option value="">Select a node or edge</option>
-            {d.nodes.map((n) => (
-              <option key={n.id} value={n.id}>
-                {n.artifact.title}
-              </option>
-            ))}
-            {d.edges.map((e) => (
-              <option key={e.id} value={e.id}>
-                {e.label} {e.id}
-              </option>
-            ))}
-          </select>
-          {selected && <DiagramInspector detail={detail} selected={selected} />}
-          {selected && (
-            <pre style={{ maxHeight: 400, overflow: 'auto', whiteSpace: 'pre-wrap' }}>
-              {JSON.stringify(
-                d.nodes.find((n) => n.id === selected) || d.edges.find((e) => e.id === selected),
-                null,
-                2,
+              {advice != null && (
+                <pre style={{ maxHeight: 300, overflow: 'auto' }}>
+                  {JSON.stringify(advice, null, 2)}
+                </pre>
               )}
-            </pre>
-          )}
-          <p>
-            <Link to="/functional-blocks">Open functional architecture</Link> ·{' '}
-            <Link to="/power-architecture">Open power calculations</Link> ·{' '}
-            <Link to="/component-selection">Open component allocations</Link>
-          </p>
-          <p>
-            <Link to="/traceability">Open engineering traceability</Link> ·{' '}
-            <Link to="/verification">Open verification and completeness</Link> ·{' '}
-            <Link to="/components">Open components</Link>
-          </p>
-          <details>
-            <summary>Source evidence, requirements, verification and findings</summary>
-            <pre style={{ maxHeight: 400, overflow: 'auto' }}>
-              {JSON.stringify(detail.source, null, 2)}
-            </pre>
-          </details>
-          <details>
-            <summary>Advanced layout: groups, routing, styles and engineering notes</summary>
-            <p>
-              Presentation only. Group parents must be acyclic; artifact IDs must exist. Styles:
-              DEFAULT, EMPHASIS, MUTED. Routes: BEZIER, SMOOTH_STEP, STRAIGHT.
-            </p>
-            <textarea
-              aria-label="Advanced layout JSON"
-              style={{ width: '100%', height: 240 }}
-              defaultValue={JSON.stringify(layout || d.layout, null, 2)}
-              onBlur={(e) => {
-                try {
-                  setLayout(JSON.parse(e.target.value) as DiagramLayout);
-                  setError('');
-                } catch {
-                  setError('Invalid layout JSON');
+              <h2>Engineering Review</h2>
+              <label>
+                Decision
+                <select value={decision} onChange={(e) => setDecision(e.target.value)}>
+                  {['APPROVE', 'ACCEPT_WITH_EXCEPTIONS', 'REQUEST_CHANGES', 'REJECT'].map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Rationale
+                <textarea value={rationale} onChange={(e) => setRationale(e.target.value)} />
+              </label>
+              <label>
+                <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} />I
+                acknowledge this approves architecture presentation, not schematics, electrical nets
+                or production readiness.
+              </label>
+              <button
+                disabled={busy || !actor || rationale.trim().length < 8}
+                onClick={() =>
+                  void run(
+                    () =>
+                      diagramApi.mutate(projectId, `diagrams/${d.id}/review`, body(reviewInput)),
+                    'Presentation review recorded.',
+                  )
                 }
-              }}
-            />
-          </details>
-          <button
-            disabled={busy || !actor}
-            onClick={() =>
-              void run(
-                async () =>
-                  setAdvice(
-                    await diagramApi.mutate(
-                      projectId,
-                      `diagrams/${d.id}/presentation-ai`,
-                      body({}),
-                    ),
-                  ),
-                'Presentation suggestion requires human review.',
-              )
-            }
-          >
-            Suggest Presentation (AI)
-          </button>
-          {advice != null && (
-            <pre style={{ maxHeight: 300, overflow: 'auto' }}>
-              {JSON.stringify(advice, null, 2)}
-            </pre>
-          )}
-          <h2>Engineering Review</h2>
-          <label>
-            Decision
-            <select value={decision} onChange={(e) => setDecision(e.target.value)}>
-              {['APPROVE', 'ACCEPT_WITH_EXCEPTIONS', 'REQUEST_CHANGES', 'REJECT'].map((v) => (
-                <option key={v}>{v}</option>
+              >
+                Record Presentation Review
+              </button>
+              <button
+                disabled={busy || !ack || !w.data.prerequisite_met}
+                onClick={() =>
+                  void run(
+                    () =>
+                      diagramApi.mutate(projectId, `diagrams/${d.id}/approve`, body(reviewInput)),
+                    'Diagram baseline approval recorded.',
+                  )
+                }
+              >
+                Approve Diagram Baseline
+              </button>
+              <h3>Export diagram</h3>
+              {['svg', 'png', 'json', 'csv'].map((format) => (
+                <button
+                  key={format}
+                  disabled={busy}
+                  onClick={() =>
+                    void run(
+                      () =>
+                        diagramApi.download(
+                          projectId,
+                          `diagrams/${d.id}/export?format=${format}&revision=${d.revision}`,
+                          `${d.name}.${format}`,
+                        ),
+                      `${format.toUpperCase()} downloaded.`,
+                    )
+                  }
+                >
+                  {format.toUpperCase()}
+                </button>
               ))}
-            </select>
-          </label>
-          <label>
-            Rationale
-            <textarea value={rationale} onChange={(e) => setRationale(e.target.value)} />
-          </label>
-          <label>
-            <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} />I
-            acknowledge this approves architecture presentation, not schematics, electrical nets or
-            production readiness.
-          </label>
-          <button
-            disabled={busy || !actor || rationale.trim().length < 8}
-            onClick={() =>
-              void run(
-                () => diagramApi.mutate(projectId, `diagrams/${d.id}/review`, body(reviewInput)),
-                'Presentation review recorded.',
-              )
-            }
-          >
-            Record Presentation Review
-          </button>
-          <button
-            disabled={busy || !ack || !w.data.prerequisite_met}
-            onClick={() =>
-              void run(
-                () => diagramApi.mutate(projectId, `diagrams/${d.id}/approve`, body(reviewInput)),
-                'Diagram baseline approval recorded.',
-              )
-            }
-          >
-            Approve Diagram Baseline
-          </button>
-          <h3>Export diagram</h3>
-          {['svg', 'png', 'json', 'csv'].map((format) => (
-            <button
-              key={format}
-              disabled={busy}
-              onClick={() =>
-                void run(
-                  () =>
-                    diagramApi.download(
-                      projectId,
-                      `diagrams/${d.id}/export?format=${format}&revision=${d.revision}`,
-                      `${d.name}.${format}`,
-                    ),
-                  `${format.toUpperCase()} downloaded.`,
-                )
-              }
-            >
-              {format.toUpperCase()}
-            </button>
-          ))}
+            </>
+          )}
         </>
       )}
       <button onClick={w.refresh}>Refresh architecture and package status</button>
       <h2>Final Architecture Package</h2>
+      {packageOnly && (
+        <>
+          <label className="form-field">
+            Engineering rationale
+            <textarea value={rationale} onChange={(e) => setRationale(e.target.value)} />
+          </label>
+          <label>
+            <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /> I
+            acknowledge architecture approval is not manufacturing readiness.
+          </label>
+          <p>
+            Complete diagram reviews in <Link to="/system-diagram">System Diagrams</Link> before
+            final approval.
+          </p>
+        </>
+      )}
       <p>
         Five current approved diagram types are required. All unresolved issues and source outcomes
         remain in the frozen package.

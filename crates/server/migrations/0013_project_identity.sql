@@ -1,0 +1,2 @@
+ALTER TABLE projects ADD COLUMN identity_revision INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE projects ADD COLUMN updated_at TEXT;

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "SEC-REACT-ESCAPE",
+    "status": "PASS",
+    "actual": "Literal script-like title rendered; execution flag false"
+  },
+  {
+    "id": "SEC-BROWSER-STORAGE",
+    "status": "PASS",
+    "actual": "Credential-pattern scan of browser local/session storage; values not captured"
+  }
+]

@@ -61,6 +61,14 @@ impl From<ProviderError> for ApiError {
                 StatusCode::UNPROCESSABLE_ENTITY,
                 "STRUCTURED_OUTPUT_UNSUPPORTED",
             ),
+            ProviderError::InsufficientQuota => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                "PROVIDER_INSUFFICIENT_QUOTA",
+            ),
+            ProviderError::UnsupportedModel => {
+                (StatusCode::BAD_GATEWAY, "PROVIDER_UNSUPPORTED_MODEL")
+            }
+            ProviderError::Connection => (StatusCode::BAD_GATEWAY, "PROVIDER_CONNECTION"),
             ProviderError::Timeout => (StatusCode::GATEWAY_TIMEOUT, "PROVIDER_TIMEOUT"),
             ProviderError::RateLimited => {
                 (StatusCode::SERVICE_UNAVAILABLE, "PROVIDER_RATE_LIMITED")

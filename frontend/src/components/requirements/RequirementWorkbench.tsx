@@ -26,6 +26,8 @@ export function RequirementWorkbench({
   onLoadSource?: (text: string) => void;
 }) {
   const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('id');
+  const [pagination, setPagination] = useState({ key: '', page: 0 });
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState('');
   const [origin, setOrigin] = useState('');
@@ -47,6 +49,19 @@ export function RequirementWorkbench({
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
+  const sorted = [...rows].sort((a, b) =>
+    sort === 'title'
+      ? a.content.title.localeCompare(b.content.title)
+      : sort === 'review'
+        ? a.review_status.localeCompare(b.review_status)
+        : a.id.localeCompare(b.id, undefined, { numeric: true }),
+  );
+  const filterKey = [search, category, priority, origin, review, baselineOnly, sort].join('|');
+  const page =
+    pagination.key === filterKey
+      ? Math.min(pagination.page, Math.max(0, Math.ceil(rows.length / 50) - 1))
+      : 0;
+  const visibleRows = sorted.slice(page * 50, (page + 1) * 50);
   const activeDetail = detail && data.requirements.find((r) => r.id === detail.id);
   return (
     <>
@@ -184,14 +199,41 @@ export function RequirementWorkbench({
                 ]}
               />
             </FilterBar>
+            <label className="form-field">
+              Sort requirements
+              <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <option value="id">Requirement ID</option>
+                <option value="title">Title</option>
+                <option value="review">Review status</option>
+              </select>
+            </label>
             <RequirementTable
-              rows={rows}
+              rows={visibleRows}
               session={session}
               baselineOnly={baselineOnly}
               onDetail={setDetail}
               onEdit={setEditing}
               onDelete={setDeleting}
             />
+            {rows.length > 50 && (
+              <div className="toolbar" aria-label="Requirement pagination">
+                <Button
+                  disabled={page === 0}
+                  onClick={() => setPagination({ key: filterKey, page: page - 1 })}
+                >
+                  Previous page
+                </Button>
+                <span>
+                  Page {page + 1} of {Math.ceil(rows.length / 50)} · {rows.length} requirements
+                </span>
+                <Button
+                  disabled={(page + 1) * 50 >= rows.length}
+                  onClick={() => setPagination({ key: filterKey, page: page + 1 })}
+                >
+                  Next page
+                </Button>
+              </div>
+            )}
           </Panel>
           <AnalysisIssues session={session} />
         </>

@@ -1,0 +1,34 @@
+[
+  {
+    "format": "svg",
+    "http_status": 200,
+    "file": "QA/artifacts/partial_system_overview.svg",
+    "sha256": "8017ebaa54bbd4936e7a5a89ac145b50f0f364648caa98b4af8a88dbd2ac95b5",
+    "signature_valid": true,
+    "scope": "Partial unapproved architecture only"
+  },
+  {
+    "format": "png",
+    "http_status": 200,
+    "file": "QA/artifacts/partial_system_overview.png",
+    "sha256": "cda7dc9841f0037bf881b1319df77fc833305cd7ac1cebf0a067c67f3f136588",
+    "signature_valid": true,
+    "scope": "Partial unapproved architecture only"
+  },
+  {
+    "format": "json",
+    "http_status": 200,
+    "file": "QA/artifacts/partial_system_overview.json",
+    "sha256": "64858a3b49fb131b98258eb1855ab4dc0f2600de3615dad7f1bee0655abe381b",
+    "signature_valid": true,
+    "scope": "Partial unapproved architecture only"
+  },
+  {
+    "format": "csv",
+    "http_status": 200,
+    "file": "QA/artifacts/partial_system_overview.csv",
+    "sha256": "0454aa6cf6ebb039e50c3aae4fcf726835d3c717a232fd590329b33fc6961074",
+    "signature_valid": true,
+    "scope": "Partial unapproved architecture only"
+  }
+]

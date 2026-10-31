@@ -1,0 +1,109 @@
+[
+  {
+    "name": "rust_fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 1.19,
+    "status": "PASS",
+    "log": "QA/logs/rust_fmt.log"
+  },
+  {
+    "name": "rust_check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.92,
+    "status": "PASS",
+    "log": "QA/logs/rust_check.log"
+  },
+  {
+    "name": "rust_clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.5,
+    "status": "PASS",
+    "log": "QA/logs/rust_clippy.log"
+  },
+  {
+    "name": "rust_tests",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 136.92,
+    "status": "PASS",
+    "log": "QA/logs/rust_tests.log"
+  },
+  {
+    "name": "frontend_lint",
+    "command": [
+      "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/eslint/bin/eslint.js",
+      ".",
+      "--max-warnings",
+      "0"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 7.79,
+    "status": "PASS",
+    "log": "QA/logs/frontend_lint.log"
+  },
+  {
+    "name": "frontend_tests",
+    "command": [
+      "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 33.67,
+    "status": "PASS",
+    "log": "QA/logs/frontend_tests.log"
+  },
+  {
+    "name": "frontend_types",
+    "command": [
+      "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "-b"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 5.91,
+    "status": "PASS",
+    "log": "QA/logs/frontend_types.log"
+  },
+  {
+    "name": "frontend_build",
+    "command": [
+      "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/vite/bin/vite.js",
+      "build"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.75,
+    "status": "PASS",
+    "log": "QA/logs/frontend_build.log"
+  }
+]

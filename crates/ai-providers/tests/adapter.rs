@@ -1,7 +1,7 @@
 use ai_providers::{ApiKey, ProviderConfig, ProviderError, ProviderKind, build_provider};
 use axum::{Json, Router, http::StatusCode, routing::post};
 use pcb_domain::VerificationState;
-use serde_json::json;
+use serde_json::{Value, json};
 
 fn config(base_url: String) -> ProviderConfig {
     ProviderConfig {
@@ -236,4 +236,66 @@ async fn escaped_structured_credential_echoes_are_rejected() {
         Err(ProviderError::InvalidResponse)
     ));
     task.abort();
+}
+
+#[tokio::test]
+async fn quota_model_and_rate_errors_are_allowlisted_and_sanitized() {
+    for (status, code, kind, expected) in [
+        (
+            429,
+            "credit_balance_exhausted",
+            "insufficient_quota",
+            "credit is exhausted",
+        ),
+        (429, "insufficient_quota", "x", "credit is exhausted"),
+        (429, "rate_limit_exceeded", "tokens", "rate limit"),
+        (
+            404,
+            "model_not_found",
+            "invalid_request_error",
+            "configured model",
+        ),
+    ] {
+        let router = Router::new().route(
+            "/v1/chat/completions",
+            post(move || async move {
+                (
+                    StatusCode::from_u16(status).unwrap(),
+                    Json(json!({"error":{"code":code,"type":kind,"message":"SECRET-ERROR-TEXT"}})),
+                )
+            }),
+        );
+        let (base, task) = mock(router).await;
+        let provider = build_provider(&config(base), ApiKey::new(String::new()).unwrap()).unwrap();
+        let error = provider.complete("test").await.unwrap_err().to_string();
+        assert!(error.contains(expected), "{error}");
+        assert!(!error.contains("SECRET-ERROR-TEXT"));
+        assert_eq!(provider.telemetry().unwrap().request_status, "FAILED");
+        task.abort();
+    }
+}
+
+#[tokio::test]
+async fn token_telemetry_preserves_unknowns_and_never_content_or_credentials() {
+    for usage in [
+        json!({"prompt_tokens":12,"completion_tokens":7,"total_tokens":19}),
+        Value::Null,
+    ] {
+        let router=Router::new().route("/v1/chat/completions",post(move || {let usage=usage.clone();async move {Json(json!({"model":"upstream-secret","choices":[{"message":{"content":"private content"}}],"usage":usage}))}}));
+        let (base, task) = mock(router).await;
+        let provider =
+            build_provider(&config(base), ApiKey::new("private-key".into()).unwrap()).unwrap();
+        assert!(provider.telemetry().is_none());
+        provider.complete("test").await.unwrap();
+        let snapshot = provider.telemetry().unwrap();
+        assert_eq!(snapshot.request_status, "SUCCEEDED");
+        assert_eq!(snapshot.model, "test-model");
+        if let Some(usage) = &snapshot.usage {
+            assert_eq!(usage.total_tokens, Some(19));
+        }
+        let text = serde_json::to_string(&snapshot).unwrap();
+        assert!(!text.contains("private"));
+        assert!(!text.contains("upstream-secret"));
+        task.abort();
+    }
 }

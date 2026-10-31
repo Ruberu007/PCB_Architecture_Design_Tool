@@ -23,6 +23,7 @@ export interface WorkspaceState {
   error: string;
   selectProject: (id: string) => void;
   refreshProjects: () => Promise<void>;
+  updateProject: (name: string, description: string) => Promise<void>;
   createProject: (input: CreateProject) => Promise<Project>;
   draft: CreateProject;
   updateDraft: (draft: CreateProject) => void;

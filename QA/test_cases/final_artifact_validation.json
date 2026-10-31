@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "credential_pattern_matches": [],
+  "scope": "All QA text artifacts/scripts/logs plus PDF extracted text; browser storage and screenshots reviewed separately",
+  "pdf_pages": 19,
+  "valid_png_files": 150
+}

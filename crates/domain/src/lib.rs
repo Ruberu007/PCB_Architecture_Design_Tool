@@ -21,6 +21,10 @@ pub struct CreateProject {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Project {
+    #[serde(default)]
+    pub identity_revision: i64,
+    #[serde(default)]
+    pub updated_at: Option<String>,
     pub id: Uuid,
     pub name: String,
     pub description: String,
@@ -46,6 +50,8 @@ impl Project {
             return Err(DomainError("Requirements must contain 1–30,000 characters"));
         }
         Ok(Self {
+            identity_revision: 0,
+            updated_at: None,
             id: Uuid::new_v4(),
             name: name.to_owned(),
             description: input.description.trim().to_owned(),

@@ -26,7 +26,7 @@ export const navigation = [
   {
     path: '/requirements',
     number: '01',
-    label: 'Requirements',
+    label: 'Natural Language Input',
     title: 'Product requirements',
     description: 'Capture product intent before making engineering decisions.',
     icon: FileText,
@@ -35,7 +35,7 @@ export const navigation = [
   {
     path: '/engineering-requirements',
     number: '02',
-    label: 'Engineering Requirements',
+    label: 'Structured Requirements',
     title: 'Engineering requirements',
     description: 'Review measurable targets, uncertainty, and provenance.',
     icon: ListChecks,
@@ -44,7 +44,7 @@ export const navigation = [
   {
     path: '/reference-architectures',
     number: '03',
-    label: 'Reference Architectures',
+    label: 'Manufacturer References',
     title: 'Reference architectures',
     description: 'Manufacturer-first research with explicit source trust and evidence.',
     icon: Library,
@@ -62,7 +62,7 @@ export const navigation = [
   {
     path: '/functional-blocks',
     number: '05',
-    label: 'Functional Blocks',
+    label: 'Functional Architecture',
     title: 'Functional blocks',
     description: 'Define system functions independently from component choices.',
     icon: Boxes,
@@ -80,7 +80,7 @@ export const navigation = [
   {
     path: '/components',
     number: '07',
-    label: 'Components',
+    label: 'Component Recommendations',
     title: 'Component recommendations',
     description: 'Evaluate candidates against requirements and evidence.',
     icon: Cpu,
@@ -89,7 +89,7 @@ export const navigation = [
   {
     path: '/component-selection',
     number: '08',
-    label: 'Component Selection',
+    label: 'Human Component Selection',
     title: 'Human component selection',
     description: 'Engineer decisions are separate from AI recommendations.',
     icon: UserCheck,
@@ -98,7 +98,7 @@ export const navigation = [
   {
     path: '/verification',
     number: '09',
-    label: 'Verification',
+    label: 'Requirement Verification',
     title: 'Engineering verification',
     description: 'Review explained results, dependencies, and evidence gaps.',
     icon: ShieldCheck,
@@ -106,7 +106,7 @@ export const navigation = [
   },
   {
     path: '/traceability',
-    number: '10',
+    number: '11',
     label: 'Traceability',
     title: 'Engineering traceability',
     description: 'Follow requirements through blocks, selections, evidence, and verification.',
@@ -115,7 +115,7 @@ export const navigation = [
   },
   {
     path: '/system-diagram',
-    number: '11',
+    number: '12',
     label: 'System Diagram',
     title: 'System architecture diagram',
     description: 'Explore power paths and communication interfaces.',
@@ -124,7 +124,7 @@ export const navigation = [
   },
   {
     path: '/ai-settings',
-    label: 'AI Settings',
+    label: 'AI Provider Settings',
     title: 'AI provider settings',
     description: 'Configure and test the existing provider abstraction.',
     icon: Settings2,
@@ -139,3 +139,43 @@ export const navigation = [
     group: 'system',
   },
 ];
+
+/** Workflow groups share existing route paths; query views preserve old deep links. */
+export const workflowGroups = [
+  { label: 'Project', paths: ['/'] },
+  { label: '01. Requirements', paths: ['/requirements', '/engineering-requirements'] },
+  {
+    label: '02. Architecture Research',
+    paths: ['/reference-architectures', '/architecture-comparison'],
+  },
+  { label: '03. System Design', paths: ['/functional-blocks', '/power-architecture'] },
+  { label: '04. Component Engineering', paths: ['/components', '/component-selection'] },
+  {
+    label: '05. Engineering Validation',
+    paths: ['/verification', '/verification?view=completeness'],
+  },
+  { label: '06. Traceability', paths: ['/traceability'] },
+  { label: '07. System Diagrams', paths: ['/system-diagram'] },
+  { label: '08. Final Engineering Package', paths: ['/final-engineering-package'] },
+  { label: 'Settings', paths: ['/ai-settings', '/project-settings'] },
+];
+navigation.push(
+  {
+    path: '/verification?view=completeness',
+    label: 'Hardware Completeness',
+    title: 'Hardware completeness',
+    description: 'Review findings, dependencies, and explicit human resolution decisions.',
+    icon: ShieldCheck,
+    group: 'workflow',
+    number: '10',
+  },
+  {
+    path: '/final-engineering-package',
+    label: 'Final Engineering Package',
+    title: 'Final engineering package',
+    description: 'Review frozen architecture baselines and export supported engineering outputs.',
+    icon: FolderCog,
+    group: 'workflow',
+    number: '12',
+  },
+);

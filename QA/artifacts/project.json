@@ -1,0 +1,7 @@
+{
+  "id": "9915d10e-1a53-473f-bbff-8fe9f66d915c",
+  "name": "Battery-Powered BLE Environmental Monitoring Device",
+  "description": "PCB Architect AI — End-to-End QA Validation; isolated assessment, not production hardware",
+  "natural_language_requirements": "Design a compact, rechargeable, battery-powered environmental monitoring device capable of measuring ambient temperature and relative humidity. The device must communicate with a smartphone through Bluetooth Low Energy. It must operate from a rechargeable single-cell Li-ion or Li-polymer battery and support charging through a USB-C connector.\nThe design should include a suitable microcontroller, environmental sensor, battery charging circuit, voltage regulation, BLE antenna implementation, battery protection, and programming/debug interface.\nThe device should support low-power operation and be suitable for a compact handheld enclosure.\nThe engineering architecture must identify required functional blocks, recommend real manufacturer components, provide datasheet evidence, analyze power requirements, verify engineering constraints, identify missing hardware dependencies, and generate a final architecture package.\nDo not assume exact battery runtime, charging current, RF range, sensor accuracy, or PCB dimensions without supporting information.",
+  "verification_state": "UNVERIFIED"
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-01 Asia/Colombo",
+  "rust": {
+    "passed": 186,
+    "ignored": 5
+  },
+  "frontend": {
+    "passed": 92,
+    "skipped": 12
+  },
+  "explicit_diagram_package_integration": {
+    "passed": 1
+  },
+  "typescript": "PASS",
+  "eslint": "PASS",
+  "production_build": "PASS",
+  "cargo_fmt": "PASS",
+  "cargo_check": "PASS",
+  "cargo_clippy_all_targets_all_features": "PASS",
+  "responsive": {
+    "checks": 64,
+    "viewports": [
+      "1440x900",
+      "1280x800",
+      "768x1024",
+      "390x844"
+    ],
+    "document_overflow": 0,
+    "uncaught_browser_errors": 0
+  },
+  "browser_interactions": 41,
+  "populated_diagram_browser_checks": 7,
+  "screenshots": 123,
+  "paid_ai_calls": 0,
+  "original_qa": "Preserved",
+  "database": "Isolated /private/tmp/pcb-refinement.db; separate synthetic M12 fixture",
+  "identity_restart_persistence": {
+    "pass": true,
+    "project_id": "438df3dc-1641-4f8b-9893-bf102b375069",
+    "identity_revision": 4,
+    "scope": "Identity survived process restart using isolated SQLite database; no real device data used"
+  }
+}

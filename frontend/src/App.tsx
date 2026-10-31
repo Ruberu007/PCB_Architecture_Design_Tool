@@ -20,12 +20,26 @@ const ArchitectureComparisonPage = lazy(() =>
 const FunctionalBlocksPage = lazy(() =>
   import('./pages/FunctionalBlocksPage').then((m) => ({ default: m.FunctionalBlocksPage })),
 );
-import { ComponentsPage } from './pages/ComponentsPage';
-import { ComponentSelectionPage } from './pages/ComponentSelectionPage';
-import { VerificationPage } from './pages/VerificationPage';
-import { TraceabilityPage } from './pages/TraceabilityPage';
-import { AiSettingsPage } from './pages/AiSettingsPage';
-import { ProjectSettingsPage } from './pages/ProjectSettingsPage';
+const ComponentsPage = lazy(() =>
+  import('./pages/ComponentsPage').then((module) => ({ default: module.ComponentsPage })),
+);
+const ComponentSelectionPage = lazy(() =>
+  import('./pages/ComponentSelectionPage').then((module) => ({
+    default: module.ComponentSelectionPage,
+  })),
+);
+const VerificationPage = lazy(() =>
+  import('./pages/VerificationPage').then((module) => ({ default: module.VerificationPage })),
+);
+const TraceabilityPage = lazy(() =>
+  import('./pages/TraceabilityPage').then((module) => ({ default: module.TraceabilityPage })),
+);
+const AiSettingsPage = lazy(() =>
+  import('./pages/AiSettingsPage').then((module) => ({ default: module.AiSettingsPage })),
+);
+const ProjectSettingsPage = lazy(() =>
+  import('./pages/ProjectSettingsPage').then((module) => ({ default: module.ProjectSettingsPage })),
+);
 const SystemDiagramPage = lazy(() => import('./pages/SystemDiagramPage'));
 const PowerArchitecturePage = lazy(() => import('./pages/PowerArchitecturePage'));
 export function App() {
@@ -57,6 +71,10 @@ export function App() {
                   <Route path="component-selection" element={<ComponentSelectionPage />} />
                   <Route path="verification" element={<VerificationPage />} />
                   <Route path="traceability" element={<TraceabilityPage />} />
+                  <Route
+                    path="final-engineering-package"
+                    element={<SystemDiagramPage packageOnly />}
+                  />
                   <Route path="system-diagram" element={<SystemDiagramPage />} />
                   <Route path="ai-settings" element={<AiSettingsPage />} />
                   <Route path="project-settings" element={<ProjectSettingsPage />} />

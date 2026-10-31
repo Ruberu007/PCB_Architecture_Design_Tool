@@ -36,3 +36,13 @@ export const providerNames: Record<ProviderKind, string> = {
   OPENAI_COMPATIBLE: 'OpenAI-compatible',
   CUSTOM: 'Custom adapter',
 };
+
+export interface UsageTelemetry {
+  model: string;
+  request_status: string;
+  usage: {
+    prompt_tokens: number | null;
+    completion_tokens: number | null;
+    total_tokens: number | null;
+  } | null;
+}

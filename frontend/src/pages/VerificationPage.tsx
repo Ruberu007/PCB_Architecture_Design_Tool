@@ -1,14 +1,26 @@
-import { useState } from 'react';
+import { EngineeringState } from '../components/engineering/EngineeringState';
+import { useSearchParams } from 'react-router-dom';
 import { CompletenessWorkbench } from '../components/completeness/CompletenessWorkbench';
 import { useWorkspace } from '../hooks/workspace-context';
 import { DemoVerificationPage } from './DemoVerificationPage';
 import { VerificationWorkbench } from '../components/verification/VerificationWorkbench';
 export function VerificationPage() {
   const w = useWorkspace();
-  const [tab, setTab] = useState('requirements');
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('view') === 'completeness' ? 'completeness' : 'requirements';
+  const setTab = (value: string) => setParams(value === 'completeness' ? { view: value } : {});
   if (w.isDemo) return <DemoVerificationPage />;
   if (!w.project)
-    return <p className="engineering-note">Select a saved project for requirement verification.</p>;
+    return (
+      <EngineeringState
+        kind="empty"
+        title="No verification workspace"
+        to="/requirements"
+        action="Open project requirements"
+      >
+        Select a saved project for requirement verification.
+      </EngineeringState>
+    );
   return (
     <>
       <div className="toolbar" role="tablist" aria-label="Verification workflows">

@@ -1,5 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Save, PlugZap, RefreshCw, KeyRound, ShieldCheck } from 'lucide-react';
+import { ApiError } from '../api/client';
+import { aiApi } from '../api/ai';
+import type { UsageTelemetry } from '../types/ai';
 import { useAi } from '../hooks/ai-context';
 import { useWorkspace } from '../hooks/workspace-context';
 import { runtime } from '../config';
@@ -19,6 +22,32 @@ const architectureProviders: ProviderInfo[] = Object.keys(providerNames).map((pr
 }));
 export function AiSettingsPage() {
   const ai = useAi();
+  const [usage, setUsage] = useState<UsageTelemetry | null>(null);
+  const [usageError, setUsageError] = useState('');
+  const refreshUsage = () => {
+    if (!runtime.demoMode)
+      void aiApi
+        .usage()
+        .then(setUsage)
+        .catch((e: unknown) =>
+          setUsageError(e instanceof Error ? e.message : 'Telemetry unavailable'),
+        );
+  };
+  useEffect(() => {
+    if (runtime.demoMode) return;
+    let active = true;
+    void aiApi
+      .usage()
+      .then((value) => {
+        if (active) setUsage(value);
+      })
+      .catch(() => {
+        if (active) setUsageError('Telemetry unavailable');
+      });
+    return () => {
+      active = false;
+    };
+  }, [ai.busy]);
   return (
     <>
       <div className="settings-layout">
@@ -57,6 +86,42 @@ export function AiSettingsPage() {
           )}
         </Panel>
         <div>
+          <Panel
+            title="Latest provider request"
+            actions={
+              <Button onClick={refreshUsage} disabled={runtime.demoMode}>
+                Refresh usage
+              </Button>
+            }
+          >
+            {usageError && <p role="alert">{usageError}</p>}
+            <dl className="detail-dl">
+              <div>
+                <dt>Model</dt>
+                <dd className="mono">{usage?.model || 'NOT_AVAILABLE'}</dd>
+              </div>
+              <div>
+                <dt>Request status</dt>
+                <dd>{usage?.request_status || 'NOT_AVAILABLE'}</dd>
+              </div>
+              <div>
+                <dt>Input tokens</dt>
+                <dd>{usage?.usage?.prompt_tokens ?? 'NOT_AVAILABLE'}</dd>
+              </div>
+              <div>
+                <dt>Output tokens</dt>
+                <dd>{usage?.usage?.completion_tokens ?? 'NOT_AVAILABLE'}</dd>
+              </div>
+              <div>
+                <dt>Total tokens</dt>
+                <dd>{usage?.usage?.total_tokens ?? 'NOT_AVAILABLE'}</dd>
+              </div>
+            </dl>
+            <p className="muted">
+              Latest request in this provider session; concurrent requests may finish out of order.
+              Token counts are provider-reported. Cost and billing charges are not calculated.
+            </p>
+          </Panel>
           <Panel title="Credential handling" actions={<KeyRound size={17} />}>
             <ul className="guidance-list">
               <li>API keys are password-masked and write-only.</li>
@@ -116,7 +181,13 @@ function ProviderForm({
       await ai.save(config, submittedKey);
       notify('AI settings saved for this backend session. Test the connection next.');
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Configuration error.');
+      setError(
+        cause instanceof ApiError
+          ? `${cause.message} (${cause.code})`
+          : cause instanceof Error
+            ? cause.message
+            : 'Configuration error.',
+      );
     }
   }
   async function test() {
@@ -124,7 +195,13 @@ function ProviderForm({
     try {
       notify(await ai.test());
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Connection test failed.');
+      setError(
+        cause instanceof ApiError
+          ? `${cause.message} (${cause.code})`
+          : cause instanceof Error
+            ? cause.message
+            : 'Connection test failed.',
+      );
     }
   }
   return (

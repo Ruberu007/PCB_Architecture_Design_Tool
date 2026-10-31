@@ -1,0 +1,130 @@
+{
+  "real_backend_restart": true,
+  "results": [
+    {
+      "table": "projects",
+      "rows_before": 2,
+      "rows_after": 2,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "engineering_requirements",
+      "rows_before": 6,
+      "rows_after": 6,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "requirement_revisions",
+      "rows_before": null,
+      "rows_after": null,
+      "status": "NOT_APPLICABLE",
+      "snapshot_equal": true
+    },
+    {
+      "table": "system_architectures",
+      "rows_before": 4,
+      "rows_after": 4,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "functional_blocks",
+      "rows_before": 8,
+      "rows_after": 8,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "functional_baselines",
+      "rows_before": 1,
+      "rows_after": 1,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "power_records",
+      "rows_before": 8,
+      "rows_after": 8,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "power_calculations",
+      "rows_before": 2,
+      "rows_after": 2,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "component_selections",
+      "rows_before": 0,
+      "rows_after": 0,
+      "status": "BLOCKED",
+      "snapshot_equal": true
+    },
+    {
+      "table": "verification_results",
+      "rows_before": 0,
+      "rows_after": 0,
+      "status": "BLOCKED",
+      "snapshot_equal": true
+    },
+    {
+      "table": "completeness_findings",
+      "rows_before": 0,
+      "rows_after": 0,
+      "status": "BLOCKED",
+      "snapshot_equal": true
+    },
+    {
+      "table": "traceability_links",
+      "rows_before": 1,
+      "rows_after": 1,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "system_diagrams",
+      "rows_before": 6,
+      "rows_after": 6,
+      "status": "PASS",
+      "snapshot_equal": true
+    },
+    {
+      "table": "diagram_review_records",
+      "rows_before": 0,
+      "rows_after": 0,
+      "status": "BLOCKED",
+      "snapshot_equal": true
+    },
+    {
+      "table": "final_architecture_baselines",
+      "rows_before": 0,
+      "rows_after": 0,
+      "status": "BLOCKED",
+      "snapshot_equal": true
+    },
+    {
+      "table": "engineering_design_packages",
+      "rows_before": 0,
+      "rows_after": 0,
+      "status": "BLOCKED",
+      "snapshot_equal": true
+    },
+    {
+      "table": "engineering_export_records",
+      "rows_before": 4,
+      "rows_after": 4,
+      "status": "PASS",
+      "snapshot_equal": true
+    }
+  ],
+  "integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_violations": []
+}

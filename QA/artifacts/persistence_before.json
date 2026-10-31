@@ -1,0 +1,77 @@
+{
+  "tables": {
+    "projects": {
+      "rows": 2,
+      "sha256": "0f4c68fbdebd8743c6768d6b12faee251debf3200b2b18435f2399419419707a"
+    },
+    "engineering_requirements": {
+      "rows": 6,
+      "sha256": "dd9fd1b6b30605b45112b32f712aace501e2085c6bf4c40ccc7cd1db364df7f4"
+    },
+    "requirement_revisions": {
+      "present": false
+    },
+    "system_architectures": {
+      "rows": 4,
+      "sha256": "00a1627a44979577f507cb574f26059a959a491240fa41fbedbb267f3cea659e"
+    },
+    "functional_blocks": {
+      "rows": 8,
+      "sha256": "4dbd021023819a28a007180c69df17e52a2f6083534ca0bb36c72cd07eda7037"
+    },
+    "functional_baselines": {
+      "rows": 1,
+      "sha256": "3ed5a35d52b56de0270b5f0b77a033bac3fca754fa6352d41732b82aade995a7"
+    },
+    "power_records": {
+      "rows": 8,
+      "sha256": "834f186296b44d05f519819d92d248dac4e801f1b5e09e7b80f33338aab72a2c"
+    },
+    "power_calculations": {
+      "rows": 2,
+      "sha256": "746eefe1891fb7df850bdbe3171dda8c28aa862dadedeba92f2eb220e666dcd0"
+    },
+    "component_selections": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "verification_results": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "completeness_findings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "traceability_links": {
+      "rows": 1,
+      "sha256": "733d11ec53ceb0981b67d2a11b3d06197a08c5dbf5087a6bbd5078a684c3985b"
+    },
+    "system_diagrams": {
+      "rows": 6,
+      "sha256": "29aa046410f9f602845092dff4d2766d04839270267e47bf75eecd87ecef6a94"
+    },
+    "diagram_review_records": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "final_architecture_baselines": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "engineering_design_packages": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "engineering_export_records": {
+      "rows": 4,
+      "sha256": "15517b544a343a190c69966f2e272ca9d7712cb6e7cd34014942ba140ed39a63"
+    }
+  },
+  "integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_violations": []
+}

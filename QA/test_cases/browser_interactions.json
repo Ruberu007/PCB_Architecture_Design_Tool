@@ -1,0 +1,257 @@
+[
+  {
+    "id": "UI-TAB-/reference-architectures-Sources 0",
+    "route": "/reference-architectures",
+    "feature": "Sources 0",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/reference-architectures-Evidence 0",
+    "route": "/reference-architectures",
+    "feature": "Evidence 0",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/reference-architectures-Coverage ",
+    "route": "/reference-architectures",
+    "feature": "Coverage ",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/reference-architectures-Architectures 0",
+    "route": "/reference-architectures",
+    "feature": "Architectures 0",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/reference-architectures-History ",
+    "route": "/reference-architectures",
+    "feature": "History ",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-Candidates",
+    "route": "/architecture-comparison",
+    "feature": "Candidates",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-Coverage",
+    "route": "/architecture-comparison",
+    "feature": "Coverage",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-Decision matrix",
+    "route": "/architecture-comparison",
+    "feature": "Decision matrix",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-Criteria",
+    "route": "/architecture-comparison",
+    "feature": "Criteria",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-Risks",
+    "route": "/architecture-comparison",
+    "feature": "Risks",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-AI recommendation",
+    "route": "/architecture-comparison",
+    "feature": "AI recommendation",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/architecture-comparison-Selection history",
+    "route": "/architecture-comparison",
+    "feature": "Selection history",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Overview",
+    "route": "/functional-blocks",
+    "feature": "Overview",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Diagram",
+    "route": "/functional-blocks",
+    "feature": "Diagram",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Blocks",
+    "route": "/functional-blocks",
+    "feature": "Blocks",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Dependencies",
+    "route": "/functional-blocks",
+    "feature": "Dependencies",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Interfaces",
+    "route": "/functional-blocks",
+    "feature": "Interfaces",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Requirement allocation",
+    "route": "/functional-blocks",
+    "feature": "Requirement allocation",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Missing functions",
+    "route": "/functional-blocks",
+    "feature": "Missing functions",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Engineering issues",
+    "route": "/functional-blocks",
+    "feature": "Engineering issues",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Human review",
+    "route": "/functional-blocks",
+    "feature": "Human review",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-TAB-/functional-blocks-Baseline history",
+    "route": "/functional-blocks",
+    "feature": "Baseline history",
+    "status": "PASS",
+    "actual": "Real tab selected and rendered; this does not approve its engineering content"
+  },
+  {
+    "id": "UI-POWER-TAB-Power sources",
+    "route": "/power-architecture",
+    "feature": "Power sources",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Voltage rails",
+    "route": "/power-architecture",
+    "feature": "Voltage rails",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Conversion stages",
+    "route": "/power-architecture",
+    "feature": "Conversion stages",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Functional loads",
+    "route": "/power-architecture",
+    "feature": "Functional loads",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Operating modes",
+    "route": "/power-architecture",
+    "feature": "Operating modes",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Load current profiles",
+    "route": "/power-architecture",
+    "feature": "Load current profiles",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Operating scenarios",
+    "route": "/power-architecture",
+    "feature": "Operating scenarios",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Source selection",
+    "route": "/power-architecture",
+    "feature": "Source selection",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Power sequencing",
+    "route": "/power-architecture",
+    "feature": "Power sequencing",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Battery parameters",
+    "route": "/power-architecture",
+    "feature": "Battery parameters",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-POWER-TAB-Charging requirements",
+    "route": "/power-architecture",
+    "feature": "Charging requirements",
+    "status": "PASS",
+    "actual": "Real engineering input tab rendered"
+  },
+  {
+    "id": "UI-GRAPH-CONTROLS",
+    "route": "/power-architecture",
+    "status": "PASS",
+    "actual": "Fit/zoom controls executed without browser exception; visual semantics not physical validation"
+  },
+  {
+    "id": "UI-REQ-SEARCH",
+    "route": "/engineering-requirements",
+    "status": "PASS",
+    "actual": "Filtered requirement list for BLE"
+  },
+  {
+    "id": "UI-REQ-EDIT-DIALOG",
+    "route": "/engineering-requirements",
+    "status": "PASS",
+    "actual": "Real edit dialog opened and cancelled; persisted content not changed"
+  },
+  {
+    "id": "UI-FUNCTION-FORM",
+    "route": "/functional-blocks",
+    "status": "PASS",
+    "actual": "New functional block dialog opened and cancelled"
+  }
+]

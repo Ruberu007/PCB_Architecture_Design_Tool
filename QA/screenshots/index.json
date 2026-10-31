@@ -1,0 +1,1157 @@
+[
+  {
+    "id": "SS-1",
+    "page": "application_startup",
+    "route": "/",
+    "test_case_id": "UI-1",
+    "status": "PASS",
+    "file": "QA/screenshots/01_application_startup.png",
+    "original_capture_tag": "UI-START",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-2",
+    "page": "dashboard",
+    "route": "/",
+    "test_case_id": "UI-1",
+    "status": "PASS",
+    "file": "QA/screenshots/02_dashboard.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-3",
+    "page": "requirements",
+    "route": "/requirements",
+    "test_case_id": "UI-2",
+    "status": "PASS",
+    "file": "QA/screenshots/03_requirements.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-4",
+    "page": "engineering-requirements",
+    "route": "/engineering-requirements",
+    "test_case_id": "UI-3",
+    "status": "PASS",
+    "file": "QA/screenshots/04_engineering-requirements.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-5",
+    "page": "reference-architectures",
+    "route": "/reference-architectures",
+    "test_case_id": "UI-4",
+    "status": "PASS",
+    "file": "QA/screenshots/05_reference-architectures.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-6",
+    "page": "architecture-comparison",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/06_architecture-comparison.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-7",
+    "page": "functional-blocks",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/07_functional-blocks.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-8",
+    "page": "power-architecture",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/08_power-architecture.png",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-9",
+    "page": "components",
+    "route": "/components",
+    "test_case_id": "UI-8",
+    "status": "PASS",
+    "file": "QA/screenshots/09_components.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-10",
+    "page": "component-selection",
+    "route": "/component-selection",
+    "test_case_id": "UI-9",
+    "status": "PASS",
+    "file": "QA/screenshots/10_component-selection.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-11",
+    "page": "verification",
+    "route": "/verification",
+    "test_case_id": "UI-10",
+    "status": "PASS",
+    "file": "QA/screenshots/11_verification.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-12",
+    "page": "hardware_completeness",
+    "route": "/verification",
+    "test_case_id": "UI-10",
+    "status": "PASS",
+    "file": "QA/screenshots/12_hardware_completeness.png",
+    "original_capture_tag": "UI-VER-COMP",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-13",
+    "page": "traceability",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/13_traceability.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-14",
+    "page": "traceability_Overview",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/14_traceability_Overview.png",
+    "original_capture_tag": "UI-TRACE-Overview",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-15",
+    "page": "traceability_Matrix",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/15_traceability_Matrix.png",
+    "original_capture_tag": "UI-TRACE-Matrix",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-16",
+    "page": "traceability_Graph",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/16_traceability_Graph.png",
+    "original_capture_tag": "UI-TRACE-Graph",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-17",
+    "page": "traceability_Paths",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/17_traceability_Paths.png",
+    "original_capture_tag": "UI-TRACE-Paths",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-18",
+    "page": "traceability_Components",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/18_traceability_Components.png",
+    "original_capture_tag": "UI-TRACE-Components",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-19",
+    "page": "traceability_Evidence",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/19_traceability_Evidence.png",
+    "original_capture_tag": "UI-TRACE-Evidence",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-20",
+    "page": "traceability_Verification",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/20_traceability_Verification.png",
+    "original_capture_tag": "UI-TRACE-Verification",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-21",
+    "page": "traceability_Completeness",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/21_traceability_Completeness.png",
+    "original_capture_tag": "UI-TRACE-Completeness",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-22",
+    "page": "traceability_Change Impact",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/22_traceability_Change_Impact.png",
+    "original_capture_tag": "UI-TRACE-Change Impact",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-23",
+    "page": "traceability_Issues",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/23_traceability_Issues.png",
+    "original_capture_tag": "UI-TRACE-Issues",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-24",
+    "page": "traceability_Review",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/24_traceability_Review.png",
+    "original_capture_tag": "UI-TRACE-Review",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-25",
+    "page": "traceability_History",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/25_traceability_History.png",
+    "original_capture_tag": "UI-TRACE-History",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-26",
+    "page": "traceability_Export",
+    "route": "/traceability",
+    "test_case_id": "UI-11",
+    "status": "PASS",
+    "file": "QA/screenshots/26_traceability_Export.png",
+    "original_capture_tag": "UI-TRACE-Export",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-27",
+    "page": "system-diagram",
+    "route": "/system-diagram",
+    "test_case_id": "UI-12",
+    "status": "PASS",
+    "file": "QA/screenshots/27_system-diagram.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-28",
+    "page": "diagram_SYSTEM_OVERVIEW",
+    "route": "/system-diagram",
+    "test_case_id": "UI-12",
+    "status": "PASS",
+    "file": "QA/screenshots/28_diagram_SYSTEM_OVERVIEW.png",
+    "original_capture_tag": "UI-DIAG-SYSTEM_OVERVIEW",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-29",
+    "page": "diagram_FUNCTIONAL_ARCHITECTURE",
+    "route": "/system-diagram",
+    "test_case_id": "UI-12",
+    "status": "PASS",
+    "file": "QA/screenshots/29_diagram_FUNCTIONAL_ARCHITECTURE.png",
+    "original_capture_tag": "UI-DIAG-FUNCTIONAL_ARCHITECTURE",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-30",
+    "page": "diagram_COMPONENT_ARCHITECTURE",
+    "route": "/system-diagram",
+    "test_case_id": "UI-12",
+    "status": "PASS",
+    "file": "QA/screenshots/30_diagram_COMPONENT_ARCHITECTURE.png",
+    "original_capture_tag": "UI-DIAG-COMPONENT_ARCHITECTURE",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-31",
+    "page": "diagram_POWER_DISTRIBUTION",
+    "route": "/system-diagram",
+    "test_case_id": "UI-12",
+    "status": "PASS",
+    "file": "QA/screenshots/31_diagram_POWER_DISTRIBUTION.png",
+    "original_capture_tag": "UI-DIAG-POWER_DISTRIBUTION",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-32",
+    "page": "diagram_INTERFACE_ARCHITECTURE",
+    "route": "/system-diagram",
+    "test_case_id": "UI-12",
+    "status": "PASS",
+    "file": "QA/screenshots/32_diagram_INTERFACE_ARCHITECTURE.png",
+    "original_capture_tag": "UI-DIAG-INTERFACE_ARCHITECTURE",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-33",
+    "page": "ai-settings",
+    "route": "/ai-settings",
+    "test_case_id": "UI-13",
+    "status": "PASS",
+    "file": "QA/screenshots/33_ai-settings.png",
+    "related_defect_ids": [
+      "BUG-004"
+    ]
+  },
+  {
+    "id": "SS-34",
+    "page": "project-settings",
+    "route": "/project-settings",
+    "test_case_id": "UI-14",
+    "status": "PASS",
+    "file": "QA/screenshots/34_project-settings.png",
+    "related_defect_ids": [
+      "BUG-001"
+    ]
+  },
+  {
+    "id": "SS-35",
+    "page": "dashboard_1280x800",
+    "route": "/",
+    "test_case_id": "RESP-1280-/",
+    "status": "PASS",
+    "file": "QA/screenshots/35_dashboard_1280x800.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-36",
+    "page": "engineering-requirements_1280x800",
+    "route": "/engineering-requirements",
+    "test_case_id": "RESP-1280-/engineering-requirements",
+    "status": "PASS",
+    "file": "QA/screenshots/36_engineering-requirements_1280x800.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-37",
+    "page": "system-diagram_1280x800",
+    "route": "/system-diagram",
+    "test_case_id": "RESP-1280-/system-diagram",
+    "status": "PASS",
+    "file": "QA/screenshots/37_system-diagram_1280x800.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-38",
+    "page": "dashboard_768x1024",
+    "route": "/",
+    "test_case_id": "RESP-768-/",
+    "status": "PASS",
+    "file": "QA/screenshots/38_dashboard_768x1024.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-39",
+    "page": "engineering-requirements_768x1024",
+    "route": "/engineering-requirements",
+    "test_case_id": "RESP-768-/engineering-requirements",
+    "status": "PASS",
+    "file": "QA/screenshots/39_engineering-requirements_768x1024.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-40",
+    "page": "system-diagram_768x1024",
+    "route": "/system-diagram",
+    "test_case_id": "RESP-768-/system-diagram",
+    "status": "PASS",
+    "file": "QA/screenshots/40_system-diagram_768x1024.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-41",
+    "page": "project_creation_form",
+    "route": "/requirements",
+    "test_case_id": "UI-PROJECT-FORM",
+    "status": "PASS",
+    "file": "QA/screenshots/41_project_creation_form.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-42",
+    "page": "approved_manual_requirements",
+    "route": "/engineering-requirements",
+    "test_case_id": "UI-3",
+    "status": "PASS",
+    "file": "QA/screenshots/42_approved_manual_requirements.png",
+    "original_capture_tag": "UI-REQ-APPROVED",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-43",
+    "page": "reference-architectures_Sources 0",
+    "route": "/reference-architectures",
+    "test_case_id": "UI-4",
+    "status": "PASS",
+    "file": "QA/screenshots/43_reference-architectures_Sources_0.png",
+    "original_capture_tag": "UI-EXTRA-43",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-44",
+    "page": "reference-architectures_Evidence 0",
+    "route": "/reference-architectures",
+    "test_case_id": "UI-4",
+    "status": "PASS",
+    "file": "QA/screenshots/44_reference-architectures_Evidence_0.png",
+    "original_capture_tag": "UI-EXTRA-44",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-45",
+    "page": "reference-architectures_Coverage",
+    "route": "/reference-architectures",
+    "test_case_id": "UI-4",
+    "status": "PASS",
+    "file": "QA/screenshots/45_reference-architectures_Coverage.png",
+    "original_capture_tag": "UI-EXTRA-45",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-46",
+    "page": "reference-architectures_Architectures 0",
+    "route": "/reference-architectures",
+    "test_case_id": "UI-4",
+    "status": "PASS",
+    "file": "QA/screenshots/46_reference-architectures_Architectures_0.png",
+    "original_capture_tag": "UI-EXTRA-46",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-47",
+    "page": "reference-architectures_History",
+    "route": "/reference-architectures",
+    "test_case_id": "UI-4",
+    "status": "PASS",
+    "file": "QA/screenshots/47_reference-architectures_History.png",
+    "original_capture_tag": "UI-EXTRA-47",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-48",
+    "page": "architecture-comparison_Candidates",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/48_architecture-comparison_Candidates.png",
+    "original_capture_tag": "UI-EXTRA-48",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-49",
+    "page": "architecture-comparison_Coverage",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/49_architecture-comparison_Coverage.png",
+    "original_capture_tag": "UI-EXTRA-49",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-50",
+    "page": "architecture-comparison_Decision matrix",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/50_architecture-comparison_Decision_matrix.png",
+    "original_capture_tag": "UI-EXTRA-50",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-51",
+    "page": "architecture-comparison_Criteria",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/51_architecture-comparison_Criteria.png",
+    "original_capture_tag": "UI-EXTRA-51",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-52",
+    "page": "architecture-comparison_Risks",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/52_architecture-comparison_Risks.png",
+    "original_capture_tag": "UI-EXTRA-52",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-53",
+    "page": "architecture-comparison_AI recommendation",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/53_architecture-comparison_AI_recommendation.png",
+    "original_capture_tag": "UI-EXTRA-53",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-54",
+    "page": "architecture-comparison_Selection history",
+    "route": "/architecture-comparison",
+    "test_case_id": "UI-5",
+    "status": "PASS",
+    "file": "QA/screenshots/54_architecture-comparison_Selection_history.png",
+    "original_capture_tag": "UI-EXTRA-54",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-55",
+    "page": "functional-blocks_Overview",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/55_functional-blocks_Overview.png",
+    "original_capture_tag": "UI-EXTRA-55",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-56",
+    "page": "functional-blocks_Diagram",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/56_functional-blocks_Diagram.png",
+    "original_capture_tag": "UI-EXTRA-56",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-57",
+    "page": "functional-blocks_Blocks",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/57_functional-blocks_Blocks.png",
+    "original_capture_tag": "UI-EXTRA-57",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-58",
+    "page": "functional-blocks_Dependencies",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/58_functional-blocks_Dependencies.png",
+    "original_capture_tag": "UI-EXTRA-58",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-59",
+    "page": "functional-blocks_Interfaces",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/59_functional-blocks_Interfaces.png",
+    "original_capture_tag": "UI-EXTRA-59",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-60",
+    "page": "functional-blocks_Requirement allocation",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/60_functional-blocks_Requirement_allocation.png",
+    "original_capture_tag": "UI-EXTRA-60",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-61",
+    "page": "functional-blocks_Missing functions",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/61_functional-blocks_Missing_functions.png",
+    "original_capture_tag": "UI-EXTRA-61",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-62",
+    "page": "functional-blocks_Engineering issues",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/62_functional-blocks_Engineering_issues.png",
+    "original_capture_tag": "UI-EXTRA-62",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-63",
+    "page": "functional-blocks_Human review",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/63_functional-blocks_Human_review.png",
+    "original_capture_tag": "UI-EXTRA-63",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-64",
+    "page": "functional-blocks_Baseline history",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/64_functional-blocks_Baseline_history.png",
+    "original_capture_tag": "UI-EXTRA-64",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-65",
+    "page": "power_Power sources",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/65_power_Power_sources.png",
+    "original_capture_tag": "UI-EXTRA-65",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-66",
+    "page": "power_Voltage rails",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/66_power_Voltage_rails.png",
+    "original_capture_tag": "UI-EXTRA-66",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-67",
+    "page": "power_Conversion stages",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/67_power_Conversion_stages.png",
+    "original_capture_tag": "UI-EXTRA-67",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-68",
+    "page": "power_Functional loads",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/68_power_Functional_loads.png",
+    "original_capture_tag": "UI-EXTRA-68",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-69",
+    "page": "power_Operating modes",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/69_power_Operating_modes.png",
+    "original_capture_tag": "UI-EXTRA-69",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-70",
+    "page": "power_Load current profiles",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/70_power_Load_current_profiles.png",
+    "original_capture_tag": "UI-EXTRA-70",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-71",
+    "page": "power_Operating scenarios",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/71_power_Operating_scenarios.png",
+    "original_capture_tag": "UI-EXTRA-71",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-72",
+    "page": "power_Source selection",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/72_power_Source_selection.png",
+    "original_capture_tag": "UI-EXTRA-72",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-73",
+    "page": "power_Power sequencing",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/73_power_Power_sequencing.png",
+    "original_capture_tag": "UI-EXTRA-73",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-74",
+    "page": "power_Battery parameters",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/74_power_Battery_parameters.png",
+    "original_capture_tag": "UI-EXTRA-74",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-75",
+    "page": "power_Charging requirements",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/75_power_Charging_requirements.png",
+    "original_capture_tag": "UI-EXTRA-75",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-76",
+    "page": "power_graph_focus",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/76_power_graph_focus.png",
+    "original_capture_tag": "UI-EXTRA-76",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-77",
+    "page": "requirements_search_BLE",
+    "route": "/engineering-requirements",
+    "test_case_id": "UI-3",
+    "status": "PASS",
+    "file": "QA/screenshots/77_requirements_search_BLE.png",
+    "original_capture_tag": "UI-EXTRA-77",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-78",
+    "page": "requirement_edit_dialog",
+    "route": "/engineering-requirements",
+    "test_case_id": "UI-3",
+    "status": "PASS",
+    "file": "QA/screenshots/78_requirement_edit_dialog.png",
+    "original_capture_tag": "UI-EXTRA-78",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-79",
+    "page": "add_functional_block_dialog",
+    "route": "/functional-blocks",
+    "test_case_id": "UI-6",
+    "status": "PASS",
+    "file": "QA/screenshots/79_add_functional_block_dialog.png",
+    "original_capture_tag": "UI-EXTRA-79",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-80",
+    "page": "escaped_text_probe",
+    "route": "/engineering-requirements",
+    "test_case_id": "UI-3",
+    "status": "PASS",
+    "file": "QA/screenshots/80_escaped_text_probe.png",
+    "original_capture_tag": "SEC-BROWSER",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-81",
+    "page": "power_diagram_focused",
+    "route": "/power-architecture",
+    "test_case_id": "UI-7",
+    "status": "PASS",
+    "file": "QA/screenshots/81_power_diagram_focused.png",
+    "original_capture_tag": "SEC-BROWSER",
+    "scope": "Supplementary actual view capture under route-loading test; feature success is not implied",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-82",
+    "page": "Project dashboard",
+    "route": "/",
+    "test_case_id": "RESP-1280-/",
+    "status": "PASS",
+    "file": "QA/screenshots/82_responsive_1280_dashboard.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-83",
+    "page": "Product requirements",
+    "route": "/requirements",
+    "test_case_id": "RESP-1280-/requirements",
+    "status": "PASS",
+    "file": "QA/screenshots/83_responsive_1280_requirements.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-84",
+    "page": "Engineering requirements",
+    "route": "/engineering-requirements",
+    "test_case_id": "RESP-1280-/engineering-requirements",
+    "status": "PASS",
+    "file": "QA/screenshots/84_responsive_1280_engineering-requirements.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-85",
+    "page": "Reference architectures",
+    "route": "/reference-architectures",
+    "test_case_id": "RESP-1280-/reference-architectures",
+    "status": "PASS",
+    "file": "QA/screenshots/85_responsive_1280_reference-architectures.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-86",
+    "page": "Architecture comparison",
+    "route": "/architecture-comparison",
+    "test_case_id": "RESP-1280-/architecture-comparison",
+    "status": "PASS",
+    "file": "QA/screenshots/86_responsive_1280_architecture-comparison.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-87",
+    "page": "Functional blocks",
+    "route": "/functional-blocks",
+    "test_case_id": "RESP-1280-/functional-blocks",
+    "status": "PASS",
+    "file": "QA/screenshots/87_responsive_1280_functional-blocks.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-88",
+    "page": "Power architecture",
+    "route": "/power-architecture",
+    "test_case_id": "RESP-1280-/power-architecture",
+    "status": "FAIL",
+    "file": "QA/screenshots/88_responsive_1280_power-architecture.png",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-89",
+    "page": "Component recommendations",
+    "route": "/components",
+    "test_case_id": "RESP-1280-/components",
+    "status": "PASS",
+    "file": "QA/screenshots/89_responsive_1280_components.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-90",
+    "page": "Human component selection",
+    "route": "/component-selection",
+    "test_case_id": "RESP-1280-/component-selection",
+    "status": "PASS",
+    "file": "QA/screenshots/90_responsive_1280_component-selection.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-91",
+    "page": "Engineering verification",
+    "route": "/verification",
+    "test_case_id": "RESP-1280-/verification",
+    "status": "PASS",
+    "file": "QA/screenshots/91_responsive_1280_verification.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-92",
+    "page": "Engineering traceability",
+    "route": "/traceability",
+    "test_case_id": "RESP-1280-/traceability",
+    "status": "PASS",
+    "file": "QA/screenshots/92_responsive_1280_traceability.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-93",
+    "page": "System architecture diagram",
+    "route": "/system-diagram",
+    "test_case_id": "RESP-1280-/system-diagram",
+    "status": "PASS",
+    "file": "QA/screenshots/93_responsive_1280_system-diagram.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-94",
+    "page": "AI provider settings",
+    "route": "/ai-settings",
+    "test_case_id": "RESP-1280-/ai-settings",
+    "status": "PASS",
+    "file": "QA/screenshots/94_responsive_1280_ai-settings.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-95",
+    "page": "Project settings",
+    "route": "/project-settings",
+    "test_case_id": "RESP-1280-/project-settings",
+    "status": "PASS",
+    "file": "QA/screenshots/95_responsive_1280_project-settings.png",
+    "related_defect_ids": [
+      "BUG-001"
+    ]
+  },
+  {
+    "id": "SS-96",
+    "page": "Project dashboard",
+    "route": "/",
+    "test_case_id": "RESP-768-/",
+    "status": "PASS",
+    "file": "QA/screenshots/96_responsive_768_dashboard.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-97",
+    "page": "Product requirements",
+    "route": "/requirements",
+    "test_case_id": "RESP-768-/requirements",
+    "status": "PASS",
+    "file": "QA/screenshots/97_responsive_768_requirements.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-98",
+    "page": "Engineering requirements",
+    "route": "/engineering-requirements",
+    "test_case_id": "RESP-768-/engineering-requirements",
+    "status": "PASS",
+    "file": "QA/screenshots/98_responsive_768_engineering-requirements.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-99",
+    "page": "Reference architectures",
+    "route": "/reference-architectures",
+    "test_case_id": "RESP-768-/reference-architectures",
+    "status": "PASS",
+    "file": "QA/screenshots/99_responsive_768_reference-architectures.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-100",
+    "page": "Architecture comparison",
+    "route": "/architecture-comparison",
+    "test_case_id": "RESP-768-/architecture-comparison",
+    "status": "PASS",
+    "file": "QA/screenshots/100_responsive_768_architecture-comparison.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-101",
+    "page": "Functional blocks",
+    "route": "/functional-blocks",
+    "test_case_id": "RESP-768-/functional-blocks",
+    "status": "PASS",
+    "file": "QA/screenshots/101_responsive_768_functional-blocks.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-102",
+    "page": "Power architecture",
+    "route": "/power-architecture",
+    "test_case_id": "RESP-768-/power-architecture",
+    "status": "PASS",
+    "file": "QA/screenshots/102_responsive_768_power-architecture.png",
+    "related_defect_ids": [
+      "BUG-003"
+    ]
+  },
+  {
+    "id": "SS-103",
+    "page": "Component recommendations",
+    "route": "/components",
+    "test_case_id": "RESP-768-/components",
+    "status": "PASS",
+    "file": "QA/screenshots/103_responsive_768_components.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-104",
+    "page": "Human component selection",
+    "route": "/component-selection",
+    "test_case_id": "RESP-768-/component-selection",
+    "status": "PASS",
+    "file": "QA/screenshots/104_responsive_768_component-selection.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-105",
+    "page": "Engineering verification",
+    "route": "/verification",
+    "test_case_id": "RESP-768-/verification",
+    "status": "PASS",
+    "file": "QA/screenshots/105_responsive_768_verification.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-106",
+    "page": "Engineering traceability",
+    "route": "/traceability",
+    "test_case_id": "RESP-768-/traceability",
+    "status": "PASS",
+    "file": "QA/screenshots/106_responsive_768_traceability.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-107",
+    "page": "System architecture diagram",
+    "route": "/system-diagram",
+    "test_case_id": "RESP-768-/system-diagram",
+    "status": "PASS",
+    "file": "QA/screenshots/107_responsive_768_system-diagram.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-108",
+    "page": "AI provider settings",
+    "route": "/ai-settings",
+    "test_case_id": "RESP-768-/ai-settings",
+    "status": "PASS",
+    "file": "QA/screenshots/108_responsive_768_ai-settings.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-109",
+    "page": "Project settings",
+    "route": "/project-settings",
+    "test_case_id": "RESP-768-/project-settings",
+    "status": "PASS",
+    "file": "QA/screenshots/109_responsive_768_project-settings.png",
+    "related_defect_ids": [
+      "BUG-001"
+    ]
+  },
+  {
+    "id": "SS-110",
+    "page": "Manufacturer source fetched; review pending; zero AI extraction calls",
+    "route": "/reference-architectures",
+    "test_case_id": "M3-REAL-FETCH",
+    "status": "PASS",
+    "file": "QA/screenshots/110_manufacturer_retrieval_pending_review.png",
+    "related_defect_ids": []
+  },
+  {
+    "id": "SS-111",
+    "page": "Stale partial diagram after actual source-context change",
+    "route": "/system-diagram",
+    "test_case_id": "QA-STALE",
+    "status": "PASS",
+    "file": "QA/screenshots/111_stale_partial_diagram.png",
+    "related_defect_ids": []
+  }
+]

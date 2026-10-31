@@ -1,0 +1,5 @@
+[ai]
+provider = "OPENAI"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4.1-mini"
+structured_output = "JSON_SCHEMA"

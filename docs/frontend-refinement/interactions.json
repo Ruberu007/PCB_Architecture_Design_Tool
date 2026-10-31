@@ -1,0 +1,173 @@
+{
+  "checks": [
+    {
+      "name": "Identity save preserves project ID",
+      "pass": true,
+      "revision": 4
+    },
+    {
+      "name": "Identity persists after reload",
+      "pass": true
+    },
+    {
+      "name": "Desktop sidebar collapse and expand",
+      "pass": true
+    },
+    {
+      "name": "/reference-architectures: Sources read-only view",
+      "pass": true
+    },
+    {
+      "name": "/reference-architectures: Evidence read-only view",
+      "pass": true
+    },
+    {
+      "name": "/reference-architectures: Coverage read-only view",
+      "pass": true
+    },
+    {
+      "name": "/reference-architectures: Architectures read-only view",
+      "pass": true
+    },
+    {
+      "name": "/reference-architectures: History read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: Candidates read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: Coverage read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: Decision matrix read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: Criteria read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: Risks read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: AI recommendation read-only view",
+      "pass": true
+    },
+    {
+      "name": "/architecture-comparison: Selection history read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Overview read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Diagram read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Blocks read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Dependencies read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Interfaces read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Requirement allocation read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Missing functions read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Engineering issues read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Human review read-only view",
+      "pass": true
+    },
+    {
+      "name": "/functional-blocks: Baseline history read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Overview read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Matrix read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Graph read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Paths read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Components read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Evidence read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Verification read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Completeness read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Change Impact read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Issues read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Review read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: History read-only view",
+      "pass": true
+    },
+    {
+      "name": "/traceability: Export read-only view",
+      "pass": true
+    },
+    {
+      "name": "Mobile drawer opens and closes by Escape",
+      "pass": true
+    },
+    {
+      "name": "Mobile completeness deep link and drawer navigation",
+      "pass": true
+    },
+    {
+      "name": "Sanitized quota error shown (intercepted fixture, no provider request)",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "synthetic": true,
+  "paid_ai_calls": 0,
+  "project_id": "438df3dc-1641-4f8b-9893-bf102b375069"
+}

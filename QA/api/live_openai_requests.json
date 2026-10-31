@@ -1,0 +1,66 @@
+[
+  {
+    "request_number": 1,
+    "purpose": "Real OpenAI authentication/model/text generation probe",
+    "model": "gpt-4.1-mini",
+    "backend_http_status": 503,
+    "upstream_http_status": null,
+    "duration_seconds": 2.362,
+    "token_usage": null,
+    "estimated_cost_usd": null,
+    "response_summary": {
+      "error": {
+        "code": "PROVIDER_RATE_LIMITED",
+        "message": "Provider rate limit reached"
+      }
+    }
+  },
+  {
+    "request_number": 2,
+    "purpose": "Real OpenAI structured engineering requirement extraction",
+    "model": "gpt-4.1-mini",
+    "backend_http_status": 503,
+    "upstream_http_status": null,
+    "duration_seconds": 1.244,
+    "token_usage": null,
+    "estimated_cost_usd": null,
+    "response_summary": {
+      "error": {
+        "code": "PROVIDER_RATE_LIMITED",
+        "message": "Provider rate limit reached"
+      }
+    }
+  },
+  {
+    "request_number": 3,
+    "purpose": "Direct authenticated model availability",
+    "model": "gpt-4.1-mini",
+    "upstream_http_status": 200,
+    "duration_seconds": 0.968,
+    "response_summary": {
+      "error_code": null,
+      "error_type": null,
+      "model_id": "gpt-4.1-mini",
+      "text": null,
+      "usage": null
+    },
+    "token_usage": null,
+    "estimated_cost_usd": null
+  },
+  {
+    "request_number": 4,
+    "purpose": "One bounded direct text probe to distinguish quota from transient limits",
+    "model": "gpt-4.1-mini",
+    "upstream_http_status": 429,
+    "duration_seconds": 1.158,
+    "response_summary": {
+      "error_code": "credit_balance_exhausted",
+      "error_type": "insufficient_quota",
+      "model_id": null,
+      "text": null,
+      "usage": null
+    },
+    "token_usage": null,
+    "estimated_cost_usd": null
+  }
+]

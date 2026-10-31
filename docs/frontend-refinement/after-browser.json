@@ -1,0 +1,838 @@
+{
+  "project": "2909ecda-d81e-4a7c-9396-c2dba426f32b",
+  "results": [
+    {
+      "route": "/",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-dashboard.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/requirements",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-requirements.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/engineering-requirements",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-engineering-requirements.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/reference-architectures",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-reference-architectures.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/architecture-comparison",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-architecture-comparison.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/functional-blocks",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-functional-blocks.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/power-architecture",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-power-architecture.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/components",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-components.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/component-selection",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-component-selection.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-verification.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/traceability",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-traceability.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/system-diagram",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-system-diagram.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/ai-settings",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-ai-settings.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/project-settings",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-project-settings.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification?view=completeness",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-verification_view_completeness.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/final-engineering-package",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/after-1440-final-engineering-package.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-dashboard.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/requirements",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-requirements.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/engineering-requirements",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-engineering-requirements.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/reference-architectures",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-reference-architectures.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/architecture-comparison",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-architecture-comparison.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/functional-blocks",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-functional-blocks.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/power-architecture",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-power-architecture.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/components",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-components.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/component-selection",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-component-selection.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-verification.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/traceability",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-traceability.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/system-diagram",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-system-diagram.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/ai-settings",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-ai-settings.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/project-settings",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-project-settings.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification?view=completeness",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-verification_view_completeness.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/final-engineering-package",
+      "size": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "screenshots/after-1280-final-engineering-package.png",
+      "overflow": {
+        "viewport": 1280,
+        "width": 1280
+      },
+      "pass": true
+    },
+    {
+      "route": "/",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-dashboard.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/requirements",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-requirements.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/engineering-requirements",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-engineering-requirements.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/reference-architectures",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-reference-architectures.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/architecture-comparison",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-architecture-comparison.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/functional-blocks",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-functional-blocks.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/power-architecture",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-power-architecture.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/components",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-components.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/component-selection",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-component-selection.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-verification.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/traceability",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-traceability.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/system-diagram",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-system-diagram.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/ai-settings",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-ai-settings.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/project-settings",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-project-settings.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification?view=completeness",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-verification_view_completeness.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/final-engineering-package",
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "file": "screenshots/after-768-final-engineering-package.png",
+      "overflow": {
+        "viewport": 768,
+        "width": 768
+      },
+      "pass": true
+    },
+    {
+      "route": "/",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-dashboard.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/requirements",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-requirements.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/engineering-requirements",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-engineering-requirements.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/reference-architectures",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-reference-architectures.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/architecture-comparison",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-architecture-comparison.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/functional-blocks",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-functional-blocks.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/power-architecture",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-power-architecture.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/components",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-components.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/component-selection",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-component-selection.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-verification.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/traceability",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-traceability.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/system-diagram",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-system-diagram.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/ai-settings",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-ai-settings.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/project-settings",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-project-settings.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification?view=completeness",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-verification_view_completeness.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    },
+    {
+      "route": "/final-engineering-package",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "screenshots/after-390-final-engineering-package.png",
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "pass": true
+    }
+  ],
+  "errors": []
+}

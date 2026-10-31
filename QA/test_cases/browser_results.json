@@ -1,0 +1,1982 @@
+[
+  {
+    "id": "UI-1",
+    "route": "/",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nDashboard\nPROJECT OVERVIEW\nProject dashboard\n\nEngineering readiness, decisions, and coverage at a glance.\n\nReview requirements\nFinal architecture and handoff\n\nDiagrams: 5 · Final architecture: Not approved · Latest package: None\n\nHandoff readiness: REVIEW_REQUIRED\n\nOpen system diagrams and engineering package\nPROJECT / 9915D10E\nBattery-Powered BLE Environmental Monitoring Device\n\nPCB Architect AI — End-to-End QA Validation; isolated assessment, not production hardware\n\nRequirements review required\nUnverified\nCURRENT ENGINEERING STAGE\n05 · Functional architecture\nReview each stage in its workspace\nFunctional allocations, review decisions and unresolved issues are recorded below.\nHardware Completeness\nInsufficient evidence\n\nConfirmed missing: 0 · Unverified dependencies: 0 · Critical open: 0 · Resolved findings: 0\n\nBaseline: Not approved\n\nReview hardware completeness\nEngineering Traceability\n\nCurrent coverage: 0/6 · Untraceable: 6 · Orphan components: 0 · Broken links: 0 · Stale links: 0 · Open issues: 36\n\nBaseline: Not approved\n\nReview engineering traceability\nRequirements\n6\nstructured requirements\n0 Verified\n— Failed\n6 Not verified\n\n6 engineer approved · approval is not verification\n\nRequirement register\nArchitecture\n4\nsystem architecture candidates\nComparison status\nCOMPLETED\nArchitectures evaluated\n2\nSelected by engineer\nSYSARCH-003 · Integrated MCU and BLE concept\nMandatory support\n0 / 6\nOpen risks\n0\nScore completeness\n0%\nSelection status\nSELECTED BY ENGINEER\nCompare tradeoffs\nFunctional blocks\n8\nfunctional concepts · not components\nFunctional architecture status\nENGINEER APPROVED\nApproved blocks\n8\nPending blocks\n0\nMissing capabilities\n1\nAllocation coverage\n5 / 6\nUnresolved critical issues\n1\nInspect block coverage\nPower architecture\nPower architecture status\nDRAFT\nPower budget completeness\n100%\nCalculation status\nCURRENT\nAverage power\n0.371667 W\nPeak power\n1.105 W\nEstimated battery runtime\nUNKNOWN\nRequired battery runtime\nUNKNOWN\nPower warnings\n16\nApproval status\nNOT_APPROVED\nReview power architecture\nComponent research\nFunctional blocks to investigate\n8\nBlocks researched\n0\nConfirmed component identities\n0\nCandidates found\n0\nCandidates reviewed\n0\nCompatibility failures\n0\nMissing datasheet evidence\n0\nResearch status\nNOT_STARTED\nOpen component recommendations\nComponent selection\n\nDRAFT · 0 component types · 0 physical components\n\n0/8 blocks implemented · 0 power reviews · 1 critical issues\n\nCurrent selected architecture, functional/power baselines and reviewed Milestone 7 candidate baseline are required\n\nReview component architecture\nComponents\n—\nAI recommended\n— Engineer selected\n— Unassigned blocks\nReview candidate decisions\nEngineering workflow\n\nCapture → review → evidence → human architecture decisions. Later design stages remain pending.\n\nVerification pending\n01\nRequirements\nReview required\n02\nEngineering Requirements\nReview requirements\n03\nReference Architectures\nOpen research workspace\n04\nArchitecture Comparison\nCOMPLETED\n05\nFunctional Blocks\nOpen functional review\n06\nPower Architecture\nDRAFT\n07\nComponents\nNot started\n08\nComponent Selection\nNot started\n09\nVerification\nNot started\n10\nTraceability\nNot started\n11\nSystem Diagram\nNot started\nVerification summary\n\n0/6 evaluated · 0.0% coverage · latest NOT RUN · No approved report\n\nPASS\n0\nFAIL\n0\nWARNING\n0\nNOT VERIFIED\n0\nInspect explained results\nTraceability coverage\n—\ncomplete evidence chains\n\nCross-stage verification traceability has not run.\n\nOpen traceability matrix\nEngineering attention\nOpen the requirements, research and architecture workspaces for findings. Full system verification has not run.\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [],
+    "horizontal_overflow": false,
+    "duration_ms": 736
+  },
+  {
+    "id": "UI-2",
+    "route": "/requirements",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nRequirements\nENGINEERING STAGE 01\nProduct requirements\n\nCapture product intent before making engineering decisions.\n\nProduct intent\n\nFunctions, constraints, operating conditions, and unknowns.\n\nUnverified\nProject name\nProject description\nNatural-language requirements\nPlain text · engineer-authored intent\n1,057 / 30,000\nSave as new project\nAnalyze requirements\nClear\nAnalyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; project identity updates are not available.\n\nAnalysis idle. Select a saved project and configure an AI provider to begin.\n\nAnalysis creates unapproved, unverified drafts for this saved project. Review results below before continuing.\nRequirement history\n\nVersions captured during this session\n\nNo versions captured this session.\n\nThe current saved text is loaded. Persistent version metadata is not provided by the API.\nWriting useful requirements\nState required functions and interfaces.\nInclude known electrical and environmental limits.\nSeparate mandatory constraints from preferences.\nCall out unknown values and uncertainties.\nKeep source documents for evidence review.\nENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.\nProject requirements\n6\nEngineer approved\n6\nAwaiting decision\n0\nEngineering verified\n0\nExtracted requirements · engineer review\n\nEdit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.\n\nAdd requirement\nApproved baseline only\nReload\n6 approved · persisted in this project\nAll category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER\nAll priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED\nAll origin\nUSER STATED\nAI INFERRED\nENGINEER ADDED\nAll review\nPENDING REVIEW\nAPPROVED\nREJECTED\nNEEDS CLARIFICATION\nMODIFIED BY ENGINEER\n6 results\nPersisted project engineering requirements\nID\tCATEGORY\tREQUIREMENT\tTARGET / TYPE\tUNIT\tPRIORITY\tORIGIN / CONFIDENCE\tHUMAN REVIEW\tVERIFICATION\tACTIONS\nREQ-001\tSENSOR\t\nMeasure ambient temperature and relative humidity\nMeasure ambient temperature and relative humidity. No accuracy or resolution value is specified.\n\tMeasure ambient temperature and relative humidity\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-001\nReject REQ-001\nNeeds clarification\n\nREQ-002\tBLE\t\nCommunicate with smartphone through BLE\nCommunicate with a smartphone through Bluetooth Low Energy. No RF range or throughput is specified.\n\tCommunicate with smartphone through BLE\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-002\nReject REQ-002\nNeeds clarification\n\nREQ-003\tBATTERY\t\nRechargeable single-cell battery\nUse a rechargeable single-cell Li-ion or Li-polymer battery. Capacity and runtime are not specified.\n\tRechargeable single-cell battery\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-003\nReject REQ-003\nNeeds clarification\n\nREQ-004\tCHARGING\t\nUSB-C charging\nSupport charging through a USB-C connector. Charging current and power negotiation are unspecified.\n\tUSB-C charging\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-004\nReject REQ-004\nNeeds clarification\n\nREQ-005\tPOWER\t\nLow-power operation\nSupport low-power operation. Duty cycle and current limits are unspecified.\n\tLow-power operation\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-005\nReject REQ-005\nNeeds clarification\n\nREQ-006\tMECHANICAL\t\nCompact handheld enclosure\nBe suitable for a compact handheld enclosure. Exact PCB dimensions are unspecified.\n\tCompact handheld enclosure\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-006\nReject REQ-006\nNeeds clarification\nMissing engineering information\n\nAI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.\n\nNo items reported.\n\nAmbiguities\n\nAI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.\n\nNo items reported.\n\nAI assumptions\n\nAI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.\n\nNo items reported.\n\nRequirement conflicts\n\nRule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.\n\nNo obvious conflicts reported. This does not establish engineering feasibility.\n\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "label": "e.g. Wearable GPS Tracker",
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Product purpose and context",
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "Design a low-power wearable panic button supporting LTE Cat-1 bis, GNSS, BLE, USB-C charging and a rechargeable Li-Po battery…",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save as new project",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Analyze requirements",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Clear",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add requirement",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reload",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Search project requirements…",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All origin\nUSER STATED\nAI INFERRED\nENGINEER ADDED",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All review\nPENDING REVIEW\nAPPROVED\nREJECTED\nNEEDS CLARIFICATION\nMODIFIED BY ENGINEER",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Measure ambient temperature and relative humidity",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-001",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Communicate with smartphone through BLE",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-002",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Rechargeable single-cell battery",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-003",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "USB-C charging",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-004",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Low-power operation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-005",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-005",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-005",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-005",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Compact handheld enclosure",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-006",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-006",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-006",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-006",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 790
+  },
+  {
+    "id": "UI-3",
+    "route": "/engineering-requirements",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nEngineering Requirements\nENGINEERING STAGE 02\nEngineering requirements\n\nReview measurable targets, uncertainty, and provenance.\n\nENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.\nProject requirements\n6\nEngineer approved\n6\nAwaiting decision\n0\nEngineering verified\n0\nProject requirements register\n\nEdit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.\n\nAdd requirement\nApproved baseline only\nReload\n6 approved · persisted in this project\nAll category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER\nAll priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED\nAll origin\nUSER STATED\nAI INFERRED\nENGINEER ADDED\nAll review\nPENDING REVIEW\nAPPROVED\nREJECTED\nNEEDS CLARIFICATION\nMODIFIED BY ENGINEER\n6 results\nPersisted project engineering requirements\nID\tCATEGORY\tREQUIREMENT\tTARGET / TYPE\tUNIT\tPRIORITY\tORIGIN / CONFIDENCE\tHUMAN REVIEW\tVERIFICATION\tACTIONS\nREQ-001\tSENSOR\t\nMeasure ambient temperature and relative humidity\nMeasure ambient temperature and relative humidity. No accuracy or resolution value is specified.\n\tMeasure ambient temperature and relative humidity\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-001\nReject REQ-001\nNeeds clarification\n\nREQ-002\tBLE\t\nCommunicate with smartphone through BLE\nCommunicate with a smartphone through Bluetooth Low Energy. No RF range or throughput is specified.\n\tCommunicate with smartphone through BLE\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-002\nReject REQ-002\nNeeds clarification\n\nREQ-003\tBATTERY\t\nRechargeable single-cell battery\nUse a rechargeable single-cell Li-ion or Li-polymer battery. Capacity and runtime are not specified.\n\tRechargeable single-cell battery\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-003\nReject REQ-003\nNeeds clarification\n\nREQ-004\tCHARGING\t\nUSB-C charging\nSupport charging through a USB-C connector. Charging current and power negotiation are unspecified.\n\tUSB-C charging\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-004\nReject REQ-004\nNeeds clarification\n\nREQ-005\tPOWER\t\nLow-power operation\nSupport low-power operation. Duty cycle and current limits are unspecified.\n\tLow-power operation\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-005\nReject REQ-005\nNeeds clarification\n\nREQ-006\tMECHANICAL\t\nCompact handheld enclosure\nBe suitable for a compact handheld enclosure. Exact PCB dimensions are unspecified.\n\tCompact handheld enclosure\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-006\nReject REQ-006\nNeeds clarification\nMissing engineering information\n\nAI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.\n\nNo items reported.\n\nAmbiguities\n\nAI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.\n\nNo items reported.\n\nAI assumptions\n\nAI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.\n\nNo items reported.\n\nRequirement conflicts\n\nRule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.\n\nNo obvious conflicts reported. This does not establish engineering feasibility.\n\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Add requirement",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reload",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Search project requirements…",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All origin\nUSER STATED\nAI INFERRED\nENGINEER ADDED",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All review\nPENDING REVIEW\nAPPROVED\nREJECTED\nNEEDS CLARIFICATION\nMODIFIED BY ENGINEER",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Measure ambient temperature and relative humidity",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-001",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Communicate with smartphone through BLE",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-002",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Rechargeable single-cell battery",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-003",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "USB-C charging",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-004",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Low-power operation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-005",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-005",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-005",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-005",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Compact handheld enclosure",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve REQ-006",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject REQ-006",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Needs clarification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit REQ-006",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Delete REQ-006",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 761
+  },
+  {
+    "id": "UI-4",
+    "route": "/reference-architectures",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nReference Architectures\nENGINEERING STAGE 03\nReference architectures\n\nManufacturer-first research with explicit source trust and evidence.\n\nResearch workspace\n\nDiscover technical sources, review quoted evidence, and identify manufacturer reference architectures.\n\nRefresh research\n\nResearch coverage is not engineering verification. Approved for comparison does not select an architecture. AI summaries require source review.\n\nResearch from the approved baseline\n\n6 approved requirements · MANUAL_URLS · AI configured separately in Settings.\n\nAutomatic search needs PCB_SEARCH_API_KEY for Brave Search on the server. Public document URL import is available below.\n\nSelect all approved\nClear selection\nREQ-001 · Measure ambient temperature and relative humidity\nREQ-002 · Communicate with smartphone through BLE\nREQ-003 · Rechargeable single-cell battery\nREQ-004 · USB-C charging\nREQ-005 · Low-power operation\nREQ-006 · Compact handheld enclosure\nStart research (0)\nUp to 6 queries, 8 sources, 4 AI calls per session.\nPublic source URLs, one per line\nImport and research URLs\nSources 0\nEvidence 0\nCoverage\nArchitectures 0\nHistory\nFilter research\nTrust tier\nAll tiers\nTier 1 · Manufacturer\nTier 2 · Authorized distributor\nTier 3 · Engineering authority\nTier 4 · Community\nUnknown trust\nReview status\nAll statuses\nDISCOVERED\nREVIEW_REQUIRED\nPENDING_REVIEW\nAPPROVED\nREJECTED\nUNAVAILABLE\nSTALE\nAI_IDENTIFIED\nENGINEER_APPROVED\nENGINEER_REJECTED\nNEEDS_CLARIFICATION\nSource library\n\nNo sources yet. Start research or import a technical document URL.\n\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Refresh research",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select all approved",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Clear selection",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Start research (0)",
+        "disabled": true
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": "https://manufacturer.example/document.pdf",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Import and research URLs",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Sources 0",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Evidence 0",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Coverage",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Architectures 0",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "History",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "ID, claim, title or requirement",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All tiers\nTier 1 · Manufacturer\nTier 2 · Authorized distributor\nTier 3 · Engineering authority\nTier 4 · Community\nUnknown trust",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All statuses\nDISCOVERED\nREVIEW_REQUIRED\nPENDING_REVIEW\nAPPROVED\nREJECTED\nUNAVAILABLE\nSTALE\nAI_IDENTIFIED\nENGINEER_APPROVED\nENGINEER_REJECTED\nNEEDS_CLARIFICATION",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 1537
+  },
+  {
+    "id": "UI-5",
+    "route": "/architecture-comparison",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nArchitecture Comparison\nENGINEERING STAGE 04\nArchitecture comparison\n\nCompare tradeoffs. The final decision belongs to the engineer.\n\nRefresh comparison\nCreate architecture manually\nAI suggest candidate\n\nAI recommended ≠ engineer selected. Reference architecture ≠ complete system. UNKNOWN ≠ PASS. High score never overrides mandatory failure. All system integration remains NOT VERIFIED.\n\nSELECTED BY ENGINEER\nSYSARCH-003 · Integrated MCU and BLE concept\n\nQA test of explicit engineer choice with unknown evidence retained; not a verified architecture\n\nLOCAL_ENGINEER · 2026-10-25T14:04:54.066Z · version 1 · UNVERIFIED\n\nCandidates\nCoverage\nDecision matrix\nCriteria\nRisks\nAI recommendation\nSelection history\nDerive from approved manufacturer references\nProposed system name\n\nNo approved references available. Research sources and approve their evidence first, or create a conceptual candidate manually.\n\nCreate from reference\n\nCombining references preserves patterns and adds an unverified integration risk.\n\nSYSARCH-001 · Integrated MCU and BLE concept\nENGINEER CREATEDDRAFT\n\nQA engineer-defined conceptual alternative. Parts and electrical implementation are unverified.\n\nContributing references: None · proposed concept\n\nCoverage: 0 supported / 6 approved requirements · Evidence: 0\n\nMandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE\n\n0 open risks · 7 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-001 to comparison\nView details SYSARCH-001\nEdit SYSARCH-001\nReject SYSARCH-001\nAdd risk for SYSARCH-001\nSYSARCH-002 · Separate MCU and BLE concept\nENGINEER CREATEDDRAFT\n\nQA engineer-defined conceptual alternative. Parts and electrical implementation are unverified.\n\nContributing references: None · proposed concept\n\nCoverage: 0 supported / 6 approved requirements · Evidence: 0\n\nMandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE\n\n0 open risks · 7 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-002 to comparison\nView details SYSARCH-002\nEdit SYSARCH-002\nReject SYSARCH-002\nAdd risk for SYSARCH-002\nSYSARCH-003 · Integrated MCU and BLE concept\nENGINEER CREATEDSELECTED BY ENGINEER\n\nQA engineer-defined conceptual alternative. Parts and electrical implementation are unverified.\n\nContributing references: None · proposed concept\n\nCoverage: 0 supported / 6 approved requirements · Evidence: 0\n\nMandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE\n\n0 open risks · 7 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-003 to comparison\nView details SYSARCH-003\nEdit SYSARCH-003\nReject SYSARCH-003\nAdd risk for SYSARCH-003\nSYSARCH-004 · Separate MCU and BLE concept\nENGINEER CREATEDDRAFT\n\nQA engineer-defined conceptual alternative. Parts and electrical implementation are unverified.\n\nContributing references: None · proposed concept\n\nCoverage: 0 supported / 6 approved requirements · Evidence: 0\n\nMandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE\n\n0 open risks · 7 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-004 to comparison\nView details SYSARCH-004\nEdit SYSARCH-004\nReject SYSARCH-004\nAdd risk for SYSARCH-004\nCreate comparison\nComparison name\n\nChoose 2–4 candidates. Selected: none\n\nCreate comparison session\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Refresh comparison",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Create architecture manually",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "AI suggest candidate",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Candidates",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Coverage",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Decision matrix",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Criteria",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Risks",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "AI recommendation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Selection history",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Create from reference",
+        "disabled": true
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "View details SYSARCH-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit SYSARCH-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject SYSARCH-001",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add risk for SYSARCH-001",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "View details SYSARCH-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit SYSARCH-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject SYSARCH-002",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add risk for SYSARCH-002",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "View details SYSARCH-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit SYSARCH-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject SYSARCH-003",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add risk for SYSARCH-003",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "View details SYSARCH-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit SYSARCH-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reject SYSARCH-004",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add risk for SYSARCH-004",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Create comparison session",
+        "disabled": true
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 1523
+  },
+  {
+    "id": "UI-6",
+    "route": "/functional-blocks",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nFunctional Blocks\nENGINEERING STAGE 05\nFunctional blocks\n\nDefine system functions independently from component choices.\n\nRefresh functional architecture\nDerive from approved requirements\nAI functional decomposition\nAdd functional block\n\nFUNCTIONAL BLOCK ≠ PHYSICAL COMPONENT. AI SUGGESTED ≠ ENGINEER APPROVED. REQUIREMENT ALLOCATED ≠ REQUIREMENT VERIFIED. Functional interfaces are not electrically verified connections.\n\nSelected system architecture\n\nSYSARCH-003 · Integrated MCU and BLE concept · selection SEL-001 · revision 1 · CURRENT\n\nFunctional architecture: ENGINEER APPROVED · NOT ELECTRICALLY VERIFIED\n\nTotal functional blocks\n8\nApproved blocks\n8\nPending blocks\n0\nMissing / incomplete allocations\n1\nUnresolved critical issues\n1\nOverview\nDiagram\nBlocks\nDependencies\nInterfaces\nRequirement allocation\nMissing functions\nEngineering issues\nHuman review\nBaseline history\nFunctional architecture overview\n\n6 current approved requirements · 0 approved evidence records · 0 logical dependencies · 0 interface concepts\n\nAllocation coverage: 5 / 6 fully allocated after human review. This is not compliance coverage.\n\nOpen block diagramReview missing functions\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Refresh functional architecture",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Derive from approved requirements",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "AI functional decomposition",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add functional block",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Diagram",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Blocks",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Dependencies",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Interfaces",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Requirement allocation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Missing functions",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Engineering issues",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Human review",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Baseline history",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Open block diagram",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Review missing functions",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 1529
+  },
+  {
+    "id": "UI-7",
+    "route": "/power-architecture",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nPower Architecture\nENGINEERING STAGE 06\nPower architecture\n\nInspect source paths, supply rails, loads, and unresolved limits.\n\nPower architecture\nPWR-001\nDRAFT\nAverage source power\n0.371667 W\nCURRENT\nPeak source power\n1.105 W\nScenario concurrency governs peaks\nPower warnings\n16\nCONDITIONALLY_FEASIBLE\nAI suggestion ≠ verified electrical value. Calculated estimate ≠ measured result. Average current ≠ peak current. Approved architecture ≠ verified hardware.\nPower architecture overview\n\nQA power planning — unknown values · Selected SYSARCH-003 · Functional baseline FBASE-001 · Warning margin 20%\n\nSuggest power architecture\nCalculate power budget\nValidate power architecture\nPower architecture settings\n\nChanging the configured warning margin invalidates prior calculations and approval.\n\nArchitecture name\nArchitecture description\nWarning margin %\nUpdate power settings\nPower distribution tree\n\nBackend graph · select a node or edge to inspect and edit. Layout is presentation only.\n\nShow loads\nShow conversion stages\ninput\nconversion\nload\nSOURCE-001 · QA arithmetic vector SOURCE\nSOURCE · APPROVED\nRAIL-001 · QA arithmetic vector RAIL\nRAIL · APPROVED\nSTAGE-001 · QA arithmetic vector STAGE\nSTAGE · APPROVED\nLOAD-001 · QA arithmetic vector LOAD\nLOAD · APPROVED\nReact Flow\nEngineering inputs\n\nEvery numeric input preserves unit, origin, evidence and rationale. Empty values mean UNKNOWN.\n\nPower sources\nVoltage rails\nConversion stages\nFunctional loads\nOperating modes\nLoad current profiles\nOperating scenarios\nSource selection\nPower sequencing\nBattery parameters\nCharging requirements\nPower sources\nAdd source\nPower sources register\nID / NAME\tELECTRICAL INPUTS / RELATIONSHIPS\tPROVENANCE\tREVIEW\tACTIONS\nSOURCE-001 · QA arithmetic vector SOURCE\t\nsource type: BATTERY\nvoltage: minimum: 5 V · nominal: 5 V · maximum: 5 V\ncurrent limit: 2 A\npeak limit: 3 A\npulse duration: UNKNOWN\npower limit: 10 W\nevidence ids: None declared\nassumptions: None declared\n\tENGINEER_ENTERED · revision 2\tAPPROVED\tEditReview\nPower budget\n\nTypical, maximum and peak estimates are separate. Stale calculations retain their original frozen inputs.\n\nPBUDGET-002 · CURRENT · CONDITIONALLY_FEASIBLE\n\nScenario\nQA arithmetic vector SCENARIO · 100%\n\nCompleteness 100 % · Source 0.371667 W · Conversion losses 0.0416667 W\n\nScenario budget · declared inputs, SI units\nNODE\tTYPICAL W\tMAXIMUM W\tPEAK W\tTYPICAL A\tMAXIMUM A\tPEAK A\tLOSS W\tPOWER MARGIN W\tPOWER MARGIN %\tPOWER STATUS\tMARGIN A\tMARGIN %\tSTATUS\nSOURCE-001\t0.371667\t0.738333\t1.105\t0.0743333\t0.147667\t0.221\t0\t9.26167\t92.6167\tPASS_WITH_ASSUMPTIONS\t1.85233\t92.6167\tPASS_WITH_ASSUMPTIONS\nRAIL-001\t0.33\t0.66\t0.99\t0.1\t0.2\t0.3\t0\t2.64\t80\tPASS_WITH_ASSUMPTIONS\t0.8\t80\tPASS_WITH_ASSUMPTIONS\nSTAGE-001\t0.33\t0.66\t0.99\t0.1\t0.2\t0.3\t0.0416667\tUNKNOWN\tUNKNOWN\tNOT_VERIFIED\tUNKNOWN\tUNKNOWN\tNOT_VERIFIED\nBattery analysis\n\nNominal energy and usable fraction are approximations; capacity does not guarantee runtime.\n\nNo battery runtime calculation. Add battery parameters and calculate.\n\nCalculation details\n\nFormula inputs and outputs use SI units. Original quantities and evidence remain in the frozen input records.\n\nCALC-0001 · SOURCE-001 · NODE_POWER · 0.371667 W · PASS_WITH_ASSUMPTIONS\nCALC-0002 · SOURCE-001 · CURRENT_MARGIN · 1.85233 A · PASS_WITH_ASSUMPTIONS\nCALC-0003 · RAIL-001 · NODE_POWER · 0.33 W · PASS_WITH_ASSUMPTIONS\nCALC-0004 · RAIL-001 · CURRENT_MARGIN · 0.8 A · PASS_WITH_ASSUMPTIONS\nCALC-0005 · STAGE-001 · NODE_POWER · 0.33 W · PASS_WITH_ASSUMPTIONS\nCALC-0006 · STAGE-001 · CURRENT_MARGIN · UNKNOWN · NOT_VERIFIED\nCALC-0007 · STAGE-001 · CONVERSION_LOSS · 0.0416667 W · PASS_WITH_ASSUMPTIONS\nCALC-0008 · LOAD-001 · LOAD_POWER · 0.33 W · PASS_WITH_ASSUMPTIONS\nCALC-0009 · PWR-001 · AVERAGE_POWER · 0.371667 W · PASS_WITH_ASSUMPTIONS\nEngineering issues\n\nRisk acceptance records a human decision and never changes an electrical calculation.\n\nHIGH · SOURCE_SELECTION · OPEN\n\nPower-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed\n\nPATH-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · PEAK_TRANSIENT · OPEN\n\nConverter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient\n\nSTAGE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · PEAK_TRANSIENT · OPEN\n\nSource pulse-current/duration capability remains NOT_VERIFIED\n\nSOURCE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · PULSE_DURATION · OPEN\n\nPulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown\n\nSOURCE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · PULSE_DURATION · OPEN\n\nPulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown\n\nSTAGE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · CONVERTER_INPUT_VOLTAGE · OPEN\n\nConverter input range fails containment or is UNKNOWN\n\nSTAGE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · STARTUP_INRUSH · OPEN\n\nStartup/inrush current UNKNOWN; nominal operation does not establish startup feasibility\n\nPROFILE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · POWER_MARGIN · OPEN\n\nPower capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin\n\nSTAGE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · CURRENT_MARGIN · OPEN\n\nCurrent capacity is UNKNOWN or below the configured warning margin\n\nSTAGE-001 ·\n\nIssue decision\nUNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE\nIssue rationaleSave issue review\nHIGH · MISSING_LOAD_ALLOCATION · OP",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Suggest power architecture",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Calculate power budget",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate power architecture",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "name",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "description",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "margin",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Update power settings",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Zoom In",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Zoom Out",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Fit View",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Toggle Interactivity",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Power sources",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Voltage rails",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Conversion stages",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Functional loads",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Operating modes",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Load current profiles",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Operating scenarios",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Source selection",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Power sequencing",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Battery parameters",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Charging requirements",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add source",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "SOURCE-001 · QA arithmetic vector SOURCE",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Edit",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "QA arithmetic vector SCENARIO · 100%",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "UNDER_REVIEW\nACCEPTED_RISK\nNOT_APPLICABLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "rationale",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save issue review",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve power architecture",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": true,
+    "duration_ms": 1531
+  },
+  {
+    "id": "UI-8",
+    "route": "/components",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nComponents\nENGINEERING STAGE 07\nComponent recommendations\n\nEvaluate candidates against requirements and evidence.\n\nCurrent selected architecture, approved functional baseline and approved power baseline are required. Historical candidates remain inspectable.\nFunctional Blocks\n·\nPower Architecture\n·\nArchitecture Comparison\n\nCandidate components\n0\nResearch candidates; no final selection\nConfirmed identities\n0\nExistence does not establish suitability\nReviewed candidates\n0\nHuman candidate review\nCompatibility failures\n0\nMandatory failures remain visible\nAI RECOMMENDED ≠ ENGINEER SELECTED · UNKNOWN ≠ PASS · ABSOLUTE MAXIMUM ≠ RECOMMENDED OPERATING CONDITION\nComponent recommendations\n\nSearch: MANUAL_URLS · Distributor availability: NOT_CONFIGURED · Functional FBASE-001 · Power UNKNOWN\n\nSearch Components\nManual Import\nCompare Candidates\nFunctional blocks\n\nResearch applies to the current approved functional baseline. Integrated/support functions may need a host component rather than an additional IC.\n\nBLOCK-001 · Environmental measurement\n\nSENSOR · UNDECIDED · REQUIRED\n\nSearch Environmental measurement\n0 candidates\nBLOCK-002 · BLE communication\n\nBLE · UNDECIDED · REQUIRED\n\nSearch BLE communication\n0 candidates\nBLOCK-003 · Rechargeable battery\n\nBATTERY · UNDECIDED · REQUIRED\n\nSearch Rechargeable battery\n0 candidates\nBLOCK-004 · USB-C charging\n\nCHARGING · UNDECIDED · REQUIRED\n\nSearch USB-C charging\n0 candidates\nBLOCK-005 · Power regulation\n\nPOWER · UNDECIDED · REQUIRED\n\nSearch Power regulation\n0 candidates\nBLOCK-006 · BLE antenna implementation\n\nRF · UNDECIDED · REQUIRED\n\nSearch BLE antenna implementation\n0 candidates\nBLOCK-007 · Battery protection\n\nPROTECTION · UNDECIDED · REQUIRED\n\nSearch Battery protection\n0 candidates\nBLOCK-008 · Programming/debug\n\nDEBUG · UNDECIDED · REQUIRED\n\nSearch Programming/debug\n0 candidates\nSelected block: Environmental measurement\n\nBLOCK-001 · User-requested function; implementation and electrical specifications remain unverified\n\nExplicitly requested in QA product description\n\nREQ-001 · Measure ambient temperature and relative humidity · MANDATORY\n\nGenerate search criteria from approved engineering data before research.\n\nResearch progress\n\nLive backend session state. Fetch, parsing or provider errors retain successful work and remain visible.\n\nComponent candidates\n\nExact manufacturer orderable MPNs retain package, temperature and ordering suffixes. A candidate is not a selected component.\n\nNo real candidate found yet. Import a known exact MPN or configure component search.\n\nCompatibility matrix\n\nIndependent checks preserve missing evidence, operating conditions and mandatory failures.\n\nComponent comparison\n\nWeighted ranking never overrides mandatory failures. Unknown weighted criteria produce an unknown score.\n\nConfigure ranking weightsEvaluate and rank candidates\nCandidate comparison\nCRITERION\nAI recommendation\n\nEvidence-backed analysis is distinct from engineer review and final selection.\n\nGenerate AI recommendation\nHuman review and candidate baseline\n\nRecord reviewed alternatives for the next milestone. This does not select a final MPN.\n\nRecord reviewed candidate list\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Search Components",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Manual Import",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Compare Candidates",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-001 · Environmental measurement",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search Environmental measurement",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-002 · BLE communication",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search BLE communication",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-003 · Rechargeable battery",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search Rechargeable battery",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-004 · USB-C charging",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search USB-C charging",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-005 · Power regulation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search Power regulation",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-006 · BLE antenna implementation",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search BLE antenna implementation",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-007 · Battery protection",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search Battery protection",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "BLOCK-008 · Programming/debug",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Search Programming/debug",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Configure ranking weights",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Evaluate and rank candidates",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Generate AI recommendation",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Record reviewed candidate list",
+        "disabled": true
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 738
+  },
+  {
+    "id": "UI-9",
+    "route": "/component-selection",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nComponent Selection\nENGINEERING STAGE 08\nHuman component selection\n\nEngineer decisions are separate from AI recommendations.\n\nCurrent selected architecture, functional/power baselines and reviewed Milestone 7 candidate baseline are required.\nReview component candidates\n·\nPower Architecture\n·\nFunctional Blocks\n\nAI RECOMMENDED ≠ ENGINEER SELECTED · SELECTED ≠ ELECTRICALLY VERIFIED · APPROVED BASELINE ≠ PRODUCTION-READY BOM\nComponent selection\nCompare Candidates\nValidate Component Architecture\nApprove Component Architecture\n\nArchitecture SYSARCH-003 · Functional FBASE-001 · Power UNKNOWN · Candidates UNKNOWN\n\nStatus: DRAFT · Current validation: Required\n\nFunctional blocks\n8\nDeterministic current inputs\nImplemented blocks\n0\nDeterministic current inputs\nPartially implemented\n0\nDeterministic current inputs\nNot implemented\n8\nDeterministic current inputs\nNot verified\n0\nDeterministic current inputs\nSelected component types\n0\nDeterministic current inputs\nPhysical components\n0\nDeterministic current inputs\nPower review required\n0\nDeterministic current inputs\nCritical issues\n1\nDeterministic current inputs\nFunctional block allocation\n\nMany-to-many allocation. One physical selection may implement several functions; channel coverage requires reviewed evidence.\n\nAllocate component\nBLOCK\tIMPLEMENTATION\tSELECTED COMPONENTS / QUANTITY\tACTION\nBLOCK-001 · ENVIRONMENTAL MEASUREMENT\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-002 · BLE COMMUNICATION\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-003 · RECHARGEABLE BATTERY\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-004 · USB-C CHARGING\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-005 · POWER REGULATION\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-006 · BLE ANTENNA IMPLEMENTATION\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-007 · BATTERY PROTECTION\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-008 · PROGRAMMING/DEBUG\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nSelected components\n\nQuantity is counted once per active selection, independently of the number of functional allocations.\n\nSelect reviewed candidate\n\nNo human component selections recorded.\n\nSELECTION / MPN\tQUANTITY / ROLE\tFUNCTIONAL BLOCKS\tCOMPATIBILITY / POWER\tDECISION\tACTIONS\nAllocation records\nAdd allocation records\n\nNo allocation records recorded.\n\nEngineering decisions\nAdd engineering decisions\n\nNo engineering decisions recorded.\n\nAlternative components\nAdd alternative components\n\nNo alternative components recorded.\n\nIntegration dependencies\n\nDerived from approved functional interfaces/dependencies and explicit engineer implementation records. Interface names alone do not establish compatibility.\n\nDependency reviews\nAdd dependency reviews\n\nNo dependency reviews recorded.\n\nPower impact assessment\n\nCompares current reviewed component parameters and physical quantity with frozen power assumptions. No approved power record is changed.\n\nEngineering issues\n\nOriginal deterministic results persist. Review status cannot erase FAIL; controlled exceptions preserve risk and corrective action.\n\nCRITICAL · MISSING_EVIDENCE · OPEN\n\nCurrent selected architecture, functional/power baselines and reviewed candidate baseline are required\n\nPREREQUISITES · · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nEnvironmental measurement: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-001 · REQ-001 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nBLE communication: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-002 · REQ-002 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nRechargeable battery: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-003 · REQ-003 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nUSB-C charging: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-004 · REQ-004 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nPower regulation: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-005 · REQ-005 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nBLE antenna implementation: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-006 · REQ-002 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nBattery protection: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-007 · REQ-003 · Blocks approval\nHIGH · MISSING_SELECTION · OPEN\n\nProgramming/debug: NOT_IMPLEMENTED\n\nBLOCK:BLOCK-008 · REQ-005 · Blocks approval\nIssue reviews\nAdd issue reviews\n\nNo issue reviews recorded.\n\nEngineering exceptions\nAdd engineering exceptions\n\nNo engineering exceptions recorded.\n\nAI selection review\n\nAdvisory only; cannot select, approve, modify power architecture or override failures.\n\nBaseline history\n\nApproved alternatives and unresolved issues remain frozen with each revision. These are engineering planning baselines, not production BOMs.\n\nLoad audit history\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Compare Candidates",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Validate Component Architecture",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve Component Architecture",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Allocate component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select component",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Select reviewed candidate",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add allocation records",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add engineering decisions",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add alternative components",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add dependency reviews",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add issue reviews",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add engineering exceptions",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Load audit history",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 739
+  },
+  {
+    "id": "UI-10",
+    "route": "/verification",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nVerification\nENGINEERING STAGE 09\nEngineering verification\n\nReview explained results, dependencies, and evidence gaps.\n\nRequirement VerificationHardware Completeness\nRequirement verification\n\nA current human-approved component architecture and matching approved upstream baselines are required to run verification. Planning and historical inspection remain available\n\nRefresh\nEngineer name\nLocal engineer attribution is unauthenticated.\nGenerate plans\nRun verification\nRun selected requirements\nReverify affected requirements\nApprove verification report\n\nAnalytical PASS does not establish a physical test or certification. Report approval preserves unresolved outcomes.\n\nReview component architecture\nTotal requirements\n6\nAll approved requirements\nEvaluated\n0\n0.0% of 6; stale / not run excluded\nPASS\n0\n0.0% of all approved requirements\nFAIL\n0\n0.0% of all approved requirements\nWARNING\n0\n0.0% of all approved requirements\nNOT VERIFIED\n0\n0.0% of all approved requirements\nVerification coverage\n\nPlanning: 0/6 (0.0%). Evidence linked: 0/6. Stale: 0. PASS among evaluated: 0/0 (0.0%). Evidence presence alone does not establish a pass.\n\nRequirement verification matrix\n\nSelect a requirement to inspect its plan, mappings, checks, evidence and calculations.\n\nSearch requirements\nResult filter\nAll results\nPASS\nFAIL\nWARNING\nNOT_VERIFIED\nNOT_RUN\nSTALE\nRequirement verification matrix\nRUN SELECTION\tREQUIREMENT\tIMPLEMENTATION\tPLAN\tRESULT\tEXECUTION\tREVIEW\n\t\nREQ-001 · Measure ambient temperature and relative humidity\n\tUnmapped\tNo plan\n\tNOT RUN\tNOT_RUN\tPending\n\t\nREQ-002 · Communicate with smartphone through BLE\n\tUnmapped\tNo plan\n\tNOT RUN\tNOT_RUN\tPending\n\t\nREQ-003 · Rechargeable single-cell battery\n\tUnmapped\tNo plan\n\tNOT RUN\tNOT_RUN\tPending\n\t\nREQ-004 · USB-C charging\n\tUnmapped\tNo plan\n\tNOT RUN\tNOT_RUN\tPending\n\t\nREQ-005 · Low-power operation\n\tUnmapped\tNo plan\n\tNOT RUN\tNOT_RUN\tPending\n\t\nREQ-006 · Compact handheld enclosure\n\tUnmapped\tNo plan\n\tNOT RUN\tNOT_RUN\tPending\nSelected requirement: REQ-001\n\nMeasure ambient temperature and relative humidity\n\nMeasure ambient temperature and relative humidity. No accuracy or resolution value is specified.\n\nApproved target: {\"kind\":\"TEXT\",\"value\":\"Measure ambient temperature and relative humidity\"} · content revision 1\n\nMap implementation\nAdd test evidence\nAdd assumption\nRequest AI advice\n\nNo result yet. Review the plan, then run verification.\n\nCalculation inspector\nEngineer comments and decisions\nManual evidence records\n\nMetadata-only external records need separate review and an affected verification run.\n\nNo manual evidence recorded.\n\nEngineering issues\n\nNo current run issues. This does not imply verification has run.\n\nRun and baseline history\nLoad audit history\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Requirement Verification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Hardware Completeness",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Refresh",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Required for audited changes",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Generate plans",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Run verification",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Run selected requirements",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Reverify affected requirements",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve verification report",
+        "disabled": true
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "All results\nPASS\nFAIL\nWARNING\nNOT_VERIFIED\nNOT_RUN\nSTALE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Select REQ-001 for run",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "REQ-001 · Measure ambient temperature and relative humidity",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Select REQ-002 for run",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "REQ-002 · Communicate with smartphone through BLE",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Select REQ-003 for run",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "REQ-003 · Rechargeable single-cell battery",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Select REQ-004 for run",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "REQ-004 · USB-C charging",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Select REQ-005 for run",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "REQ-005 · Low-power operation",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Select REQ-006 for run",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "REQ-006 · Compact handheld enclosure",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Map implementation",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add test evidence",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Add assumption",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Request AI advice",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Load audit history",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 735
+  },
+  {
+    "id": "UI-11",
+    "route": "/traceability",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nTraceability\nENGINEERING STAGE 10\nEngineering traceability\n\nFollow requirements through blocks, selections, evidence, and verification.\n\nEngineering Traceability\n\nTraceability links preserve engineering associations. Coverage and approval do not establish electrical correctness, physical validation or production readiness.\n\nOverviewMatrixGraphPathsComponentsEvidenceVerificationCompletenessChange ImpactIssuesReviewHistoryExport\nEngineer name\nGenerate Traceability GraphRefresh\nReview required\n\nApproval requires mutually current M2–M10 engineering baselines. Partial read-only traceability remains available with unresolved/stale context.\n\nTraceability Overview\nApproved Requirements\n6\nTraceable Requirements\n0\nPartially Traceable\n0\nUntraceable\n6\nReview Required\n0\nStale Requirements\n0\nOrphan Components\n0\nBroken Relationships\n0\nStale Relationships\n0\nOpen Traceability Issues\n36\n\nAllocation: 0/6 (0.0%) · Implementation: 0/6 (0.0%) · Evidence: 0/6 (0.0%) · Verification links: 0/6 (0.0%)\n\nCurrent traceability: 0/6 (0.0%). Current verification associations: 0/6. These are relationship metrics, not a correctness score.\n\nLatest baseline: Not approved\n\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "label": "Overview",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Matrix",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Graph",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Paths",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Components",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Evidence",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Verification",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Completeness",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Change Impact",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Issues",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Review",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "History",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Export",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Generate Traceability Graph",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Refresh",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 732
+  },
+  {
+    "id": "UI-12",
+    "route": "/system-diagram",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nSystem Diagram\nENGINEERING STAGE 11\nSystem architecture diagram\n\nExplore power paths and communication interfaces.\n\nSystem Diagram & Engineering Handoff\n\nBattery-Powered BLE Environmental Monitoring Device · REVIEW REQUIRED\n\nArchitecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.\n\nCurrent mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.\n\nEngineer label\nDiagram type\nSYSTEM_OVERVIEW\nFUNCTIONAL_ARCHITECTURE\nCOMPONENT_ARCHITECTURE\nPOWER_DISTRIBUTION\nINTERFACE_ARCHITECTURE\nRegenerate DiagramOpen current revision 2\nRefresh architecture and package status\nFinal Architecture Package\n\nFive current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.\n\nApprove Final Architecture BaselineGenerate Engineering Package\n[]\nReview history\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "SYSTEM_OVERVIEW\nFUNCTIONAL_ARCHITECTURE\nCOMPONENT_ARCHITECTURE\nPOWER_DISTRIBUTION\nINTERFACE_ARCHITECTURE",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Regenerate Diagram",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Open current revision 2",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Refresh architecture and package status",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Approve Final Architecture Baseline",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Generate Engineering Package",
+        "disabled": true
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 1520
+  },
+  {
+    "id": "UI-13",
+    "route": "/ai-settings",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nAI Settings\nWORKSPACE CONFIGURATION\nAI provider settings\n\nConfigure and test the existing provider abstraction.\n\nProvider configuration\n\nReuse the existing backend provider abstraction. Credentials are write-only.\n\nDisconnected\nProvider\nOpenAI\nAnthropic — adapter planned\nGoogle Gemini — adapter planned\nOpenRouter\nOllama\nOpenAI-compatible\nCustom adapter — adapter planned\nAPI base URL\nRemote providers require HTTPS. Local providers can use loopback HTTP.\nModel name\nStructured extraction output\nStrict JSON schema (preferred)\nJSON object (for providers without schema support)\nUnavailable\nUse the strongest mode supported by your endpoint. Both modes are validated by the backend; unsupported responses fail without saving.\nAPI key\nStored key: set (never displayed). Saving with a blank key clears it.\nSave configuration\nTest connection\nsession; restart restores PCB_CONFIG and PCB_AI_API_KEY\nCredential handling\nAPI keys are password-masked and write-only.\nKeys are not returned by the backend.\nNo key is stored in browser storage.\nRe-enter the key whenever saving. A blank value clears it.\nProvider settings remain in backend memory for this session.\nProvider compatibility\n\nOpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints share the current Chat Completions adapter.\n\nAnthropic, Google Gemini and custom native adapters are recognized but not implemented. Their options are unavailable.\n\nConnection tests\n\nTesting sends a small completion to the saved model and may incur a provider charge. Product requirements are not sent.\n\nConnection success does not verify engineering output. The top-bar indicator reflects only a successful test in this session.\n\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "SELECT",
+        "label": "OpenAI\nAnthropic — adapter planned\nGoogle Gemini — adapter planned\nOpenRouter\nOllama\nOpenAI-compatible\nCustom adapter — adapter planned",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Full HTTPS API root, including /v1 if required",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Exact model identifier supplied by your provider",
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "Strict JSON schema (preferred)\nJSON object (for providers without schema support)\nUnavailable",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save configuration",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Test connection",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 738
+  },
+  {
+    "id": "UI-14",
+    "route": "/project-settings",
+    "status": "PASS",
+    "scope": "Route loading only; feature workflow separately assessed",
+    "visible_text": "Workspace\nBattery-Powered BLE Environmental Monitoring Device\nProject Settings\nWORKSPACE CONFIGURATION\nProject settings\n\nProject identity and engineering metadata.\n\nProject identity\n\nProject name and description are edited in the Requirements page.\n\nProject name\nCaptured identity · backend update endpoint not available\nProject description\nProject version\nProject status\nDRAFT\nACTIVE\nREVIEW\nCOMPLETED\nTarget application\nTarget market\nTarget region\nSave session metadata\nMetadata is not persisted by the backend. Setting “Completed” here does not complete workflow stages or verify engineering data.\nEngineering metadata\nProject ID\n9915d10e-1a53-473f-bbff-8fe9f66d915c\nCreated date\nNot provided by backend\nLast modified\nNot provided by backend\nProject status\nDRAFT · UI metadata\nEngineering verification\nUnverified\nPersistence boundary\n\nMilestone 1 stores project name, description, natural-language requirements and verification state. Version, region, market and status fields are frontend preparation for later integration.\n\nMilestone 5 · functional architecture APIs\nAI suggestions require evidence and engineer review.",
+    "controls": [
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "TEXTAREA",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": null,
+        "disabled": false
+      },
+      {
+        "tag": "SELECT",
+        "label": "DRAFT\nACTIVE\nREVIEW\nCOMPLETED",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "e.g. Wearable emergency-assistance device",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Not specified",
+        "disabled": false
+      },
+      {
+        "tag": "INPUT",
+        "label": "Not specified",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Save session metadata",
+        "disabled": false
+      }
+    ],
+    "horizontal_overflow": false,
+    "duration_ms": 733
+  },
+  {
+    "id": "RESP-1280-/",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "status": "PASS",
+    "scope": "Viewport loading and document overflow",
+    "horizontal_overflow": false
+  },
+  {
+    "id": "RESP-1280-/engineering-requirements",
+    "route": "/engineering-requirements",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "status": "PASS",
+    "scope": "Viewport loading and document overflow",
+    "horizontal_overflow": false
+  },
+  {
+    "id": "RESP-1280-/system-diagram",
+    "route": "/system-diagram",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "status": "PASS",
+    "scope": "Viewport loading and document overflow",
+    "horizontal_overflow": false
+  },
+  {
+    "id": "RESP-768-/",
+    "route": "/",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": "PASS",
+    "scope": "Viewport loading and document overflow",
+    "horizontal_overflow": false
+  },
+  {
+    "id": "RESP-768-/engineering-requirements",
+    "route": "/engineering-requirements",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": "PASS",
+    "scope": "Viewport loading and document overflow",
+    "horizontal_overflow": false
+  },
+  {
+    "id": "RESP-768-/system-diagram",
+    "route": "/system-diagram",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": "PASS",
+    "scope": "Viewport loading and document overflow",
+    "horizontal_overflow": false
+  },
+  {
+    "id": "UI-PROJECT-FORM",
+    "route": "/requirements",
+    "status": "PASS",
+    "scope": "Actual new-project form displayed; creation already executed through real API"
+  }
+]

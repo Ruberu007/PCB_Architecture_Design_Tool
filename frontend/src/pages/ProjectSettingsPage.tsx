@@ -10,13 +10,19 @@ import { formatTime } from '../utils/format';
 export function ProjectSettingsPage() {
   const workspace = useWorkspace();
   const [values, setValues] = useState(workspace.metadata);
+  const [name, setName] = useState(workspace.project?.name || workspace.draft.name);
+  const [description, setDescription] = useState(
+    workspace.project?.description || workspace.draft.description,
+  );
+  const [identityError, setIdentityError] = useState('');
+  const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   function save(event: FormEvent) {
     event.preventDefault();
     workspace.saveMetadata(values);
     setSaved(true);
     workspace.notify(
-      'Engineering metadata saved in this UI session. The current backend has no project update endpoint.',
+      'Engineering metadata saved in this UI session. Identity is saved separately to the backend.',
     );
   }
   function update<K extends keyof ProjectMetadata>(key: K, value: ProjectMetadata[K]) {
@@ -31,22 +37,73 @@ export function ProjectSettingsPage() {
       <div className="settings-layout">
         <Panel
           title="Project identity"
-          description="Project name and description are edited in the Requirements page."
+          description="Update project identity while preserving all engineering artifact IDs."
         >
-          <form onSubmit={save} className="form-grid">
+          <form
+            className="form-grid"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setBusy(true);
+              setIdentityError('');
+              void workspace
+                .updateProject(name, description)
+                .then(() =>
+                  workspace.notify(
+                    'Project identity saved. Engineering IDs and approvals preserved.',
+                  ),
+                )
+                .catch((cause: unknown) =>
+                  setIdentityError(
+                    cause instanceof Error ? cause.message : 'Identity update failed.',
+                  ),
+                )
+                .finally(() => setBusy(false));
+            }}
+          >
             <label className="form-field">
               Project name
-              <input readOnly value={workspace.project?.name || workspace.draft.name} />
-              <small>Captured identity · backend update endpoint not available</small>
+              <input
+                required
+                aria-label="Project name"
+                maxLength={120}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <small>
+                Identity revision {workspace.project?.identity_revision ?? 0} · conflict-checked
+                persistence
+              </small>
             </label>
             <label className="form-field">
               Project description
               <textarea
-                readOnly
                 rows={3}
-                value={workspace.project?.description || workspace.draft.description}
+                maxLength={4000}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
               />
             </label>
+            <Button
+              type="submit"
+              variant="primary"
+              disabled={busy || !workspace.project || workspace.isDemo}
+            >
+              {busy ? 'Saving identity…' : 'Save project identity'}
+            </Button>
+            {identityError && (
+              <p role="alert">
+                {identityError}{' '}
+                <button type="button" onClick={() => void workspace.refreshProjects()}>
+                  Reload project
+                </button>
+              </p>
+            )}
+            {(!workspace.project || workspace.isDemo) && (
+              <p>Select a saved local project to edit its identity.</p>
+            )}
+          </form>
+          <form onSubmit={save} className="form-grid">
+            <h3>Session metadata</h3>
             <div className="form-row">
               <label className="form-field">
                 Project version
@@ -114,8 +171,8 @@ export function ProjectSettingsPage() {
               <div>
                 <dt>Last modified</dt>
                 <dd>
-                  {workspace.metadata.lastModified
-                    ? `${formatTime(workspace.metadata.lastModified)} · UI session only`
+                  {workspace.project?.updated_at
+                    ? formatTime(workspace.project.updated_at)
                     : 'Not provided by backend'}
                 </dd>
               </div>
@@ -138,7 +195,7 @@ export function ProjectSettingsPage() {
           </Panel>
           <Panel title="Persistence boundary" className="mt-4">
             <p className="muted">
-              Milestone 1 stores project name, description, natural-language requirements and
+              The backend persists project identity, its revision, natural-language requirements and
               verification state. Version, region, market and status fields are frontend preparation
               for later integration.
             </p>

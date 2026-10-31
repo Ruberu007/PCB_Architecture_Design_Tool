@@ -1,0 +1,110 @@
+[
+  {
+    "milestone": 1,
+    "total": 27,
+    "passed": 17,
+    "failed": 4,
+    "blocked": 5,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 2,
+    "total": 13,
+    "passed": 11,
+    "failed": 0,
+    "blocked": 2,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 3,
+    "total": 7,
+    "passed": 5,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 4,
+    "total": 7,
+    "passed": 6,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 5,
+    "total": 9,
+    "passed": 7,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 6,
+    "total": 19,
+    "passed": 18,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 7,
+    "total": 6,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 3,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 8,
+    "total": 2,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 9,
+    "total": 2,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 10,
+    "total": 2,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 11,
+    "total": 6,
+    "passed": 5,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  },
+  {
+    "milestone": 12,
+    "total": 17,
+    "passed": 16,
+    "failed": 0,
+    "blocked": 1,
+    "not_run": 0,
+    "status": "BLOCKED"
+  }
+]

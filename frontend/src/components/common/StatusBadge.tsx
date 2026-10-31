@@ -47,19 +47,26 @@ export function StatusBadge({
     status === 'ENGINEER_ADDED';
   const rule = status === 'RULE_DETECTED' || status === 'RULE_VERIFIED';
   const verified = status === 'MANUFACTURER_VERIFIED';
-  const tone = human
-    ? 'blue'
-    : ai
-      ? 'purple'
-      : rule || verified
-        ? 'teal'
-        : positive.has(status)
-          ? 'green'
-          : negative.has(status)
-            ? 'red'
-            : warning.has(status)
-              ? 'amber'
-              : 'neutral';
+  const tone =
+    status === 'STALE'
+      ? 'orange'
+      : status === 'APPROVED' || status === 'ENGINEER_APPROVED'
+        ? 'green'
+        : status === 'PENDING_REVIEW'
+          ? 'blue'
+          : human
+            ? 'blue'
+            : ai
+              ? 'purple'
+              : rule || verified
+                ? 'teal'
+                : positive.has(status)
+                  ? 'green'
+                  : negative.has(status)
+                    ? 'red'
+                    : warning.has(status)
+                      ? 'amber'
+                      : 'neutral';
   const Icon =
     status === 'DEMO_DATA'
       ? FlaskConical

@@ -37,9 +37,11 @@ describe('Engineering demo workspace', () => {
   it('navigates between the sidebar routes', async () => {
     render(<App />);
     const user = userEvent.setup();
+    const nav = screen.getByRole('navigation', { name: 'Engineering navigation' });
+    await user.click(within(nav).getByText('01. Requirements'));
     await user.click(
-      within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByRole('link', {
-        name: /02 Engineering Requirements/,
+      within(nav).getByRole('link', {
+        name: /Structured Requirements/,
       }),
     );
     expect(

@@ -1,0 +1,31 @@
+[
+  {
+    "case": "Missing client header",
+    "status": 403,
+    "result": "PASS",
+    "response_excerpt": "{\"error\":{\"code\":\"CLIENT_HEADER_REQUIRED\",\"message\":\"X-PCB-Client: desktop-v1 is required\"}}"
+  },
+  {
+    "case": "Rejected Origin",
+    "status": 403,
+    "result": "PASS",
+    "response_excerpt": "{\"error\":{\"code\":\"ORIGIN_REJECTED\",\"message\":\"Origin is not allowed\"}}"
+  },
+  {
+    "case": "Path traversal unknown export",
+    "status": 400,
+    "result": "PASS",
+    "response_excerpt": "{\"error\":{\"code\":\"INVALID_REQUEST\",\"message\":\"Package not found in this project\"}}"
+  },
+  {
+    "case": "Cross-project diagram lookup",
+    "status": 400,
+    "result": "PASS"
+  },
+  {
+    "case": "Cross-project functional block lookup",
+    "status": 404,
+    "result": "PASS",
+    "limitation": "A 404 may reflect an unsupported individual GET; workspace ownership checked separately"
+  }
+]

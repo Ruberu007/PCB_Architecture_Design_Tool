@@ -1,0 +1,30 @@
+{
+  "diagrams": [
+    {
+      "id": "DIAG-1c1c46ee-d2c0-455f-af59-4251bd8583cb",
+      "revision": 1,
+      "lifecycle_status": "STALE"
+    },
+    {
+      "id": "DIAG-4aad9867-b50f-4d81-8f86-11872363eb3d",
+      "revision": 2,
+      "lifecycle_status": "STALE"
+    },
+    {
+      "id": "DIAG-7f4eee1e-bf23-4fde-8b74-b8d83d86523d",
+      "revision": 1,
+      "lifecycle_status": "STALE"
+    },
+    {
+      "id": "DIAG-b56cad9f-e2af-438a-a116-62ba4efde6dd",
+      "revision": 1,
+      "lifecycle_status": "STALE"
+    },
+    {
+      "id": "DIAG-ce59c0a3-11c7-4894-b43b-1a54a31c85b9",
+      "revision": 1,
+      "lifecycle_status": "STALE"
+    }
+  ],
+  "status": "PASS"
+}

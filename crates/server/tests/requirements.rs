@@ -663,7 +663,7 @@ async fn provider_failure_classes_are_controlled_without_raw_output() {
     for (kind, code, status) in [
         (0, "PROVIDER_TIMEOUT", 504),
         (1, "PROVIDER_RATE_LIMITED", 503),
-        (2, "PROVIDER_ERROR", 502),
+        (2, "PROVIDER_CONNECTION", 502),
         (3, "STRUCTURED_OUTPUT_UNSUPPORTED", 422),
         (4, "INVALID_EXTRACTION", 502),
     ] {

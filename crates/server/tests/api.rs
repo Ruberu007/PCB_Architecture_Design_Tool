@@ -181,3 +181,50 @@ async fn sqlite_projects_survive_reopening() {
     drop(store);
     std::fs::remove_file(path).unwrap();
 }
+
+#[tokio::test]
+async fn project_identity_edit_preserves_artifacts_and_rejects_stale_writes() {
+    let app = application().await;
+    let input = json!({"name":"Original","description":"Before","natural_language_requirements":"Battery powered"});
+    let (_, first) = request(&app, "POST", "/api/projects", input.clone()).await;
+    let (_, other) = request(&app, "POST", "/api/projects", input).await;
+    let path = format!("/api/projects/{}", first["id"].as_str().unwrap());
+    let edit = json!({"name":" Renamed ","description":" After ","expected_revision":0});
+    let (status, updated) = request(&app, "PATCH", &path, edit.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(updated["id"], first["id"]);
+    assert_eq!(
+        updated["natural_language_requirements"],
+        first["natural_language_requirements"]
+    );
+    assert_eq!(updated["verification_state"], first["verification_state"]);
+    assert_eq!(updated["name"], "Renamed");
+    assert_eq!(updated["identity_revision"], 1);
+    assert!(updated["updated_at"].is_string());
+    assert_eq!(
+        request(&app, "PATCH", &path, edit).await.0,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        request(
+            &app,
+            "PATCH",
+            &path,
+            json!({"name":" ","description":"","expected_revision":1})
+        )
+        .await
+        .0,
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(request(&app,"PATCH",&path,json!({"name":"x","description":"","expected_revision":1,"verification_state":"VERIFIED"})).await.0,StatusCode::UNPROCESSABLE_ENTITY);
+    let other_path = format!("/api/projects/{}", other["id"].as_str().unwrap());
+    assert_eq!(
+        request(&app, "GET", &other_path, Value::Null).await.1,
+        other
+    );
+    assert_eq!(request(&app, "GET", &path, Value::Null).await.1, updated);
+    assert_eq!(
+        request(&app, "GET", "/api/ai/usage", Value::Null).await.1,
+        Value::Null
+    );
+}

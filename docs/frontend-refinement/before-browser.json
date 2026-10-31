@@ -1,0 +1,188 @@
+{
+  "project": "083835a6-54c5-499e-b5f2-33027c7b4989",
+  "results": [
+    {
+      "route": "/",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-dashboard.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/requirements",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-requirements.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/engineering-requirements",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-engineering-requirements.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/reference-architectures",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-reference-architectures.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/architecture-comparison",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-architecture-comparison.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/functional-blocks",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-functional-blocks.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/power-architecture",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-power-architecture.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1867
+      },
+      "pass": false
+    },
+    {
+      "route": "/components",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-components.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/component-selection",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-component-selection.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/verification",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-verification.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/traceability",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-traceability.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/system-diagram",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-system-diagram.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/ai-settings",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-ai-settings.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    },
+    {
+      "route": "/project-settings",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "screenshots/before-1440-project-settings.png",
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "pass": true
+    }
+  ],
+  "errors": []
+}

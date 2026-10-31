@@ -1,0 +1,6 @@
+{
+  "pass": true,
+  "project_id": "438df3dc-1641-4f8b-9893-bf102b375069",
+  "identity_revision": 4,
+  "scope": "Identity survived process restart using isolated SQLite database; no real device data used"
+}

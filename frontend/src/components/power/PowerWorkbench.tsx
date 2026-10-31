@@ -268,7 +268,17 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         title="Engineering inputs"
         description="Every numeric input preserves unit, origin, evidence and rationale. Empty values mean UNKNOWN."
       >
-        <div className="graph-toolbar">
+        <label className="power-input-select">
+          Input category
+          <select value={tab} onChange={(e) => setTab(e.target.value)}>
+            {Object.entries(labels).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="power-input-navigation" role="group" aria-label="Power input categories">
           {Object.entries(labels).map(([k, l]) => (
             <Button key={k} onClick={() => setTab(k)} aria-pressed={tab === k}>
               {l}

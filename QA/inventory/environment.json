@@ -1,0 +1,15 @@
+{
+  "application": "PCB Architect AI",
+  "git_commit": "96939d76898cf981240de410ef44ec74c065d97c",
+  "git_branch": "main",
+  "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "node": "v24.19.0",
+  "package_manager": "npm (package-lock.json; direct bundled Node for configured scripts)",
+  "database": "Isolated sqlite:///private/tmp/pcb-e2e-qa-20261025.db",
+  "backend": "http://127.0.0.1:3150",
+  "frontend": "http://127.0.0.1:5173",
+  "ai_provider": "OpenAI",
+  "model": "gpt-4.1-mini",
+  "test_date": "2026-10-25 Asia/Colombo"
+}

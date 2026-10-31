@@ -144,6 +144,24 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           notify('');
         },
         refreshProjects,
+        updateProject: async (name, description) => {
+          if (!project || isDemo)
+            throw new Error('Select a saved local project to update its identity.');
+          const updated = await projectsApi.update(project.id, {
+            name,
+            description,
+            expected_revision: project.identity_revision ?? 0,
+          });
+          setProjects((current) => current.map((p) => (p.id === updated.id ? updated : p)));
+          setDrafts((current) => ({
+            ...current,
+            [updated.id]: {
+              ...(current[updated.id] || draft),
+              name: updated.name,
+              description: updated.description,
+            },
+          }));
+        },
         createProject,
         draft,
         updateDraft: (value) => setDrafts((values) => ({ ...values, [selectedId]: value })),
