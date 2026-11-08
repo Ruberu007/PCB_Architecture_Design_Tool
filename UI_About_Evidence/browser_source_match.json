@@ -1,0 +1,6 @@
+{
+  "src/components/layout/AboutAcknowledgements.tsx": true,
+  "src/components/layout/AppShell.tsx": true,
+  "src/styles.css": true,
+  "src/test/about.test.tsx": true
+}

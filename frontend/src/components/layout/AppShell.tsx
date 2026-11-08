@@ -1,3 +1,4 @@
+import { AboutAcknowledgements } from './AboutAcknowledgements';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -311,6 +312,7 @@ export function AppShell() {
             {runtime.demoMode ? 'Preview · no backend requests' : 'Local engineering services'}
           </span>
           <span>AI suggestions require evidence and engineer review.</span>
+          <AboutAcknowledgements />
         </footer>
       </main>
     </div>

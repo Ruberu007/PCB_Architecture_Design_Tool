@@ -2684,3 +2684,13 @@ td strong,
   height: auto;
   overflow-wrap: anywhere;
 }
+
+/* Informational footer dialog; engineering workspace styles stay unchanged. */
+.about-acknowledgements {
+  display: grid;
+  gap: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.about-acknowledgements h3 { margin: 0; }
+.workspace-footer > .button { white-space: normal; text-align: left; }

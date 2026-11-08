@@ -1,0 +1,163 @@
+{
+  "responsive": [
+    {
+      "width": 390,
+      "height": 844,
+      "status": "PASS",
+      "dialog": {
+        "x": 29.25,
+        "y": 63.3046875,
+        "width": 331.5,
+        "height": 717.390625
+      },
+      "scrollable": {
+        "client": 623,
+        "scroll": 1036,
+        "overflow": "auto"
+      },
+      "focus_restored": true,
+      "focus_trapped": true,
+      "document_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "status": "PASS",
+      "dialog": {
+        "x": 57.6015625,
+        "y": 119.9921875,
+        "width": 652.796875,
+        "height": 784.015625
+      },
+      "scrollable": {
+        "client": 690,
+        "scroll": 690,
+        "overflow": "auto"
+      },
+      "focus_restored": true,
+      "focus_trapped": true,
+      "document_overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "status": "PASS",
+      "dialog": {
+        "x": 215,
+        "y": 60,
+        "width": 850,
+        "height": 680
+      },
+      "scrollable": {
+        "client": 586,
+        "scroll": 621,
+        "overflow": "auto"
+      },
+      "focus_restored": true,
+      "focus_trapped": true,
+      "document_overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "PASS",
+      "dialog": {
+        "x": 295,
+        "y": 92.6328125,
+        "width": 850,
+        "height": 714.734375
+      },
+      "scrollable": {
+        "client": 621,
+        "scroll": 621,
+        "overflow": "auto"
+      },
+      "focus_restored": true,
+      "focus_trapped": true,
+      "document_overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "status": "PASS",
+      "dialog": {
+        "x": 535,
+        "y": 182.6328125,
+        "width": 850,
+        "height": 714.734375
+      },
+      "scrollable": {
+        "client": 621,
+        "scroll": 621,
+        "overflow": "auto"
+      },
+      "focus_restored": true,
+      "focus_trapped": true,
+      "document_overflow": false
+    }
+  ],
+  "navigation": [
+    {
+      "route": "requirements",
+      "heading": "Product requirements",
+      "status": "PASS"
+    },
+    {
+      "route": "engineering-requirements",
+      "heading": "Engineering requirements",
+      "status": "PASS"
+    },
+    {
+      "route": "reference-architectures",
+      "heading": "Reference architectures",
+      "status": "PASS"
+    },
+    {
+      "route": "architecture-comparison",
+      "heading": "Architecture comparison",
+      "status": "PASS"
+    },
+    {
+      "route": "functional-blocks",
+      "heading": "Functional blocks",
+      "status": "PASS"
+    },
+    {
+      "route": "power-architecture",
+      "heading": "Power architecture",
+      "status": "PASS"
+    },
+    {
+      "route": "components",
+      "heading": "Component recommendations",
+      "status": "PASS"
+    },
+    {
+      "route": "component-selection",
+      "heading": "Human component selection",
+      "status": "PASS"
+    },
+    {
+      "route": "verification",
+      "heading": "Engineering verification",
+      "status": "PASS"
+    },
+    {
+      "route": "verification?view=completeness",
+      "heading": "Hardware completeness",
+      "status": "PASS"
+    },
+    {
+      "route": "traceability",
+      "heading": "Engineering traceability",
+      "status": "PASS"
+    },
+    {
+      "route": "system-diagram",
+      "heading": "System architecture diagram",
+      "status": "PASS"
+    }
+  ],
+  "mobile_navigation": true,
+  "console_errors": []
+}
