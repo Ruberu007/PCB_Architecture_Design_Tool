@@ -123,6 +123,17 @@ impl Builder {
         }
     }
 }
+fn identity_selection_status(active: bool, historical: bool, rejected: bool) -> &'static str {
+    if active {
+        "CURRENTLY_SELECTED"
+    } else if historical {
+        "PREVIOUSLY_SELECTED"
+    } else if rejected {
+        "REJECTED"
+    } else {
+        "NEVER_SELECTED"
+    }
+}
 fn state(s: bool) -> &'static str {
     if s { "CURRENT" } else { "STALE" }
 }
@@ -143,7 +154,8 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
     let cw = crate::completeness::service::workspace(s, p).await?;
     let arch = s.store.comparison_workspace(p).await?;
     let pw = crate::power::service::workspace(&s.store, p).await?;
-    let research = s.store.research_workspace(p).await?;
+    let research = crate::research::scope::workspace(&s.store, p).await?;
+    let selection_workspace = crate::selection::service::workspace(s, p).await?;
     let component = i.component.as_ref();
     let functional = i.functional.as_ref();
     let power = i.power.as_ref();
@@ -311,6 +323,23 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
     }
     if let Some(c) = component {
         for part in &c.components {
+            let active = c.selections.iter().any(|sel| {
+                !sel.deleted
+                    && sel.input.component_id == part.id
+                    && sel.input.status == selection::SelectionStatus::Selected
+            });
+            let historical = selection_workspace.selections.iter().any(|sel| {
+                sel.input.component_id == part.id
+                    && (sel.deleted || sel.input.status == selection::SelectionStatus::Superseded)
+            });
+            let rejected = selection_workspace.candidates.candidates.iter().any(|v| {
+                v.component_id == part.id && v.status == pcb_domain::components::Review::Rejected
+            }) || selection_workspace.selections.iter().any(|sel| {
+                sel.input.component_id == part.id
+                    && sel.input.status == selection::SelectionStatus::Rejected
+            });
+            let mut identity = serde_json::to_value(part).expect("component identity");
+            identity["selection_context"] = json!({"status":identity_selection_status(active,historical,rejected),"previously_selected":historical,"rejected_in_history":rejected,"stale":!i.ready,"currently_selected":active,"authoritative_component_baseline_id":c.id,"baseline_version":c.version,"baseline_status":c.approval_status,"identity_status":part.identity_status});
             b.add(
                 N::ComponentIdentity,
                 &part.id,
@@ -321,7 +350,7 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
                 part.revision,
                 state(part.identity_status == pcb_domain::components::Identity::IdentityConfirmed),
                 Some(&c.id),
-                part,
+                &identity,
             );
         }
         for sel in &c.selections {
@@ -1454,7 +1483,7 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
     if b.nodes.len() > 20000 || b.edges.len() > 60000 {
         return Err(bad("Traceability projection exceeds bounded graph size"));
     }
-    let baseline_context = json!({"requirements":i.refs,"architecture":selection.map(|a|json!({"id":a.id,"revision":a.architecture_revision,"status":a.status})),"component":component.map(|c|json!({"id":c.id,"version":c.version,"approval_status":c.approval_status})),"verification":vb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status})),"completeness":hb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status})),"consistent":ready});
+    let baseline_context = json!({"requirements":i.refs,"architecture":selection.map(|a|json!({"id":a.id,"revision":a.architecture_revision,"status":a.status})),"component":component.map(|c|json!({"id":c.id,"version":c.version,"approval_status":c.approval_status})),"verification":vb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status})),"completeness":hb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status,"metrics":cw.metrics})),"consistent":ready});
     Ok(Graph {
         project_id: p.to_string(),
         baseline_context,
@@ -1466,4 +1495,29 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
         generated_at: now(),
         reused_node_ids: vec![],
     })
+}
+
+#[cfg(test)]
+mod selection_status_tests {
+    use super::*;
+    #[test]
+    fn identity_states_preserve_authoritative_selection_and_history_distinctions() {
+        assert_eq!(
+            identity_selection_status(true, false, false),
+            "CURRENTLY_SELECTED"
+        );
+        assert_eq!(
+            identity_selection_status(false, true, false),
+            "PREVIOUSLY_SELECTED"
+        );
+        assert_eq!(identity_selection_status(false, false, true), "REJECTED");
+        assert_eq!(
+            identity_selection_status(false, false, false),
+            "NEVER_SELECTED"
+        );
+        assert_eq!(
+            identity_selection_status(true, true, true),
+            "CURRENTLY_SELECTED"
+        );
+    }
 }

@@ -1,0 +1,2081 @@
+
+
+ENGINEERING ARCHITECTURE HANDOFF
+
+Project: QA3 Remediation ? BLE Environmental Monitor
+
+Document revision: 1 | Approved: 2026-11-08T11:38:36.459994Z
+
+Approval: APPROVED_WITH_EXCEPTIONS
+
+Engineer: LOCAL_UNAUTHENTICATED:QA3 engineer
+
+Architecture handoff for schematic development; not a verified schematic or production BOM.
+
+Selected components are not verified PCB implementations. Functional links are not electrical
+
+nets.
+
+Power budgets are estimates, not measured consumption. Traceability does not mean requirements
+
+passed.
+
+Complete source records, Unicode text, parameters, provenance and decisions are in
+
+architecture.json.
+
+PCB ARCHITECT AI | Architecture handoff | page 1
+
+DOCUMENT CONTROL AND SOURCE BASELINES
+
+architecture: {"id":"SEL-001","revision":1,"status":"CURRENT"}
+
+completeness:
+
+{"approval_status":"APPROVED_WITH_EXCEPTIONS","id":"HCBASE-001","metrics":{"confirmed_missing":1,"
+
+dependency_review_percent":100.0,"functional_coverage_percent":23.076923076923077,"implemented":3,
+
+"implemented_required_blocks":3,"likely_missing":0,"missing":1,"missing_evidence":9,"not_verified"
+
+:9,"open_critical":0,"partially_implemented":0,"required_functional_blocks":6,"required_functions"
+
+:13,"resolution_rate_percent":0.0,"resolved":0,"status":"INCOMPLETE","unallocated_required_blocks"
+
+:3,"unverified_dependencies":17,"unverified_implementation":3},"version":1}
+
+component: {"approval_status":"APPROVED_WITH_EXCEPTIONS","id":"COMPBASE-001","version":1}
+
+consistent: true
+
+requirements:
+
+{"architecture_id":"SYSARCH-001","component_baseline_id":"COMPBASE-001","component_baseline_versio
+
+n":1,"functional_baseline_id":"FBASE-001","power_baseline_id":"PBASE-001","requirements_baseline":
+
+"REQBASE:b4cb002a04695a500156173bf860077542a749626e64d2cdd0520be25e63eedb"}
+
+source_fingerprint: "d7a4813aa94405e755a1c8f7a795b9513ea34dee44e0e9ff502ea9cf4b5e5ec7"
+
+Traceability: "TRACEBASE-001" version 1 | "APPROVED_WITH_EXCEPTIONS"
+
+verification: {"approval_status":"APPROVED_WITH_EXCEPTIONS","id":"VBASE-001","version":1}
+
+PCB ARCHITECT AI | Architecture handoff | page 2
+
+HARDWARE IMPLEMENTATION COVERAGE
+
+{"confirmed_missing":1,"dependency_review_percent":100.0,"functional_coverage_percent":23.07692307
+
+6923077,"implemented":3,"implemented_required_blocks":3,"likely_missing":0,"missing":1,"missing_ev
+
+idence":9,"not_verified":9,"open_critical":0,"partially_implemented":0,"required_functional_blocks
+
+":6,"required_functions":13,"resolution_rate_percent":0.0,"resolved":0,"status":"INCOMPLETE","unal
+
+located_required_blocks":3,"unverified_dependencies":17,"unverified_implementation":3}
+
+Unallocated implementation, missing evidence and confirmed missing hardware are distinct
+
+determinations.
+
+PCB ARCHITECT AI | Architecture handoff | page 3
+
+EXECUTIVE SUMMARY AND SELECTED ARCHITECTURE
+
+Artifact ID | Description | Source status
+
+SYSARCH-001 | QA3 Architecture A ? integrated BLE SoC | CURRENT
+
+revision: 1
+
+description: "QA3 conceptual BLE sensor architecture; integration unverified"
+
+PCB ARCHITECT AI | Architecture handoff | page 4
+
+FUNCTIONAL ARCHITECTURE
+
+Artifact ID | Description | Source status
+
+BLOCK-001 | BLE SoC (MCU + radio) | CURRENT
+
+revision: 4
+
+description: "BLE SoC (MCU + radio); functional concept, no IC selected"
+
+BLOCK-002 | Temperature/humidity sensor | CURRENT
+
+revision: 4
+
+description: "Temperature/humidity sensor; functional concept, no IC selected"
+
+BLOCK-003 | SWD programming/debug access | CURRENT
+
+revision: 3
+
+description: "SWD programming/debug access; functional concept, no IC selected"
+
+BLOCK-004 | BLE antenna | CURRENT
+
+revision: 3
+
+description: "BLE antenna; functional concept, no IC selected"
+
+BLOCK-005 | Single-cell Li-ion battery | CURRENT
+
+revision: 3
+
+description: "Single-cell Li-ion battery; functional concept, no IC selected"
+
+BLOCK-006 | USB-C charging | CURRENT
+
+revision: 3
+
+description: "USB-C charging; functional concept, no IC selected"
+
+DEP-001 | Sensor data to SoC | CURRENT
+
+revision: 2
+
+DEP-002 | Charger supplies the cell | CURRENT
+
+revision: 2
+
+PCB ARCHITECT AI | Architecture handoff | page 5
+
+SELECTED COMPONENT SUMMARY
+
+Artifact ID | Description | Source status
+
+CALLOC-001 | QA3 explicit allocation; no coverage inference | CURRENT
+
+Recorded parameters:
+
+{"allocation_type":"PRIMARY","block_id":"BLOCK-001","capability_description":"QA3 explicit
+
+allocation; no coverage inference","evidence_ids":["CEVID-002"],"rationale":"QA3 engineer
+
+mapping","selection_id":"SEL-002","status":"IMPLEMENTED"}
+
+revision: 1
+
+CALLOC-002 | QA3 explicit allocation; no coverage inference | CURRENT
+
+Recorded parameters:
+
+{"allocation_type":"INTEGRATED_FUNCTION","block_id":"BLOCK-004","capability_description":"QA3
+
+explicit allocation; no coverage inference","evidence_ids":["CEVID-002"],"rationale":"QA3 engineer
+
+mapping","selection_id":"SEL-002","status":"IMPLEMENTED"}
+
+revision: 1
+
+CALLOC-003 | QA3 explicit allocation; no coverage inference | CURRENT
+
+Recorded parameters:
+
+{"allocation_type":"PRIMARY","block_id":"BLOCK-006","capability_description":"QA3 explicit
+
+allocation; no coverage inference","evidence_ids":["CEVID-004"],"rationale":"QA3 engineer
+
+mapping","selection_id":"SEL-003","status":"IMPLEMENTED"}
+
+revision: 1
+
+COMP-001 | Texas Instruments QA3-BLESOC-R1 | CURRENT
+
+revision: 3
+
+description: "SYNTHETIC QA3 SOFTWARE TEST PART; not a real device specification"
+
+COMP-002 | Texas Instruments QA3-CHG-R1 | CURRENT
+
+revision: 3
+
+description: "SYNTHETIC QA3 SOFTWARE TEST PART; not a real device specification"
+
+SEL-002 | Texas Instruments QA3-BLESOC-R1  x 1 | CURRENT
+
+Recorded parameters:
+
+{"acknowledged_unknowns":true,"component_id":"COMP-001","evidence_ids":["CEVID-002"],"origin":"ENG
+
+INEER_SELECTED","quantity":1,"rationale":"QA3
+
+engineer decision; compatibility not
+
+verified","reference_designators":["U1"],"role":"PRIMARY","status":"SELECTED"}
+
+revision: 1
+
+SEL-003 | Texas Instruments QA3-CHG-R1  x 1 | CURRENT
+
+Recorded parameters:
+
+{"acknowledged_unknowns":true,"component_id":"COMP-002","evidence_ids":["CEVID-004"],"origin":"ENG
+
+INEER_SELECTED","quantity":1,"rationale":"QA3
+
+engineer decision; compatibility not
+
+verified","reference_designators":["U2"],"role":"PRIMARY","status":"SELECTED"}
+
+revision: 1
+
+PCB ARCHITECT AI | Architecture handoff | page 6
+
+POWER ARCHITECTURE
+
+Artifact ID | Description | Source status
+
+STAGE-001 | 3V3 regulator (QA3) | CURRENT
+
+Recorded parameters:
+
+{"assumptions":[],"conversion_type":"LDO","dropout":{"evidence_ids":[],"origin":"ENGINEER_ENTERED"
+
+,"rationale":"UNKNOWN;
+
+engineer input
+
+required","unit":"V","value":null},"efficiency":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","ra
+
+tionale":"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"%","value":66.0},"efficiency_model":"CONSTANT_EFFICIENCY","efficiency_points":[],"ev
+
+idence_ids":[],"input_node_id":"SOURCE-001","input_voltage":{"maximum":{"evidence_ids":[],"origin"
+
+:"ENGINEER_ENTERED","rationale":"UNKNOWN;
+
+engineer input
+
+required","unit":"V","value":null},"minimum":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","ratio
+
+nale":"UNKNOWN;
+
+engineer input
+
+required","unit":"V","value":null},"nominal":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","ratio
+
+nale":"UNKNOWN;
+
+engineer input required","unit":"V","value":null}},"name":"3V3 regulator
+
+(QA3)","output_current_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale":"UNKNOWN;
+
+engineer input
+
+required","unit":"A","value":null},"output_power_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTE
+
+RED","rationale":"UNKNOWN;
+
+engineer input
+
+required","unit":"W","value":null},"output_rail_id":"RAIL-001","peak_limit":{"evidence_ids":[],"or
+
+igin":"ENGINEER_ENTERED","rationale":"UNKNOWN;
+
+engineer input
+
+required","unit":"A","value":null},"pulse_duration":{"evidence_ids":[],"origin":"ENGINEER_ENTERED"
+
+,"rationale":"UNKNOWN;
+
+engineer input
+
+required","unit":"h","value":null},"quiescent_current":{"evidence_ids":[],"origin":"ENGINEER_ENTER
+
+ED","rationale":"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"mA","value":0.001},"shutdown_current":{"evidence_ids":[],"origin":"ENGINEER_ENTERED"
+
+,"rationale":"UNKNOWN;
+
+engineer input required","unit":"A","value":null},"transient_characterized":false}
+
+LOAD-001 | BLE SoC load (QA3) | CURRENT
+
+Recorded parameters:
+
+{"assumptions":[],"evidence_ids":[],"functional_block_id":"BLOCK-001","name":"BLE SoC load
+
+(QA3)","rail_id":"RAIL-001","voltage":{"maximum":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","r
+
+ationale":"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"V","value":3.3},"minimum":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale"
+
+PCB ARCHITECT AI | Architecture handoff | page 7
+
+POWER ARCHITECTURE
+
+:"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"V","value":3.3},"nominal":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale"
+
+:"Explicit
+
+QA3 synthetic software-test value, not manufacturer data","unit":"V","value":3.3}}}
+
+RAIL-001 | 3V3 system rail (QA3) | CURRENT
+
+Recorded parameters:
+
+{"assumptions":[],"current_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale":"Expl
+
+icit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"A","value":0.3},"evidence_ids":[],"name":"3V3 system rail
+
+(QA3)","peak_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale":"Explicit QA3
+
+synthetic software-test value, not manufacturer
+
+data","unit":"A","value":0.3},"tolerance":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rational
+
+e":"UNKNOWN;
+
+engineer input
+
+required","unit":"ratio","value":null},"voltage":{"maximum":{"evidence_ids":[],"origin":"ENGINEER_
+
+ENTERED","rationale":"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"V","value":3.3},"minimum":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale"
+
+:"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"V","value":3.3},"nominal":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale"
+
+:"Explicit
+
+QA3 synthetic software-test value, not manufacturer data","unit":"V","value":3.3}}}
+
+SOURCE-001 | USB-C input (QA3) | CURRENT
+
+Recorded parameters:
+
+{"assumptions":[],"current_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale":"Expl
+
+icit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"A","value":0.5},"evidence_ids":[],"name":"USB-C input
+
+(QA3)","peak_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale":"Explicit QA3
+
+synthetic software-test value, not manufacturer
+
+data","unit":"A","value":0.5},"power_limit":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","ration
+
+ale":"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"W","value":2.5},"pulse_duration":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rat
+
+ionale":"UNKNOWN;
+
+engineer input
+
+required","unit":"h","value":null},"source_type":"USB","voltage":{"maximum":{"evidence_ids":[],"or
+
+igin":"ENGINEER_ENTERED","rationale":"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"V","value":5.0},"minimum":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale"
+
+PCB ARCHITECT AI | Architecture handoff | page 8
+
+POWER ARCHITECTURE
+
+:"Explicit
+
+QA3 synthetic software-test value, not manufacturer
+
+data","unit":"V","value":5.0},"nominal":{"evidence_ids":[],"origin":"ENGINEER_ENTERED","rationale"
+
+:"Explicit
+
+QA3 synthetic software-test value, not manufacturer data","unit":"V","value":5.0}}}
+
+PCB ARCHITECT AI | Architecture handoff | page 9
+
+INTERFACE ARCHITECTURE
+
+Artifact ID | Description | Source status
+
+IF-001 | Sensor bus | CURRENT
+
+revision: 2
+
+description: "Sensor bus"
+
+IF-002 | Programming/debug | CURRENT
+
+revision: 2
+
+description: "Programming/debug"
+
+PCB ARCHITECT AI | Architecture handoff | page 10
+
+MANUFACTURER EVIDENCE
+
+Artifact ID | Description | Source status
+
+CEVID-001 | Exact orderable identity Texas Instruments QA3-BLESOC-R1 present in fetched
+
+authoritative documentation | REVIEW_REQUIRED
+
+locator:
+
+{"anchor":null,"figure":null,"heading":null,"page":null,"paragraph":1,"section":null,"table":null}
+
+revision: 1
+
+CEVID-002 | Texas Instruments QA3-BLESOC-R1: SUPPLY_VOLTAGE | CURRENT
+
+locator:
+
+{"anchor":null,"figure":null,"heading":null,"page":null,"paragraph":2,"section":null,"table":null}
+
+revision: 2
+
+CEVID-003 | Exact orderable identity Texas Instruments QA3-CHG-R1 present in fetched authoritative
+
+documentation | REVIEW_REQUIRED
+
+locator:
+
+{"anchor":null,"figure":null,"heading":null,"page":null,"paragraph":1,"section":null,"table":null}
+
+revision: 1
+
+CEVID-004 | Texas Instruments QA3-CHG-R1: SUPPLY_VOLTAGE | CURRENT
+
+locator:
+
+{"anchor":null,"figure":null,"heading":null,"page":null,"paragraph":2,"section":null,"table":null}
+
+revision: 2
+
+CEVID-005 | Exact orderable identity Texas Instruments QA3-THS-R1 present in fetched authoritative
+
+documentation | REVIEW_REQUIRED
+
+locator:
+
+{"anchor":null,"figure":null,"heading":null,"page":null,"paragraph":1,"section":null,"table":null}
+
+revision: 1
+
+CEVID-006 | Texas Instruments QA3-THS-R1: SUPPLY_VOLTAGE | CURRENT
+
+locator:
+
+{"anchor":null,"figure":null,"heading":null,"page":null,"paragraph":2,"section":null,"table":null}
+
+revision: 2
+
+EVID-001 | SYNTHETIC QA3 evidence for bluetooth low energy communication | CURRENT
+
+locator: {"anchor":null,"figure":null,"heading":"SYNTHETIC QA3 BLE sensor reference
+
+design","page":null,"paragraph":2,"section":null,"table":null}
+
+revision: 2
+
+EVID-002 | SYNTHETIC QA3 evidence for temperature sensing | CURRENT
+
+locator: {"anchor":null,"figure":null,"heading":"SYNTHETIC QA3 BLE sensor reference
+
+design","page":null,"paragraph":3,"section":null,"table":null}
+
+revision: 2
+
+EVID-005 | SYNTHETIC QA3 evidence for usb-c charging | CURRENT
+
+locator: {"anchor":null,"figure":null,"heading":"SYNTHETIC QA3 BLE sensor reference
+
+design","page":null,"paragraph":4,"section":null,"table":null}
+
+revision: 2
+
+CSRC-001 | SYNTHETIC QA3 component documentation | CURRENT
+
+url: "https://www.ti.com/qa3/qa3-blesoc-r1.html"
+
+revision: 1
+
+PCB ARCHITECT AI | Architecture handoff | page 11
+
+MANUFACTURER EVIDENCE
+
+CSRC-002 | SYNTHETIC QA3 component documentation | CURRENT
+
+url: "https://www.ti.com/qa3/qa3-chg-r1.html"
+
+revision: 1
+
+CSRC-003 | SYNTHETIC QA3 component documentation | CURRENT
+
+url: "https://www.ti.com/qa3/qa3fake-notfound.html"
+
+revision: 1
+
+CSRC-004 | SYNTHETIC QA3 component documentation | CURRENT
+
+url: "https://www.ti.com/qa3/qa3-ths-r1.html"
+
+revision: 1
+
+SRC-001 | SYNTHETIC QA3 BLE sensor reference design | CURRENT
+
+url: "https://www.ti.com/qa3-ble-reference.html"
+
+revision: 3
+
+PCB ARCHITECT AI | Architecture handoff | page 12
+
+ENGINEERING VERIFICATION
+
+Artifact ID | Description | Source status
+
+VCHK-001 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-002 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-003 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-004 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-005 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-006 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-007 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-008 | Verification plan is not engineer-reviewed | CURRENT
+
+VCHK-009 | Verification plan is not engineer-reviewed | CURRENT
+
+VISSUE-001 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-002 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-003 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-004 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-005 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-006 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-007 | POWER_CAPACITY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "POWER_CAPACITY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-008 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VISSUE-009 | PRIMARY: NotVerified; Verification plan is not engineer-reviewed | CURRENT
+
+severity: "HIGH"
+
+description: "PRIMARY: NotVerified; Verification plan is not engineer-reviewed"
+
+VPLAN-001 | Bluetooth Low Energy communication ? Communicate over Bluetooth Low Energy. No range
+
+or throughput specified.. Approved target Enum { value: "Bluetooth Low Energy communication" }
+
+unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Bluetooth Low Energy communication ? Communicate over
+
+Bluetooth Low Energy. No range or throughput specified.. Approved target Enum { value: \"Bluetooth
+
+Low Energy communication\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel
+
+PCB ARCHITECT AI | Architecture handoff | page 13
+
+ENGINEERING VERIFICATION
+
+scope","classification":"NUMERIC_CONSTRAINT","method":"ANALYSIS","planned_checks":[{"check_type":"
+
+OTHER","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPECIFIED","su
+
+pply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{"kind":"EN
+
+UM","value":"Bluetooth
+
+Low Energy
+
+communication"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","pa
+
+rameter":"EXPLICIT_MAPPING_REQUIRED","peer_conditions":{"basis":"OTHER","notes":"","operating_mode
+
+":null,"sampling":"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"pe
+
+er_selection_id":null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-001 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-001"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"COMP
+
+ONENT_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-001","scope":"COMPONENT_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-002 | Temperature sensing ? Measure ambient temperature. No accuracy, resolution or range
+
+specified.. Approved target Enum { value: "Temperature sensing" } unit UNKNOWN; all mandatory
+
+checks must pass within ComponentLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Temperature sensing ? Measure ambient temperature. No
+
+accuracy, resolution or range specified.. Approved target Enum { value: \"Temperature sensing\" }
+
+unit UNKNOWN; all mandatory checks must pass within ComponentLevel
+
+scope","classification":"NUMERIC_CONSTRAINT","method":"ANALYSIS","planned_checks":[{"check_type":"
+
+NUMERIC_MINIMUM","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPEC
+
+IFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{
+
+"kind":"ENUM","value":"Temperature
+
+sensing"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","paramete
+
+r":"ADC_RESOLUTION","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling"
+
+:"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_id":
+
+null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-002 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-002"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"COMP
+
+PCB ARCHITECT AI | Architecture handoff | page 14
+
+ENGINEERING VERIFICATION
+
+ONENT_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-002","scope":"COMPONENT_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-003 | Humidity sensing ? Measure relative humidity. No accuracy, resolution or range
+
+specified.. Approved target Enum { value: "Humidity sensing" } unit UNKNOWN; all mandatory checks
+
+must pass within ComponentLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Humidity sensing ? Measure relative humidity. No
+
+accuracy, resolution or range specified.. Approved target Enum { value: \"Humidity sensing\" }
+
+unit UNKNOWN; all mandatory checks must pass within ComponentLevel
+
+scope","classification":"NUMERIC_CONSTRAINT","method":"ANALYSIS","planned_checks":[{"check_type":"
+
+NUMERIC_MINIMUM","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPEC
+
+IFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{
+
+"kind":"ENUM","value":"Humidity
+
+sensing"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","paramete
+
+r":"ADC_RESOLUTION","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling"
+
+:"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_id":
+
+null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-003 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-003"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"COMP
+
+ONENT_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-003","scope":"COMPONENT_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-004 | Single-cell rechargeable Li-ion battery ? Operate from a single-cell rechargeable
+
+Li-ion battery. Capacity and runtime not specified.. Approved target Enum { value: "Single-cell
+
+rechargeable Li-ion battery" } unit UNKNOWN; all mandatory checks must pass within
+
+PowerArchitectureLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Single-cell rechargeable Li-ion battery ? Operate
+
+from a single-cell rechargeable Li-ion battery. Capacity and runtime not specified.. Approved
+
+target Enum { value: \"Single-cell rechargeable Li-ion battery\" } unit UNKNOWN; all mandatory
+
+checks must pass within PowerArchitectureLevel
+
+scope","classification":"POWER_REQUIREMENT","method":"ANALYSIS","planned_checks":[{"check_type":"B
+
+ATTERY_RUNTIME","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPECI
+
+FIED","supply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{"
+
+kind":"ENUM","value":"Single-cell
+
+rechargeable Li-ion
+
+PCB ARCHITECT AI | Architecture handoff | page 15
+
+ENGINEERING VERIFICATION
+
+battery"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","paramete
+
+r":"BATTERY_RUNTIME","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling
+
+":"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_id"
+
+:null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-004 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-004"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"POWE
+
+R_ARCHITECTURE_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-004","scope":"POWER_ARCHITECTURE_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-005 | USB-C charging ? Charge through a USB-C connector. Charging current not specified..
+
+Approved target Enum { value: "USB-C charging" } unit UNKNOWN; all mandatory checks must pass
+
+within ComponentLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"USB-C charging ? Charge through a USB-C connector.
+
+Charging current not specified.. Approved target Enum { value: \"USB-C charging\" } unit UNKNOWN;
+
+all mandatory checks must pass within ComponentLevel
+
+scope","classification":"NUMERIC_CONSTRAINT","method":"ANALYSIS","planned_checks":[{"check_type":"
+
+CURRENT_CAPABILITY","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNS
+
+PECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected
+
+":{"kind":"ENUM","value":"USB-C
+
+charging"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","paramet
+
+er":"CURRENT_MAXIMUM","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"samplin
+
+g":"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_id
+
+":null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-005 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-005"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"COMP
+
+ONENT_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-005","scope":"COMPONENT_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-006 | Low-power operation ? Support low-power operation. No current or duty-cycle limit
+
+PCB ARCHITECT AI | Architecture handoff | page 16
+
+ENGINEERING VERIFICATION
+
+specified.. Approved target Enum { value: "Low-power operation" } unit UNKNOWN; all mandatory
+
+checks must pass within PowerArchitectureLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Low-power operation ? Support low-power operation. No
+
+current or duty-cycle limit specified.. Approved target Enum { value: \"Low-power operation\" }
+
+unit UNKNOWN; all mandatory checks must pass within PowerArchitectureLevel
+
+scope","classification":"POWER_REQUIREMENT","method":"ANALYSIS","planned_checks":[{"check_type":"P
+
+OWER_BUDGET","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPECIFIE
+
+D","supply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{"kin
+
+d":"ENUM","value":"Low-power
+
+operation"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","parame
+
+ter":"AVERAGE_POWER","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling
+
+":"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_id"
+
+:null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-006 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-006"],"selection_ids":[],"unit":"none"},{"check_type":"POWER_BUDGET"
+
+,"conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPECIFIED","supply_d
+
+omain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{"kind":"UNKNOWN"
+
+},"implementation_id":null,"key":"POWER_CAPACITY","mandatory":true,"operation":"UNRESOLVED","param
+
+eter":"POWER_CAPACITY","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampli
+
+ng":"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_i
+
+d":null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+requirement; unknown mapping/acceptance remains
+
+explicit","requirement_ids":["REQ-006"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-gener
+
+ated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"POWE
+
+R_ARCHITECTURE_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-006","scope":"POWER_ARCHITECTURE_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-007 | Programming/debug interface ? Provide a programming/debug interface. Interface type
+
+not specified.. Approved target Enum { value: "Programming/debug interface" } unit UNKNOWN; all
+
+mandatory checks must pass within ComponentLevel scope | REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Programming/debug interface ? Provide a
+
+programming/debug interface. Interface type not specified.. Approved target Enum { value:
+
+\"Programming/debug interface\" } unit UNKNOWN; all mandatory checks must pass within
+
+ComponentLevel
+
+scope","classification":"NUMERIC_CONSTRAINT","method":"ANALYSIS","planned_checks":[{"check_type":"
+
+MEMORY_CAPACITY","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPEC
+
+PCB ARCHITECT AI | Architecture handoff | page 17
+
+ENGINEERING VERIFICATION
+
+IFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{
+
+"kind":"ENUM","value":"Programming/debug
+
+interface"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","parame
+
+ter":"RAM","peer_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPECI
+
+FIED","supply_domain":null,"supply_voltage":null,"temperature":null},"peer_selection_id":null,"qua
+
+ntity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-007 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-007"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"COMP
+
+ONENT_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-007","scope":"COMPONENT_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VPLAN-008 | Suitable antenna implementation ? Provide a suitable BLE antenna implementation.
+
+Antenna type and gain not specified.. Approved target Enum { value: "Suitable antenna
+
+implementation" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope |
+
+REVIEW_REQUIRED
+
+Recorded parameters: {"acceptance_criteria":"Suitable antenna implementation ? Provide a suitable
+
+BLE antenna implementation. Antenna type and gain not specified.. Approved target Enum { value:
+
+\"Suitable antenna implementation\" } unit UNKNOWN; all mandatory checks must pass within
+
+ComponentLevel
+
+scope","classification":"NUMERIC_CONSTRAINT","method":"ANALYSIS","planned_checks":[{"check_type":"
+
+OTHER","conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"UNSPECIFIED","su
+
+pply_domain":null,"supply_voltage":null,"temperature":null},"critical":true,"expected":{"kind":"EN
+
+UM","value":"Suitable
+
+antenna
+
+implementation"},"implementation_id":null,"key":"PRIMARY","mandatory":true,"operation":"EQUALS","p
+
+arameter":"EXPLICIT_MAPPING_REQUIRED","peer_conditions":{"basis":"OTHER","notes":"","operating_mod
+
+e":null,"sampling":"UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"p
+
+eer_selection_id":null,"quantity_mode":"EACH_COMPONENT","rationale":"Approved
+
+REQ-008 content revision 1; target and units preserved. Scoped assessment
+
+only","requirement_ids":["REQ-008"],"selection_ids":[],"unit":"none"}],"rationale":"Rule-generated
+
+proposal for engineer review; unresolved criteria remain NOT
+
+VERIFIED","required_evidence":[{"evidence_type":"Reviewed exact-variant manufacturer parameters
+
+and/or reproducible approved power calculation","rationale":"Datasheet capability is not physical
+
+product
+
+verification","required_conditions":{"basis":"OTHER","notes":"","operating_mode":null,"sampling":"
+
+UNSPECIFIED","supply_domain":null,"supply_voltage":null,"temperature":null},"required_scope":"COMP
+
+PCB ARCHITECT AI | Architecture handoff | page 18
+
+ENGINEERING VERIFICATION
+
+ONENT_LEVEL"}],"required_inputs":["Current
+
+approved baseline revisions and explicit implementation/evidence
+
+mappings"],"requirement_id":"REQ-008","scope":"COMPONENT_LEVEL","status":"DRAFT"}
+
+revision: 1
+
+VER-001 | NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over
+
+missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-002 | NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over
+
+missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-003 | NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over
+
+missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-004 | NotVerified within PowerArchitectureLevel using Analysis; mandatory FAIL takes
+
+precedence over missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-005 | NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over
+
+missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-006 | NotVerified within PowerArchitectureLevel using Analysis; mandatory FAIL takes
+
+precedence over missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-007 | NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over
+
+missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+VER-008 | NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over
+
+missing critical checks, then warnings, then complete PASS | CURRENT
+
+outcome: "NOT_VERIFIED"
+
+PCB ARCHITECT AI | Architecture handoff | page 19
+
+HARDWARE COMPLETENESS
+
+Artifact ID | Description | Source status
+
+GAP-001 | Temperature/humidity sensor | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "No approved component allocation establishes this function; absence in the model
+
+does not prove absence on hardware"
+
+GAP-002 | SWD programming/debug access | CURRENT
+
+state: "CURRENT"
+
+severity: "HIGH"
+
+description: "QA3 engineer determination with cited evidence Condition: Debug access required by
+
+approved requirement. Exact current evidence: true"
+
+GAP-003 | Single-cell Li-ion battery | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "No approved component allocation establishes this function; absence in the model
+
+does not prove absence on hardware"
+
+GAP-004 | Sensor data to SoC | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "Supporting dependency needs implementation review independently of its endpoint
+
+components"
+
+GAP-005 | Charger supplies the cell | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "Supporting dependency needs implementation review independently of its endpoint
+
+components"
+
+GAP-006 | I2C topology, applicable pull-ups and voltage compatibility | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "Review exact device and topology; this is not evidence that an external component is
+
+missing"
+
+GAP-007 | Programming/debug physical access: pads, connector or integrated connection | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "Review exact device and topology; this is not evidence that an external component is
+
+missing"
+
+GAP-008 | Rechargeable lithium protection: overcharge, overdischarge, overcurrent and short
+
+circuit | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "Confirm each applicable protection with evidence from a protected pack, integrated
+
+circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate
+
+IC is presumed necessary"
+
+PCB ARCHITECT AI | Architecture handoff | page 20
+
+HARDWARE COMPLETENESS
+
+GAP-009 | Supply implementation and peak-current support | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "Approved M6 loads/rails exist. Review M8 power impact and M9 voltage, peak-current
+
+and sequencing evidence; the presence of a rail is not a verified supply implementation"
+
+GAP-010 | Supply implementation and peak-current support | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "No approved M6 load maps this selection’s block to a supply rail; confirm integrated
+
+regulation and supply domains"
+
+GAP-011 | Verification investigation: REQ-001 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within ComponentLevel using Analysis;
+
+mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS. A
+
+failed check or missing test/evidence does not establish missing hardware."
+
+GAP-012 | Verification investigation: REQ-002 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within ComponentLevel using Analysis;
+
+mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS. A
+
+failed check or missing test/evidence does not establish missing hardware."
+
+GAP-013 | Verification investigation: REQ-003 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within ComponentLevel using Analysis;
+
+mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS. A
+
+failed check or missing test/evidence does not establish missing hardware."
+
+GAP-014 | Verification investigation: REQ-004 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within PowerArchitectureLevel using
+
+Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then
+
+complete PASS. A failed check or missing test/evidence does not establish missing hardware."
+
+GAP-015 | Verification investigation: REQ-005 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within ComponentLevel using Analysis;
+
+mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS. A
+
+failed check or missing test/evidence does not establish missing hardware."
+
+GAP-016 | Verification investigation: REQ-006 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+PCB ARCHITECT AI | Architecture handoff | page 21
+
+HARDWARE COMPLETENESS
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within PowerArchitectureLevel using
+
+Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then
+
+complete PASS. A failed check or missing test/evidence does not establish missing hardware."
+
+GAP-017 | Verification investigation: REQ-007 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within ComponentLevel using Analysis;
+
+mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS. A
+
+failed check or missing test/evidence does not establish missing hardware."
+
+GAP-018 | Verification investigation: REQ-008 | CURRENT
+
+state: "CURRENT"
+
+severity: "MEDIUM"
+
+description: "MISSING_EVIDENCE: NotVerified: NotVerified within ComponentLevel using Analysis;
+
+mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS. A
+
+failed check or missing test/evidence does not establish missing hardware."
+
+PCB ARCHITECT AI | Architecture handoff | page 22
+
+SYSTEM REQUIREMENTS AND TRACEABILITY
+
+Requirement | Requirement status | Verification outcomes
+
+REQ-001 Bluetooth Low Energy communication | "REVIEW_REQUIRED" | [["VER-001","NOT_VERIFIED"]]
+
+REQ-002 Temperature sensing | "REVIEW_REQUIRED" | [["VER-002","NOT_VERIFIED"]]
+
+REQ-003 Humidity sensing | "REVIEW_REQUIRED" | [["VER-003","NOT_VERIFIED"]]
+
+REQ-004 Single-cell rechargeable Li-ion battery | "REVIEW_REQUIRED" | [["VER-004","NOT_VERIFIED"]]
+
+REQ-005 USB-C charging | "REVIEW_REQUIRED" | [["VER-005","NOT_VERIFIED"]]
+
+REQ-006 Low-power operation | "REVIEW_REQUIRED" | [["VER-006","NOT_VERIFIED"]]
+
+REQ-007 Programming/debug interface | "REVIEW_REQUIRED" | [["VER-007","NOT_VERIFIED"]]
+
+REQ-008 Suitable antenna implementation | "REVIEW_REQUIRED" | [["VER-008","NOT_VERIFIED"]]
+
+PCB ARCHITECT AI | Architecture handoff | page 23
+
+TRACEABILITY COVERAGE
+
+{"allocation_percent":100.0,"approved_requirements":8,"broken_links":2,"current_traceability_perce
+
+nt":0.0,"evidence_percent":75.0,"implementation_percent":50.0,"open_issues":0,"orphan_components":
+
+0,"partial":0,"review_required":8,"stale":0,"stale_links":0,"traceable":0,"untraceable":0,"verific
+
+ation_percent":100.0,"with_current_verification":8,"with_evidence":6,"with_functional_allocation":
+
+8,"with_implementation":4,"with_verification":8}
+
+PCB ARCHITECT AI | Architecture handoff | page 24
+
+OPEN ENGINEERING ISSUES AND ACCEPTED RISKS
+
+Issue ID | Severity | Status | Recommended action
+
+"TISSUE:BROKEN_REFERENCE:TRACE-253f6825a384998f2ed99fa5" | "HIGH" | "ACCEPTED_RISK" | "Target
+
+artifact COMPONENT_SELECTION:SEL-004 is missing from the approved/current projection" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:BROKEN_REFERENCE:TRACE-2f55285e802f6af1bf44ee68" | "HIGH" | "ACCEPTED_RISK" | "Target
+
+artifact COMPONENT_SELECTION:SEL-004 is missing from the approved/current projection" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-001" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-002:IMPLEMENTATION_MAPPING" | "MEDIUM" | "ACCEPTED_RISK" |
+
+"REQ-002 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification
+
+outcome" "Review the authoritative source relationship, its versions and rationale; do not infer
+
+missing physical hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-002" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-003:IMPLEMENTATION_MAPPING" | "MEDIUM" | "ACCEPTED_RISK" |
+
+"REQ-003 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification
+
+outcome" "Review the authoritative source relationship, its versions and rationale; do not infer
+
+missing physical hardware"
+
+"TISSUE:MISSING_EVIDENCE_LINK:REQ-003:EVIDENCE_ASSOCIATION" | "MEDIUM" | "ACCEPTED_RISK" |
+
+"REQ-003 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification
+
+outcome" "Review the authoritative source relationship, its versions and rationale; do not infer
+
+missing physical hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-003" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-004:IMPLEMENTATION_MAPPING" | "MEDIUM" | "ACCEPTED_RISK" |
+
+"REQ-004 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification
+
+outcome" "Review the authoritative source relationship, its versions and rationale; do not infer
+
+missing physical hardware"
+
+"TISSUE:MISSING_EVIDENCE_LINK:REQ-004:EVIDENCE_ASSOCIATION" | "MEDIUM" | "ACCEPTED_RISK" |
+
+"REQ-004 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification
+
+outcome" "Review the authoritative source relationship, its versions and rationale; do not infer
+
+missing physical hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-004" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+PCB ARCHITECT AI | Architecture handoff | page 25
+
+OPEN ENGINEERING ISSUES AND ACCEPTED RISKS
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-005" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-006" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-007:IMPLEMENTATION_MAPPING" | "MEDIUM" | "ACCEPTED_RISK" |
+
+"REQ-007 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification
+
+outcome" "Review the authoritative source relationship, its versions and rationale; do not infer
+
+missing physical hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-007" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"TISSUE:INCOMPLETE_TRACEABILITY:REQ-008" | "MEDIUM" | "ACCEPTED_RISK" | "Associated artifacts
+
+require review, or bounded traversal did not establish an exhaustive trace" "Review the
+
+authoritative source relationship, its versions and rationale; do not infer missing physical
+
+hardware"
+
+"GAP-001" | null | "CURRENT" | "Temperature/humidity sensor" null
+
+"GAP-002" | null | "CURRENT" | "SWD programming/debug access" null
+
+"GAP-003" | null | "CURRENT" | "Single-cell Li-ion battery" null
+
+"GAP-004" | null | "CURRENT" | "Sensor data to SoC" null
+
+"GAP-005" | null | "CURRENT" | "Charger supplies the cell" null
+
+"GAP-006" | null | "CURRENT" | "I2C topology, applicable pull-ups and voltage compatibility" null
+
+"GAP-007" | null | "CURRENT" | "Programming/debug physical access: pads, connector or integrated
+
+connection" null
+
+"GAP-008" | null | "CURRENT" | "Rechargeable lithium protection: overcharge, overdischarge,
+
+overcurrent and short circuit" null
+
+"GAP-009" | null | "CURRENT" | "Supply implementation and peak-current support" null
+
+"GAP-010" | null | "CURRENT" | "Supply implementation and peak-current support" null
+
+"GAP-011" | null | "CURRENT" | "Verification investigation: REQ-001" null
+
+"GAP-012" | null | "CURRENT" | "Verification investigation: REQ-002" null
+
+"GAP-013" | null | "CURRENT" | "Verification investigation: REQ-003" null
+
+"GAP-014" | null | "CURRENT" | "Verification investigation: REQ-004" null
+
+"GAP-015" | null | "CURRENT" | "Verification investigation: REQ-005" null
+
+"GAP-016" | null | "CURRENT" | "Verification investigation: REQ-006" null
+
+"GAP-017" | null | "CURRENT" | "Verification investigation: REQ-007" null
+
+"GAP-018" | null | "CURRENT" | "Verification investigation: REQ-008" null
+
+"VISSUE-001" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+PCB ARCHITECT AI | Architecture handoff | page 26
+
+OPEN ENGINEERING ISSUES AND ACCEPTED RISKS
+
+engineer-reviewed" null
+
+"VISSUE-002" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-003" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-004" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-005" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-006" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-007" | null | "CURRENT" | "POWER_CAPACITY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-008" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+"VISSUE-009" | null | "CURRENT" | "PRIMARY: NotVerified; Verification plan is not
+
+engineer-reviewed" null
+
+PCB ARCHITECT AI | Architecture handoff | page 27
+
+ENGINEERING APPROVAL
+
+Final baseline "FINAL-7f8fd2fd-a555-4d4d-8950-5a70b3deb8ea": "QA3 reviewed; unverified findings
+
+explicit"
+
+"DIAG-c618c4e2-b2ca-405c-afa0-3cc4c2a5aca2" revision 1 | "PRESENTATION" | "ACCEPT_WITH_EXCEPTIONS"
+
+| "LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-c618c4e2-b2ca-405c-afa0-3cc4c2a5aca2" revision 1 | "BASELINE" | "ACCEPT_WITH_EXCEPTIONS" |
+
+"LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-d70df1d3-c5d5-4350-9c89-b3f99a7b3c31" revision 1 | "PRESENTATION" | "ACCEPT_WITH_EXCEPTIONS"
+
+| "LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-d70df1d3-c5d5-4350-9c89-b3f99a7b3c31" revision 1 | "BASELINE" | "ACCEPT_WITH_EXCEPTIONS" |
+
+"LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-67a0c008-f8de-4797-920a-3f406ecfdce0" revision 1 | "PRESENTATION" | "ACCEPT_WITH_EXCEPTIONS"
+
+| "LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-67a0c008-f8de-4797-920a-3f406ecfdce0" revision 1 | "BASELINE" | "ACCEPT_WITH_EXCEPTIONS" |
+
+"LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-63b4f85d-84e4-4779-bc47-9078048a4992" revision 1 | "PRESENTATION" | "ACCEPT_WITH_EXCEPTIONS"
+
+| "LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-63b4f85d-84e4-4779-bc47-9078048a4992" revision 1 | "BASELINE" | "ACCEPT_WITH_EXCEPTIONS" |
+
+"LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-58b9f295-405d-48fb-815b-253cbcd457b2" revision 1 | "PRESENTATION" | "ACCEPT_WITH_EXCEPTIONS"
+
+| "LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+"DIAG-58b9f295-405d-48fb-815b-253cbcd457b2" revision 1 | "BASELINE" | "ACCEPT_WITH_EXCEPTIONS" |
+
+"LOCAL_UNAUTHENTICATED:QA3 engineer" | "QA3 reviewed; unverified findings explicit"
+
+PCB ARCHITECT AI | Architecture handoff | page 28
+
+NEXT ENGINEERING ACTIVITIES
+
+Review unresolved actions and obtain missing manufacturer evidence.
+
+Develop and review schematics, pin-level electrical connections and PCB layout.
+
+Perform electrical, power, RF, thermal, regulatory and physical validation.
+
+Manufacturing readiness requires a separate engineering review.
+
+PCB ARCHITECT AI | Architecture handoff | page 29
+
+SYSTEM_OVERVIEW revision 1 | sheet 1,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+IMPLEMENTED_BY
+ SELECTED_COMPONENT
+
+Texas Instruments QA3-CHG-R1  x 1
+
+FUNCTIONAL_BLOCK
+
+BLE antenna
+
+UNRESOLVED_FUNCTION
+
+Single-cell Li-ion battery
+
+FUNCTIONAL_BLOCK
+
+USB-C charging
+ POWER_CONVERSION
+
+3V3 regulator (QA3)
+
+Continues on another sheet / full SVG: DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-004 -> SYSTEM_ARCHITECTURE:SYSARCH-001;
+IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-004 -> COMPONENT_SELECTION:SEL-002; DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-005 ->
+
+QA3 Remediation ? BLE Environmental Monitor | page 30 | supplied layout at fixed readable scale
+
+SYSTEM_OVERVIEW revision 1 | sheet 2,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+POWER_SUPPLIES
+ POWER_LOAD
+
+BLE SoC load (QA3)
+
+POWER_RAIL
+
+3V3 system rail (QA3)
+
+Continues on another sheet / full SVG: POWER_SUPPLIES: POWER_LOAD:LOAD-001 -> COMPONENT_SELECTION:SEL-002;
+POWER_SUPPLIES: POWER_LOAD:LOAD-001 -> FUNCTIONAL_BLOCK:BLOCK-001; POWER_SUPPLIES: POWER_CONVERSION_STAGE:STAGE-001 ->
+
+QA3 Remediation ? BLE Environmental Monitor | page 31 | supplied layout at fixed readable scale
+
+SYSTEM_OVERVIEW revision 1 | sheet 3,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+ IMPLEMENTED_BY
+
+INTERFACES_WITH
+
+INTERFACES_WITH
+ SELECTED_COMPONENT
+
+Texas Instruments QA3-BLESOC-R1
+ x 1
+
+FUNCTIONAL_BLOCK
+
+BLE SoC (MCU + radio)
+ INTERFACE
+
+Sensor bus
+
+INTERFACE
+
+Programming/debug
+
+Continues on another sheet / full SVG: POWER_SUPPLIES: POWER_LOAD:LOAD-001 -> COMPONENT_SELECTION:SEL-002; DERIVED_FROM:
+FUNCTIONAL_BLOCK:BLOCK-001 -> SYSTEM_ARCHITECTURE:SYSARCH-001; POWER_SUPPLIES: POWER_LOAD:LOAD-001 ->
+
+QA3 Remediation ? BLE Environmental Monitor | page 32 | supplied layout at fixed readable scale
+
+SYSTEM_OVERVIEW revision 1 | sheet 4,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+UNRESOLVED_FUNCTION
+
+Temperature/humidity sensor
+
+UNRESOLVED_FUNCTION
+
+SWD programming/debug access
+
+Continues on another sheet / full SVG: DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-002 -> SYSTEM_ARCHITECTURE:SYSARCH-001;
+DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-003 -> SYSTEM_ARCHITECTURE:SYSARCH-001; INTERFACES_WITH:
+
+QA3 Remediation ? BLE Environmental Monitor | page 33 | supplied layout at fixed readable scale
+
+SYSTEM_OVERVIEW revision 1 | sheet 5,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+SUBSYSTEM
+
+QA3 Architecture A ? integrated
+BLE SoC
+
+Continues on another sheet / full SVG: DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-001 -> SYSTEM_ARCHITECTURE:SYSARCH-001;
+DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-002 -> SYSTEM_ARCHITECTURE:SYSARCH-001; DERIVED_FROM: FUNCTIONAL_BLOCK:BLOCK-003 ->
+
+QA3 Remediation ? BLE Environmental Monitor | page 34 | supplied layout at fixed readable scale
+
+SYSTEM_OVERVIEW revision 1 | sheet 1,2
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+POWER_SOURCE
+
+USB-C input (QA3)
+
+Continues on another sheet / full SVG: POWER_SUPPLIES: POWER_SOURCE:SOURCE-001 -> POWER_CONVERSION_STAGE:STAGE-001
+
+QA3 Remediation ? BLE Environmental Monitor | page 35 | supplied layout at fixed readable scale
+
+FUNCTIONAL_ARCHITECTURE revision 1 | sheet 1,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+DEPENDS_ON
+
+FUNCTIONAL_BLOCK
+
+BLE antenna
+
+FUNCTIONAL_BLOCK
+
+USB-C charging
+ SUBSYSTEM
+
+Charger supplies the cell
+
+Continues on another sheet / full SVG: DEPENDS_ON: FUNCTIONAL_DEPENDENCY:DEP-002 -> FUNCTIONAL_BLOCK:BLOCK-005
+
+QA3 Remediation ? BLE Environmental Monitor | page 36 | supplied layout at fixed readable scale
+
+FUNCTIONAL_ARCHITECTURE revision 1 | sheet 2,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+ FUNCTIONAL_BLOCK
+
+BLE SoC (MCU + radio)
+
+UNRESOLVED_FUNCTION
+
+Temperature/humidity sensor
+
+UNRESOLVED_FUNCTION
+
+SWD programming/debug access
+
+UNRESOLVED_FUNCTION
+
+Single-cell Li-ion battery
+
+Continues on another sheet / full SVG: INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-001;
+INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-002; DEPENDS_ON: FUNCTIONAL_BLOCK:BLOCK-002 ->
+
+QA3 Remediation ? BLE Environmental Monitor | page 37 | supplied layout at fixed readable scale
+
+FUNCTIONAL_ARCHITECTURE revision 1 | sheet 2,2
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+ SUBSYSTEM
+
+Sensor data to SoC
+
+INTERFACE
+
+Sensor bus
+
+INTERFACE
+
+Programming/debug
+
+Continues on another sheet / full SVG: INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-001;
+INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-002; DEPENDS_ON: FUNCTIONAL_BLOCK:BLOCK-002 ->
+
+QA3 Remediation ? BLE Environmental Monitor | page 38 | supplied layout at fixed readable scale
+
+FUNCTIONAL_ARCHITECTURE revision 1 | sheet 2,3
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+ INTERFACE
+
+Programming/debug
+
+Continues on another sheet / full SVG: INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-002;
+INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-002 -> FUNCTIONAL_BLOCK:BLOCK-003
+
+QA3 Remediation ? BLE Environmental Monitor | page 39 | supplied layout at fixed readable scale
+
+COMPONENT_ARCHITECTURE revision 1 | sheet 1,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+SUBSYSTEM
+
+QA3 explicit allocation; no
+coverage inference
+
+SUBSYSTEM
+
+QA3 explicit allocation; no
+coverage inference
+
+SUBSYSTEM
+
+QA3 explicit allocation; no
+coverage inference
+ SELECTED_COMPONENT
+
+Texas Instruments QA3-BLESOC-R1
+ x 1
+
+SELECTED_COMPONENT
+
+Texas Instruments QA3-CHG-R1  x 1
+
+INTERFACE
+
+Sensor bus
+
+Continues on another sheet / full SVG: IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-001 -> COMPONENT_SELECTION:SEL-002;
+INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-001; IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-004
+
+QA3 Remediation ? BLE Environmental Monitor | page 40 | supplied layout at fixed readable scale
+
+COMPONENT_ARCHITECTURE revision 1 | sheet 2,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+UNRESOLVED_FUNCTION
+
+Temperature/humidity sensor
+
+UNRESOLVED_FUNCTION
+
+SWD programming/debug access
+
+Continues on another sheet / full SVG: INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-001 -> FUNCTIONAL_BLOCK:BLOCK-002;
+INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-002 -> FUNCTIONAL_BLOCK:BLOCK-003
+
+QA3 Remediation ? BLE Environmental Monitor | page 41 | supplied layout at fixed readable scale
+
+COMPONENT_ARCHITECTURE revision 1 | sheet 1,2
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+INTERFACES_WITH
+
+FUNCTIONAL_BLOCK
+
+BLE SoC (MCU + radio)
+
+FUNCTIONAL_BLOCK
+
+BLE antenna
+
+UNRESOLVED_FUNCTION
+
+Single-cell Li-ion battery
+ INTERFACE
+
+Programming/debug
+
+Continues on another sheet / full SVG: IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-001 -> COMPONENT_SELECTION:SEL-002;
+INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-001; IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-004
+
+QA3 Remediation ? BLE Environmental Monitor | page 42 | supplied layout at fixed readable scale
+
+COMPONENT_ARCHITECTURE revision 1 | sheet 1,3
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+UNRESOLVED_FUNCTION
+
+Single-cell Li-ion battery
+
+FUNCTIONAL_BLOCK
+
+USB-C charging
+
+Continues on another sheet / full SVG: IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-006 -> COMPONENT_SELECTION:SEL-003
+
+QA3 Remediation ? BLE Environmental Monitor | page 43 | supplied layout at fixed readable scale
+
+POWER_DISTRIBUTION revision 1 | sheet 1,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+POWER_SUPPLIES
+ POWER_CONVERSION
+
+3V3 regulator (QA3)
+
+POWER_SOURCE
+
+USB-C input (QA3)
+
+Continues on another sheet / full SVG: POWER_SUPPLIES: POWER_CONVERSION_STAGE:STAGE-001 -> POWER_RAIL:RAIL-001
+
+QA3 Remediation ? BLE Environmental Monitor | page 44 | supplied layout at fixed readable scale
+
+POWER_DISTRIBUTION revision 1 | sheet 2,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+POWER_SUPPLIES
+ POWER_LOAD
+
+BLE SoC load (QA3)
+
+POWER_RAIL
+
+3V3 system rail (QA3)
+
+Continues on another sheet / full SVG: POWER_SUPPLIES: POWER_CONVERSION_STAGE:STAGE-001 -> POWER_RAIL:RAIL-001
+
+QA3 Remediation ? BLE Environmental Monitor | page 45 | supplied layout at fixed readable scale
+
+INTERFACE_ARCHITECTURE revision 1 | sheet 1,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+IMPLEMENTED_BY
+
+INTERFACES_WITH
+
+IMPLEMENTED_BY
+ SELECTED_COMPONENT
+
+Texas Instruments QA3-BLESOC-R1
+ x 1
+
+SELECTED_COMPONENT
+
+Texas Instruments QA3-CHG-R1  x 1
+
+FUNCTIONAL_BLOCK
+
+BLE SoC (MCU + radio)
+
+FUNCTIONAL_BLOCK
+
+BLE antenna
+
+UNRESOLVED_FUNCTION
+
+Single-cell Li-ion battery
+ INTERFACE
+
+Sensor bus
+
+Continues on another sheet / full SVG: INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-002;
+IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-006 -> COMPONENT_SELECTION:SEL-003; INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-001
+
+QA3 Remediation ? BLE Environmental Monitor | page 46 | supplied layout at fixed readable scale
+
+INTERFACE_ARCHITECTURE revision 1 | sheet 2,1
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+UNRESOLVED_FUNCTION
+
+Temperature/humidity sensor
+
+UNRESOLVED_FUNCTION
+
+SWD programming/debug access
+
+Continues on another sheet / full SVG: INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-001 -> FUNCTIONAL_BLOCK:BLOCK-002;
+INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-002 -> FUNCTIONAL_BLOCK:BLOCK-003
+
+QA3 Remediation ? BLE Environmental Monitor | page 47 | supplied layout at fixed readable scale
+
+INTERFACE_ARCHITECTURE revision 1 | sheet 1,2
+
+Functional connections are not verified electrical nets. See JSON for complete source records.
+
+FUNCTIONAL_BLOCK
+
+USB-C charging
+ INTERFACE
+
+Programming/debug
+
+Continues on another sheet / full SVG: INTERFACES_WITH: FUNCTIONAL_BLOCK:BLOCK-001 -> INTER_BLOCK_INTERFACE:IF-002;
+IMPLEMENTED_BY: FUNCTIONAL_BLOCK:BLOCK-006 -> COMPONENT_SELECTION:SEL-003; INTERFACES_WITH: INTER_BLOCK_INTERFACE:IF-002
+
+QA3 Remediation ? BLE Environmental Monitor | page 48 | supplied layout at fixed readable scale

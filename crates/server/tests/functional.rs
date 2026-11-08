@@ -684,3 +684,55 @@ async fn approving_an_interface_does_not_verify_unsupported_parameter_values() {
             .any(|i| i["category"] == "UNVERIFIED_INTERFACE_PARAMETER")
     );
 }
+
+#[tokio::test]
+async fn changed_functional_issue_conditions_do_not_reuse_decisions() {
+    let (f, _) = selected_fixture().await;
+    let id = add(&f, "Stable GNSS name").await;
+    let w = functional(&f).await;
+    let issue = w["issues"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|i| i["category"] == "CONDITIONAL_SUPPORT")
+        .unwrap();
+    let issue_id = issue["id"].as_str().unwrap();
+    let (status,body)=call(&f,"POST",&format!("functional-issues/{issue_id}/review"),json!({"status":"ACCEPTED_RISK","rationale":"Accepted for the original functional condition"})).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert!(
+        functional(&f).await["issues"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|i| i["id"] == issue_id && i["status"] == "ACCEPTED_RISK")
+    );
+    let mut changed = block("Stable GNSS name");
+    changed["description"] = json!("Changed functional condition requiring renewed investigation");
+    let (status, body) = call(
+        &f,
+        "PATCH",
+        &format!("functional-blocks/{id}"),
+        json!({"input":changed,"expected_revision":1}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let w = functional(&f).await;
+    let issue = w["issues"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|i| i["id"] == issue_id)
+        .unwrap();
+    assert_eq!(issue["status"], "OPEN");
+    assert_eq!(issue["rationale"], "");
+    assert!(
+        w["issue_review_history"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(
+                |r| r["rationale"] == "Accepted for the original functional condition"
+                    && r["applicable"] == false
+            )
+    );
+}

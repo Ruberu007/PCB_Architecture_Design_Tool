@@ -1,0 +1,73 @@
+{
+ "commands": [
+  {
+   "step": "rust_fmt",
+   "exit": 0,
+   "seconds": 1,
+   "command": "cargo fmt --all -- --check"
+  },
+  {
+   "step": "rust_check",
+   "exit": 0,
+   "seconds": 81,
+   "command": "cargo check --workspace --locked"
+  },
+  {
+   "step": "rust_clippy",
+   "exit": 0,
+   "seconds": 38,
+   "command": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"
+  },
+  {
+   "step": "rust_test",
+   "exit": 0,
+   "seconds": 297,
+   "command": "cargo test --workspace --locked --no-fail-fast"
+  },
+  {
+   "step": "rust_test_list_ignored",
+   "exit": 0,
+   "seconds": 3,
+   "command": "cargo test --workspace --locked -- --list --ignored"
+  }
+ ],
+ "totals": {
+  "passed": 198,
+  "failed": 0,
+  "ignored": 5
+ },
+ "suites": [],
+ "opt_in_ignored_inventory": [
+  {
+   "test": "completeness.rs::serve_completeness_fixture",
+   "reason": "Starts an M10 fixture server on 3140 for frontend completeness integration",
+   "qa3_status": "NOT_RUN",
+   "coverage_note": "M10 API flow exercised end-to-end by QA3 harness (main workflow, DEF-004/DEF-009)"
+  },
+  {
+   "test": "research.rs::live_public_html_and_pdf_fetch_parse",
+   "reason": "Public HTTPS fetch smoke (network)",
+   "qa3_status": "PASS",
+   "evidence": "QA3/logs/sanitized_test_logs/rust_optin_live_public_fetch.log"
+  },
+  {
+   "test": "traceability.rs::diagram_tests::serve_diagram_fixture",
+   "reason": "In-memory M12 fixture on 3142 for frontend acceptance (DEF-014 subject)",
+   "qa3_status": "PASS (served >32 min + fresh instance 11.5 min idle)",
+   "evidence": "QA3/engineering/def014_idle_probe_results.json; diagram_package_integration_after_11min_idle.log"
+  },
+  {
+   "test": "traceability.rs::serve_traceability_fixture",
+   "reason": "M11 fixture server for frontend traceability integration",
+   "qa3_status": "NOT_RUN",
+   "coverage_note": "M11 flow covered by harness main workflow"
+  },
+  {
+   "test": "verification.rs::serve_verification_fixture",
+   "reason": "M9 fixture server for frontend verification integration",
+   "qa3_status": "NOT_RUN",
+   "coverage_note": "M9 flow covered by harness main workflow"
+  }
+ ],
+ "remediation_baseline_comparison": "197 reported before final legacy-reuse refinement; QA3 measured 198 passed / 0 failed / 5 ignored"
+}

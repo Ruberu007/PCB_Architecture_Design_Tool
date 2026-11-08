@@ -1,0 +1,168 @@
+[
+ {
+  "test_id": "QA3-DEF007-01",
+  "title": "Current diagram opened, not the stale approved baseline",
+  "expected_result": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+   "header": "revision 1",
+   "diagrams": [
+    {
+     "id": "DIAG-6fa5ef6d-49d0-4365-9af1-95c8d68c13f9",
+     "rev": 1,
+     "lifecycle": "STALE",
+     "current_fp": false,
+     "created_at": "2026-11-08T10:46:18.186994Z"
+    },
+    {
+     "id": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:50:15.568951Z"
+    }
+   ]
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-03-reverse",
+  "title": "Selection independent of backend array order (reverse)",
+  "expected_result": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-03-stale_last",
+  "title": "Selection independent of backend array order (stale_last)",
+  "expected_result": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-03-stale_first",
+  "title": "Selection independent of backend array order (stale_first)",
+  "expected_result": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-04",
+  "title": "Newest of several current diagrams is opened",
+  "expected_result": "DIAG-53470653-8393-4799-8e30-de9c3ff5e834",
+  "actual_result": {
+   "generate": 200,
+   "button": "Open current revision 1",
+   "opened": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+   "header": "revision 1"
+  },
+  "status": "FAIL",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-05",
+  "title": "Back-to-back generations (same-second created_at) open the most recently generated diagram",
+  "expected_result": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+  "actual_result": {
+   "generated_in_order": [
+    "DIAG-bcf401f3-d035-4927-a505-f113c0df608f",
+    "DIAG-780af2ef-c150-475c-894b-87102e9aa5bd",
+    "DIAG-dc61a161-8192-4fea-bf4d-43054a6a19c2",
+    "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa"
+   ],
+   "created_at": [
+    {
+     "id": "DIAG-780af2ef-c150-475c-894b-87102e9aa5bd",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:12.170473Z"
+    },
+    {
+     "id": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:16.426956Z"
+    },
+    {
+     "id": "DIAG-bcf401f3-d035-4927-a505-f113c0df608f",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:10.016486Z"
+    },
+    {
+     "id": "DIAG-dc61a161-8192-4fea-bf4d-43054a6a19c2",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:14.292773Z"
+    }
+   ],
+   "same_second_collision": false,
+   "button": "Open current revision 1",
+   "opened": "DIAG-53470653-8393-4799-8e30-de9c3ff5e834",
+   "header": "revision 1"
+  },
+  "status": "FAIL",
+  "notes": "Frontend sort: created_at (1-second resolution) desc, revision desc, then id.localeCompare on a random UUID.",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-06",
+  "title": "No valid current diagram: no stale baseline offered as current",
+  "expected_result": "no Open current revision button",
+  "actual_result": {
+   "button": null,
+   "opened": null,
+   "stale_mentioned": true
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ }
+]

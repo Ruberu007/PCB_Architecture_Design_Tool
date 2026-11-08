@@ -1,0 +1,1564 @@
+{
+ "id": "PBUDGET-002",
+ "architecture_id": "PWR-001",
+ "fingerprint": "b5d2a71a9c6b1c57477f508061ba78c261c5a5522641740035b3df0ff0ab76ba",
+ "status": "CURRENT",
+ "calculated_at": "1794134723 s since Unix epoch UTC",
+ "scenarios": [
+  {
+   "id": "SCENARIO-001",
+   "name": "USB active scenario (QA3)",
+   "duty_percent": 100.0,
+   "sources": [
+    {
+     "id": "SOURCE-001",
+     "power": {
+      "typical": null,
+      "maximum": null,
+      "peak": null
+     },
+     "current": {
+      "typical": null,
+      "maximum": null,
+      "peak": null
+     },
+     "loss": {
+      "typical": 0.0,
+      "maximum": 0.0,
+      "peak": 0.0
+     },
+     "margin_w": null,
+     "power_margin_percent": null,
+     "power_margin_status": "NOT_VERIFIED",
+     "margin_a": null,
+     "margin_percent": null,
+     "margin_status": "NOT_VERIFIED"
+    }
+   ],
+   "rails": [
+    {
+     "id": "RAIL-001",
+     "power": {
+      "typical": 0.033,
+      "maximum": 0.066,
+      "peak": 0.09899999999999999
+     },
+     "current": {
+      "typical": 0.01,
+      "maximum": 0.02,
+      "peak": 0.03
+     },
+     "loss": {
+      "typical": 0.0,
+      "maximum": 0.0,
+      "peak": 0.0
+     },
+     "margin_w": 0.9239999999999999,
+     "power_margin_percent": 93.33333333333333,
+     "power_margin_status": "PASS_WITH_ASSUMPTIONS",
+     "margin_a": 0.27999999999999997,
+     "margin_percent": 93.33333333333333,
+     "margin_status": "PASS_WITH_ASSUMPTIONS"
+    }
+   ],
+   "stages": [
+    {
+     "id": "STAGE-001",
+     "power": {
+      "typical": 0.033,
+      "maximum": 0.066,
+      "peak": 0.09899999999999999
+     },
+     "current": {
+      "typical": 0.01,
+      "maximum": 0.02,
+      "peak": 0.03
+     },
+     "loss": {
+      "typical": null,
+      "maximum": null,
+      "peak": null
+     },
+     "margin_w": null,
+     "power_margin_percent": null,
+     "power_margin_status": "NOT_VERIFIED",
+     "margin_a": null,
+     "margin_percent": null,
+     "margin_status": "NOT_VERIFIED"
+    }
+   ],
+   "total_source_power": {
+    "typical": null,
+    "maximum": null,
+    "peak": null
+   },
+   "total_conversion_loss": {
+    "typical": null,
+    "maximum": null,
+    "peak": null
+   },
+   "completeness_percent": 66.66666666666666
+  }
+ ],
+ "average_power_w": null,
+ "peak_power_w": null,
+ "runtimes": [
+  {
+   "battery_id": "BATTERY-001",
+   "energy_wh": null,
+   "usable_energy_wh": null,
+   "average_source_power_w": null,
+   "runtime_h": null,
+   "target_h": null,
+   "margin_h": null,
+   "required_energy_wh": null,
+   "required_capacity_ah": null,
+   "status": "NOT_VERIFIED",
+   "peak_discharge_a": null,
+   "discharge_status": "NOT_VERIFIED",
+   "assumptions": [
+    "Nominal-energy estimate, not a discharge-curve integration; temperature, age, cutoff, rate, load scheduling and transition behavior require independent validation"
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "CALC-0001",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "SOURCE-001",
+   "calculation_type": "NODE_POWER",
+   "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+   "inputs": {
+    "current_typical_a": null,
+    "power_typical_w": null
+   },
+   "result": null,
+   "unit": "W",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  },
+  {
+   "id": "CALC-0002",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "SOURCE-001",
+   "calculation_type": "CURRENT_MARGIN",
+   "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+   "inputs": {
+    "margin_percent": null,
+    "required_a": null
+   },
+   "result": null,
+   "unit": "A",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  },
+  {
+   "id": "CALC-0003",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "RAIL-001",
+   "calculation_type": "NODE_POWER",
+   "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+   "inputs": {
+    "current_typical_a": 0.01,
+    "power_typical_w": 0.033
+   },
+   "result": 0.033,
+   "unit": "W",
+   "status": "PASS_WITH_ASSUMPTIONS",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": []
+  },
+  {
+   "id": "CALC-0004",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "RAIL-001",
+   "calculation_type": "CURRENT_MARGIN",
+   "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+   "inputs": {
+    "margin_percent": 93.33333333333333,
+    "required_a": 0.02
+   },
+   "result": 0.27999999999999997,
+   "unit": "A",
+   "status": "PASS_WITH_ASSUMPTIONS",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": []
+  },
+  {
+   "id": "CALC-0005",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "STAGE-001",
+   "calculation_type": "NODE_POWER",
+   "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+   "inputs": {
+    "current_typical_a": 0.01,
+    "power_typical_w": 0.033
+   },
+   "result": 0.033,
+   "unit": "W",
+   "status": "PASS_WITH_ASSUMPTIONS",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": []
+  },
+  {
+   "id": "CALC-0006",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "STAGE-001",
+   "calculation_type": "CURRENT_MARGIN",
+   "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+   "inputs": {
+    "margin_percent": null,
+    "required_a": 0.02
+   },
+   "result": null,
+   "unit": "A",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  },
+  {
+   "id": "CALC-0007",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "STAGE-001",
+   "calculation_type": "CONVERSION_LOSS",
+   "formula": "P_loss=(Vin-Vout)*Iout + Vin*Iq; only when Vin >= Vout + declared dropout",
+   "inputs": {
+    "output_w": 0.033
+   },
+   "result": null,
+   "unit": "W",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  },
+  {
+   "id": "CALC-0008",
+   "scenario_id": "SCENARIO-001",
+   "entity_id": "LOAD-001",
+   "calculation_type": "LOAD_POWER",
+   "formula": "P = Vrail * Iprofile (SI volts and amps)",
+   "inputs": {
+    "rail_v": 3.3
+   },
+   "result": 0.033,
+   "unit": "W",
+   "status": "PASS_WITH_ASSUMPTIONS",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": []
+  },
+  {
+   "id": "CALC-0009",
+   "scenario_id": null,
+   "entity_id": "PWR-001",
+   "calculation_type": "AVERAGE_POWER",
+   "formula": "Pavg = sum(Pscenario_source * duty_percent/100); losses included once",
+   "inputs": {
+    "SCENARIO-001": null
+   },
+   "result": null,
+   "unit": "W",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  },
+  {
+   "id": "CALC-0010",
+   "scenario_id": null,
+   "entity_id": "BATTERY-001",
+   "calculation_type": "BATTERY_RUNTIME",
+   "formula": "E_nominal ~= Vnom*Capacity_Ah (or declared Wh); Eusable=E*f; hours=Eusable/Pbattery_avg; conversion losses already included",
+   "inputs": {
+    "average_battery_power_w": null,
+    "nominal_energy_wh": null,
+    "target_h": null,
+    "usable_energy_wh": null,
+    "usable_fraction": null
+   },
+   "result": null,
+   "unit": "h",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  },
+  {
+   "id": "CALC-0011",
+   "scenario_id": null,
+   "entity_id": "BATTERY-001",
+   "calculation_type": "CAPACITY_SIZING",
+   "formula": "Required nominal energy=Pavg*target_h/usable_fraction; required_Ah=energy/Vnom",
+   "inputs": {
+    "required_energy_wh": null,
+    "voltage_v": 3.7
+   },
+   "result": null,
+   "unit": "Ah",
+   "status": "NOT_VERIFIED",
+   "assumptions": [
+    "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+   ],
+   "warnings": [
+    "Required input, unit-compatible path or characterized efficiency range is unknown"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "id": "SOURCE_SELECTION:PATH-001:Power-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed",
+   "category": "SOURCE_SELECTION",
+   "severity": "HIGH",
+   "description": "Power-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed",
+   "related_ids": [
+    "PATH-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "MISSING_INFORMATION:SOURCE-001:Power/current cannot be fully assessed: inspect scenario assignments, voltage, profiles, efficiency, operating/shutdown quiescent current and selected paths",
+   "category": "MISSING_INFORMATION",
+   "severity": "HIGH",
+   "description": "Power/current cannot be fully assessed: inspect scenario assignments, voltage, profiles, efficiency, operating/shutdown quiescent current and selected paths",
+   "related_ids": [
+    "SOURCE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "PEAK_TRANSIENT:STAGE-001:Converter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient",
+   "category": "PEAK_TRANSIENT",
+   "severity": "HIGH",
+   "description": "Converter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient",
+   "related_ids": [
+    "STAGE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "PEAK_TRANSIENT:SOURCE-001:Source pulse-current/duration capability remains NOT_VERIFIED",
+   "category": "PEAK_TRANSIENT",
+   "severity": "HIGH",
+   "description": "Source pulse-current/duration capability remains NOT_VERIFIED",
+   "related_ids": [
+    "SOURCE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "BATTERY:BATTERY-001:Battery runtime or pulse/temperature capability NOT_VERIFIED. Nominal energy is not guaranteed usable capacity",
+   "category": "BATTERY",
+   "severity": "HIGH",
+   "description": "Battery runtime or pulse/temperature capability NOT_VERIFIED. Nominal energy is not guaranteed usable capacity",
+   "related_ids": [
+    "BATTERY-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "PULSE_DURATION:SOURCE-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+   "category": "PULSE_DURATION",
+   "severity": "HIGH",
+   "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+   "related_ids": [
+    "SOURCE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "PULSE_DURATION:STAGE-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+   "category": "PULSE_DURATION",
+   "severity": "HIGH",
+   "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+   "related_ids": [
+    "STAGE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "CONVERTER_INPUT_VOLTAGE:STAGE-001:Converter input range fails containment or is UNKNOWN",
+   "category": "CONVERTER_INPUT_VOLTAGE",
+   "severity": "HIGH",
+   "description": "Converter input range fails containment or is UNKNOWN",
+   "related_ids": [
+    "STAGE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "STARTUP_INRUSH:PROFILE-001:Startup/inrush current UNKNOWN; nominal operation does not establish startup feasibility",
+   "category": "STARTUP_INRUSH",
+   "severity": "HIGH",
+   "description": "Startup/inrush current UNKNOWN; nominal operation does not establish startup feasibility",
+   "related_ids": [
+    "PROFILE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "PULSE_DURATION:BATTERY-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+   "category": "PULSE_DURATION",
+   "severity": "HIGH",
+   "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+   "related_ids": [
+    "BATTERY-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "BATTERY_CONTINUOUS:BATTERY-001:Continuous battery discharge compatibility fails or is NOT_VERIFIED",
+   "category": "BATTERY_CONTINUOUS",
+   "severity": "HIGH",
+   "description": "Continuous battery discharge compatibility fails or is NOT_VERIFIED",
+   "related_ids": [
+    "BATTERY-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "POWER_MARGIN:SOURCE-001:Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+   "category": "POWER_MARGIN",
+   "severity": "HIGH",
+   "description": "Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+   "related_ids": [
+    "SOURCE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "CURRENT_MARGIN:SOURCE-001:Current capacity is UNKNOWN or below the configured warning margin",
+   "category": "CURRENT_MARGIN",
+   "severity": "HIGH",
+   "description": "Current capacity is UNKNOWN or below the configured warning margin",
+   "related_ids": [
+    "SOURCE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "POWER_MARGIN:STAGE-001:Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+   "category": "POWER_MARGIN",
+   "severity": "HIGH",
+   "description": "Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+   "related_ids": [
+    "STAGE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "CURRENT_MARGIN:STAGE-001:Current capacity is UNKNOWN or below the configured warning margin",
+   "category": "CURRENT_MARGIN",
+   "severity": "HIGH",
+   "description": "Current capacity is UNKNOWN or below the configured warning margin",
+   "related_ids": [
+    "STAGE-001"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "ALLOCATION:BLOCK-002",
+   "category": "MISSING_LOAD_ALLOCATION",
+   "severity": "HIGH",
+   "description": "Temperature/humidity sensor has no approved load; declare non-consuming/support rationale in review if appropriate",
+   "related_ids": [
+    "BLOCK-002"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "ALLOCATION:BLOCK-003",
+   "category": "MISSING_LOAD_ALLOCATION",
+   "severity": "HIGH",
+   "description": "SWD programming/debug access has no approved load; declare non-consuming/support rationale in review if appropriate",
+   "related_ids": [
+    "BLOCK-003"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "ALLOCATION:BLOCK-004",
+   "category": "MISSING_LOAD_ALLOCATION",
+   "severity": "HIGH",
+   "description": "BLE antenna has no approved load; declare non-consuming/support rationale in review if appropriate",
+   "related_ids": [
+    "BLOCK-004"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "ALLOCATION:BLOCK-005",
+   "category": "MISSING_LOAD_ALLOCATION",
+   "severity": "HIGH",
+   "description": "Single-cell Li-ion battery has no approved load; declare non-consuming/support rationale in review if appropriate",
+   "related_ids": [
+    "BLOCK-005"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  },
+  {
+   "id": "ALLOCATION:BLOCK-006",
+   "category": "MISSING_LOAD_ALLOCATION",
+   "severity": "HIGH",
+   "description": "USB-C charging has no approved load; declare non-consuming/support rationale in review if appropriate",
+   "related_ids": [
+    "BLOCK-006"
+   ],
+   "requirement_ids": [],
+   "evidence_ids": [],
+   "origin": "RULE_DETECTED",
+   "status": "OPEN",
+   "rationale": ""
+  }
+ ],
+ "feasibility": "INSUFFICIENT_EVIDENCE",
+ "inputs": [
+  {
+   "id": "SOURCE-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "SOURCE",
+    "input": {
+     "name": "USB-C input (QA3)",
+     "source_type": "USB",
+     "voltage": {
+      "minimum": {
+       "value": 5.0,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 5.0,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 5.0,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "current_limit": {
+      "value": 0.5,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak_limit": {
+      "value": 0.5,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "pulse_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "power_limit": {
+      "value": 2.5,
+      "unit": "W",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "SOURCE",
+    "input": {
+     "name": "USB-C input (QA3)",
+     "source_type": "USB",
+     "voltage": {
+      "minimum": {
+       "value": 5.0,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 5.0,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 5.0,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "current_limit": {
+      "value": 0.5,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak_limit": {
+      "value": 0.5,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "pulse_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "power_limit": {
+      "value": 2.5,
+      "unit": "W",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "RAIL-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "RAIL",
+    "input": {
+     "name": "3V3 system rail (QA3)",
+     "voltage": {
+      "minimum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "current_limit": {
+      "value": 0.3,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak_limit": {
+      "value": 0.3,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "tolerance": {
+      "value": null,
+      "unit": "ratio",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "RAIL",
+    "input": {
+     "name": "3V3 system rail (QA3)",
+     "voltage": {
+      "minimum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "current_limit": {
+      "value": 0.3,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak_limit": {
+      "value": 0.3,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "tolerance": {
+      "value": null,
+      "unit": "ratio",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "STAGE-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "STAGE",
+    "input": {
+     "name": "3V3 regulator (QA3)",
+     "input_node_id": "SOURCE-001",
+     "output_rail_id": "RAIL-001",
+     "conversion_type": "LDO",
+     "efficiency_model": "CONSTANT_EFFICIENCY",
+     "efficiency": {
+      "value": 66.0,
+      "unit": "%",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "efficiency_points": [],
+     "input_voltage": {
+      "minimum": {
+       "value": null,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "UNKNOWN; engineer input required"
+      },
+      "nominal": {
+       "value": null,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "UNKNOWN; engineer input required"
+      },
+      "maximum": {
+       "value": null,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "UNKNOWN; engineer input required"
+      }
+     },
+     "output_current_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "output_power_limit": {
+      "value": null,
+      "unit": "W",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "peak_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "pulse_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "quiescent_current": {
+      "value": 0.001,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "shutdown_current": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "dropout": {
+      "value": null,
+      "unit": "V",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "transient_characterized": false,
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "STAGE",
+    "input": {
+     "name": "3V3 regulator (QA3)",
+     "input_node_id": "SOURCE-001",
+     "output_rail_id": "RAIL-001",
+     "conversion_type": "LDO",
+     "efficiency_model": "CONSTANT_EFFICIENCY",
+     "efficiency": {
+      "value": 66.0,
+      "unit": "%",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "efficiency_points": [],
+     "input_voltage": {
+      "minimum": {
+       "value": null,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "UNKNOWN; engineer input required"
+      },
+      "nominal": {
+       "value": null,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "UNKNOWN; engineer input required"
+      },
+      "maximum": {
+       "value": null,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "UNKNOWN; engineer input required"
+      }
+     },
+     "output_current_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "output_power_limit": {
+      "value": null,
+      "unit": "W",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "peak_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "pulse_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "quiescent_current": {
+      "value": 0.001,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "shutdown_current": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "dropout": {
+      "value": null,
+      "unit": "V",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "transient_characterized": false,
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "LOAD-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "LOAD",
+    "input": {
+     "name": "BLE SoC load (QA3)",
+     "functional_block_id": "BLOCK-001",
+     "rail_id": "RAIL-001",
+     "voltage": {
+      "minimum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "LOAD",
+    "input": {
+     "name": "BLE SoC load (QA3)",
+     "functional_block_id": "BLOCK-001",
+     "rail_id": "RAIL-001",
+     "voltage": {
+      "minimum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 3.3,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "MODE-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "MODE",
+    "input": {
+     "name": "Active (QA3)",
+     "mode_type": "OFF",
+     "description": ""
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "MODE",
+    "input": {
+     "name": "Active (QA3)",
+     "mode_type": "OFF",
+     "description": ""
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "PROFILE-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "PROFILE",
+    "input": {
+     "name": "Active profile (QA3)",
+     "load_id": "LOAD-001",
+     "mode_id": "MODE-001",
+     "typical": {
+      "value": 10.0,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "maximum": {
+      "value": 20.0,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak": {
+      "value": 30.0,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "inrush": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "PROFILE",
+    "input": {
+     "name": "Active profile (QA3)",
+     "load_id": "LOAD-001",
+     "mode_id": "MODE-001",
+     "typical": {
+      "value": 10.0,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "maximum": {
+      "value": 20.0,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak": {
+      "value": 30.0,
+      "unit": "mA",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+     },
+     "peak_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "inrush": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "PATH-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "PATH",
+    "input": {
+     "name": "USB path (QA3)",
+     "source_id": "SOURCE-001",
+     "selection_group": "",
+     "priority": 0,
+     "condition": "USB-C connected",
+     "power_path_block_id": null,
+     "transition_requirement": "",
+     "expected_behavior": "",
+     "hold_up_time": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "transition_time": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "PATH",
+    "input": {
+     "name": "USB path (QA3)",
+     "source_id": "SOURCE-001",
+     "selection_group": "",
+     "priority": 0,
+     "condition": "USB-C connected",
+     "power_path_block_id": null,
+     "transition_requirement": "",
+     "expected_behavior": "",
+     "hold_up_time": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "transition_time": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "SCENARIO-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "SCENARIO",
+    "input": {
+     "name": "USB active scenario (QA3)",
+     "description": "",
+     "assignments": [
+      {
+       "load_id": "LOAD-001",
+       "mode_id": "MODE-001"
+      }
+     ],
+     "active_stage_ids": [
+      "STAGE-001"
+     ],
+     "active_path_ids": [
+      "PATH-001"
+     ],
+     "stage_quiescent_overrides": [],
+     "duty_percent": 100.0,
+     "peak_policy": "SIMULTANEOUS",
+     "peak_groups": [],
+     "concurrency_reason": "Single active load (QA3)",
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "SCENARIO",
+    "input": {
+     "name": "USB active scenario (QA3)",
+     "description": "",
+     "assignments": [
+      {
+       "load_id": "LOAD-001",
+       "mode_id": "MODE-001"
+      }
+     ],
+     "active_stage_ids": [
+      "STAGE-001"
+     ],
+     "active_path_ids": [
+      "PATH-001"
+     ],
+     "stage_quiescent_overrides": [],
+     "duty_percent": 100.0,
+     "peak_policy": "SIMULTANEOUS",
+     "peak_groups": [],
+     "concurrency_reason": "Single active load (QA3)",
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134722 s since Unix epoch UTC"
+  },
+  {
+   "id": "BATTERY-001",
+   "architecture_id": "PWR-001",
+   "entity": {
+    "kind": "BATTERY",
+    "input": {
+     "name": "Single-cell Li-ion (QA3; capacity UNKNOWN)",
+     "source_id": "SOURCE-001",
+     "chemistry": "LI_ION",
+     "configuration": "1S",
+     "voltage": {
+      "minimum": {
+       "value": 3.7,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 3.7,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 3.7,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "rated_capacity": {
+      "value": null,
+      "unit": "Ah",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; not stated in QA3 brief"
+     },
+     "usable_fraction": {
+      "value": null,
+      "unit": "ratio",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; not stated in QA3 brief"
+     },
+     "energy": {
+      "value": null,
+      "unit": "Wh",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "continuous_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "peak_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "pulse_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "temperature_constraints": "",
+     "runtime_requirement_id": null,
+     "target_runtime": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "origin": "ENGINEER_ENTERED",
+   "status": "APPROVED",
+   "revision": 2,
+   "original": {
+    "kind": "BATTERY",
+    "input": {
+     "name": "Single-cell Li-ion (QA3; capacity UNKNOWN)",
+     "source_id": "SOURCE-001",
+     "chemistry": "LI_ION",
+     "configuration": "1S",
+     "voltage": {
+      "minimum": {
+       "value": 3.7,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "nominal": {
+       "value": 3.7,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      },
+      "maximum": {
+       "value": 3.7,
+       "unit": "V",
+       "origin": "ENGINEER_ENTERED",
+       "evidence_ids": [],
+       "rationale": "Explicit QA3 synthetic software-test value, not manufacturer data"
+      }
+     },
+     "rated_capacity": {
+      "value": null,
+      "unit": "Ah",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; not stated in QA3 brief"
+     },
+     "usable_fraction": {
+      "value": null,
+      "unit": "ratio",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; not stated in QA3 brief"
+     },
+     "energy": {
+      "value": null,
+      "unit": "Wh",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "continuous_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "peak_limit": {
+      "value": null,
+      "unit": "A",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "pulse_duration": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "temperature_constraints": "",
+     "runtime_requirement_id": null,
+     "target_runtime": {
+      "value": null,
+      "unit": "h",
+      "origin": "ENGINEER_ENTERED",
+      "evidence_ids": [],
+      "rationale": "UNKNOWN; engineer input required"
+     },
+     "evidence_ids": [],
+     "assumptions": []
+    }
+   },
+   "created_at": "1794134722 s since Unix epoch UTC",
+   "updated_at": "1794134723 s since Unix epoch UTC"
+  }
+ ]
+}

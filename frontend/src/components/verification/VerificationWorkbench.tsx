@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useVerificationWorkspace } from '../../hooks/useVerificationWorkspace';
@@ -492,7 +493,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                 </summary>
                 <p>
                   Output: {parameterText(x.result)} {x.unit} · version {x.calculation_version} ·{' '}
-                  {x.calculated_at}
+                  {formatTimestamp(x.calculated_at)}
                 </p>
                 {x.inputs.map((input, index) => (
                   <p key={index}>
@@ -641,7 +642,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             >
               {r.id} · {r.status}
             </Button>{' '}
-            · {r.started_at} · engine {r.engine_version} · {r.error_summary}
+            · {formatTimestamp(r.started_at)} · engine {r.engine_version} · {r.error_summary}
           </p>
         ))}
         {w.baselines.map((b) => (
@@ -659,7 +660,8 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         ))}
         {audit.map((a) => (
           <p key={a.id}>
-            {a.id} · {a.entity_id} · {a.action} · {a.actor} · {a.rationale} · {a.created_at}
+            {a.id} · {a.entity_id} · {a.action} · {a.actor} · {a.rationale} ·{' '}
+            {formatTimestamp(a.created_at)}
           </p>
         ))}
       </Panel>

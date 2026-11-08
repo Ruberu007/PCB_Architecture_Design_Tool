@@ -412,3 +412,24 @@ describe('Live functional architecture', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 });
+
+it('keeps historical issue decisions visible without applying them to changed conditions', async () => {
+  const w = fixtures();
+  w.issue_review_history = [
+    {
+      issue_id: 'FI-legacy',
+      selection_id: 'SEL-old',
+      status: 'ACCEPTED_RISK',
+      rationale: 'Decision for the previous engineering condition',
+      applicable: false,
+    },
+  ];
+  backend(w);
+  await open();
+  await userEvent.setup().click(screen.getByRole('tab', { name: 'Engineering issues' }));
+  expect(screen.getByText('Functional issue decision history')).toBeInTheDocument();
+  expect(screen.getByText('Decision for the previous engineering condition')).toBeInTheDocument();
+  expect(
+    screen.getByText('Historical decision; current condition requires review'),
+  ).toBeInTheDocument();
+});

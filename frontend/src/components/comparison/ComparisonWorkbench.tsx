@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useEffect, useState } from 'react';
 import { useComparisonWorkspace } from '../../hooks/useComparisonWorkspace';
 import { useRequirementWorkspace } from '../../hooks/useRequirementWorkspace';
@@ -239,7 +240,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
           </strong>
           <p>{currentSelection.rationale}</p>
           <p>
-            {currentSelection.actor} · {currentSelection.selected_at} · version{' '}
+            {currentSelection.actor} · {formatTimestamp(currentSelection.selected_at)} · version{' '}
             {currentSelection.architecture_revision} · UNVERIFIED
           </p>
         </Panel>
@@ -424,7 +425,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
           <Badge value={cmp.status} />
           {run && (
             <p>
-              {run.id} · {run.evaluated_at} · {label(run.status)}
+              {run.id} · {formatTimestamp(run.evaluated_at)} · {label(run.status)}
             </p>
           )}
         </div>
@@ -579,7 +580,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               {cmp.evaluations.map((previous) => (
                 <details key={previous.id}>
                   <summary>
-                    {previous.id} · {previous.evaluated_at} · {previous.status}
+                    {previous.id} · {formatTimestamp(previous.evaluated_at)} · {previous.status}
                   </summary>
                   <pre className="comparison-audit">{JSON.stringify(previous, null, 2)}</pre>
                 </details>
@@ -640,7 +641,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                 .map((r) => (
                   <p key={r.criterion_id}>
                     {r.criterion_id}: {r.value ?? 'UNKNOWN'} · {r.rationale} · {r.actor} ·{' '}
-                    {r.timestamp}
+                    {formatTimestamp(r.timestamp)}
                   </p>
                 ))}
             </Panel>
@@ -811,7 +812,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               <Badge value={s.status === 'CURRENT' ? 'SELECTED_BY_ENGINEER' : s.status} />
               <p>{s.rationale}</p>
               <p>
-                {s.actor} · {s.selected_at} · {s.comparison_id} / {s.evaluation_id}
+                {s.actor} · {formatTimestamp(s.selected_at)} · {s.comparison_id} / {s.evaluation_id}
               </p>
               <p>Explicit acknowledgment: {s.acknowledged ? 'Yes' : 'Not required'}</p>
               <p>Known risks: {s.known_risks.join('; ') || 'None recorded'}</p>

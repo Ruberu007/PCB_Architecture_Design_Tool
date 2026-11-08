@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { completenessApi } from '../../api/completeness';
@@ -141,7 +142,9 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
         <StatusBadge status={m.status} />
         <p>
           Latest analysis:{' '}
-          {latest ? `${latest.id} · ${latest.status} · ${latest.completed_at}` : 'Not run'}
+          {latest
+            ? `${latest.id} · ${latest.status} · ${formatTimestamp(latest.completed_at)}`
+            : 'Not run'}
         </p>
         <div className="metrics-grid">
           {(
@@ -150,16 +153,11 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
               ['Implemented', m.implemented],
               ['Partially Implemented', m.partially_implemented],
               ['Missing', m.missing],
-              [
-                'Unallocated Required Blocks',
-                w.functions.filter(
-                  (f) =>
-                    f.origin === 'M5_APPROVED_BLOCK' &&
-                    f.obligation_type !== 'OPTIONAL' &&
-                    f.applicability !== 'NOT_APPLICABLE' &&
-                    f.selection_ids.length === 0,
-                ).length,
-              ],
+              ['Required Functional Blocks', m.required_functional_blocks ?? 0],
+              ['Implemented Required Blocks', m.implemented_required_blocks ?? 0],
+              ['Unallocated Required Blocks', m.unallocated_required_blocks ?? 0],
+              ['Unverified Implementation', m.unverified_implementation ?? 0],
+              ['Missing Evidence', m.missing_evidence ?? 0],
               ['Not Verified', m.not_verified],
               ['Confirmed Missing Findings', m.confirmed_missing],
               ['Likely Missing Findings', m.likely_missing],
@@ -480,8 +478,8 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
             .filter((r) => r.finding_id === finding.id)
             .map((r) => (
               <p key={r.id}>
-                {r.id} · {r.input.decision} · {r.input.rationale} · {r.actor} · {r.created_at} ·{' '}
-                {r.run_id}
+                {r.id} · {r.input.decision} · {r.input.rationale} · {r.actor} ·{' '}
+                {formatTimestamp(r.created_at)} · {r.run_id}
                 {r.input.accept_risk &&
                   ` · Accepted risk: ${r.input.known_risk}; corrective action: ${r.input.corrective_action}`}
               </p>
@@ -626,7 +624,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           {w.runs.map((r) => (
             <details key={r.id}>
               <summary>
-                {r.id} · {r.status} · {r.completed_at} · {r.rule_set_version}
+                {r.id} · {r.status} · {formatTimestamp(r.completed_at)} · {r.rule_set_version}
               </summary>
               <p>
                 M9: {r.verification_baseline_id}@{r.verification_baseline_version}

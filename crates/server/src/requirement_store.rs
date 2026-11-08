@@ -71,6 +71,29 @@ async fn insert_requirement(
     Ok(())
 }
 impl ProjectStore {
+    pub(crate) fn analysis_key(input: &str, provider: &str, model: &str, config: &str) -> String {
+        format!(
+            "{:x}",
+            Sha256::digest(json(&(
+                input,
+                provider,
+                model,
+                config,
+                crate::requirements::PROMPT_VERSION,
+                crate::requirements::SYSTEM_PROMPT,
+                crate::requirements::EXTRACTION_SCHEMA,
+                "numeric-policy-qa3-v1"
+            )))
+        )
+    }
+    pub(crate) async fn reusable_analysis(
+        &self,
+        project: Uuid,
+        key: &str,
+    ) -> Result<bool, ApiError> {
+        Ok(sqlx::query_scalar::<_,bool>("SELECT EXISTS(SELECT 1 FROM requirement_analysis_fingerprints WHERE project_id=? AND fingerprint=?)")
+            .bind(project.to_string()).bind(key).fetch_one(&self.pool).await?)
+    }
     pub async fn persist_analysis(
         &self,
         project: Uuid,
@@ -86,24 +109,32 @@ impl ProjectStore {
                 "Invalid extraction; nothing was saved".into(),
             )
         })?;
+        let fingerprint = Self::analysis_key(input, provider, model, "");
+        self.persist_analysis_key(project, input, provider, model, result, &fingerprint)
+            .await
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) async fn persist_analysis_key(
+        &self,
+        project: Uuid,
+        input: &str,
+        provider: &str,
+        model: &str,
+        result: RequirementExtractionResult,
+        fingerprint: &str,
+    ) -> Result<Uuid, ApiError> {
+        result
+            .validate(input)
+            .map_err(|_| ApiError::bad_request("Invalid extraction; nothing saved"))?;
         let analysis = Uuid::new_v4();
         let mut tx = self.pool.begin().await?;
-        let fingerprint = format!("{:x}", Sha256::digest(json(&(input, provider, model))));
-        let previous: Option<String> = sqlx::query_scalar("SELECT a.id FROM requirement_analyses a LEFT JOIN requirement_analysis_fingerprints f ON a.id=f.analysis_id WHERE a.project_id=? AND (f.fingerprint=? OR (f.analysis_id IS NULL AND a.source_text=? AND a.provider=? AND a.model=?)) AND NOT EXISTS(SELECT 1 FROM engineering_requirements r WHERE r.analysis_id=a.id AND (r.review_status!='PENDING_REVIEW' OR r.content_revision!=1 OR r.deleted_at IS NOT NULL)) AND NOT EXISTS(SELECT 1 FROM requirement_issues i WHERE i.analysis_id=a.id AND i.status!='OPEN') ORDER BY a.rowid DESC LIMIT 1")
-            .bind(project.to_string()).bind(&fingerprint).bind(input).bind(provider).bind(model).fetch_optional(&mut *tx).await?;
+        let previous: Option<String> = sqlx::query_scalar("SELECT analysis_id FROM requirement_analysis_fingerprints WHERE project_id=? AND fingerprint=? ORDER BY rowid DESC LIMIT 1")
+            .bind(project.to_string()).bind(fingerprint).fetch_optional(&mut *tx).await?;
         if let Some(id) = previous {
-            let analysis = Uuid::parse_str(&id)
-                .map_err(|_| ApiError::bad_request("Invalid stored analysis ID"))?;
-            sqlx::query("INSERT OR IGNORE INTO requirement_analysis_fingerprints VALUES (?,?,?)")
-                .bind(&id)
-                .bind(project.to_string())
-                .bind(&fingerprint)
-                .execute(&mut *tx)
-                .await?;
-            tx.commit().await?;
-            return Ok(analysis);
+            return Uuid::parse_str(&id)
+                .map_err(|_| ApiError::bad_request("Invalid cached analysis"));
         }
-        sqlx::query("INSERT INTO requirement_analyses(id,project_id,source_text,provider,model,prompt_version,summary) VALUES (?,?,?,?,?,'requirements-v1',?)").bind(analysis.to_string()).bind(project.to_string()).bind(input).bind(provider).bind(model).bind(&result.summary).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO requirement_analyses(id,project_id,source_text,provider,model,prompt_version,summary) VALUES (?,?,?,?,?,?,?)").bind(analysis.to_string()).bind(project.to_string()).bind(input).bind(provider).bind(model).bind(crate::requirements::PROMPT_VERSION).bind(&result.summary).execute(&mut *tx).await?;
         sqlx::query("INSERT INTO requirement_analysis_fingerprints VALUES (?,?,?)")
             .bind(analysis.to_string())
             .bind(project.to_string())
@@ -111,12 +142,53 @@ impl ProjectStore {
             .execute(&mut *tx)
             .await?;
         let mut ids = Vec::new();
+        let mut created = Vec::new();
         for draft in &result.requirements {
-            let (seq, id) = next_id(&mut tx, project).await?;
-            insert_requirement(&mut tx, project, seq, &id, Some(analysis), draft).await?;
-            ids.push(id);
+            let key = crate::verification::store::digest(&(
+                &draft.content,
+                &draft.source_text,
+                draft.origin,
+            ));
+            let cached: Option<String> = sqlx::query_scalar("SELECT entity_id FROM requirement_extraction_records WHERE project_id=? AND kind='REQUIREMENT' AND fingerprint=?")
+                .bind(project.to_string()).bind(&key).fetch_optional(&mut *tx).await?;
+            // Legacy rows without extraction identities still preserve reviews and edits.
+            let legacy = if cached.is_none() {
+                let rows = sqlx::query("SELECT * FROM engineering_requirements WHERE project_id=? AND source_text=? AND title=? AND category=? AND analysis_id IS NOT NULL ORDER BY sequence")
+                    .bind(project.to_string()).bind(&draft.source_text).bind(&draft.content.title).bind(token(draft.content.category)).fetch_all(&mut *tx).await?;
+                let records = rows
+                    .iter()
+                    .map(decode_requirement)
+                    .collect::<Result<Vec<_>, _>>()?;
+                records
+                    .into_iter()
+                    .find(|r| r.content_revision > 1 || json(&r.content) == json(&draft.content))
+                    .map(|r| r.id)
+            } else {
+                None
+            };
+            if let Some(id) = cached.or(legacy) {
+                sqlx::query("INSERT OR IGNORE INTO requirement_extraction_records VALUES (?,'REQUIREMENT',?,?)").bind(project.to_string()).bind(&key).bind(&id).execute(&mut *tx).await?;
+                ids.push(id);
+                created.push(false);
+            } else {
+                let (seq, id) = next_id(&mut tx, project).await?;
+                insert_requirement(&mut tx, project, seq, &id, Some(analysis), draft).await?;
+                sqlx::query(
+                    "INSERT INTO requirement_extraction_records VALUES (?,'REQUIREMENT',?,?)",
+                )
+                .bind(project.to_string())
+                .bind(&key)
+                .bind(&id)
+                .execute(&mut *tx)
+                .await?;
+                ids.push(id);
+                created.push(true);
+            }
         }
         for (i, draft) in result.requirements.iter().enumerate() {
+            if !created[i] {
+                continue;
+            }
             for d in &draft.dependencies {
                 sqlx::query("INSERT OR IGNORE INTO requirement_dependencies VALUES (?,?,?)")
                     .bind(project.to_string())
@@ -136,7 +208,27 @@ impl ProjectStore {
             (IssueKind::Assumption, "ASM", result.assumptions),
         ] {
             for item in items {
+                let key = crate::verification::store::digest(&(
+                    kind,
+                    item.category,
+                    &item.source_text,
+                    &item.question,
+                ));
+                let existing: Option<String> = sqlx::query_scalar("SELECT id FROM requirement_issues WHERE project_id=? AND kind=? AND category=? AND source_text=? AND question=? LIMIT 1")
+                    .bind(project.to_string()).bind(token(kind)).bind(token(item.category)).bind(&item.source_text).bind(&item.question).fetch_optional(&mut *tx).await?;
+                if existing.is_some() {
+                    continue;
+                }
                 let id = format!("{prefix}-{}", Uuid::new_v4());
+                sqlx::query(
+                    "INSERT OR IGNORE INTO requirement_extraction_records VALUES (?,?,?,?)",
+                )
+                .bind(project.to_string())
+                .bind(token(kind))
+                .bind(key)
+                .bind(&id)
+                .execute(&mut *tx)
+                .await?;
                 sqlx::query("INSERT INTO requirement_issues(id,project_id,analysis_id,kind,category,source_text,question,reason,importance) VALUES (?,?,?,?,?,?,?,?,?)").bind(id).bind(project.to_string()).bind(analysis.to_string()).bind(token(kind)).bind(token(item.category)).bind(item.source_text).bind(item.question).bind(item.reason).bind(token(item.importance)).execute(&mut *tx).await?;
             }
         }

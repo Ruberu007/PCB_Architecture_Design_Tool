@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { functionalApi } from '../../api/functional';
@@ -298,7 +299,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
               </h3>
               <p>
                 {run.provider || 'Deterministic requirement allocation'} {run.model} ·{' '}
-                {run.created_at}
+                {formatTimestamp(run.created_at)}
               </p>
               <h4>Assumptions</h4>
               <ul>
@@ -736,6 +737,28 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           )}
         </Panel>
       )}
+      {(view === 'Engineering issues' || view === 'Baseline history') &&
+        !!w.issue_review_history?.length && (
+          <Panel title="Functional issue decision history">
+            <p>
+              Historical and changed-context decisions remain visible. They do not waive a current
+              issue unless its condition still matches.
+            </p>
+            {w.issue_review_history.map((decision, index) => (
+              <article className="research-card" key={`${decision.issue_id}-${index}`}>
+                <strong>
+                  {decision.issue_id} · {decision.status} · {decision.selection_id}
+                </strong>
+                <p>{decision.rationale}</p>
+                <p>
+                  {decision.applicable
+                    ? 'Applicable to the current condition'
+                    : 'Historical decision; current condition requires review'}
+                </p>
+              </article>
+            ))}
+          </Panel>
+        )}
       {view === 'Human review' && (
         <Panel title="Functional architecture review">
           <p>
@@ -771,7 +794,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           {w.validations.map((v) => (
             <details key={v.id}>
               <summary>
-                {v.id} · {v.created_at} ·{' '}
+                {v.id} · {formatTimestamp(v.created_at)} ·{' '}
                 {v.fingerprint === w.fingerprint ? 'CURRENT' : 'STALE / REVIEW REQUIRED'} ·{' '}
                 {v.issues.length} issues
               </summary>
@@ -789,7 +812,8 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
                 {b.id} · {words(b.status)}
               </h3>
               <p>
-                {b.architecture_id} · selection {b.selection_id} · {b.actor} · {b.created_at}
+                {b.architecture_id} · selection {b.selection_id} · {b.actor} ·{' '}
+                {formatTimestamp(b.created_at)}
               </p>
               <p>{b.rationale}</p>
               <p>

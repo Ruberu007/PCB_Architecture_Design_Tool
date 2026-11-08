@@ -2,6 +2,7 @@
 pub mod documents;
 pub mod evidence;
 pub mod policy;
+pub(crate) mod scope;
 pub mod search;
 pub(crate) mod store;
 use crate::{AppState, error::ApiError, parse_body};

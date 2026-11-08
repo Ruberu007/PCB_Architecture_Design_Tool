@@ -1,0 +1,406 @@
+{
+ "project_id": "b9ea5506-3e8f-449b-8e7c-cc5b2d460671",
+ "api": "http://127.0.0.1:3142",
+ "probes": [
+  {
+   "label": "t0_immediate",
+   "at": "2026-11-08T12:22:58.166338+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 50
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 162
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 160
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 101
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 70
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 215
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "t0_repeat_1",
+   "at": "2026-11-08T12:22:59.039224+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 162
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 159
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 100
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 70
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 209
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "t0_repeat_2",
+   "at": "2026-11-08T12:22:59.917660+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 1
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 165
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 160
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 100
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 70
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 212
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "t0_repeat_3",
+   "at": "2026-11-08T12:23:00.795984+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 1
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 167
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 160
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 99
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 69
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 210
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "t0_repeat_4",
+   "at": "2026-11-08T12:23:01.682416+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 169
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 161
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 99
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 70
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 210
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "t0_repeat_5",
+   "at": "2026-11-08T12:23:02.574431+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 2
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 172
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 160
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 100
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 70
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 210
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "after_11min_idle (beyond sqlx default idle_timeout 10 min)",
+   "at": "2026-11-08T13:46:53.744892+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 51
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 13
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 204
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 156
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 99
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 83
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 204
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  },
+  {
+   "label": "after_further_21min_idle (>32 min since start; beyond default max_lifetime 30 min)",
+   "at": "2026-11-08T15:56:24.216030+05:30",
+   "requests": [
+    {
+     "path": "/api/health",
+     "status": 200,
+     "error_code": null,
+     "ms": 40
+    },
+    {
+     "path": "/api/projects/{project}",
+     "status": 200,
+     "error_code": null,
+     "ms": 11
+    },
+    {
+     "path": "/api/projects/{project}/diagrams",
+     "status": 200,
+     "error_code": null,
+     "ms": 207
+    },
+    {
+     "path": "/api/projects/{project}/engineering-package",
+     "status": 200,
+     "error_code": null,
+     "ms": 158
+    },
+    {
+     "path": "/api/projects/{project}/traceability/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 100
+    },
+    {
+     "path": "/api/projects/{project}/component-selection/workspace",
+     "status": 200,
+     "error_code": null,
+     "ms": 91
+    }
+   ],
+   "generate_system_overview": {
+    "status": 200,
+    "error_code": null,
+    "nodes": 7,
+    "ms": 214
+   },
+   "database_error_seen": false,
+   "all_ok": true
+  }
+ ]
+}

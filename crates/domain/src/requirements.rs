@@ -276,6 +276,7 @@ impl RequirementExtractionResult {
                     "Source text must be an exact excerpt of submitted input",
                 ));
             }
+            crate::requirement_quantities::validate(r)?;
             // A numeric inference must be submitted as a clarification/assumption,
             // not silently promoted to a concrete product constraint.
             if r.origin == RequirementOrigin::AiInferred

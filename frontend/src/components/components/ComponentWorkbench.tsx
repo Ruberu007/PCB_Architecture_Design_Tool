@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useComponentsWorkspace } from '../../hooks/useComponentsWorkspace';
@@ -246,7 +247,8 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 {s.candidates_verified} confirmed identities · {s.ai_calls} extraction calls
               </p>
               <p>
-                {s.started_at} · {s.completed_at || 'In progress'}
+                {formatTimestamp(s.started_at)} ·{' '}
+                {s.completed_at ? formatTimestamp(s.completed_at) : 'In progress'}
               </p>
               {s.errors.map((e, i) => (
                 <p key={i}>{e}</p>
@@ -292,7 +294,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     ? offers
                         .map(
                           (o) =>
-                            `${o.distributor} ${o.stock_quantity ?? 'UNKNOWN'} observed ${o.observed_at}`,
+                            `${o.distributor} ${o.stock_quantity ?? 'UNKNOWN'} observed ${formatTimestamp(o.observed_at)}`,
                         )
                         .join('; ')
                     : 'UNKNOWN — no distributor offer retrieved'}
@@ -535,7 +537,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           .map((b) => (
             <details key={b.id}>
               <summary>
-                {b.id} · {b.status} · {b.created_at}
+                {b.id} · {b.status} · {formatTimestamp(b.created_at)}
               </summary>
               <p>{b.rationale}</p>
               <p>{b.candidates.length} reviewed/rejected/investigation candidates</p>
@@ -587,7 +589,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     {source.publication_date || 'UNKNOWN'}
                   </p>
                   <p>
-                    Retrieved {source.retrieved_at} · Hash {source.content_hash}
+                    Retrieved {formatTimestamp(source.retrieved_at)} · Hash {source.content_hash}
                   </p>
                   {w.identity_evidence
                     .filter(

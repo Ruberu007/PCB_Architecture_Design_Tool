@@ -27,7 +27,7 @@ async fn inputs(s: &AppState, p: Uuid) -> Result<Inputs, ApiError> {
     }
     let v = crate::verification::service::inputs(s, p).await?;
     let w = crate::verification::service::workspace(s, p).await?;
-    let research = s.store.research_workspace(p).await?;
+    let research = crate::research::scope::workspace(&s.store, p).await?;
     let raw_stamp = engineering_stamp(&mut *s.store.pool.acquire().await?, p).await?;
     let upstream = digest(
         &json!({"verification_fingerprint":w.fingerprint,"baselines":w.baselines,"results":w.results,"version":VERSION,"stamp":raw_stamp}),

@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelectionWorkspace } from '../../hooks/useSelectionWorkspace';
@@ -78,7 +79,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               <p>Evidence: {r.input.evidence_ids.join(', ') || 'None — unresolved'}</p>
             )}
             <small>
-              {r.actor} · {r.updated_at} ·{' '}
+              {r.actor} · {formatTimestamp(r.updated_at)} ·{' '}
               {r.upstream_stamp === w.upstream_stamp ||
               r.upstream_stamp === w.technical_stamp ||
               w.selections.some(
@@ -516,7 +517,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               {b.id} · Revision {b.version} · {b.approval_status}
             </summary>
             <p>
-              {b.rationale} · {b.approved_by} · {b.approved_at}
+              {b.rationale} · {b.approved_by} · {formatTimestamp(b.approved_at)}
             </p>
             <p>
               Functional {b.functional_baseline_id} · Power {b.power_baseline_id} · Candidates{' '}
@@ -573,7 +574,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
             </strong>
             <p>{a.rationale}</p>
             <small>
-              {a.actor} · {a.created_at}
+              {a.actor} · {formatTimestamp(a.created_at)}
             </small>
           </article>
         ))}

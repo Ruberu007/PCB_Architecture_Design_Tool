@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "provider_calls": 0,
+  "counts": [
+    5,
+    5
+  ],
+  "reuse_log_present": true,
+  "created_log_present": true
+}

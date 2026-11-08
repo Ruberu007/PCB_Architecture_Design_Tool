@@ -1,4 +1,5 @@
 //! Transport-independent Milestone 1 domain types. No AI assertion is verified here.
+mod requirement_quantities;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 

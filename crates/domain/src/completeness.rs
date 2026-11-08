@@ -115,6 +115,8 @@ pub struct RequiredFunction {
     pub applicability: Applicability,
     pub implementation_status: ImplementationStatus,
     pub implementation_type: ImplementationType,
+    #[serde(default)]
+    pub protection_functions: Vec<String>,
     pub reason: String,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -148,6 +150,16 @@ pub struct Finding {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Metrics {
     pub required_functions: usize,
+    #[serde(default)]
+    pub required_functional_blocks: usize,
+    #[serde(default)]
+    pub implemented_required_blocks: usize,
+    #[serde(default)]
+    pub unallocated_required_blocks: usize,
+    #[serde(default)]
+    pub unverified_implementation: usize,
+    #[serde(default)]
+    pub missing_evidence: usize,
     pub implemented: usize,
     pub partially_implemented: usize,
     pub missing: usize,

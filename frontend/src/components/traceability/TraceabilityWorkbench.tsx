@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { traceabilityApi } from '../../api/traceability';
@@ -844,7 +845,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   .filter((r) => r.impact_id === i.id)
                   .map((r) => (
                     <p key={r.id}>
-                      {r.actor} · {r.rationale} · {r.created_at}
+                      {r.actor} · {r.rationale} · {formatTimestamp(r.created_at)}
                     </p>
                   ))}
               </details>
@@ -977,7 +978,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   .filter((e) => e.edge_id === r.id)
                   .map((e) => (
                     <p key={e.id}>
-                      {e.input.status} · {e.input.rationale} · {e.actor} · {e.created_at}
+                      {e.input.status} · {e.input.rationale} · {e.actor} ·{' '}
+                      {formatTimestamp(e.created_at)}
                     </p>
                   ))}
               </div>
@@ -1016,7 +1018,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           {w.baselines.map((b) => (
             <details key={b.version}>
               <summary>
-                {b.id}@{b.version} · {b.approval_status} · {b.approved_at}
+                {b.id}@{b.version} · {b.approval_status} · {formatTimestamp(b.approved_at)}
               </summary>
               <p>
                 {b.actor} · {b.rationale}
@@ -1111,7 +1113,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           )}
           {w.exports.map((e) => (
             <p key={e.id}>
-              {e.id} · {e.report} · {e.format} · {e.generated_at} · hash {e.content_hash}
+              {e.id} · {e.report} · {e.format} · {formatTimestamp(e.generated_at)} · hash{' '}
+              {e.content_hash}
             </p>
           ))}
         </Panel>

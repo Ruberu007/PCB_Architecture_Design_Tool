@@ -2664,3 +2664,23 @@ td strong,
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* Candidate actions must stay inside the grid card at intermediate widths. */
+.component-candidate-grid,
+.component-candidate-grid > article {
+  min-width: 0;
+  max-width: 100%;
+}
+.component-candidate-grid .graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 8px;
+}
+.component-candidate-grid .button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePowerWorkspace } from '../../hooks/usePowerWorkspace';
@@ -519,7 +520,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         {w.baselines.map((b) => (
           <details key={b.id}>
             <summary>
-              {b.id} · {b.status} · {b.approved_at}
+              {b.id} · {b.status} · {formatTimestamp(b.approved_at)}
             </summary>
             <p>{b.rationale}</p>
             <p>

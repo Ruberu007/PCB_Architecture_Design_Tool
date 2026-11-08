@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import type { ProjectRequirement } from '../../types/requirements';
 import { formatRequirementTarget } from '../../types/requirements';
 import { DetailPanel } from '../common/DetailPanel';
@@ -68,7 +69,8 @@ export function RequirementDetails({
             <div>
               <dt>Created / updated</dt>
               <dd>
-                {activeDetail.created_at} / {activeDetail.updated_at}
+                {formatTimestamp(activeDetail.created_at)} /{' '}
+                {formatTimestamp(activeDetail.updated_at)}
               </dd>
             </div>
           </dl>

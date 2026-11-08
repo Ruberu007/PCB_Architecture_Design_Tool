@@ -290,6 +290,14 @@ pub struct Validation {
     pub allocations: Vec<AllocationRow>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct IssueDecisionHistory {
+    pub issue_id: String,
+    pub selection_id: String,
+    pub status: IssueStatus,
+    pub rationale: String,
+    pub applicable: bool,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FunctionalWorkspace {
     pub selection: Option<crate::comparison::Selection>,
     pub selection_current: bool,
@@ -306,6 +314,8 @@ pub struct FunctionalWorkspace {
     pub evidence: Vec<crate::research::EngineeringEvidence>,
     pub sources: Vec<crate::research::EngineeringSource>,
     pub decomposition_runs: Vec<DecompositionRun>,
+    #[serde(default)]
+    pub issue_review_history: Vec<IssueDecisionHistory>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DecompositionRun {

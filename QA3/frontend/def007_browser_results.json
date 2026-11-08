@@ -1,0 +1,203 @@
+[
+ {
+  "test_id": "QA3-DEF007-01",
+  "title": "Current diagram opened, not the stale approved baseline",
+  "expected_result": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+   "header": "revision 1",
+   "diagrams": [
+    {
+     "id": "DIAG-53470653-8393-4799-8e30-de9c3ff5e834",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:04.25605Z"
+    },
+    {
+     "id": "DIAG-6fa5ef6d-49d0-4365-9af1-95c8d68c13f9",
+     "rev": 1,
+     "lifecycle": "STALE",
+     "current_fp": false,
+     "created_at": "2026-11-08T10:46:18.186994Z"
+    },
+    {
+     "id": "DIAG-780af2ef-c150-475c-894b-87102e9aa5bd",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:12.170473Z"
+    },
+    {
+     "id": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:16.426956Z"
+    },
+    {
+     "id": "DIAG-bcf401f3-d035-4927-a505-f113c0df608f",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:10.016486Z"
+    },
+    {
+     "id": "DIAG-d4364f96-abee-4acf-8ab3-8b9905415c49",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:50:15.568951Z"
+    },
+    {
+     "id": "DIAG-dc61a161-8192-4fea-bf4d-43054a6a19c2",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:51:14.292773Z"
+    }
+   ]
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-03-reverse",
+  "title": "Selection independent of backend array order (reverse)",
+  "expected_result": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-03-stale_last",
+  "title": "Selection independent of backend array order (stale_last)",
+  "expected_result": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-03-stale_first",
+  "title": "Selection independent of backend array order (stale_first)",
+  "expected_result": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+  "actual_result": {
+   "button": "Open current revision 1",
+   "opened": "DIAG-aa8040df-b67e-4c91-9de6-d8bba3fb36aa",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-04",
+  "title": "Newest of several current diagrams is opened",
+  "expected_result": "DIAG-33ae5c6f-1fef-4b03-9ee8-d55db2d53137",
+  "actual_result": {
+   "generate": 200,
+   "button": "Open current revision 1",
+   "opened": "DIAG-33ae5c6f-1fef-4b03-9ee8-d55db2d53137",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-05",
+  "title": "Back-to-back generations (same-second created_at) open the most recently generated diagram",
+  "expected_result": "DIAG-4cbae320-595c-45c8-a0af-1a6a2ac064db",
+  "actual_result": {
+   "generated_in_order": [
+    "DIAG-f292ceef-4154-4354-a7e5-cb61ede75b49",
+    "DIAG-7ea2285d-534d-4a24-9559-ed9644e032b4",
+    "DIAG-e849fcb7-bece-4b19-8bbb-af6b3f010358",
+    "DIAG-4cbae320-595c-45c8-a0af-1a6a2ac064db"
+   ],
+   "created_at": [
+    {
+     "id": "DIAG-4cbae320-595c-45c8-a0af-1a6a2ac064db",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:52:23.657183Z"
+    },
+    {
+     "id": "DIAG-7ea2285d-534d-4a24-9559-ed9644e032b4",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:52:19.353226Z"
+    },
+    {
+     "id": "DIAG-e849fcb7-bece-4b19-8bbb-af6b3f010358",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:52:21.501508Z"
+    },
+    {
+     "id": "DIAG-f292ceef-4154-4354-a7e5-cb61ede75b49",
+     "rev": 1,
+     "lifecycle": "GENERATED",
+     "current_fp": true,
+     "created_at": "2026-11-08T10:52:17.213456Z"
+    }
+   ],
+   "same_second_collision": false,
+   "button": "Open current revision 1",
+   "opened": "DIAG-4cbae320-595c-45c8-a0af-1a6a2ac064db",
+   "header": "revision 1"
+  },
+  "status": "PASS",
+  "notes": "Frontend sort: created_at (1-second resolution) desc, revision desc, then id.localeCompare on a random UUID.",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ },
+ {
+  "test_id": "QA3-DEF007-06",
+  "title": "No valid current diagram: no stale baseline offered as current",
+  "expected_result": "no Open current revision button",
+  "actual_result": {
+   "button": null,
+   "opened": null,
+   "stale_mentioned": true
+  },
+  "status": "PASS",
+  "notes": "",
+  "related_qa2_defect": "DEF-007",
+  "milestone": 12,
+  "category": "Defect",
+  "execution_type": "BROWSER (real Chromium + real pcb-server, disposable DB)"
+ }
+]

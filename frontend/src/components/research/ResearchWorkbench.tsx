@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { comparisonApi } from '../../api/comparison';
 import { useWorkspace } from '../../hooks/workspace-context';
 import { useEffect, useState } from 'react';
@@ -490,8 +491,8 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                   {s.id} · {s.status.replaceAll('_', ' ')}
                 </h3>
                 <p>
-                  {s.started_at} · {s.search_provider} · AI: {s.provider || 'not configured'} /{' '}
-                  {s.model || '—'}
+                  {formatTimestamp(s.started_at)} · {s.search_provider} · AI:{' '}
+                  {s.provider || 'not configured'} / {s.model || '—'}
                 </p>
                 <p>
                   {s.query_count} queries · {s.sources_discovered} discovered · {s.sources_accepted}{' '}

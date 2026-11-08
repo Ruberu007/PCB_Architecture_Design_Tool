@@ -278,7 +278,8 @@ async fn extraction_drafts_review_edit_and_baseline_are_persisted_and_unverified
     )
     .await;
     assert_eq!(again["requirements"][0]["review_status"], "APPROVED");
-    assert_eq!(again["requirements"][9]["id"], "REQ-010");
+    assert_eq!(again["requirements"].as_array().unwrap().len(), 9);
+    assert_eq!(again["requirements"][1]["review_status"], "REJECTED");
 }
 #[tokio::test]
 async fn manual_ids_soft_delete_and_project_isolation() {
@@ -754,11 +755,101 @@ async fn pending_analysis_from_before_dedup_migration_is_reused_even_if_model_ou
         .persist_analysis(p.id, INPUT, "MOCK", "test", variant)
         .await
         .unwrap();
-    assert_eq!(first, second);
+    assert_ne!(first, second); // Missing policy key requires revalidation, not blind reuse.
     let w = store.requirement_workspace(p.id).await.unwrap();
     assert_eq!(w.requirements.len(), 9);
-    assert_eq!(w.analyses.len(), 1);
+    assert_eq!(w.analyses.len(), 2);
     pool.close().await;
     drop(store);
     std::fs::remove_file(path).unwrap();
+}
+
+struct CountingExtraction(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+#[async_trait]
+impl AiProvider for CountingExtraction {
+    async fn complete(&self, _: &str) -> Result<AiResponse, ProviderError> {
+        Err(ProviderError::Unsupported)
+    }
+    async fn test_connection(&self) -> Result<ConnectionTest, ProviderError> {
+        Err(ProviderError::Unsupported)
+    }
+    async fn structured(&self, _: StructuredRequest<'_>) -> Result<AiResponse, ProviderError> {
+        self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        Ok(AiResponse {
+            text: OUTPUT.into(),
+            verification_state: VerificationState::Unverified,
+        })
+    }
+}
+#[tokio::test]
+async fn analysis_cache_prevents_provider_calls_after_review_and_concurrent_retries() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let calls = Arc::new(AtomicUsize::new(0));
+    let router = |model: &str| {
+        app(AppState::with_provider(
+            store.clone(),
+            ProviderConfig {
+                provider: ProviderKind::OpenAiCompatible,
+                model: model.into(),
+                base_url: "http://127.0.0.1:1/v1".into(),
+                structured_output: Default::default(),
+            },
+            Arc::new(CountingExtraction(calls.clone())),
+        ))
+    };
+    let a = router("first");
+    let p = project(&a).await;
+    let root = format!("/api/projects/{p}/requirements");
+    let path = format!("{root}/analyze");
+    let (status, first) = request(&a, "POST", &path, json!({"text":INPUT})).await;
+    assert_eq!(status, StatusCode::OK, "{first}");
+    request(
+        &a,
+        "POST",
+        &format!("{root}/REQ-001/approve"),
+        json!({"expected_revision":1}),
+    )
+    .await;
+    request(
+        &a,
+        "POST",
+        &format!("{root}/REQ-002/reject"),
+        json!({"expected_revision":1}),
+    )
+    .await;
+    let mut edited = first["requirements"][2]["content"].clone();
+    edited["description"] = json!("Engineer preserved clarification");
+    request(
+        &a,
+        "PATCH",
+        &format!("{root}/REQ-003"),
+        json!({"expected_revision":1,"content":edited}),
+    )
+    .await;
+    let body = json!({"text":INPUT});
+    let (x, y) = tokio::join!(
+        request(&a, "POST", &path, body.clone()),
+        request(&a, "POST", &path, body)
+    );
+    assert_eq!(x.0, StatusCode::OK, "{}", x.1);
+    assert_eq!(y.0, StatusCode::OK, "{}", y.1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+    assert_eq!(x.1["requirements"].as_array().unwrap().len(), 9);
+    assert_eq!(x.1["requirements"][0]["review_status"], "APPROVED");
+    assert_eq!(x.1["requirements"][1]["review_status"], "REJECTED");
+    assert_eq!(
+        x.1["requirements"][2]["content"]["description"],
+        "Engineer preserved clarification"
+    );
+    let changed = format!("{INPUT} Additional user context.");
+    let (status, out) = request(&a, "POST", &path, json!({"text":changed})).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    assert_eq!(calls.load(Ordering::SeqCst), 2);
+    assert_eq!(out["requirements"].as_array().unwrap().len(), 9);
+    let b = router("second");
+    let (status, out) = request(&b, "POST", &path, json!({"text":INPUT})).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    assert_eq!(calls.load(Ordering::SeqCst), 3);
+    assert_eq!(out["requirements"].as_array().unwrap().len(), 9);
 }

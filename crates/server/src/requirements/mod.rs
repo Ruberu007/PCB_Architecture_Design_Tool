@@ -12,7 +12,7 @@ use serde::Deserialize;
 use std::time::Instant;
 use uuid::Uuid;
 
-pub const PROMPT_VERSION: &str = "requirements-v1";
+pub const PROMPT_VERSION: &str = "requirements-v2-qa3";
 pub const SYSTEM_PROMPT: &str = include_str!("../prompts/requirements-v1.txt");
 pub const EXTRACTION_SCHEMA: &str =
     include_str!("../../../domain/schema/requirements-extraction-v1.json");
@@ -113,14 +113,8 @@ pub async fn analyze(
     let project = existing(&state, &id).await?;
     let input = parse_body(body)?;
     bounded(&input.text, 30_000, true).map_err(|e| ApiError::bad_request(e.to_string()))?;
-    let _permit = state.analysis_slots.try_acquire().map_err(|_| {
-        ApiError(
-            StatusCode::TOO_MANY_REQUESTS,
-            "ANALYSIS_IN_PROGRESS",
-            "A requirements analysis is already running. Retry after it finishes.".into(),
-        )
-    })?;
-    let (provider, kind, model) = {
+    let _analysis = state.requirement_analysis_lock.lock().await;
+    let (provider, kind, model, configuration) = {
         let active = state.ai.read().await;
         let active = active.as_ref().ok_or(ApiError(
             StatusCode::CONFLICT,
@@ -131,8 +125,24 @@ pub async fn analyze(
             active.provider.clone(),
             active.config.provider,
             active.config.model.clone(),
+            serde_json::to_string(&active.config).expect("public provider configuration"),
         )
     };
+    let provider_name = serde_json::to_value(kind)
+        .expect("provider")
+        .as_str()
+        .expect("provider name")
+        .to_owned();
+    let key = crate::store::ProjectStore::analysis_key(
+        &input.text,
+        &provider_name,
+        &model,
+        &configuration,
+    );
+    if state.store.reusable_analysis(project, &key).await? {
+        tracing::info!(project_id=%project,prompt_version=PROMPT_VERSION,"Requirement analysis reused; provider not called");
+        return Ok(Json(state.store.requirement_workspace(project).await?));
+    }
     let start = Instant::now();
     tracing::info!(project_id=%project,provider=?kind,model=%model,prompt_version=PROMPT_VERSION,"Requirement analysis requested");
     let result = RequirementExtractionService::extract(provider.as_ref(), &input.text).await;
@@ -148,9 +158,9 @@ pub async fn analyze(
                 .to_owned();
             state
                 .store
-                .persist_analysis(project, &input.text, &provider, &model, result)
+                .persist_analysis_key(project, &input.text, &provider, &model, result, &key)
                 .await?;
-            tracing::info!(project_id=%project,requirement_count=count,missing_count=missing,ambiguity_count=ambiguous,duration_ms=start.elapsed().as_millis() as u64,"Requirement analysis saved as unapproved drafts");
+            tracing::info!(project_id=%project,requirement_count=count,missing_count=missing,ambiguity_count=ambiguous,duration_ms=start.elapsed().as_millis() as u64,"Requirement analysis created with record-level reuse; existing decisions preserved");
             Ok(Json(state.store.requirement_workspace(project).await?))
         }
         Err(error) => {

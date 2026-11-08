@@ -1,3 +1,4 @@
+import { timestampMillis } from '../../utils/timestamps';
 import { DiagramInspector } from './DiagramInspector';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -305,12 +306,7 @@ export default function SystemDiagramWorkbench({
         v.source_fingerprint === w.data?.fingerprint,
     )
     .sort((a, b) => {
-      const time = (d: Diagram) => {
-        const epoch = Number.parseFloat(d.created_at);
-        return d.created_at.includes('since Unix epoch')
-          ? epoch * 1000
-          : Date.parse(d.created_at) || 0;
-      };
+      const time = (d: Diagram) => timestampMillis(d.created_at) ?? 0;
       return time(b) - time(a) || b.revision - a.revision || b.id.localeCompare(a.id);
     })[0];
   async function run(fn: () => Promise<unknown>, msg: string) {

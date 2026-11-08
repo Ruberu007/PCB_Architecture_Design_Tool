@@ -357,7 +357,7 @@ describe('Live architecture comparison', () => {
       within(d).getByRole('checkbox', { name: /explicitly acknowledge mandatory failures/ }),
     );
     await user.click(within(d).getByRole('button', { name: 'Confirm selection' }));
-    await screen.findByText('LOCAL_ENGINEER · today · CMP-001 / EVAL-001');
+    await screen.findByText('LOCAL_ENGINEER · Unknown date · CMP-001 / EVAL-001');
     expect(screen.getAllByText('SELECTED BY ENGINEER').length).toBeGreaterThan(0);
     expect(b.data.workspace.selections).toHaveLength(1);
   });

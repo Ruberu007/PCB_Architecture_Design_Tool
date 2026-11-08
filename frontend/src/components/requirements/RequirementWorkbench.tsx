@@ -1,3 +1,4 @@
+import { formatTimestamp } from '../../utils/timestamps';
 import { useState } from 'react';
 import { Plus, RefreshCw, UserCheck } from 'lucide-react';
 import type { RequirementSession } from '../../hooks/useRequirementWorkspace';
@@ -111,7 +112,7 @@ export function RequirementWorkbench({
                     <summary>
                       <strong>{a.summary}</strong>
                       <small>
-                        {new Date(a.created_at).toLocaleString()} · {a.provider} / {a.model} ·{' '}
+                        {formatTimestamp(a.created_at)} · {a.provider} / {a.model} ·{' '}
                         {a.prompt_version}
                       </small>
                     </summary>
