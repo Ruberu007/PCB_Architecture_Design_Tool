@@ -1,0 +1,1543 @@
+{
+  "label": "fixture",
+  "mode": "fixture",
+  "project": "9853d7c2-97fd-473c-b98c-7fe3ac30fb5a",
+  "routes": [
+    {
+      "id": "UI2-fixture-01",
+      "route": "/",
+      "title": "Project dashboard",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\nProject\nDashboard\nPROJECT OVERVIEW\nProject dashboard\n\nEngineering readiness, decisions, and coverage at a glance.\n\nReview requirements\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nEngineering health\n\nCurrent backend records. Counts describe stored results, not physical hardware validation.\n\nTotal requirements\n1\nApproved requirements\n1\nSelected component types\n1\nVerification failures\n0\nApproved functional blocks\n1\nVerification PASS\n0\nVerification NOT_VERIFIED\n1\nTraceable / approved requirements\n0/1\nCritical hardware gaps\n0\nNext recommended action\n\nGuidance from available prerequisites; this does not approve engineering decisions.\n\nReview functional baseline\n\nAn approved functional baseline is required by downstream engineering.\n\nOpen engineering workspace\n\nPending requirement decisions: 0\n\nRecent activity\n\nPersisted identity and functional-block updates only.\n\nFunctional block BLOCK-001 updated · 11/8/2026, 10:37:13 AM\n\nFinal architecture and handoff\n\nDiagrams: 5 · Final architecture: APPROVED_WITH_EXCEPTIONS · Latest package: 1\n\nHandoff readiness: READY_WITH_EXCEPTIONS\n\nOpen final engineering package\nPROJECT / 9853D7C2\nWearable Panic Button\n\nSynthetic M4 fixture\n\nRequirements review required\nUnverified\nCURRENT ENGINEERING STAGE\n05 · Functional architecture\nReview each stage in its workspace\nFunctional allocations, review decisions and unresolved issues are recorded below.\nHardware Completeness\nInsufficient evidence\n\nConfirmed missing: 0 · Unverified dependencies: 2 · Critical open: 0 · Resolved findings: 0\n\nBaseline: APPROVED_WITH_EXCEPTIONS\n\nReview hardware completeness\nEngineering Traceability\n\nCurrent coverage: 0/1 · Untraceable: 0 · Orphan components: 0 · Broken links: 0 · Stale links: 0 · Open issues: 0\n\nBaseline: APPROVED_WITH_EXCEPTIONS\n\nReview engineering traceability\nRequirements\n1\nstructured requirements\n0 Verified\n— Failed\n1 Not verified\n\n1 engineer approved · approval is not verification\n\nRequirement register\nArchitecture\n2\nsystem architecture candidates\nComparison status\nCOMPLETED\nArchitectures evaluated\n2\nSelected by engineer\nSYSARCH-001 · A\nMandatory support\n1 / 1\nOpen risks\n0\nScore completeness\n30%\nSelection status\nSELECTED BY ENGINEER\nCompare tradeoffs\nFunctional blocks\n1\nfunctional concepts · not components\nFunctional architecture status\nENGINEER APPROVED\nApproved blocks\n1\nPending blocks\n0\nMissing capabilities\n0\nAllocation coverage\n1 / 1\nUnresolved cr",
+      "duration_ms": 901
+    },
+    {
+      "id": "UI2-fixture-02",
+      "route": "/requirements",
+      "title": "Product requirements",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n01. Requirements\nNatural Language Input\n01. REQUIREMENTS\nProduct requirements\n\nCapture product intent before making engineering decisions.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nProduct intent\n\nFunctions, constraints, operating conditions, and unknowns.\n\nUnverified\nProject name\nProject description\nNatural-language requirements\nPlain text · engineer-authored intent\n38 / 30,000\nSave as new project\nAnalyze requirements\nClear\nAnalyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; edit project identity in Project Settings.\n\nAnalysis idle. Select a saved project and configure an AI provider to begin.\n\nAnalysis creates unapproved, unverified drafts for this saved project. Review results below before continuing.\nAnalysis readiness\n\nReview product intent before requesting extraction.\n\nProvider\nOpenAI-compatible\nModel\nCOMPONENT-TEST-MOCK\nConnection\nDisconnected\nInput length\n38 / 30,000 characters\n\nInclude functions, constraints, operating conditions, and known uncertainties. Extraction remains unverified until reviewed.\n\nConfigure provider · Open structured requirements · Edit project identity\nRequirement history\n\nVersions captured during this session\n\nNo versions captured this session.\n\nThe current saved text is loaded. Persistent version metadata is not provided by the API.\nWriting useful requirements\nState required functions and interfaces.\nInclude known electrical and environmental limits.\nSeparate mandatory constraints from preferences.\nCall out unknown values and uncertainties.\nKeep source documents for evidence review.\nENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.\nProject requirements\n1\nEngineer approved\n1\nAwaiting decision\n0\nEngineering verified\n0\nExtracted requirements · engineer review\n\nEdit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.\n\nAdd requirement\nApproved baseline only\nReload\n1 approved · persisted in this project\nAll category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER\nAll priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED\nAll origin\nUSER STATED\nAI I",
+      "duration_ms": 897
+    },
+    {
+      "id": "UI2-fixture-03",
+      "route": "/engineering-requirements",
+      "title": "Engineering requirements",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n01. Requirements\nStructured Requirements\n01. REQUIREMENTS\nEngineering requirements\n\nReview measurable targets, uncertainty, and provenance.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.\nProject requirements\n1\nEngineer approved\n1\nAwaiting decision\n0\nEngineering verified\n0\nProject requirements register\n\nEdit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.\n\nAdd requirement\nApproved baseline only\nReload\n1 approved · persisted in this project\nAll category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER\nAll priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED\nAll origin\nUSER STATED\nAI INFERRED\nENGINEER ADDED\nAll review\nPENDING REVIEW\nAPPROVED\nREJECTED\nNEEDS CLARIFICATION\nMODIFIED BY ENGINEER\n1 results\nSort requirements\nRequirement ID\nTitle\nReview status\nPersisted project engineering requirements\nID\tCATEGORY\tREQUIREMENT\tTARGET / TYPE\tUNIT\tPRIORITY\tORIGIN / CONFIDENCE\tHUMAN REVIEW\tVERIFICATION\tACTIONS\nREQ-001\tGNSS\t\nGNSS positioning\nGNSS is required\n\tRequired\nBOOLEAN\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-001\nReject REQ-001\nNeeds clarification\nMissing engineering information\n\nAI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.\n\nNo items reported.\n\nAmbiguities\n\nAI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.\n\nNo items reported.\n\nAI assumptions\n\nAI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.\n\nNo items reported.\n\nRequirement conflicts\n\nRule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.\n\nNo obvious conflicts reported. This does not establish engineering feasibility.\n\nNatural Language Input\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 826
+    },
+    {
+      "id": "UI2-fixture-04",
+      "route": "/reference-architectures",
+      "title": "Reference architectures",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Sources 1",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Evidence 2",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Coverage",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Architectures 2",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "History",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n02. Architecture Research\nManufacturer References\n02. ARCHITECTURE RESEARCH\nReference architectures\n\nManufacturer-first research with explicit source trust and evidence.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nResearch workspace\n\nDiscover technical sources, review quoted evidence, and identify manufacturer reference architectures.\n\nRefresh research\n\nResearch coverage is not engineering verification. Approved for comparison does not select an architecture. AI summaries require source review.\n\nResearch from the approved baseline\n\n1 approved requirements · SYNTHETIC_TEST_SEARCH · AI configured separately in Settings.\n\nSelect all approved\nClear selection\nREQ-001 · GNSS positioning\nStart research (0)\nUp to 6 queries, 8 sources, 4 AI calls per session.\nPublic source URLs, one per line\nImport and research URLs\nSources 1\nEvidence 2\nCoverage\nArchitectures 2\nHistory\nFilter research\nTrust tier\nAll tiers\nTier 1 · Manufacturer\nTier 2 · Authorized distributor\nTier 3 · Engineering authority\nTier 4 · Community\nUnknown trust\nReview status\nAll statuses\nDISCOVERED\nREVIEW_REQUIRED\nPENDING_REVIEW\nAPPROVED\nREJECTED\nUNAVAILABLE\nSTALE\nAI_IDENTIFIED\nENGINEER_APPROVED\nENGINEER_REJECTED\nNEEDS_CLARIFICATION\nSource library\nSRC-001 · GNSS reference designAPPROVED\n\nTier 1 · Manufacturer · Texas Instruments · REFERENCE DESIGN\n\nSRC-001 · www.ti.com ↗\n\nREQ-001\n\nArchitecture Comparison\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 3901
+    },
+    {
+      "id": "UI2-fixture-05",
+      "route": "/architecture-comparison",
+      "title": "Architecture comparison",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Candidates",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Coverage",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Decision matrix",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Criteria",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Risks",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "AI recommendation",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Selection history",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n02. Architecture Research\nArchitecture Comparison\n02. ARCHITECTURE RESEARCH\nArchitecture comparison\n\nCompare tradeoffs. The final decision belongs to the engineer.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRefresh comparison\nCreate architecture manually\nAI suggest candidate\n\nAI recommended ≠ engineer selected. Reference architecture ≠ complete system. UNKNOWN ≠ PASS. High score never overrides mandatory failure. All system integration remains NOT VERIFIED.\n\nSELECTED BY ENGINEER\nSYSARCH-001 · A\n\nExplicit synthetic planning baseline; not verified\n\nLOCAL_ENGINEER · 2026-11-08T05:07:13.378Z · version 1 · UNVERIFIED\n\nCandidates\nCoverage\nDecision matrix\nCriteria\nRisks\nAI recommendation\nSelection history\nDerive from approved manufacturer references\nProposed system name\nARCH-001 · Manufacturer GNSS pattern\nARCH-002 · Manufacturer BLE pattern\nCreate from reference\n\nCombining references preserves patterns and adds an unverified integration risk.\n\nSYSARCH-001 · A\nENGINEER CREATEDSELECTED BY ENGINEER\n\nConceptual system with unverified integration\n\nContributing references: None · proposed concept\n\nCoverage: 1 supported / 1 approved requirements · Evidence: 1\n\nMandatory eligibility: ELIGIBLE · Preliminary feasibility: FEASIBLE WITH AVAILABLE EVIDENCE\n\n0 open risks · 0 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-001 to comparison\nView details SYSARCH-001\nEdit SYSARCH-001\nReject SYSARCH-001\nAdd risk for SYSARCH-001\nSYSARCH-002 · B\nENGINEER CREATEDDRAFT\n\nConceptual system with unverified integration\n\nContributing references: None · proposed concept\n\nCoverage: 0 supported / 1 approved requirements · Evidence: 0\n\nMandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE\n\n0 open risks · 1 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-002 to comparison\nView details SYSARCH-002\nEdit SYSARCH-002\nReject SYSARCH-002\nAdd risk for SYSARCH-002\nCreate comparison\nComparison name\n\nChoose 2–4 candidates. Selected: none\n\nCreate comparison session\nManufacturer References\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 4930
+    },
+    {
+      "id": "UI2-fixture-06",
+      "route": "/functional-blocks",
+      "title": "Functional blocks",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Overview",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Diagram",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Blocks",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Dependencies",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Interfaces",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Requirement allocation",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Missing functions",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Engineering issues",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Human review",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Baseline history",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n03. System Design\nFunctional Architecture\n03. SYSTEM DESIGN\nFunctional blocks\n\nDefine system functions independently from component choices.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRefresh functional architecture\nDerive from approved requirements\nAI functional decomposition\nAdd functional block\n\nFUNCTIONAL BLOCK ≠ PHYSICAL COMPONENT. AI SUGGESTED ≠ ENGINEER APPROVED. REQUIREMENT ALLOCATED ≠ REQUIREMENT VERIFIED. Functional interfaces are not electrically verified connections.\n\nSelected system architecture\n\nSYSARCH-001 · A · selection SEL-001 · revision 1 · CURRENT\n\nFunctional architecture: ENGINEER APPROVED · NOT ELECTRICALLY VERIFIED\n\nTotal functional blocks\n1\nApproved blocks\n1\nPending blocks\n0\nMissing / incomplete allocations\n0\nUnresolved critical issues\n0\nOverview\nDiagram\nBlocks\nDependencies\nInterfaces\nRequirement allocation\nMissing functions\nEngineering issues\nHuman review\nBaseline history\nFunctional architecture overview\n\n1 current approved requirements · 2 approved evidence records · 0 logical dependencies · 0 interface concepts\n\nAllocation coverage: 1 / 1 fully allocated after human review. This is not compliance coverage.\n\nOpen block diagramReview missing functions\nPower Architecture\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 6148
+    },
+    {
+      "id": "UI2-fixture-07",
+      "route": "/power-architecture",
+      "title": "Power architecture",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Power sources",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Voltage rails",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Conversion stages",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Functional loads",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Operating modes",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Load current profiles",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Operating scenarios",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Source selection",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Power sequencing",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Battery parameters",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Charging requirements",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n03. System Design\nPower Architecture\n03. SYSTEM DESIGN\nPower architecture\n\nInspect source paths, supply rails, loads, and unresolved limits.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nPower architecture\nPWR-001\nAPPROVED\nAverage source power\n0.371667 W\nCURRENT\nPeak source power\n1.105 W\nScenario concurrency governs peaks\nPower warnings\n12\nCONDITIONALLY_FEASIBLE\nAI suggestion ≠ verified electrical value. Calculated estimate ≠ measured result. Average current ≠ peak current. Approved architecture ≠ verified hardware.\nPower architecture overview\n\nSynthetic power planning · Selected SYSARCH-001 · Functional baseline FBASE-001 · Warning margin 20%\n\nSuggest power architecture\nCalculate power budget\nValidate power architecture\nPower architecture settings\n\nChanging the configured warning margin invalidates prior calculations and approval.\n\nArchitecture name\nArchitecture description\nWarning margin %\nUpdate power settings\nPower distribution tree\n\nBackend graph · select a node or edge to inspect and edit. Layout is presentation only.\n\nShow loads\nShow conversion stages\ninput\nconversion\nload\nSOURCE-001 · Synthetic SOURCE\nSOURCE · APPROVED\nRAIL-001 · Synthetic RAIL\nRAIL · APPROVED\nSTAGE-001 · Synthetic STAGE\nSTAGE · APPROVED\nLOAD-001 · Synthetic LOAD\nLOAD · APPROVED\nReact Flow\nEngineering inputs\n\nEvery numeric input preserves unit, origin, evidence and rationale. Empty values mean UNKNOWN.\n\nPower sources\nVoltage rails\nConversion stages\nFunctional loads\nOperating modes\nLoad current profiles\nOperating scenarios\nSource selection\nPower sequencing\nBattery parameters\nCharging requirements\nPower sources\nAdd source\nPower sources register\nID / NAME\tELECTRICAL INPUTS / RELATIONSHIPS\tPROVENANCE\tREVIEW\tACTIONS\nSOURCE-001 · Synthetic SOURCE\t\nsource type: BATTERY\nvoltage: minimum: 5 V · nominal: 5 V · maximum: 5 V\ncurrent limit: 2 A\npeak limit: 3 A\npulse duration: UNKNOWN\npower limit: 10 W\nevidence ids: None declared\nassumptions: None declared\n\tENGINEER_ENTERED · revision 2\tAPPROVED\tEditReview\nPower budget\n\nTypical, maximum and peak estimates are separate. Stale calculations retain their original frozen inputs.\n\nPBUDGET-001 · CURRENT · CONDITIONALLY_FEASIBLE\n\nScenario\nSynthetic SCENARIO · 100%\n\nCompleteness 100 % · Source 0.371667 W · Conversion losses 0.0416667 W\n\nScenario budget · declared inputs, SI units\nNODE\tTYPICAL W\tMAXIMUM W\tPEAK W\tTYPICAL A\tMAXIMUM A\tPEAK A\tLOSS W\tPOWER MARGIN W\tPOWER M",
+      "duration_ms": 9059
+    },
+    {
+      "id": "UI2-fixture-08",
+      "route": "/components",
+      "title": "Component recommendations",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Compare COMP-001",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n04. Component Engineering\nComponent Recommendations\n04. COMPONENT ENGINEERING\nComponent recommendations\n\nEvaluate candidates against requirements and evidence.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nCandidate components\n1\nResearch candidates; no final selection\nConfirmed identities\n1\nExistence does not establish suitability\nReviewed candidates\n1\nHuman candidate review\nCompatibility failures\n0\nMandatory failures remain visible\nAI RECOMMENDED ≠ ENGINEER SELECTED · UNKNOWN ≠ PASS · ABSOLUTE MAXIMUM ≠ RECOMMENDED OPERATING CONDITION\nComponent recommendations\n\nSearch: SYNTHETIC_TEST_SEARCH · Distributor availability: NOT_CONFIGURED · Functional FBASE-001 · Power PBASE-001\n\nSearch Components\nManual Import\nCompare Candidates\nFunctional blocks\n\nResearch applies to the current approved functional baseline. Integrated/support functions may need a host component rather than an additional IC.\n\nBLOCK-001 · Synthetic load function\n\nGNSS · UNDECIDED · REQUIRED\n\nSearch Synthetic load function\n1 candidates\nSelected block: Synthetic load function\n\nBLOCK-001 · Functional concept; no IC selected\n\nApproved GNSS requirement and explicit engineer allocation\n\nREQ-001 · GNSS positioning · MANDATORY\n\nCPLAN-001 · 6 constraints · up to 8 candidates\n\nStart component research\nSearch criteria and unresolved constraints\nResearch progress\n\nLive backend session state. Fetch, parsing or provider errors retain successful work and remain visible.\n\nCSESSION-001 · REVIEW_REQUIRED · MANUAL_URLS\n\n1 discovered sources · 1 candidates · 1 confirmed identities · 1 extraction calls\n\n1794114435 s since Unix epoch UTC · 1794114436 s since Unix epoch UTC\n\nComponent candidates\n\nExact manufacturer orderable MPNs retain package, temperature and ordering suffixes. A candidate is not a selected component.\n\nTEST-7-R1\n\nCOMP-001 · CAND-001 · Texas Instruments\n\nSYNTHETIC SOFTWARE TEST ONLY; no actual device specification\n\nIdentity: IDENTITY_CONFIRMED · Review: REVIEWED\n\nSuitability: INSUFFICIENT_EVIDENCE · CURRENT\n\nCategory: GNSS_MODULE · Declared package: UNKNOWN · Lifecycle: UNKNOWN\n\nEvidence: 1 parameters · Availability: UNKNOWN — no distributor offer retrieved\n\nSUPPLY_VOLTAGE: PASS\n\nINTERFACES: NOT_VERIFIED\n\nCURRENT_PEAK: NOT_VERIFIED\n\nOPERATING_TEMPERATURE: NOT_VERIFIED\n\nPACKAGE_DIMENSIONS: NOT_VERIFIED\n\nDatasheet / Evidence / Review\nCompare COMP-001\nEvaluate COMP-001\nCompatibility matrix\n\nIndependent checks prese",
+      "duration_ms": 2223
+    },
+    {
+      "id": "UI2-fixture-09",
+      "route": "/component-selection",
+      "title": "Human component selection",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n04. Component Engineering\nHuman Component Selection\n04. COMPONENT ENGINEERING\nHuman component selection\n\nEngineer decisions are separate from AI recommendations.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nAI RECOMMENDED ≠ ENGINEER SELECTED · SELECTED ≠ ELECTRICALLY VERIFIED · APPROVED BASELINE ≠ PRODUCTION-READY BOM\nComponent selection\nCompare Candidates\nValidate Component Architecture\nApprove Component Architecture\n\nArchitecture SYSARCH-001 · Functional FBASE-001 · Power PBASE-001 · Candidates CBASE-001\n\nStatus: APPROVED_WITH_EXCEPTIONS · Current validation: SVAL-001\n\nFunctional blocks\n1\nDeterministic current inputs\nImplemented blocks\n1\nDeterministic current inputs\nPartially implemented\n0\nDeterministic current inputs\nNot implemented\n0\nDeterministic current inputs\nNot verified\n0\nDeterministic current inputs\nSelected component types\n1\nDeterministic current inputs\nPhysical components\n2\nDeterministic current inputs\nPower review required\n1\nDeterministic current inputs\nCritical issues\n0\nDeterministic current inputs\nFunctional block allocation\n\nMany-to-many allocation. One physical selection may implement several functions; channel coverage requires reviewed evidence.\n\nAllocate component\nBLOCK\tIMPLEMENTATION\tSELECTED COMPONENTS / QUANTITY\tACTION\nBLOCK-001 · SYNTHETIC LOAD FUNCTION\tIMPLEMENTED\t\n\nSEL-002 · TEST-7-R1 · quantity 2\n\n\tSelect component\nSelected components\n\nQuantity is counted once per active selection, independently of the number of functional allocations.\n\nSelect reviewed candidate\nSELECTION / MPN\tQUANTITY / ROLE\tFUNCTIONAL BLOCKS\tCOMPATIBILITY / POWER\tDECISION\tACTIONS\nSEL-002\n\nTEXAS INSTRUMENTS\n\nTEST-7-R1\t2 · PRIMARY\n\nU1, U2\n\n\t\n\nBLOCK-001 · IMPLEMENTED\n\n\t\n\nBLOCK-001: STALE · INSUFFICIENT_EVIDENCE\n\nBLOCK-001: CURRENT · INSUFFICIENT_EVIDENCE\n\nPower: NOT_VERIFIED\tSELECTED\n\nTwo physical test devices; no channel count or compatibility inferred\n\nLOCAL_UNAUTHENTICATED:Synthetic test engineer · rev 1\n\t\nView SEL-002\nReview SEL-002\nChange component SEL-002\nRemove SEL-002\nAllocation records\nAdd allocation records\nCALLOC-001 · revision 1\n\nselection id: SEL-002 · block id: BLOCK-001 · allocation type: INTEGRATED_FUNCTION · status: IMPLEMENTED · capability description: Explicit synthetic fixture only\n\nTest reviewed functional mapping\n\nEvidence: CEVID-002\n\nLOCAL_UNAUTHENTICATED:Synthetic test engineer · 1794114438 s since Unix epoch UTC · Current input reference\nReview / edi",
+      "duration_ms": 1756
+    },
+    {
+      "id": "UI2-fixture-10",
+      "route": "/verification",
+      "title": "Engineering verification",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Requirement Verification",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Hardware Completeness",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n05. Engineering Validation\nRequirement Verification\n05. ENGINEERING VALIDATION\nEngineering verification\n\nReview explained results, dependencies, and evidence gaps.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRequirement Verification\nHardware Completeness\nRequirement verification\n\nCurrent approved requirement/architecture/functional/power/component revisions loaded\n\nRefresh\nEngineer name\nLocal engineer attribution is unauthenticated.\nGenerate plans\nRun verification\nRun selected requirements\nReverify affected requirements\nApprove verification report\n\nSYSARCH-001 · FBASE-001 · PBASE-001 · COMPBASE-001@1\n\nAnalytical PASS does not establish a physical test or certification. Report approval preserves unresolved outcomes.\n\nReview component architecture\nTotal requirements\n1\nAll approved requirements\nEvaluated\n1\n100.0% of 1; stale / not run excluded\nPASS\n0\n0.0% of all approved requirements\nFAIL\n0\n0.0% of all approved requirements\nWARNING\n0\n0.0% of all approved requirements\nNOT VERIFIED\n1\n100.0% of all approved requirements\nVerification coverage\n\nPlanning: 1/1 (100.0%). Evidence linked: 0/1. Stale: 0. PASS among evaluated: 0/1 (0.0%). Evidence presence alone does not establish a pass.\n\nRequirement verification matrix\n\nSelect a requirement to inspect its plan, mappings, checks, evidence and calculations.\n\nSearch requirements\nResult filter\nAll results\nPASS\nFAIL\nWARNING\nNOT_VERIFIED\nNOT_RUN\nSTALE\nRequirement verification matrix\nRUN SELECTION\tREQUIREMENT\tIMPLEMENTATION\tPLAN\tRESULT\tEXECUTION\tREVIEW\n\t\nREQ-001 · GNSS positioning\n\tBLOCK-001, SEL-002\tANALYSIS\nDRAFT\n\t\nNot verified\tCOMPLETED\tREVIEWED\nSelected requirement: REQ-001\n\nGNSS positioning\n\nGNSS is required\n\nApproved target: {\"kind\":\"BOOLEAN\",\"value\":true} · content revision 1\n\nReview verification plan\nMap implementation\nAdd test evidence\nAdd assumption\nRequest AI advice\nPlan VPLAN-001 · DRAFT\n\nDERIVED:ALLOC-001 · BLOCK-001 · Existing approved M5 requirement allocation (not duplicated in verification storage) · M5_DERIVED · Approved GNSS requirement and explicit engineer allocation\n\nDERIVED:CALLOC-001:REQ-001 · SEL-002 · Existing frozen M8 component/block allocation · M8_DERIVED · Test reviewed functional mapping\n\nNot verified\nCompleted\nReviewed\n\nNotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS\n\nANALYSIS · COMPONENT_LEVEL · VER-001\n\nP",
+      "duration_ms": 2722
+    },
+    {
+      "id": "UI2-fixture-11",
+      "route": "/traceability",
+      "title": "Engineering traceability",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Overview",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Matrix",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Graph",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Paths",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Components",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Evidence",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Verification",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Completeness",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Change Impact",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Issues",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Review",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "History",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Export",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n06. Traceability\nTraceability\n06. TRACEABILITY\nEngineering traceability\n\nFollow requirements through blocks, selections, evidence, and verification.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nEngineering Traceability\n\nTraceability links preserve engineering associations. Coverage and approval do not establish electrical correctness, physical validation or production readiness.\n\nOverview\nMatrix\nGraph\nPaths\nComponents\nEvidence\nVerification\nCompleteness\nChange Impact\nIssues\nReview\nHistory\nExport\nEngineer name\nGenerate Traceability Graph\nRefresh\nCurrent\nTraceability Overview\nApproved Requirements\n1\nTraceable Requirements\n0\nPartially Traceable\n0\nUntraceable\n0\nReview Required\n1\nStale Requirements\n0\nOrphan Components\n0\nBroken Relationships\n0\nStale Relationships\n0\nOpen Traceability Issues\n0\n\nAllocation: 1/1 (100.0%) · Implementation: 1/1 (100.0%) · Evidence: 1/1 (100.0%) · Verification links: 1/1 (100.0%)\n\nCurrent traceability: 0/1 (0.0%). Current verification associations: 1/1. These are relationship metrics, not a correctness score.\n\nLatest baseline: TRACEBASE-001@1 · APPROVED_WITH_EXCEPTIONS\n\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 7290
+    },
+    {
+      "id": "UI2-fixture-12",
+      "route": "/system-diagram",
+      "title": "System architecture diagram",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n07. System Diagrams\nSystem Diagram\n07. SYSTEM DIAGRAMS\nSystem architecture diagram\n\nExplore power paths and communication interfaces.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nSystem diagram workspace\n\nWearable Panic Button · CURRENT SOURCE BASELINES\n\nArchitecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.\n\nCurrent mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.\n\nEngineer label\nDiagram type\nSYSTEM_OVERVIEW\nFUNCTIONAL_ARCHITECTURE\nCOMPONENT_ARCHITECTURE\nPOWER_DISTRIBUTION\nINTERFACE_ARCHITECTURE\nRegenerate Diagram\nOpen current revision 1\nRefresh architecture and package status\nFinal Architecture Package\n\nFive current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.\n\nApprove Final Architecture BaselineGenerate Engineering Package\n[\n  {\n    \"id\": \"FINAL-749cd94b-adfa-4e38-a9c6-c7a1d4ead824\",\n    \"version\": 1,\n    \"status\": \"APPROVED_WITH_EXCEPTIONS\",\n    \"handoff\": \"READY_WITH_EXCEPTIONS\"\n  }\n]\nPackage 1: COMPLETED Export PDFExport ZIPExport JSON\nReview history\nInspect traceability relationships\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 1560
+    },
+    {
+      "id": "UI2-fixture-13",
+      "route": "/ai-settings",
+      "title": "AI provider settings",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\nSettings\nAI Provider Settings\nWORKSPACE CONFIGURATION\nAI provider settings\n\nConfigure and test the existing provider abstraction.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nProvider configuration\n\nReuse the existing backend provider abstraction. Credentials are write-only.\n\nDisconnected\nProvider\nOpenAI\nAnthropic — adapter planned\nGoogle Gemini — adapter planned\nOpenRouter\nOllama\nOpenAI-compatible\nCustom adapter — adapter planned\nAPI base URL\nRemote providers require HTTPS. Local providers can use loopback HTTP.\nModel name\nStructured extraction output\nStrict JSON schema (preferred)\nJSON object (for providers without schema support)\nUnavailable\nUse the strongest mode supported by your endpoint. Both modes are validated by the backend; unsupported responses fail without saving.\nAPI key\nStored key: not set. Saving with a blank key clears it.\nSave configuration\nTest connection\nsession; restart restores PCB_CONFIG and PCB_AI_API_KEY\nLatest provider request\nRefresh usage\nModel\nNOT_AVAILABLE\nRequest status\nNOT_AVAILABLE\nInput tokens\nNOT_AVAILABLE\nOutput tokens\nNOT_AVAILABLE\nTotal tokens\nNOT_AVAILABLE\n\nLatest request in this provider session; concurrent requests may finish out of order. Token counts are provider-reported. Cost and billing charges are not calculated.\n\nCredential handling\nAPI keys are password-masked and write-only.\nKeys are not returned by the backend.\nNo key is stored in browser storage.\nRe-enter the key whenever saving. A blank value clears it.\nProvider settings remain in backend memory for this session.\nProvider compatibility\n\nOpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints share the current Chat Completions adapter.\n\nAnthropic, Google Gemini and custom native adapters are recognized but not implemented. Their options are unavailable.\n\nConnection tests\n\nTesting sends a small completion to the saved model and may incur a provider charge. Product requirements are not sent.\n\nConnection success does not verify engineering output. The top-bar indicator reflects only a successful test in this session.\n\nProject Settings\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 1583
+    },
+    {
+      "id": "UI2-fixture-14",
+      "route": "/project-settings",
+      "title": "Project settings",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\nSettings\nProject Settings\nWORKSPACE CONFIGURATION\nProject settings\n\nProject identity and engineering metadata.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nProject identity\n\nUpdate project identity while preserving all engineering artifact IDs.\n\nProject name\nIdentity revision 0 · conflict-checked persistence\nProject description\nSave project identity\nSession metadata\nProject version\nProject status\nDRAFT\nACTIVE\nREVIEW\nCOMPLETED\nTarget application\nTarget market\nTarget region\nSave session metadata\nMetadata is not persisted by the backend. Setting “Completed” here does not complete workflow stages or verify engineering data.\nEngineering metadata\nProject ID\n9853d7c2-97fd-473c-b98c-7fe3ac30fb5a\nCreated date\nNot provided by backend\nLast modified\nNot provided by backend\nProject status\nDRAFT · UI metadata\nEngineering verification\nUnverified\nPersistence boundary\n\nThe backend persists project identity, its revision, natural-language requirements and verification state. Version, region, market and status fields are frontend preparation for later integration.\n\nAI Provider Settings\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 1568
+    },
+    {
+      "id": "UI2-fixture-15",
+      "route": "/verification?view=completeness",
+      "title": "Hardware completeness",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [
+        {
+          "name": "Requirement Verification",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Hardware Completeness",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Findings",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Function Coverage",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Dependencies",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Power",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Interfaces",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "RF",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Manufacturer Evidence",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Verification Gaps",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "History",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        },
+        {
+          "name": "Approval",
+          "status": "PASS",
+          "overflow": false,
+          "page_errors": 0
+        }
+      ],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n05. Engineering Validation\nHardware Completeness\n05. ENGINEERING VALIDATION\nHardware completeness\n\nReview findings, dependencies, and explicit human resolution decisions.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRequirement Verification\nHardware Completeness\nHardware Completeness\n\nArchitecture assessment using available evidence. Approval records review of the assessment; it does not establish production readiness.\n\nEngineer name\nRun Analysis\nRe-run Affected Analysis\nReview Findings\nAI Investigation\nRefresh\nInsufficient evidence\n\nLatest analysis: HCRUN-001 · COMPLETED · 1794114441 s since Unix epoch UTC\n\nRequired Functions\n2\nImplemented\n1\nPartially Implemented\n0\nMissing\n0\nNot Verified\n1\nConfirmed Missing Findings\n0\nLikely Missing Findings\n0\nUnverified Dependencies\n2\nOpen Critical Findings\n0\nResolved Findings\n0\n\nFunctional coverage: 50.0% · Dependency review coverage: 100.0% · Finding resolution rate: 0.0%\n\nFindings\nFunction Coverage\nDependencies\nPower\nInterfaces\nRF\nManufacturer Evidence\nVerification Gaps\nHistory\nApproval\nMissing Hardware Findings\ncategory\nAll\nPOWER\nVERIFICATION\nseverity\nAll\nMEDIUM\ndetermination\nAll\nNOT_VERIFIED\norigin\nAll\nRULE_DETECTED\nVERIFICATION_DERIVED\nreview status\nAll\nCONFIRMED_BY_ENGINEER\nresolution status\nAll\nACCEPTED_RISK\nFINDING\tCATEGORY\tDESCRIPTION\tCOMPONENT\tSEVERITY\tDETERMINATION\tEVIDENCE\tREVIEW\tRESOLUTION\nGAP-001\tPOWER\tSupply implementation and peak-current support\nCURRENT\n\tSEL-002 · Texas Instruments TEST-7-R1\tMEDIUM\tNOT VERIFIED\tNone\tCONFIRMED BY ENGINEER\tACCEPTED RISK\nGAP-002\tVERIFICATION\tVerification investigation: REQ-001\nCURRENT\n\tNot confirmed\tMEDIUM\tNOT VERIFIED\tNone\tCONFIRMED BY ENGINEER\tACCEPTED RISK\nSelected Finding: GAP-001\nSupply implementation and peak-current support\n\nApproved M6 loads/rails exist. Review M8 power impact and M9 voltage, peak-current and sequencing evidence; the presence of a rail is not a verified supply implementation\n\nRule: HC:M6_POWER_IMPLEMENTATION:v1 · Applicability: APPLICABLE · Origin: RULE_DETECTED · Confidence: LOW\n\nRequirements: — · Blocks: BLOCK-001\n\nSelected components: SEL-002 · Texas Instruments TEST-7-R1\n\nInterfaces: — · Power rails: RAIL-001\n\nVerification references: —\n\nExisting implementation: NOT_VERIFIED\n\nRecommended investigation\n\nConfirm applicability and existing integrated/external implementation using exact current manufacturer documentation, approved allocations and verification ",
+      "duration_ms": 6505
+    },
+    {
+      "id": "UI2-fixture-16",
+      "route": "/final-engineering-package",
+      "title": "Final engineering package",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 1440,
+        "document_width": 1440,
+        "overflow": false,
+        "clipped": [],
+        "small_text_elements": 0
+      },
+      "page_errors": 0,
+      "server_errors": [],
+      "http_4xx": [],
+      "tabs": [],
+      "visible_text_excerpt": "Project\nWearable Panic Button\n08. Final Engineering Package\nFinal Engineering Package\n08. FINAL ENGINEERING PACKAGE\nFinal engineering package\n\nReview frozen architecture baselines and export supported engineering outputs.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nEngineering handoff workspace\n\nWearable Panic Button · CURRENT SOURCE BASELINES\n\nArchitecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.\n\nCurrent mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.\n\nEngineer label\nRefresh architecture and package status\nFinal Architecture Package\nEngineering rationale\nI acknowledge architecture approval is not manufacturing readiness.\n\nComplete diagram reviews in System Diagrams before final approval.\n\nFive current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.\n\nApprove Final Architecture BaselineGenerate Engineering Package\n[\n  {\n    \"id\": \"FINAL-749cd94b-adfa-4e38-a9c6-c7a1d4ead824\",\n    \"version\": 1,\n    \"status\": \"APPROVED_WITH_EXCEPTIONS\",\n    \"handoff\": \"READY_WITH_EXCEPTIONS\"\n  }\n]\nPackage 1: COMPLETED Export PDFExport ZIPExport JSON\nReview history\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+      "duration_ms": 780
+    },
+    {
+      "id": "fixture-DIAG-SYSTEM_OVERVIEW",
+      "route": "/system-diagram",
+      "status": "PASS",
+      "nodes_rendered": 7,
+      "edges_rendered": 7,
+      "node_inspector_text": null
+    },
+    {
+      "id": "fixture-DIAG-FUNCTIONAL_ARCHITECTURE",
+      "route": "/system-diagram",
+      "status": "PASS",
+      "nodes_rendered": 1,
+      "edges_rendered": 0,
+      "node_inspector_text": null
+    },
+    {
+      "id": "fixture-DIAG-COMPONENT_ARCHITECTURE",
+      "route": "/system-diagram",
+      "status": "PASS",
+      "nodes_rendered": 3,
+      "edges_rendered": 1,
+      "node_inspector_text": null
+    },
+    {
+      "id": "fixture-DIAG-POWER_DISTRIBUTION",
+      "route": "/system-diagram",
+      "status": "PASS",
+      "nodes_rendered": 4,
+      "edges_rendered": 3,
+      "node_inspector_text": null
+    },
+    {
+      "id": "fixture-DIAG-INTERFACE_ARCHITECTURE",
+      "route": "/system-diagram",
+      "status": "PASS",
+      "nodes_rendered": 2,
+      "edges_rendered": 1,
+      "node_inspector_text": null
+    },
+    {
+      "id": "fixture-DIALOG-engineering-requirements",
+      "route": "/engineering-requirements",
+      "status": "PASS",
+      "note": "dialog opened; closed with Escape; nothing submitted",
+      "box": {
+        "x": 295,
+        "y": 77.4765625,
+        "width": 850,
+        "height": 745.046875
+      }
+    },
+    {
+      "id": "fixture-DIALOG-functional-blocks",
+      "route": "/functional-blocks",
+      "status": "NOT_RUN",
+      "note": "no matching button"
+    },
+    {
+      "id": "fixture-DIALOG-power-architecture",
+      "route": "/power-architecture",
+      "status": "PASS",
+      "note": "dialog opened; closed with Escape; nothing submitted",
+      "box": {
+        "x": 950,
+        "y": 0,
+        "width": 490,
+        "height": 900
+      }
+    }
+  ],
+  "responsive": [
+    {
+      "id": "RESP2-fixture-1440-dashboard",
+      "route": "/",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-requirements",
+      "route": "/requirements",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-engineering-requirements",
+      "route": "/engineering-requirements",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-reference-architectures",
+      "route": "/reference-architectures",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-architecture-comparison",
+      "route": "/architecture-comparison",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-functional-blocks",
+      "route": "/functional-blocks",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-power-architecture",
+      "route": "/power-architecture",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-components",
+      "route": "/components",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-component-selection",
+      "route": "/component-selection",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-verification",
+      "route": "/verification",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-traceability",
+      "route": "/traceability",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-system-diagram",
+      "route": "/system-diagram",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-ai-settings",
+      "route": "/ai-settings",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-project-settings",
+      "route": "/project-settings",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-verification-view-completeness",
+      "route": "/verification?view=completeness",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1440-final-engineering-package",
+      "route": "/final-engineering-package",
+      "viewport": 1440,
+      "status": "PASS",
+      "document_width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-dashboard",
+      "route": "/",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-requirements",
+      "route": "/requirements",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-engineering-requirements",
+      "route": "/engineering-requirements",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-reference-architectures",
+      "route": "/reference-architectures",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-architecture-comparison",
+      "route": "/architecture-comparison",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-functional-blocks",
+      "route": "/functional-blocks",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-power-architecture",
+      "route": "/power-architecture",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-components",
+      "route": "/components",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-component-selection",
+      "route": "/component-selection",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-verification",
+      "route": "/verification",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-traceability",
+      "route": "/traceability",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-system-diagram",
+      "route": "/system-diagram",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-ai-settings",
+      "route": "/ai-settings",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-project-settings",
+      "route": "/project-settings",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-verification-view-completeness",
+      "route": "/verification?view=completeness",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-1280-final-engineering-package",
+      "route": "/final-engineering-package",
+      "viewport": 1280,
+      "status": "PASS",
+      "document_width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": null
+    },
+    {
+      "id": "RESP2-fixture-768-dashboard",
+      "route": "/",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true,
+        "closed_by_escape": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-requirements",
+      "route": "/requirements",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-engineering-requirements",
+      "route": "/engineering-requirements",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-reference-architectures",
+      "route": "/reference-architectures",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-architecture-comparison",
+      "route": "/architecture-comparison",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-functional-blocks",
+      "route": "/functional-blocks",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-power-architecture",
+      "route": "/power-architecture",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-components",
+      "route": "/components",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-component-selection",
+      "route": "/component-selection",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-verification",
+      "route": "/verification",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-traceability",
+      "route": "/traceability",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-system-diagram",
+      "route": "/system-diagram",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-ai-settings",
+      "route": "/ai-settings",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-project-settings",
+      "route": "/project-settings",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-verification-view-completeness",
+      "route": "/verification?view=completeness",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-768-final-engineering-package",
+      "route": "/final-engineering-package",
+      "viewport": 768,
+      "status": "PASS",
+      "document_width": 768,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-dashboard",
+      "route": "/",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true,
+        "closed_by_escape": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-requirements",
+      "route": "/requirements",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-engineering-requirements",
+      "route": "/engineering-requirements",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-reference-architectures",
+      "route": "/reference-architectures",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-architecture-comparison",
+      "route": "/architecture-comparison",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-functional-blocks",
+      "route": "/functional-blocks",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-power-architecture",
+      "route": "/power-architecture",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-components",
+      "route": "/components",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-component-selection",
+      "route": "/component-selection",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-verification",
+      "route": "/verification",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-traceability",
+      "route": "/traceability",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-system-diagram",
+      "route": "/system-diagram",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-ai-settings",
+      "route": "/ai-settings",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-project-settings",
+      "route": "/project-settings",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-verification-view-completeness",
+      "route": "/verification?view=completeness",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    },
+    {
+      "id": "RESP2-fixture-390-final-engineering-package",
+      "route": "/final-engineering-package",
+      "viewport": 390,
+      "status": "PASS",
+      "document_width": 390,
+      "overflow": false,
+      "clipped": [],
+      "small_text_elements": 0,
+      "sidebar": {
+        "open_button_visible": true
+      }
+    }
+  ]
+}

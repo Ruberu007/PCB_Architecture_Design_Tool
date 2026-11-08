@@ -202,3 +202,15 @@ describe('hardware completeness', () => {
     expect(screen.queryByText('GAP-001')).not.toBeInTheDocument();
   });
 });
+
+it('separates unallocated model functions from confirmed missing hardware', async () => {
+  const w = fixture();
+  w.functions[0] = { ...w.functions[0], origin: 'M5_APPROVED_BLOCK', applicability: 'APPLICABLE' };
+  backend(w);
+  view();
+  expect(await screen.findByText('Unallocated Required Blocks')).toBeInTheDocument();
+  expect(
+    screen.getByText(/A zero missing count does not establish hardware completeness/),
+  ).toBeInTheDocument();
+  expect(screen.getAllByText('NOT VERIFIED').length).toBeGreaterThan(0);
+});

@@ -1,0 +1,26 @@
+{
+  "requirements": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008"
+  ],
+  "architectures": [
+    "SYSARCH-001",
+    "SYSARCH-002"
+  ],
+  "blocks": {
+    "BLE": "BLOCK-003",
+    "SENSOR": "BLOCK-004",
+    "PROCESSING": "BLOCK-005",
+    "BATTERY": "BLOCK-006",
+    "CHARGING": "BLOCK-007",
+    "RF": "BLOCK-008",
+    "DEBUG": "BLOCK-009"
+  },
+  "comparison": "CMP-001"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "OBS-001",
+    "prior_reference": "QA2-DEF-004",
+    "result": "NOT_CONFIRMED_AS_DEFECT",
+    "title": "Unallocated functions remain NOT_VERIFIED rather than confirmed physically missing",
+    "evidence": "engineering/completeness_workspace.json",
+    "reason": "The function/finding explicitly says absence in the model does not prove absence on hardware, and retains NOT_VERIFIED with investigation guidance. This is consistent with the brief's missing-evidence distinction. It is not reported as a third HIGH defect."
+  },
+  {
+    "id": "OBS-002",
+    "prior_reference": "QA2-DEF-009",
+    "result": "REVIEW_REQUIRED",
+    "title": "No explicit battery-protection investigation function",
+    "evidence": "engineering/completeness_workspace.json",
+    "reason": "Protection may be integrated into a pack. No pack-protection evidence was supplied. Review coverage for this dependency; no assertion that actual protection hardware is absent."
+  },
+  {
+    "id": "OBS-003",
+    "prior_reference": "QA2-DEF-013",
+    "result": "REVIEW_REQUIRED",
+    "title": "Repeated extraction appends duplicate draft statements",
+    "evidence": "api/mock_extraction_workspace.json; api/mock_invented_numeric.json",
+    "reason": "Draft review noise is observed, but strict extraction idempotency is not specified. Origin/review status remains explicit; no automatic approval occurs."
+  },
+  {
+    "id": "OBS-004",
+    "prior_reference": "QA2-DEF-011",
+    "result": "REVIEW_REQUIRED",
+    "title": "Numeric interface value can be manually recorded without linked evidence",
+    "evidence": "engineering/functional_workspace_before_approval.json",
+    "reason": "This is an explicit QA negative input, not an invented product requirement. Page review remains distinct from technical verification. More granular provenance labeling would help."
+  }
+]

@@ -69,6 +69,7 @@ pub struct ResearchRuntime {
     pub limits: ResearchLimits,
     pub configuration_error: Option<String>,
     pub(crate) jobs: Arc<Semaphore>,
+    pub(crate) component_launches: tokio::sync::Mutex<()>,
     pub(crate) parsers: Arc<Semaphore>,
 }
 impl Default for ResearchRuntime {
@@ -127,6 +128,7 @@ impl ResearchRuntime {
             limits,
             configuration_error,
             jobs: Arc::new(Semaphore::new(2)),
+            component_launches: tokio::sync::Mutex::new(()),
             parsers: Arc::new(Semaphore::new(2)),
         }
     }

@@ -172,3 +172,30 @@ describe('Live diagram workspace', () => {
     );
   });
 });
+
+it('opens the latest current snapshot regardless of backend list order', async () => {
+  const latest = { ...d, id: 'D-new', revision: 2, created_at: '2026-11-08T12:00:00Z' };
+  const stale = {
+    ...d,
+    id: 'D-stale',
+    revision: 99,
+    lifecycle_status: 'STALE',
+    source_fingerprint: 'old',
+    created_at: '2026-11-09T12:00:00Z',
+  };
+  for (const diagrams of [
+    [latest, d, stale],
+    [stale, d, latest],
+  ]) {
+    api.load.mockResolvedValueOnce({ ...w, diagrams });
+    const view = render(
+      <MemoryRouter>
+        <SystemDiagramWorkbench projectId="p" />
+      </MemoryRouter>,
+    );
+    await userEvent.click(await screen.findByText('Open current revision 2'));
+    await waitFor(() => expect(api.detail).toHaveBeenCalledWith('p', 'D-new'));
+    view.unmount();
+    api.detail.mockClear();
+  }
+});

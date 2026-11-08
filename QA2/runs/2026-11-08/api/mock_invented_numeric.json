@@ -1,0 +1,36 @@
+[
+  {
+    "id": "REQ-017",
+    "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+    "analysis_id": "4a3a3540-83fe-46be-9863-9b4bbf766eea",
+    "content": {
+      "category": "BATTERY",
+      "title": "Battery capacity 500 mAh",
+      "description": "Invented by mock to test guards",
+      "requirement_type": "NUMERIC",
+      "target": {
+        "kind": "NUMBER",
+        "value": 500.0
+      },
+      "unit": "mAh",
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "AI_INFERRED",
+    "confidence": "LOW",
+    "verification_status": "UNVERIFIED",
+    "review_status": "PENDING_REVIEW",
+    "rationale": "QA2 mock invented value",
+    "source_text": "",
+    "assumptions": [
+      "Typical wearable size"
+    ],
+    "dependencies": [],
+    "revision": 1,
+    "content_revision": 1,
+    "created_at": "2026-11-08T04:59:46.108Z",
+    "updated_at": "2026-11-08T04:59:46.108Z"
+  }
+]

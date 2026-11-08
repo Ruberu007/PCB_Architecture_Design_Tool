@@ -1,0 +1,1575 @@
+[
+  {
+    "index": 0,
+    "text": "parametric-filter Amplifiers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 1
+    }
+  },
+  {
+    "index": 1,
+    "text": "parametric-filter Audio, haptics & piezo",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 2
+    }
+  },
+  {
+    "index": 2,
+    "text": "parametric-filter Battery management ICs",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 3
+    }
+  },
+  {
+    "index": 3,
+    "text": "parametric-filter Clocks & timing",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 4
+    }
+  },
+  {
+    "index": 4,
+    "text": "parametric-filter Data converters",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 5
+    }
+  },
+  {
+    "index": 5,
+    "text": "parametric-filter Die & wafer services",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 6
+    }
+  },
+  {
+    "index": 6,
+    "text": "parametric-filter DLP products",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 7
+    }
+  },
+  {
+    "index": 7,
+    "text": "parametric-filter Interface",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 8
+    }
+  },
+  {
+    "index": 8,
+    "text": "parametric-filter Isolation",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 9
+    }
+  },
+  {
+    "index": 9,
+    "text": "parametric-filter Logic & voltage translation",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 10
+    }
+  },
+  {
+    "index": 10,
+    "text": "parametric-filter Microcontrollers (MCUs) & processors",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 11
+    }
+  },
+  {
+    "index": 11,
+    "text": "parametric-filter Motor drivers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 12
+    }
+  },
+  {
+    "index": 12,
+    "text": "parametric-filter Passive and discrete",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 13
+    }
+  },
+  {
+    "index": 13,
+    "text": "parametric-filter Power management",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 14
+    }
+  },
+  {
+    "index": 14,
+    "text": "parametric-filter RF & microwave",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 15
+    }
+  },
+  {
+    "index": 15,
+    "text": "parametric-filter Sensors",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 16
+    }
+  },
+  {
+    "index": 16,
+    "text": "parametric-filter Switches & multiplexers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 17
+    }
+  },
+  {
+    "index": 17,
+    "text": "parametric-filter Wireless connectivity",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 18
+    }
+  },
+  {
+    "index": 18,
+    "text": "parametric-filter AC/DC switching regulators",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 19
+    }
+  },
+  {
+    "index": 19,
+    "text": "parametric-filter DC/DC power modules",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 20
+    }
+  },
+  {
+    "index": 20,
+    "text": "parametric-filter DC/DC switching regulators",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 21
+    }
+  },
+  {
+    "index": 21,
+    "text": "parametric-filter DDR memory power ICs",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 22
+    }
+  },
+  {
+    "index": 22,
+    "text": "parametric-filter Gate drivers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 23
+    }
+  },
+  {
+    "index": 23,
+    "text": "parametric-filter High-side switches & controllers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 24
+    }
+  },
+  {
+    "index": 24,
+    "text": "parametric-filter LCD & OLED display power & drivers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 25
+    }
+  },
+  {
+    "index": 25,
+    "text": "parametric-filter LED drivers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 26
+    }
+  },
+  {
+    "index": 26,
+    "text": "parametric-filter Linear & low-dropout (LDO) regulators",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 27
+    }
+  },
+  {
+    "index": 27,
+    "text": "parametric-filter Load switches",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 28
+    }
+  },
+  {
+    "index": 28,
+    "text": "parametric-filter Low-side switches",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 29
+    }
+  },
+  {
+    "index": 29,
+    "text": "parametric-filter MOSFETs",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 30
+    }
+  },
+  {
+    "index": 30,
+    "text": "parametric-filter Multi-channel ICs (PMICs)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 31
+    }
+  },
+  {
+    "index": 31,
+    "text": "parametric-filter Other power management",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 32
+    }
+  },
+  {
+    "index": 32,
+    "text": "parametric-filter Power over Ethernet (PoE) ICs",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 33
+    }
+  },
+  {
+    "index": 33,
+    "text": "parametric-filter Power protection switches & controllers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 34
+    }
+  },
+  {
+    "index": 34,
+    "text": "parametric-filter Power stages",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 35
+    }
+  },
+  {
+    "index": 35,
+    "text": "parametric-filter Sequencers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 36
+    }
+  },
+  {
+    "index": 36,
+    "text": "parametric-filter Solid-state relays",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 37
+    }
+  },
+  {
+    "index": 37,
+    "text": "parametric-filter Supervisor & reset ICs",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 38
+    }
+  },
+  {
+    "index": 38,
+    "text": "parametric-filter Voltage references",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 39
+    }
+  },
+  {
+    "index": 39,
+    "text": "parametric-filter DC/DC controllers",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 40
+    }
+  },
+  {
+    "index": 40,
+    "text": "parametric-filter DC/DC converters",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": null,
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 41
+    }
+  },
+  {
+    "index": 41,
+    "text": "TPS62740",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TPS62740",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 42
+    }
+  },
+  {
+    "index": 42,
+    "text": "2.2V-5.5V input, ultra-low-power 300mA step-down buck DCDC converter with 360nA Iq",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "2.2V-5.5V input, ultra-low-power 300mA step-down buck DCDC converter with 360nA Iq",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 43
+    }
+  },
+  {
+    "index": 43,
+    "text": "document-pdfAcrobat TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B) PDF | HTML",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "2.2V-5.5V input, ultra-low-power 300mA step-down buck DCDC converter with 360nA Iq",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 44
+    }
+  },
+  {
+    "index": 44,
+    "text": "A newer version of this product is available",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "A newer version of this product is available",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 45
+    }
+  },
+  {
+    "index": 45,
+    "text": "TPS62740",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TPS62740",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 46
+    }
+  },
+  {
+    "index": 46,
+    "text": "Product details",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 47
+    }
+  },
+  {
+    "index": 47,
+    "text": "Input Voltage Range V IN from 2.2V to 5.5",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 48
+    }
+  },
+  {
+    "index": 48,
+    "text": "Typ. 360nA Quiescent Current",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 49
+    }
+  },
+  {
+    "index": 49,
+    "text": "Up to 90% Efficiency at 10µA Output Current",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 50
+    }
+  },
+  {
+    "index": 50,
+    "text": "Up to 300mA / 400mA Output Current (TPS62740/TPS62742)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 51
+    }
+  },
+  {
+    "index": 51,
+    "text": "RF Friendly DCS-Control™",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 52
+    }
+  },
+  {
+    "index": 52,
+    "text": "Up to 2 MHz Switching Frequency",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 53
+    }
+  },
+  {
+    "index": 53,
+    "text": "Low Output Ripple Voltage",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 54
+    }
+  },
+  {
+    "index": 54,
+    "text": "16 Selectable Output Voltages in 100mV Steps between 1.8V to 3.3V",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 55
+    }
+  },
+  {
+    "index": 55,
+    "text": "Automatic Transition to No Ripple 100% Mode",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 56
+    }
+  },
+  {
+    "index": 56,
+    "text": "Slew Rate Controlled Load Switch",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 57
+    }
+  },
+  {
+    "index": 57,
+    "text": "Discharge Function on VOUT / LOAD",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 58
+    }
+  },
+  {
+    "index": 58,
+    "text": "Power Good Output",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 59
+    }
+  },
+  {
+    "index": 59,
+    "text": "Optimized for Operation with a Tiny 2.2µH Inductor and 10µF C OUT",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 60
+    }
+  },
+  {
+    "index": 60,
+    "text": "Total Solution Size <31mm 2",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 61
+    }
+  },
+  {
+    "index": 61,
+    "text": "Small 2 × 3 mm 2 WSON Package",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 62
+    }
+  },
+  {
+    "index": 62,
+    "text": "Input Voltage Range V IN from 2.2V to 5.5",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 63
+    }
+  },
+  {
+    "index": 63,
+    "text": "Typ. 360nA Quiescent Current",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 64
+    }
+  },
+  {
+    "index": 64,
+    "text": "Up to 90% Efficiency at 10µA Output Current",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 65
+    }
+  },
+  {
+    "index": 65,
+    "text": "Up to 300mA / 400mA Output Current (TPS62740/TPS62742)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 66
+    }
+  },
+  {
+    "index": 66,
+    "text": "RF Friendly DCS-Control™",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 67
+    }
+  },
+  {
+    "index": 67,
+    "text": "Up to 2 MHz Switching Frequency",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 68
+    }
+  },
+  {
+    "index": 68,
+    "text": "Low Output Ripple Voltage",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 69
+    }
+  },
+  {
+    "index": 69,
+    "text": "16 Selectable Output Voltages in 100mV Steps between 1.8V to 3.3V",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 70
+    }
+  },
+  {
+    "index": 70,
+    "text": "Automatic Transition to No Ripple 100% Mode",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 71
+    }
+  },
+  {
+    "index": 71,
+    "text": "Slew Rate Controlled Load Switch",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 72
+    }
+  },
+  {
+    "index": 72,
+    "text": "Discharge Function on VOUT / LOAD",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 73
+    }
+  },
+  {
+    "index": 73,
+    "text": "Power Good Output",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 74
+    }
+  },
+  {
+    "index": 74,
+    "text": "Optimized for Operation with a Tiny 2.2µH Inductor and 10µF C OUT",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 75
+    }
+  },
+  {
+    "index": 75,
+    "text": "Total Solution Size <31mm 2",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 76
+    }
+  },
+  {
+    "index": 76,
+    "text": "Small 2 × 3 mm 2 WSON Package",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 77
+    }
+  },
+  {
+    "index": 77,
+    "text": "The TPS6274x is industry’s first step down converter featuring typ. 360nA quiescent current and operating with a tiny 2.2µH inductor and 10µF output capacitor. This new DCS-Control™ based device extends the light load efficiency range below 10µA load currents. TPS62740 supports output currents up to 300mA, TPS62742 up to 400mA. The device operates from rechargeable Li-Ion batteries, Li-primary battery chemistries such as Li-SOCl2, Li-MnO2 and two or three cell alkaline batteries. The input voltage range up to 5.5V allows also operation from a USB port and thin-film solar modules. The output voltage is user selectable by four VSEL pins within a range from 1.8V to 3.3V in 100mV steps. TPS6274x features low output ripple voltage and low noise with a small output capacitor. Once the battery voltage comes close to the output voltage (close to 100% duty cycle) the device enters no ripple 100% mode operation to prevent an increase of output ripple voltage. The device then stops switching and the output is connected to the input voltage. The integrated slew rate controlled load switch provides typ. 0.6Ω on-resistance and can distribute the selected output voltage to a temporarily used sub-system. The TPS6274x is available in a small 12 pin 2 × 3mm 2 WSON package and supports a total solutions size of 31mm 2 .",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 78
+    }
+  },
+  {
+    "index": 78,
+    "text": "The TPS6274x is industry’s first step down converter featuring typ. 360nA quiescent current and operating with a tiny 2.2µH inductor and 10µF output capacitor. This new DCS-Control™ based device extends the light load efficiency range below 10µA load currents. TPS62740 supports output currents up to 300mA, TPS62742 up to 400mA. The device operates from rechargeable Li-Ion batteries, Li-primary battery chemistries such as Li-SOCl2, Li-MnO2 and two or three cell alkaline batteries. The input voltage range up to 5.5V allows also operation from a USB port and thin-film solar modules. The output voltage is user selectable by four VSEL pins within a range from 1.8V to 3.3V in 100mV steps. TPS6274x features low output ripple voltage and low noise with a small output capacitor. Once the battery voltage comes close to the output voltage (close to 100% duty cycle) the device enters no ripple 100% mode operation to prevent an increase of output ripple voltage. The device then stops switching and the output is connected to the input voltage. The integrated slew rate controlled load switch provides typ. 0.6Ω on-resistance and can distribute the selected output voltage to a temporarily used sub-system. The TPS6274x is available in a small 12 pin 2 × 3mm 2 WSON package and supports a total solutions size of 31mm 2 .",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Product details",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 79
+    }
+  },
+  {
+    "index": 79,
+    "text": "Similar products you might be interested in",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Similar products you might be interested in",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 80
+    }
+  },
+  {
+    "index": 80,
+    "text": "Technical documentation",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 81
+    }
+  },
+  {
+    "index": 81,
+    "text": "Top documentation Type Title Format options Date",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 82
+    }
+  },
+  {
+    "index": 82,
+    "text": "* Data sheet TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B) PDF | HTML Jul 10, 2014",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 83
+    }
+  },
+  {
+    "index": 83,
+    "text": "Application note Basic Calculation of a Buck Converter's Power Stage (Rev. C) PDF | HTML Sep 21, 2026",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 84
+    }
+  },
+  {
+    "index": 84,
+    "text": "Application note QFN and SON PCB Attachment (Rev. C) PDF | HTML Dec 6, 2023",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 85
+    }
+  },
+  {
+    "index": 85,
+    "text": "Application note Quick Reference Guide To TI Buck Switching DC/DC Application Notes (Rev. B) PDF | HTML May 23, 2022",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 86
+    }
+  },
+  {
+    "index": 86,
+    "text": "Selection guide Buck Converter Quick Reference Guide (Rev. B) Apr 8, 2021",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 87
+    }
+  },
+  {
+    "index": 87,
+    "text": "White paper Extending Battery Life in Smart E-Locks (Rev. A) Jun 4, 2020",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 88
+    }
+  },
+  {
+    "index": 88,
+    "text": "White paper Benefits of a Resistor-to-Digital Converter in Ultra-Low Power Supplies Oct 14, 2019",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 89
+    }
+  },
+  {
+    "index": 89,
+    "text": "Analog design Journal Methods of output-voltage adjustment for DC/DC converters Jun 14, 2019",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 90
+    }
+  },
+  {
+    "index": 90,
+    "text": "Analog design Journal Understanding 100% mode in low-power DC/DC converters Jun 22, 2018",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 91
+    }
+  },
+  {
+    "index": 91,
+    "text": "Analog design Journal Achieving a clean startup by using a DC/DC converter with a precise enable-pin threshold Oct 24, 2017",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 92
+    }
+  },
+  {
+    "index": 92,
+    "text": "Technical article Never lose your luggage again with a smart tracker design PDF | HTML Oct 20, 2017",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 93
+    }
+  },
+  {
+    "index": 93,
+    "text": "Technical article How energy harvesting can extend the life of your fault indicator on the grid PDF | HTML Oct 18, 2017",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 94
+    }
+  },
+  {
+    "index": 94,
+    "text": "Analog design Journal Testing tips for applying external power to supply outputs without an input voltage Oct 24, 2016",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 95
+    }
+  },
+  {
+    "index": 95,
+    "text": "Technical article Find your pot of gold—no luck required! PDF | HTML Mar 14, 2016",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 96
+    }
+  },
+  {
+    "index": 96,
+    "text": "Application note Efficient Super-Capacitor Charging with TPS62740 Dec 15, 2015",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 97
+    }
+  },
+  {
+    "index": 97,
+    "text": "Analog design Journal Understanding frequency variation in the DCS-Control(TM) topology Oct 30, 2015",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 98
+    }
+  },
+  {
+    "index": 98,
+    "text": "Technical article Achieve longer battery lifetimes from wireless sensors PDF | HTML Oct 22, 2015",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 99
+    }
+  },
+  {
+    "index": 99,
+    "text": "Analog design Journal Five steps to a great PCB layout for a step-down converter Jan 29, 2015",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 100
+    }
+  },
+  {
+    "index": 100,
+    "text": "White paper Complete Wireless M-Bus Solution (Rev. B) Nov 5, 2014",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 101
+    }
+  },
+  {
+    "index": 101,
+    "text": "Analog design Journal Accurately measuring efficiency of ultralow-IQ devices Jan 22, 2014",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 102
+    }
+  },
+  {
+    "index": 102,
+    "text": "Analog design Journal High-efficiency, low-ripple DCS-Control offers seamless PWM/pwr-save transitions Jul 25, 2013",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 103
+    }
+  },
+  {
+    "index": 103,
+    "text": "Application note How to Measure the Control Loop of DCS-Control Devices (Rev. A) Aug 9, 2012",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 104
+    }
+  },
+  {
+    "index": 104,
+    "text": "Application note Understanding the Absolute Maximum Ratings of the SW Node (Rev. A) Jan 13, 2012",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 105
+    }
+  },
+  {
+    "index": 105,
+    "text": "Application note Choosing an Appropriate Pull-up/Pull-down Resistor for Open Drain Outputs Sep 19, 2011",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 106
+    }
+  },
+  {
+    "index": 106,
+    "text": "Analog design Journal IQ: What it is, what it isn’t, and how to use it Jun 17, 2011",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 107
+    }
+  },
+  {
+    "index": 107,
+    "text": "Application note Performing Accurate Power Save Mode Efficiency Measurements (Rev. B) PDF | HTML Apr 18, 2006",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Technical documentation",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 108
+    }
+  },
+  {
+    "index": 108,
+    "text": "Design & development",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Design & development",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 109
+    }
+  },
+  {
+    "index": 109,
+    "text": "For additional terms or required resources, click any title below to view the detail page where available.",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Design & development",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 110
+    }
+  },
+  {
+    "index": 110,
+    "text": "CDCI6214EVM — CDCI6214 Ultra-Low Power Clock Generator Evaluation Module",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "CDCI6214EVM — CDCI6214 Ultra-Low Power Clock Generator Evaluation Module",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 111
+    }
+  },
+  {
+    "index": 111,
+    "text": "EVM430-FR6043 — MSP430FR6043 ultrasonic sensing evaluation module",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "EVM430-FR6043 — MSP430FR6043 ultrasonic sensing evaluation module",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 112
+    }
+  },
+  {
+    "index": 112,
+    "text": "TPS62740EVM-186 — TPS62740EVM-186 Ultra Low Iq Step-Down Converter Low Power Wireless Application Evaluation Module",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TPS62740EVM-186 — TPS62740EVM-186 Ultra Low Iq Step-Down Converter Low Power Wireless Application Evaluation Module",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 113
+    }
+  },
+  {
+    "index": 113,
+    "text": "The TPS62740EVM-186 is designed to help the user easily evaluate and test the operation and functionality of the TPS62740. The EVM converts a 2.2-V to 5.5-V input voltage to a regulated output voltage that is set between 1.8 V and 3.3 V at up to 300 mA. The TPS62740 also includes an integrated load (...)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TPS62740EVM-186 — TPS62740EVM-186 Ultra Low Iq Step-Down Converter Low Power Wireless Application Evaluation Module",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 114
+    }
+  },
+  {
+    "index": 114,
+    "text": "TPS62740 PSpice Unencrypted Transient Model (Rev. A)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TPS62740 PSpice Unencrypted Transient Model (Rev. A)",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 115
+    }
+  },
+  {
+    "index": 115,
+    "text": "TIDA-00676 — Power Solution for Battery Operated Meters With 30-dBm wM-Bus at 169 MHz Reference Design",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TIDA-00676 — Power Solution for Battery Operated Meters With 30-dBm wM-Bus at 169 MHz Reference Design",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 116
+    }
+  },
+  {
+    "index": 116,
+    "text": "This power management solution delivering 900mA @3.6V from various battery types for smart flow metering applications (residential gas and water meters). TIDA-00676 includes an ETSI Cat. 1 receiver capable RF subsystem for wM-Bus @ 169 MHz with up to +30 dBm transmit power meets all technical (...)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TIDA-00676 — Power Solution for Battery Operated Meters With 30-dBm wM-Bus at 169 MHz Reference Design",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 117
+    }
+  },
+  {
+    "index": 117,
+    "text": "TIDA-00807 — Fault Monitoring for Overhead Fault Indicators using Ultra Low Power Reference Design",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TIDA-00807 — Fault Monitoring for Overhead Fault Indicators using Ultra Low Power Reference Design",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 118
+    }
+  },
+  {
+    "index": 118,
+    "text": "Fault Indicators (FI) are devices installed at certain distance on overhead power lines in electric power distribution networks to detect and indicate the occurence of faults. The benefit is reduction in outage times by identifying the fault zone easily. The TIDA-00807 reference design (...)",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TIDA-00807 — Fault Monitoring for Overhead Fault Indicators using Ultra Low Power Reference Design",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 119
+    }
+  },
+  {
+    "index": 119,
+    "text": "TIDA-00879 — Highly Integrated 4 1/2 Digit Low Power Handheld Digital Multimeter (DMM) Platform Reference Design",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "TIDA-00879 — Highly Integrated 4 1/2 Digit Low Power Handheld Digital Multimeter (DMM) Platform Reference Design",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": 120
+    }
+  },
+  {
+    "index": 120,
+    "text": "TPS62740 data sheet, product information and support | TI.com",
+    "locator": {
+      "page": null,
+      "section": null,
+      "heading": "Document title",
+      "table": null,
+      "figure": null,
+      "anchor": null,
+      "paragraph": null
+    }
+  }
+]

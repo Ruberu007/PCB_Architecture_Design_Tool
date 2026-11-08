@@ -2637,3 +2637,30 @@ td strong,
 .text-button {
   font-size: 13px;
 }
+
+/* Research records must shrink within the workspace even with long source titles. */
+.research-workspace,
+.research-layout,
+.research-results,
+.research-card,
+.research-filters label {
+  min-width: 0;
+  max-width: 100%;
+}
+.research-card .button {
+  white-space: normal;
+  height: auto;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.research-filters input,
+.research-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+.research-tabs button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

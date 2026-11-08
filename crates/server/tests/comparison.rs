@@ -418,3 +418,37 @@ async fn weight_edits_preserve_ratings_and_frozen_evaluation_inputs() {
         "STALE_REVIEW_REQUIRED"
     );
 }
+
+#[tokio::test]
+async fn missing_mandatory_capability_needs_its_own_acknowledgment() {
+    let f = fixture().await;
+    let mut input = architecture("Unmapped mandatory function", json!([]), json!([]));
+    input["capabilities"][0]["requirement_ids"] = json!([]);
+    let (status, a) = request(
+        &f.app,
+        "POST",
+        &format!("/api/projects/{}/system-architectures", f.p),
+        input,
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED, "{a}");
+    let a = a["id"].as_str().unwrap();
+    let b = create(&f, "Mapped alternative", json!(["EVID-001"])).await;
+    let cmp = comparison(&f, &[a.into(), b]).await;
+    let (_, evaluation) = request(
+        &f.app,
+        "POST",
+        &format!("/api/projects/{}/comparisons/{cmp}/evaluate", f.p),
+        Value::Null,
+    )
+    .await;
+    let w = workspace(&f).await;
+    let mut selection = json!({"comparison_id":cmp,"evaluation_id":evaluation["evaluation_id"],"expected_fingerprint":w["workspace"]["fingerprint"],"rationale":"Plan a dedicated investigation for the mandatory gap","acknowledged":true,"known_risks":[],"unverified_requirements":[]});
+    let path = format!("/api/projects/{}/system-architectures/{a}/select", f.p);
+    let (status, body) = request(&f.app, "POST", &path, selection.clone()).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+    assert!(body.to_string().contains("REQ-001"));
+    selection["unverified_requirements"] = json!(["REQ-001"]);
+    let (status, body) = request(&f.app, "POST", &path, selection).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+}

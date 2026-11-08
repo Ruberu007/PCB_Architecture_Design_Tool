@@ -415,3 +415,93 @@ async fn baseline_and_audit_survive_reopening_and_upstream_changes_invalidate() 
     );
     std::fs::remove_file(path).unwrap();
 }
+
+#[tokio::test]
+async fn critical_issues_require_individual_decisions_before_baseline_approval() {
+    let f = ready().await;
+    seed(&f).await;
+    let w = pw(&f).await;
+    let scenario = w["records"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["entity"]["kind"] == "SCENARIO")
+        .unwrap();
+    let (status, body) = call(&f,"POST",&format!("power-records/{}/review",scenario["id"].as_str().unwrap()),json!({"expected_revision":scenario["revision"],"status":"REJECTED","rationale":"Deliberately omit scenario to test critical issue approval gating"})).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let (status, calculation) = call(&f, "POST", "power-architecture/validate", Value::Null).await;
+    assert_eq!(status, StatusCode::OK, "{calculation}");
+    assert!(
+        calculation["issues"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|i| i["severity"] == "CRITICAL")
+    );
+    let (status, body) = call(&f,"POST","power-architecture/approve",json!({"expected_fingerprint":pw(&f).await["fingerprint"],"rationale":"Generic acknowledgment must not waive critical issues","acknowledged":true})).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+    assert!(body.to_string().contains("critical power issue"), "{body}");
+    for issue in calculation["issues"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["severity"] == "CRITICAL")
+    {
+        let (status, body) = call(&f,"POST",&format!("power-architecture/issues/{}/review",issue["id"].as_str().unwrap().bytes().map(|b|format!("%{b:02X}")).collect::<String>()),json!({"status":"ACCEPTED_RISK","rationale":"Explicitly accept this synthetic preliminary planning gap; no hardware verification"})).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+    }
+    call(&f, "POST", "power-architecture/validate", Value::Null).await;
+    let (status, body) = call(&f,"POST","power-architecture/approve",json!({"expected_fingerprint":pw(&f).await["fingerprint"],"rationale":"Individual critical risks explicitly accepted","acknowledged":true})).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+}
+
+#[tokio::test]
+async fn power_plan_survives_same_architecture_reconfirmation_after_functional_review() {
+    let f = ready().await;
+    seed(&f).await;
+    let before = pw(&f).await;
+    let c = workspace(&f).await;
+    let selection = &c["workspace"]["selections"][0];
+    let cmp = selection["comparison_id"].as_str().unwrap();
+    let (_, evaluation) = call(
+        &f,
+        "POST",
+        &format!("comparisons/{cmp}/evaluate"),
+        Value::Null,
+    )
+    .await;
+    let c = workspace(&f).await;
+    let (status, body) = call(&f,"POST",&format!("system-architectures/{}/select",selection["architecture_id"].as_str().unwrap()),json!({"comparison_id":cmp,"evaluation_id":evaluation["evaluation_id"],"expected_fingerprint":c["workspace"]["fingerprint"],"rationale":"Reconfirm same architecture","acknowledged":true,"known_risks":[],"unverified_requirements":[]})).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let (_, functional) = call(&f, "GET", "functional-workspace", Value::Null).await;
+    {
+        for b in functional["blocks"].as_array().unwrap() {
+            let (status, body) = call(
+                &f,
+                "POST",
+                &format!("functional-blocks/{}/review", b["id"].as_str().unwrap()),
+                json!({"expected_revision":b["revision"],"status":"APPROVED"}),
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+        }
+    }
+    call(&f, "POST", "functional-architecture/validate", Value::Null).await;
+    let (_, functional) = call(&f, "GET", "functional-workspace", Value::Null).await;
+    let (status, body) = call(&f,"POST","functional-architecture/approve",json!({"expected_fingerprint":functional["fingerprint"],"rationale":"Review carried graph with acknowledged unknowns","acknowledged":true})).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let after = pw(&f).await;
+    assert_eq!(before["architecture"]["id"], after["architecture"]["id"]);
+    assert_ne!(
+        before["architecture"]["functional_baseline_id"],
+        after["architecture"]["functional_baseline_id"]
+    );
+    assert_eq!(before["records"], after["records"]);
+    assert_eq!(after["prerequisite_met"], true);
+    assert_eq!(
+        call(&f, "POST", "power-architecture/validate", Value::Null)
+            .await
+            .0,
+        StatusCode::OK
+    );
+}

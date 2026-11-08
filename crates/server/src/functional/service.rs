@@ -826,6 +826,16 @@ impl FunctionalValidationService {
             {
                 issues.push(issue("UNRESOLVED_INTERFACE",&i.id,Severity::High,format!("{}: interface review/type/direction/parameters remain unresolved. Unknown electrical values remain UNKNOWN",i.id),vec![i.input.source_block_id.clone(),i.input.target_block_id.clone()],vec![]));
             }
+            for parameter in i
+                .input
+                .parameters
+                .iter()
+                .filter(|p| p.value.is_some() && p.evidence_ids.is_empty())
+            {
+                issues.push(issue("UNVERIFIED_INTERFACE_PARAMETER", &format!("{}:{}", i.id, parameter.name), Severity::High,
+                    format!("{} / {}: engineer-entered value has no supporting evidence; electrical compatibility is NOT VERIFIED", i.id, parameter.name),
+                    vec![i.input.source_block_id.clone(), i.input.target_block_id.clone()], vec![]));
+            }
             let matching = w
                 .dependencies
                 .iter()
@@ -1389,6 +1399,11 @@ impl FunctionalBaselineService {
                 sqlx::query("INSERT INTO functional_baseline_records(project_id,baseline_id,kind,entity_id,snapshot) VALUES (?,?,?,?,?)").bind(p.to_string()).bind(&id).bind(kind).bind(v["id"].as_str().expect("id")).bind(store::encode(v)).execute(&mut *tx).await?;
             }
         }
+        // Retain the editable power plan when the engineer re-approves the
+        // carried graph for the same architecture revision. Historical power
+        // baselines/calculations keep their old fingerprints and remain stale.
+        sqlx::query("UPDATE power_architectures SET functional_baseline_id=?,status='DRAFT',revision=revision+1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE project_id=? AND selected_architecture_id=? AND functional_baseline_id IN (SELECT f.id FROM functional_baselines f JOIN architecture_selections a ON a.project_id=f.project_id AND a.id=f.selection_id WHERE f.project_id=? AND a.architecture_id=? AND a.architecture_revision=? AND a.id!=? AND a.id=(SELECT id FROM architecture_selections WHERE project_id=? ORDER BY rowid DESC LIMIT 1 OFFSET 1))")
+            .bind(&id).bind(p.to_string()).bind(&s.architecture_id).bind(p.to_string()).bind(&s.architecture_id).bind(s.architecture_revision).bind(&s.id).bind(p.to_string()).execute(&mut *tx).await?;
         tx.commit().await?;
         Ok(id)
     }

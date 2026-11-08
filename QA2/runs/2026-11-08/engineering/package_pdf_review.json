@@ -1,0 +1,9 @@
+{
+  "pages": 47,
+  "hits": [
+    {
+      "page": 5,
+      "excerpt": ": one component allocated to two\nblocks\",\"selection_id\":\"SEL-005\",\"status\":\"PARTIALLY_IMPLEMENTED\"}\nrevision: 3\nCOMP-001 | Texas Instruments TPS62740DSSR | CURRENT\nrevision: 4\ndescription: \"Step-down converter candidate for system rail; suitability unverified\"\nCOMP-002 | Microchip MCP73831T-2ACI/OT | CURRENT\nrevision: 2\ndescription: \"Single-cell Li-ion charge controller candidate; charge current not selected\"\nCOMP-003 | Texas Instruments TPS62740QA2FAKE | STALE\nrevision: 2\ndescription: \"QA2 FABRICATED MPN to test identity guard\"\nSEL-004 | Texas Instruments TPS62740DSSR  x 1 | CURRENT\nRecorded parameters:\n{\"acknowledged_unknowns\":true,\"compone"
+    }
+  ]
+}

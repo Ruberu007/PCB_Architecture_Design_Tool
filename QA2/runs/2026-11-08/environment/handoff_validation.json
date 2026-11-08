@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "protected_file_integrity": "PASS",
+  "protected_files_hashed": 1013,
+  "prior_QA2_preserved": true,
+  "git_unchanged": true,
+  "database_files_in_archive": [],
+  "real_credential_patterns_in_payload": [],
+  "zip_crc": "PASS",
+  "payload_sha256_checks": "PASS",
+  "pdf_pages": 14,
+  "pdf_out_of_bounds_words": 0,
+  "pdf_all_pages_visually_reviewed": true,
+  "servers_stopped": true,
+  "note": "Final archive CRC and every manifest hash are checked after creation. Outer ZIP SHA-256 is a separate sidecar to avoid self-reference."
+}

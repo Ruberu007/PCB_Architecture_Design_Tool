@@ -256,6 +256,24 @@ pub(super) fn report(b: &Value) -> Result<Vec<u8>, ApiError> {
         }
     }
     sections.push(("DOCUMENT CONTROL AND SOURCE BASELINES".into(), context));
+    // Identity history remains in architecture.json. The selected summary only
+    // describes parts actually selected in this frozen engineering snapshot.
+    let selections = nodes
+        .iter()
+        .filter(|n| {
+            n["artifact_type"] == "COMPONENT_SELECTION"
+                && n["data"]["deleted"] != true
+                && n["data"]["input"]["status"] == "SELECTED"
+        })
+        .collect::<Vec<_>>();
+    let selected_ids = selections
+        .iter()
+        .filter_map(|n| n["artifact_id"].as_str())
+        .collect::<std::collections::BTreeSet<_>>();
+    let component_ids = selections
+        .iter()
+        .filter_map(|n| n["data"]["input"]["component_id"].as_str())
+        .collect::<std::collections::BTreeSet<_>>();
     for (title, kinds) in [
         (
             "EXECUTIVE SUMMARY AND SELECTED ARCHITECTURE",
@@ -307,6 +325,25 @@ pub(super) fn report(b: &Value) -> Result<Vec<u8>, ApiError> {
             .iter()
             .filter(|n| kinds.contains(&n["artifact_type"].as_str().unwrap_or("")))
         {
+            if title == "SELECTED COMPONENT SUMMARY" {
+                let included = match n["artifact_type"].as_str().unwrap_or("") {
+                    "COMPONENT_SELECTION" => {
+                        selected_ids.contains(n["artifact_id"].as_str().unwrap_or(""))
+                    }
+                    "COMPONENT_IDENTITY" => {
+                        component_ids.contains(n["artifact_id"].as_str().unwrap_or(""))
+                    }
+                    "COMPONENT_ALLOCATION" => {
+                        n["data"]["deleted"] != true
+                            && selected_ids
+                                .contains(n["data"]["input"]["selection_id"].as_str().unwrap_or(""))
+                    }
+                    _ => false,
+                };
+                if !included {
+                    continue;
+                }
+            }
             rows.push(format!(
                 "{} | {} | {}",
                 n["artifact_id"].as_str().unwrap_or(""),
@@ -635,6 +672,15 @@ pub(super) fn package_files(b: &Value) -> Result<BTreeMap<String, Vec<u8>>, ApiE
     let nodes = b["assessment"]["graph"]["nodes"]
         .as_array()
         .ok_or_else(|| bad("Missing source artifacts"))?;
+    let selected_ids = nodes
+        .iter()
+        .filter(|n| {
+            n["artifact_type"] == "COMPONENT_SELECTION"
+                && n["data"]["deleted"] != true
+                && n["data"]["input"]["status"] == "SELECTED"
+        })
+        .filter_map(|n| n["artifact_id"].as_str())
+        .collect::<std::collections::BTreeSet<_>>();
     for (name, kind) in [
         ("selected_components", "COMPONENT_SELECTION"),
         ("functional_allocations", "COMPONENT_ALLOCATION"),
@@ -644,6 +690,15 @@ pub(super) fn package_files(b: &Value) -> Result<BTreeMap<String, Vec<u8>>, ApiE
     ] {
         let mut content = String::from("id,version,title,source_record_json\r\n");
         for n in nodes.iter().filter(|n| n["artifact_type"] == kind) {
+            if (kind == "COMPONENT_SELECTION"
+                && !selected_ids.contains(n["artifact_id"].as_str().unwrap_or("")))
+                || (kind == "COMPONENT_ALLOCATION"
+                    && (n["data"]["deleted"] == true
+                        || !selected_ids
+                            .contains(n["data"]["input"]["selection_id"].as_str().unwrap_or(""))))
+            {
+                continue;
+            }
             content += &[
                 n["artifact_id"].as_str().unwrap_or(""),
                 n["artifact_version"].as_str().unwrap_or(""),
@@ -717,4 +772,34 @@ pub(super) fn zip_files(
         .finish()
         .map_err(|_| bad("ZIP finalization failed"))?
         .into_inner())
+}
+
+#[cfg(test)]
+mod qa2_tests {
+    use super::*;
+    #[test]
+    fn selected_component_pdf_excludes_rejected_identity_history() {
+        let b = json!({"diagrams":[],"assessment":{"graph":{"nodes":[
+            {"artifact_type":"COMPONENT_IDENTITY","artifact_id":"COMP-1","title":"SELECTED-MPN","data":{}},
+            {"artifact_type":"COMPONENT_IDENTITY","artifact_id":"COMP-2","title":"REJECTED-FAKE-MPN","data":{}},
+            {"artifact_type":"COMPONENT_SELECTION","artifact_id":"SEL-1","title":"Selected device","data":{"deleted":false,"input":{"component_id":"COMP-1","status":"SELECTED"}}},
+            {"artifact_type":"COMPONENT_SELECTION","artifact_id":"SEL-2","title":"REJECTED-SELECTION","data":{"deleted":false,"input":{"component_id":"COMP-2","status":"REJECTED"}}}
+        ]}}});
+        let bytes = report(&b).unwrap();
+        let text = String::from_utf8_lossy(&bytes);
+        assert!(text.contains("SELECTED-MPN"));
+        assert!(!text.contains("REJECTED-FAKE-MPN"));
+        assert!(!text.contains("REJECTED-SELECTION"));
+        let files = package_files(&b).unwrap();
+        let csv = String::from_utf8_lossy(&files["data/selected_components.csv"]);
+        assert!(csv.contains("SEL-1"));
+        assert!(!csv.contains("SEL-2"));
+        assert!(
+            String::from_utf8_lossy(&files["data/architecture.json"]).contains("REJECTED-FAKE-MPN")
+        );
+        assert_eq!(
+            b["assessment"]["graph"]["nodes"].as_array().unwrap().len(),
+            4
+        );
+    }
 }

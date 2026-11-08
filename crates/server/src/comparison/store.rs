@@ -108,8 +108,18 @@ pub async fn stamp(conn: &mut SqliteConnection, p: Uuid) -> Result<String, ApiEr
             "comparison_id,architecture_id,criterion_id,evidence_id",
         ),
     ] {
+        // Unrelated research discoveries are not comparison inputs. Track only
+        // sources/evidence reachable from candidate capabilities, risks, ratings
+        // or explicitly linked reference architectures.
+        let evidence = "SELECT evidence_id FROM capability_evidence WHERE project_id=t.project_id UNION SELECT evidence_id FROM risk_evidence WHERE project_id=t.project_id UNION SELECT evidence_id FROM rating_evidence WHERE project_id=t.project_id UNION SELECT evidence_id FROM reference_architecture_evidence WHERE project_id=t.project_id AND architecture_id IN (SELECT reference_id FROM system_reference_links WHERE project_id=t.project_id)";
+        let scope = match table {
+            "engineering_evidence" => format!(" AND id IN ({evidence})"),
+            "engineering_sources" => format!(" AND (id IN (SELECT source_id FROM engineering_evidence WHERE project_id=t.project_id AND id IN ({evidence})) OR id IN (SELECT source_id FROM reference_architecture_sources WHERE project_id=t.project_id AND architecture_id IN (SELECT reference_id FROM system_reference_links WHERE project_id=t.project_id)))"),
+            "reference_architectures" => " AND id IN (SELECT reference_id FROM system_reference_links WHERE project_id=t.project_id)".into(),
+            _ => String::new(),
+        };
         let rows = sqlx::query(&format!(
-            "SELECT {columns} FROM {table} WHERE project_id=? ORDER BY rowid"
+            "SELECT {columns} FROM {table} AS t WHERE project_id=?{scope} ORDER BY rowid"
         ))
         .bind(p.to_string())
         .fetch_all(&mut *conn)

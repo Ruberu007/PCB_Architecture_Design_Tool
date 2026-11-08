@@ -1,0 +1,802 @@
+[
+  {
+    "id": "API2-0001",
+    "method": "POST",
+    "route": "/api/projects",
+    "purpose": "Separate source review fixture",
+    "http_status": 201,
+    "duration_seconds": 0.037,
+    "timestamp": "2026-11-08T05:21:41.894366+00:00",
+    "request_body": {
+      "name": "QA2 — Manufacturer source review fixture",
+      "description": "Disposable document-identity review only; not a product baseline",
+      "natural_language_requirements": "Review a manufacturer regulator datasheet; no board targets specified."
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "identity_revision": 0,
+      "updated_at": null,
+      "id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+      "name": "QA2 — Manufacturer source review fixture",
+      "description": "Disposable document-identity review only; not a product baseline",
+      "natural_language_requirements": "Review a manufacturer regulator datasheet; no board targets specified.",
+      "verification_state": "UNVERIFIED"
+    }
+  },
+  {
+    "id": "API2-0002",
+    "method": "POST",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/requirements",
+    "purpose": "Source-review test requirement",
+    "http_status": 201,
+    "duration_seconds": 0.011,
+    "timestamp": "2026-11-08T05:21:41.906198+00:00",
+    "request_body": {
+      "content": {
+        "category": "POWER",
+        "title": "Review regulator document",
+        "description": "Source identity test only",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Review document"
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "LOW"
+      }
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "analysis_id": null,
+          "content": {
+            "category": "POWER",
+            "title": "Review regulator document",
+            "description": "Source identity test only",
+            "requirement_type": "TEXT",
+            "target": {
+              "kind": "TEXT",
+              "value": "Review document"
+            },
+            "unit": null,
+            "tolerance": null,
+            "minimum": null,
+            "maximum": null,
+            "priority": "LOW"
+          },
+          "origin": "ENGINEER_ADDED",
+          "confidence": null,
+          "verification_status": "UNVERIFIED",
+          "review_status": "PENDING_REVIEW",
+          "rationale": "Manually added by engineer",
+          "source_text": "",
+          "assumptions": [],
+          "dependencies": [],
+          "revision": 1,
+          "content_revision": 1,
+          "created_at": "2026-11-08T05:21:41.903Z",
+          "updated_at": "2026-11-08T05:21:41.903Z"
+        }
+      ],
+      "analyses": [],
+      "missing_information": [],
+      "ambiguities": [],
+      "assumptions": [],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "API2-0003",
+    "method": "POST",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/requirements/REQ-001/approve",
+    "purpose": "Explicit approval of source-review fixture intent",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:41.910625+00:00",
+    "request_body": {
+      "expected_revision": 1
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "analysis_id": null,
+          "content": {
+            "category": "POWER",
+            "title": "Review regulator document",
+            "description": "Source identity test only",
+            "requirement_type": "TEXT",
+            "target": {
+              "kind": "TEXT",
+              "value": "Review document"
+            },
+            "unit": null,
+            "tolerance": null,
+            "minimum": null,
+            "maximum": null,
+            "priority": "LOW"
+          },
+          "origin": "ENGINEER_ADDED",
+          "confidence": null,
+          "verification_status": "UNVERIFIED",
+          "review_status": "APPROVED",
+          "rationale": "Manually added by engineer",
+          "source_text": "",
+          "assumptions": [],
+          "dependencies": [],
+          "revision": 2,
+          "content_revision": 1,
+          "created_at": "2026-11-08T05:21:41.903Z",
+          "updated_at": "2026-11-08T05:21:41.909Z"
+        }
+      ],
+      "analyses": [],
+      "missing_information": [],
+      "ambiguities": [],
+      "assumptions": [],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "API2-0004",
+    "method": "POST",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/sources/import",
+    "purpose": "Retrieve real TI source for isolated review",
+    "http_status": 202,
+    "duration_seconds": 0.01,
+    "timestamp": "2026-11-08T05:21:41.920995+00:00",
+    "request_body": {
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/tps62740.pdf"
+      ]
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "session_id": "RS-001"
+    }
+  },
+  {
+    "id": "API2-0005",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:42.930781+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0006",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.018,
+    "timestamp": "2026-11-08T05:21:43.953233+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0007",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:21:44.965043+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0008",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:21:45.972156+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0009",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:46.980739+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0010",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:21:47.989880+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0011",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:48.997851+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PROCESSING",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": null,
+          "query_count": 0,
+          "sources_discovered": 0,
+          "sources_accepted": 0,
+          "extraction_calls": 0,
+          "error_summary": null,
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "Manually imported source",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "OTHER",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": null,
+          "content_hash": null,
+          "status": "DISCOVERED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 1,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:41.925Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0012",
+    "method": "GET",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:21:50.004994+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [
+        {
+          "status": "FAILED",
+          "source_id": "SRC-001",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "prompt_version": "evidence-v1",
+          "unsupported": [],
+          "conflicts": [],
+          "notes": "Provider returned an invalid or oversized response"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "RS-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "status": "PARTIAL",
+          "search_provider": "MANUAL_URLS",
+          "provider": "OPENAI_COMPATIBLE",
+          "model": "qa2-mock-nousage",
+          "started_at": "2026-11-08T05:21:41.919Z",
+          "completed_at": "2026-11-08T05:21:49.865Z",
+          "query_count": 0,
+          "sources_discovered": 1,
+          "sources_accepted": 1,
+          "extraction_calls": 1,
+          "error_summary": "Some sources or extraction steps were unavailable. Review individual records; source import remains usable without AI.",
+          "queries": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-001",
+          "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+          "title": "TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B)",
+          "publisher": "Texas Instruments",
+          "manufacturer": "Texas Instruments",
+          "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+          "domain": "www.ti.com",
+          "source_type": "DATASHEET",
+          "trust_tier": "TIER_1_MANUFACTURER",
+          "document_number": null,
+          "document_revision": null,
+          "publication_date": null,
+          "retrieved_at": "2026-11-08T05:21:49.731Z",
+          "content_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+          "status": "REVIEW_REQUIRED",
+          "error_summary": null,
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "revision": 2,
+          "created_at": "2026-11-08T05:21:41.925Z",
+          "updated_at": "2026-11-08T05:21:49.731Z"
+        }
+      ],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0013",
+    "method": "POST",
+    "route": "/api/projects/1aff0801-a7dc-44ff-82ed-f99b05a0e538/sources/SRC-001/review",
+    "purpose": "Supported source-review contract after independent document-identity check",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:50.009937+00:00",
+    "request_body": {
+      "status": "APPROVED",
+      "expected_revision": 2
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "saved": true
+    }
+  }
+]

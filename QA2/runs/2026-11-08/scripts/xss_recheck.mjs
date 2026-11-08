@@ -1,0 +1,17 @@
+import { chromium } from '/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs';
+const Q='/Volumes/Mili External/PCB Tools for Design/PCB_Architecture_Design_Tool/QA2/runs/2026-11-08';
+const P=JSON.parse(fs.readFileSync(Q+'/environment/browser_projects.json','utf8'));
+const shots=JSON.parse(fs.readFileSync(Q+'/screenshots/index.json','utf8'));
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
+await p.goto('http://127.0.0.1:5173/#/engineering-requirements',{waitUntil:'networkidle'});
+await p.locator('#project-switch').selectOption(P.xss);await p.waitForTimeout(800);
+await p.getByLabel('Approved baseline only').uncheck();await p.waitForTimeout(600);
+const t=await p.locator('main').innerText();const x=await p.evaluate(()=>window.__qa2xss);const imgs=await p.locator('main img[src="x"]').count();
+const file=`screenshots/${String(shots.length+1).padStart(3,'0')}_special_xss_probe_requirement_visible.png`;
+await p.screenshot({path:Q+'/'+file,fullPage:true});shots.push({id:`SS2-${shots.length+1}`,label:'special',test_case_id:'SEC-UI-03',file:'QA2/runs/2026-11-08/'+file});
+fs.writeFileSync(Q+'/screenshots/index.json',JSON.stringify(shots,null,2));
+const r={executed:x,literal:t.includes('<img src=x'),injected_img_elements:imgs,file:'QA2/runs/2026-11-08/'+file};
+const sp=JSON.parse(fs.readFileSync(Q+'/test_cases/browser_special.json','utf8'));
+sp.results=sp.results.filter(o=>o.id!=='SEC-UI-03');sp.results.push({id:'SEC-UI-03',title:'Script-like requirement title rendered literally; no execution',status:(x===undefined&&r.literal&&imgs===0)?'PASS':'FAIL',evidence:r.file,actual:JSON.stringify(r)+' (first attempt: requirement hidden by default "Approved baseline only" filter)'});
+fs.writeFileSync(Q+'/test_cases/browser_special.json',JSON.stringify(sp,null,2));console.log(r);await b.close();

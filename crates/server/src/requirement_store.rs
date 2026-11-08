@@ -2,6 +2,7 @@ use crate::{error::ApiError, store::ProjectStore};
 use axum::http::StatusCode;
 use pcb_domain::{VerificationState, requirements::*};
 use serde::{Serialize, de::DeserializeOwned};
+use sha2::{Digest, Sha256};
 use sqlx::{Row, Sqlite, Transaction, sqlite::SqliteRow};
 use uuid::Uuid;
 
@@ -87,7 +88,28 @@ impl ProjectStore {
         })?;
         let analysis = Uuid::new_v4();
         let mut tx = self.pool.begin().await?;
+        let fingerprint = format!("{:x}", Sha256::digest(json(&(input, provider, model))));
+        let previous: Option<String> = sqlx::query_scalar("SELECT a.id FROM requirement_analyses a LEFT JOIN requirement_analysis_fingerprints f ON a.id=f.analysis_id WHERE a.project_id=? AND (f.fingerprint=? OR (f.analysis_id IS NULL AND a.source_text=? AND a.provider=? AND a.model=?)) AND NOT EXISTS(SELECT 1 FROM engineering_requirements r WHERE r.analysis_id=a.id AND (r.review_status!='PENDING_REVIEW' OR r.content_revision!=1 OR r.deleted_at IS NOT NULL)) AND NOT EXISTS(SELECT 1 FROM requirement_issues i WHERE i.analysis_id=a.id AND i.status!='OPEN') ORDER BY a.rowid DESC LIMIT 1")
+            .bind(project.to_string()).bind(&fingerprint).bind(input).bind(provider).bind(model).fetch_optional(&mut *tx).await?;
+        if let Some(id) = previous {
+            let analysis = Uuid::parse_str(&id)
+                .map_err(|_| ApiError::bad_request("Invalid stored analysis ID"))?;
+            sqlx::query("INSERT OR IGNORE INTO requirement_analysis_fingerprints VALUES (?,?,?)")
+                .bind(&id)
+                .bind(project.to_string())
+                .bind(&fingerprint)
+                .execute(&mut *tx)
+                .await?;
+            tx.commit().await?;
+            return Ok(analysis);
+        }
         sqlx::query("INSERT INTO requirement_analyses(id,project_id,source_text,provider,model,prompt_version,summary) VALUES (?,?,?,?,?,'requirements-v1',?)").bind(analysis.to_string()).bind(project.to_string()).bind(input).bind(provider).bind(model).bind(&result.summary).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO requirement_analysis_fingerprints VALUES (?,?,?)")
+            .bind(analysis.to_string())
+            .bind(project.to_string())
+            .bind(fingerprint)
+            .execute(&mut *tx)
+            .await?;
         let mut ids = Vec::new();
         for draft in &result.requirements {
             let (seq, id) = next_id(&mut tx, project).await?;

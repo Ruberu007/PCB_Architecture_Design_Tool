@@ -276,6 +276,24 @@ impl RequirementExtractionResult {
                     "Source text must be an exact excerpt of submitted input",
                 ));
             }
+            // A numeric inference must be submitted as a clarification/assumption,
+            // not silently promoted to a concrete product constraint.
+            if r.origin == RequirementOrigin::AiInferred
+                && (r.content.target.as_ref().is_some_and(|v| {
+                    matches!(
+                        v,
+                        EngineeringValue::Number(_)
+                            | EngineeringValue::Range { .. }
+                            | EngineeringValue::Dimensions(_)
+                    )
+                }) || r.content.minimum.is_some()
+                    || r.content.maximum.is_some()
+                    || r.content.tolerance.is_some())
+            {
+                return Err(DomainError(
+                    "AI-inferred numeric constraints require explicit engineer input; report an assumption or missing information instead",
+                ));
+            }
             if r.assumptions.len() > 20 || r.dependencies.len() > count {
                 return Err(DomainError("Too many assumptions or dependencies"));
             }

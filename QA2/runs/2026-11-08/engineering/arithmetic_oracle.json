@@ -1,0 +1,1456 @@
+{
+  "scope": "Separate synthetic project; not BLE product specifications",
+  "formulas": [
+    "Psource=Vrail*Iload/efficiency+Vsource*Iq",
+    "Usable energy=Vnom*Ah*usable_fraction",
+    "Runtime=usable_energy/Pavg"
+  ],
+  "checks": [
+    {
+      "id": "ENG-AVG",
+      "expected": 0.3703666666666667,
+      "actual": 0.3703666666666667,
+      "unit": "W"
+    },
+    {
+      "id": "ENG-PEAK",
+      "expected": 1.1037,
+      "actual": 1.1037,
+      "unit": "W"
+    },
+    {
+      "id": "ENG-RUNTIME",
+      "expected": 15.984159841598418,
+      "actual": 15.984159841598418,
+      "unit": "h"
+    }
+  ],
+  "calculation": {
+    "id": "PBUDGET-001",
+    "architecture_id": "PWR-001",
+    "fingerprint": "b44c680c3d3c83d4c483e83ed16a66d688a2a7d3582c1899f1e1dd5a9911b1b9",
+    "status": "CURRENT",
+    "calculated_at": "1794115133 s since Unix epoch UTC",
+    "scenarios": [
+      {
+        "id": "SCENARIO-001",
+        "name": "SYNTHETIC SCENARIO",
+        "duty_percent": 100.0,
+        "sources": [
+          {
+            "id": "SOURCE-001",
+            "power": {
+              "typical": 0.3703666666666667,
+              "maximum": 0.7370333333333334,
+              "peak": 1.1037
+            },
+            "current": {
+              "typical": 0.1000990990990991,
+              "maximum": 0.1991981981981982,
+              "peak": 0.29829729729729726
+            },
+            "loss": {
+              "typical": 0.0,
+              "maximum": 0.0,
+              "peak": 0.0
+            },
+            "margin_w": 9.262966666666667,
+            "power_margin_percent": 92.62966666666668,
+            "power_margin_status": "PASS_WITH_ASSUMPTIONS",
+            "margin_a": 1.8008018018018017,
+            "margin_percent": 90.04009009009009,
+            "margin_status": "PASS_WITH_ASSUMPTIONS"
+          }
+        ],
+        "rails": [
+          {
+            "id": "RAIL-001",
+            "power": {
+              "typical": 0.33,
+              "maximum": 0.66,
+              "peak": 0.9899999999999999
+            },
+            "current": {
+              "typical": 0.1,
+              "maximum": 0.2,
+              "peak": 0.3
+            },
+            "loss": {
+              "typical": 0.0,
+              "maximum": 0.0,
+              "peak": 0.0
+            },
+            "margin_w": 2.6399999999999997,
+            "power_margin_percent": 80.0,
+            "power_margin_status": "PASS_WITH_ASSUMPTIONS",
+            "margin_a": 0.8,
+            "margin_percent": 80.0,
+            "margin_status": "PASS_WITH_ASSUMPTIONS"
+          }
+        ],
+        "stages": [
+          {
+            "id": "STAGE-001",
+            "power": {
+              "typical": 0.33,
+              "maximum": 0.66,
+              "peak": 0.9899999999999999
+            },
+            "current": {
+              "typical": 0.1,
+              "maximum": 0.2,
+              "peak": 0.3
+            },
+            "loss": {
+              "typical": 0.04036666666666666,
+              "maximum": 0.0770333333333334,
+              "peak": 0.11370000000000002
+            },
+            "margin_w": null,
+            "power_margin_percent": null,
+            "power_margin_status": "NOT_VERIFIED",
+            "margin_a": null,
+            "margin_percent": null,
+            "margin_status": "NOT_VERIFIED"
+          }
+        ],
+        "total_source_power": {
+          "typical": 0.3703666666666667,
+          "maximum": 0.7370333333333334,
+          "peak": 1.1037
+        },
+        "total_conversion_loss": {
+          "typical": 0.04036666666666666,
+          "maximum": 0.0770333333333334,
+          "peak": 0.11370000000000002
+        },
+        "completeness_percent": 100.0
+      }
+    ],
+    "average_power_w": 0.3703666666666667,
+    "peak_power_w": 1.1037,
+    "runtimes": [
+      {
+        "battery_id": "BATTERY-001",
+        "energy_wh": 7.4,
+        "usable_energy_wh": 5.920000000000001,
+        "average_source_power_w": 0.3703666666666667,
+        "runtime_h": 15.984159841598418,
+        "target_h": null,
+        "margin_h": null,
+        "required_energy_wh": null,
+        "required_capacity_ah": null,
+        "status": "NOT_VERIFIED",
+        "peak_discharge_a": 0.29829729729729726,
+        "discharge_status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Nominal-energy estimate, not a discharge-curve integration; temperature, age, cutoff, rate, load scheduling and transition behavior require independent validation"
+        ]
+      }
+    ],
+    "traces": [
+      {
+        "id": "CALC-0001",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "SOURCE-001",
+        "calculation_type": "NODE_POWER",
+        "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+        "inputs": {
+          "current_typical_a": 0.1000990990990991,
+          "power_typical_w": 0.3703666666666667
+        },
+        "result": 0.3703666666666667,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0002",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "SOURCE-001",
+        "calculation_type": "CURRENT_MARGIN",
+        "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+        "inputs": {
+          "margin_percent": 90.04009009009009,
+          "required_a": 0.1991981981981982
+        },
+        "result": 1.8008018018018017,
+        "unit": "A",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0003",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "RAIL-001",
+        "calculation_type": "NODE_POWER",
+        "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+        "inputs": {
+          "current_typical_a": 0.1,
+          "power_typical_w": 0.33
+        },
+        "result": 0.33,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0004",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "RAIL-001",
+        "calculation_type": "CURRENT_MARGIN",
+        "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+        "inputs": {
+          "margin_percent": 80.0,
+          "required_a": 0.2
+        },
+        "result": 0.8,
+        "unit": "A",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0005",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "STAGE-001",
+        "calculation_type": "NODE_POWER",
+        "formula": "P_rail = sum(Vrail * Iload) + sum(Pchild_input); Psource = sum(root-stage input power)",
+        "inputs": {
+          "current_typical_a": 0.1,
+          "power_typical_w": 0.33
+        },
+        "result": 0.33,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0006",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "STAGE-001",
+        "calculation_type": "CURRENT_MARGIN",
+        "formula": "Iavailable - Imaximum; percent = margin/Iavailable*100",
+        "inputs": {
+          "margin_percent": null,
+          "required_a": 0.2
+        },
+        "result": null,
+        "unit": "A",
+        "status": "NOT_VERIFIED",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": [
+          "Required input, unit-compatible path or characterized efficiency range is unknown"
+        ]
+      },
+      {
+        "id": "CALC-0007",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "STAGE-001",
+        "calculation_type": "CONVERSION_LOSS",
+        "formula": "P_input=P_output/eta + Vin*Iq; P_loss=P_input-P_output",
+        "inputs": {
+          "output_w": 0.33
+        },
+        "result": 0.04036666666666666,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0008",
+        "scenario_id": "SCENARIO-001",
+        "entity_id": "LOAD-001",
+        "calculation_type": "LOAD_POWER",
+        "formula": "P = Vrail * Iprofile (SI volts and amps)",
+        "inputs": {
+          "rail_v": 3.3
+        },
+        "result": 0.33,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0009",
+        "scenario_id": null,
+        "entity_id": "PWR-001",
+        "calculation_type": "AVERAGE_POWER",
+        "formula": "Pavg = sum(Pscenario_source * duty_percent/100); losses included once",
+        "inputs": {
+          "SCENARIO-001": 0.3703666666666667
+        },
+        "result": 0.3703666666666667,
+        "unit": "W",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0010",
+        "scenario_id": null,
+        "entity_id": "BATTERY-001",
+        "calculation_type": "BATTERY_RUNTIME",
+        "formula": "E_nominal ~= Vnom*Capacity_Ah (or declared Wh); Eusable=E*f; hours=Eusable/Pbattery_avg; conversion losses already included",
+        "inputs": {
+          "average_battery_power_w": 0.3703666666666667,
+          "nominal_energy_wh": 7.4,
+          "target_h": null,
+          "usable_energy_wh": 5.920000000000001,
+          "usable_fraction": 0.8
+        },
+        "result": 15.984159841598418,
+        "unit": "h",
+        "status": "PASS_WITH_ASSUMPTIONS",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": []
+      },
+      {
+        "id": "CALC-0011",
+        "scenario_id": null,
+        "entity_id": "BATTERY-001",
+        "calculation_type": "CAPACITY_SIZING",
+        "formula": "Required nominal energy=Pavg*target_h/usable_fraction; required_Ah=energy/Vnom",
+        "inputs": {
+          "required_energy_wh": null,
+          "voltage_v": 3.7
+        },
+        "result": null,
+        "unit": "Ah",
+        "status": "NOT_VERIFIED",
+        "assumptions": [
+          "Preliminary declared-input estimate, not a measured or guaranteed result; all cited entity revisions are frozen in the calculation inputs"
+        ],
+        "warnings": [
+          "Required input, unit-compatible path or characterized efficiency range is unknown"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "id": "SOURCE_SELECTION:PATH-001:Power-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed",
+        "category": "SOURCE_SELECTION",
+        "severity": "HIGH",
+        "description": "Power-path function, transition/hold-up behavior or timing is unverified; no ideal diode behavior is assumed",
+        "related_ids": [
+          "PATH-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PEAK_TRANSIENT:STAGE-001:Converter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient",
+        "category": "PEAK_TRANSIENT",
+        "severity": "HIGH",
+        "description": "Converter transient response, pulse current capability or pulse duration NOT_VERIFIED; acceptable average current is insufficient",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PEAK_TRANSIENT:SOURCE-001:Source pulse-current/duration capability remains NOT_VERIFIED",
+        "category": "PEAK_TRANSIENT",
+        "severity": "HIGH",
+        "description": "Source pulse-current/duration capability remains NOT_VERIFIED",
+        "related_ids": [
+          "SOURCE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "BATTERY:BATTERY-001:Battery runtime or pulse/temperature capability NOT_VERIFIED. Nominal energy is not guaranteed usable capacity",
+        "category": "BATTERY",
+        "severity": "HIGH",
+        "description": "Battery runtime or pulse/temperature capability NOT_VERIFIED. Nominal energy is not guaranteed usable capacity",
+        "related_ids": [
+          "BATTERY-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PULSE_DURATION:SOURCE-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "category": "PULSE_DURATION",
+        "severity": "HIGH",
+        "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "related_ids": [
+          "SOURCE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PULSE_DURATION:STAGE-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "category": "PULSE_DURATION",
+        "severity": "HIGH",
+        "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "CONVERTER_INPUT_VOLTAGE:STAGE-001:Converter input range fails containment or is UNKNOWN",
+        "category": "CONVERTER_INPUT_VOLTAGE",
+        "severity": "HIGH",
+        "description": "Converter input range fails containment or is UNKNOWN",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "STARTUP_INRUSH:PROFILE-001:Startup/inrush current UNKNOWN; nominal operation does not establish startup feasibility",
+        "category": "STARTUP_INRUSH",
+        "severity": "HIGH",
+        "description": "Startup/inrush current UNKNOWN; nominal operation does not establish startup feasibility",
+        "related_ids": [
+          "PROFILE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "PULSE_DURATION:BATTERY-001:Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "category": "PULSE_DURATION",
+        "severity": "HIGH",
+        "description": "Pulse duration compatibility NOT_VERIFIED; source/converter/battery capability or load duration is unknown",
+        "related_ids": [
+          "BATTERY-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "POWER_MARGIN:STAGE-001:Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+        "category": "POWER_MARGIN",
+        "severity": "HIGH",
+        "description": "Power capacity exceeds declared limit, is UNKNOWN, or is below the configured warning margin",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      },
+      {
+        "id": "CURRENT_MARGIN:STAGE-001:Current capacity is UNKNOWN or below the configured warning margin",
+        "category": "CURRENT_MARGIN",
+        "severity": "HIGH",
+        "description": "Current capacity is UNKNOWN or below the configured warning margin",
+        "related_ids": [
+          "STAGE-001"
+        ],
+        "requirement_ids": [],
+        "evidence_ids": [],
+        "origin": "RULE_DETECTED",
+        "status": "OPEN",
+        "rationale": ""
+      }
+    ],
+    "feasibility": "CONDITIONALLY_FEASIBLE",
+    "inputs": [
+      {
+        "id": "SOURCE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "SOURCE",
+          "input": {
+            "name": "SYNTHETIC SOURCE",
+            "source_type": "BATTERY",
+            "voltage": {
+              "minimum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "current_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_limit": {
+              "value": 3.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "power_limit": {
+              "value": 10.0,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "SOURCE",
+          "input": {
+            "name": "SYNTHETIC SOURCE",
+            "source_type": "BATTERY",
+            "voltage": {
+              "minimum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "current_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_limit": {
+              "value": 3.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "power_limit": {
+              "value": 10.0,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115132 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "RAIL-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "RAIL",
+          "input": {
+            "name": "SYNTHETIC RAIL",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "current_limit": {
+              "value": 1.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "tolerance": {
+              "value": null,
+              "unit": "ratio",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "RAIL",
+          "input": {
+            "name": "SYNTHETIC RAIL",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "current_limit": {
+              "value": 1.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "tolerance": {
+              "value": null,
+              "unit": "ratio",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115132 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "STAGE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "STAGE",
+          "input": {
+            "name": "SYNTHETIC STAGE",
+            "input_node_id": "SOURCE-001",
+            "output_rail_id": "RAIL-001",
+            "conversion_type": "BUCK",
+            "efficiency_model": "CONSTANT_EFFICIENCY",
+            "efficiency": {
+              "value": 90.0,
+              "unit": "%",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "efficiency_points": [],
+            "input_voltage": {
+              "minimum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "nominal": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "maximum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              }
+            },
+            "output_current_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "output_power_limit": {
+              "value": null,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "peak_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "quiescent_current": {
+              "value": 1.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "shutdown_current": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "dropout": {
+              "value": null,
+              "unit": "V",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transient_characterized": false,
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "STAGE",
+          "input": {
+            "name": "SYNTHETIC STAGE",
+            "input_node_id": "SOURCE-001",
+            "output_rail_id": "RAIL-001",
+            "conversion_type": "BUCK",
+            "efficiency_model": "CONSTANT_EFFICIENCY",
+            "efficiency": {
+              "value": 90.0,
+              "unit": "%",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "efficiency_points": [],
+            "input_voltage": {
+              "minimum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "nominal": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              },
+              "maximum": {
+                "value": null,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "UNKNOWN; engineer input required"
+              }
+            },
+            "output_current_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "output_power_limit": {
+              "value": null,
+              "unit": "W",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "peak_limit": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "quiescent_current": {
+              "value": 1.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "shutdown_current": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "dropout": {
+              "value": null,
+              "unit": "V",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transient_characterized": false,
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115132 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "LOAD-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "LOAD",
+          "input": {
+            "name": "SYNTHETIC LOAD",
+            "functional_block_id": "BLOCK-001",
+            "rail_id": "RAIL-001",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "LOAD",
+          "input": {
+            "name": "SYNTHETIC LOAD",
+            "functional_block_id": "BLOCK-001",
+            "rail_id": "RAIL-001",
+            "voltage": {
+              "minimum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.3,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115132 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "MODE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "MODE",
+          "input": {
+            "name": "SYNTHETIC MODE",
+            "mode_type": "OFF",
+            "description": ""
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "MODE",
+          "input": {
+            "name": "SYNTHETIC MODE",
+            "mode_type": "OFF",
+            "description": ""
+          }
+        },
+        "created_at": "1794115132 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "PROFILE-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "PROFILE",
+          "input": {
+            "name": "SYNTHETIC PROFILE",
+            "load_id": "LOAD-001",
+            "mode_id": "MODE-001",
+            "typical": {
+              "value": 100.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "maximum": {
+              "value": 200.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak": {
+              "value": 300.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "inrush": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "PROFILE",
+          "input": {
+            "name": "SYNTHETIC PROFILE",
+            "load_id": "LOAD-001",
+            "mode_id": "MODE-001",
+            "typical": {
+              "value": 100.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "maximum": {
+              "value": 200.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak": {
+              "value": 300.0,
+              "unit": "mA",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "inrush": {
+              "value": null,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115132 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "PATH-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "PATH",
+          "input": {
+            "name": "SYNTHETIC PATH",
+            "source_id": "SOURCE-001",
+            "selection_group": "",
+            "priority": 0,
+            "condition": "Synthetic single active source",
+            "power_path_block_id": null,
+            "transition_requirement": "",
+            "expected_behavior": "",
+            "hold_up_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transition_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "PATH",
+          "input": {
+            "name": "SYNTHETIC PATH",
+            "source_id": "SOURCE-001",
+            "selection_group": "",
+            "priority": 0,
+            "condition": "Synthetic single active source",
+            "power_path_block_id": null,
+            "transition_requirement": "",
+            "expected_behavior": "",
+            "hold_up_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "transition_time": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115133 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "SCENARIO-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "SCENARIO",
+          "input": {
+            "name": "SYNTHETIC SCENARIO",
+            "description": "",
+            "assignments": [
+              {
+                "load_id": "LOAD-001",
+                "mode_id": "MODE-001"
+              }
+            ],
+            "active_stage_ids": [
+              "STAGE-001"
+            ],
+            "active_path_ids": [
+              "PATH-001"
+            ],
+            "stage_quiescent_overrides": [],
+            "duty_percent": 100.0,
+            "peak_policy": "SIMULTANEOUS",
+            "peak_groups": [],
+            "concurrency_reason": "One synthetic load",
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "SCENARIO",
+          "input": {
+            "name": "SYNTHETIC SCENARIO",
+            "description": "",
+            "assignments": [
+              {
+                "load_id": "LOAD-001",
+                "mode_id": "MODE-001"
+              }
+            ],
+            "active_stage_ids": [
+              "STAGE-001"
+            ],
+            "active_path_ids": [
+              "PATH-001"
+            ],
+            "stage_quiescent_overrides": [],
+            "duty_percent": 100.0,
+            "peak_policy": "SIMULTANEOUS",
+            "peak_groups": [],
+            "concurrency_reason": "One synthetic load",
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115133 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      },
+      {
+        "id": "BATTERY-001",
+        "architecture_id": "PWR-001",
+        "entity": {
+          "kind": "BATTERY",
+          "input": {
+            "name": "SYNTHETIC BATTERY",
+            "source_id": "SOURCE-001",
+            "chemistry": "LI_PO",
+            "configuration": "",
+            "voltage": {
+              "minimum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "rated_capacity": {
+              "value": 2.0,
+              "unit": "Ah",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "usable_fraction": {
+              "value": 0.8,
+              "unit": "ratio",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "energy": {
+              "value": null,
+              "unit": "Wh",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "continuous_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_limit": {
+              "value": 3.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "temperature_constraints": "",
+            "runtime_requirement_id": null,
+            "target_runtime": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "origin": "ENGINEER_ENTERED",
+        "status": "APPROVED",
+        "revision": 2,
+        "original": {
+          "kind": "BATTERY",
+          "input": {
+            "name": "SYNTHETIC BATTERY",
+            "source_id": "SOURCE-001",
+            "chemistry": "LI_PO",
+            "configuration": "",
+            "voltage": {
+              "minimum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "nominal": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              },
+              "maximum": {
+                "value": 3.7,
+                "unit": "V",
+                "origin": "ENGINEER_ENTERED",
+                "evidence_ids": [],
+                "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+              }
+            },
+            "rated_capacity": {
+              "value": 2.0,
+              "unit": "Ah",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "usable_fraction": {
+              "value": 0.8,
+              "unit": "ratio",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "energy": {
+              "value": null,
+              "unit": "Wh",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "continuous_limit": {
+              "value": 2.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "peak_limit": {
+              "value": 3.0,
+              "unit": "A",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "SYNTHETIC arithmetic vector only; not a product specification or measurement"
+            },
+            "pulse_duration": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "temperature_constraints": "",
+            "runtime_requirement_id": null,
+            "target_runtime": {
+              "value": null,
+              "unit": "h",
+              "origin": "ENGINEER_ENTERED",
+              "evidence_ids": [],
+              "rationale": "UNKNOWN; engineer input required"
+            },
+            "evidence_ids": [],
+            "assumptions": []
+          }
+        },
+        "created_at": "1794115133 s since Unix epoch UTC",
+        "updated_at": "1794115133 s since Unix epoch UTC"
+      }
+    ]
+  }
+}

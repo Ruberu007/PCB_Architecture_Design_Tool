@@ -1023,6 +1023,30 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               ?.unresolved.map((v, i) => (
                 <p key={i}>{v}</p>
               ))}
+            {activeResults
+              .find((r) => r.architecture_id === selectTarget.id)
+              ?.coverage.filter((c) => c.mandatory && c.missing_capability)
+              .map((c) => (
+                <label key={c.requirement_id}>
+                  <input
+                    type="checkbox"
+                    required
+                    checked={unverified.split('\n').includes(c.requirement_id)}
+                    onChange={(e) =>
+                      setUnverified((value) =>
+                        e.target.checked
+                          ? [...value.split('\n').filter(Boolean), c.requirement_id].join('\n')
+                          : value
+                              .split('\n')
+                              .filter((v) => v !== c.requirement_id)
+                              .join('\n'),
+                      )
+                    }
+                  />
+                  I acknowledge the missing mandatory capability for {c.requirement_id};
+                  investigation is required.
+                </label>
+              ))}
             <label>
               Selection rationale
               <textarea

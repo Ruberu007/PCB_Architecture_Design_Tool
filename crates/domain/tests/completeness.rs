@@ -354,7 +354,7 @@ fn optional_blocks_and_unknown_conditions_are_excluded_from_missing_claims() {
     cb.allocations.clear();
     fb.blocks[0].input.necessity = f::Necessity::Optional;
     let a = analysis(&cb, &fb, &pb, &[]);
-    assert_eq!(a.metrics.required_functions, 1);
+    assert_eq!(a.metrics.required_functions, 2); // Power implementation and conditional battery protection.
     assert_eq!(a.metrics.confirmed_missing, 0);
     fb.blocks[0].input.necessity = f::Necessity::ConditionallyRequired;
     let a = analysis(&cb, &fb, &pb, &[]);
@@ -503,4 +503,30 @@ fn newly_implemented_function_waits_for_verification_before_closure() {
         not_app.findings[0].resolution_status,
         hc::ResolutionStatus::Resolved
     );
+}
+
+#[test]
+fn rechargeable_battery_creates_a_protection_investigation_without_claiming_missing_hardware() {
+    let (cb, fb, pb) = baselines();
+    let requirements = [requirement(
+        "Rechargeable Li-ion battery",
+        "BATTERY",
+        json!({"kind":"BOOLEAN","value":true}),
+        "",
+    )];
+    let result = he::analyze(&he::Context {
+        component: &cb,
+        functional: &fb,
+        power: &pb,
+        requirements: &requirements,
+        verification: &[],
+        dependencies: &[],
+    });
+    let f = result
+        .findings
+        .iter()
+        .find(|f| f.category == "PROTECTION")
+        .expect("Protection investigation");
+    assert_eq!(f.determination, hc::Determination::NotVerified);
+    assert_eq!(result.metrics.confirmed_missing, 0);
 }

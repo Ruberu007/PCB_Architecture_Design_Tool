@@ -571,6 +571,17 @@ pub async fn approve(store: &ProjectStore, p: Uuid, input: Approval) -> Result<S
     if c.issues.iter().any(|i| i.category.starts_with("INVALID_")) {
         return Err(bad("Repair invalid graph topology before approval"));
     }
+    if c.issues.iter().any(|i| {
+        i.severity == "CRITICAL"
+            && !matches!(
+                i.status,
+                IssueStatus::AcceptedRisk | IssueStatus::Resolved | IssueStatus::NotApplicable
+            )
+    }) {
+        return Err(bad(
+            "Review each critical power issue and record its resolution or explicit risk acceptance, then recalculate and validate before approval",
+        ));
+    }
     if !input.acknowledged {
         return Err(bad(
             "Explicitly acknowledge unverified inputs, assumptions and preliminary estimates",

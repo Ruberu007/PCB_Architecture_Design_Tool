@@ -1,0 +1,258 @@
+[
+  {
+    "id": "REQ-001",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "BLE",
+      "title": "Bluetooth Low Energy communication",
+      "description": "Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Bluetooth Low Energy communication"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 3,
+    "content_revision": 2,
+    "created_at": "2026-11-08T05:01:26.501Z",
+    "updated_at": "2026-11-08T05:01:26.731Z"
+  },
+  {
+    "id": "REQ-002",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "SENSOR",
+      "title": "Temperature measurement",
+      "description": "Measure ambient temperature. No accuracy, resolution or range specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Temperature measurement"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.518Z",
+    "updated_at": "2026-11-08T05:01:26.746Z"
+  },
+  {
+    "id": "REQ-003",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "SENSOR",
+      "title": "Humidity measurement",
+      "description": "Measure relative humidity. No accuracy, resolution or range specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Humidity measurement"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.530Z",
+    "updated_at": "2026-11-08T05:01:26.763Z"
+  },
+  {
+    "id": "REQ-004",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "BATTERY",
+      "title": "Rechargeable single-cell Li-ion battery",
+      "description": "Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Rechargeable single-cell Li-ion battery"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.543Z",
+    "updated_at": "2026-11-08T05:01:26.778Z"
+  },
+  {
+    "id": "REQ-005",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "CHARGING",
+      "title": "USB-C charging",
+      "description": "Charge through a USB-C connector. Charging current not specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "USB-C charging"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.556Z",
+    "updated_at": "2026-11-08T05:01:26.796Z"
+  },
+  {
+    "id": "REQ-006",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "POWER",
+      "title": "Low-power operation",
+      "description": "Support low-power operation. No current or duty-cycle limit specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Low-power operation"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.568Z",
+    "updated_at": "2026-11-08T05:01:26.812Z"
+  },
+  {
+    "id": "REQ-007",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "FIRMWARE",
+      "title": "Programming/debug access",
+      "description": "Provide a programming/debug interface. Interface type not specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Programming/debug access"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.583Z",
+    "updated_at": "2026-11-08T05:01:26.829Z"
+  },
+  {
+    "id": "REQ-008",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "analysis_id": null,
+    "content": {
+      "category": "RF",
+      "title": "Suitable BLE antenna implementation",
+      "description": "Provide a suitable BLE antenna implementation. Antenna type and gain not specified.",
+      "requirement_type": "TEXT",
+      "target": {
+        "kind": "TEXT",
+        "value": "Suitable BLE antenna implementation"
+      },
+      "unit": null,
+      "tolerance": null,
+      "minimum": null,
+      "maximum": null,
+      "priority": "MANDATORY"
+    },
+    "origin": "ENGINEER_ADDED",
+    "confidence": null,
+    "verification_status": "UNVERIFIED",
+    "review_status": "APPROVED",
+    "rationale": "Manually added by engineer",
+    "source_text": "",
+    "assumptions": [],
+    "dependencies": [],
+    "revision": 2,
+    "content_revision": 1,
+    "created_at": "2026-11-08T05:01:26.596Z",
+    "updated_at": "2026-11-08T05:01:26.846Z"
+  }
+]

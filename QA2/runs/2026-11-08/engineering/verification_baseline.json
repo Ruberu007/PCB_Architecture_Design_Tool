@@ -1,0 +1,1863 @@
+{
+  "id": "VBASE-001",
+  "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+  "version": 1,
+  "run_id": "VRUN-001",
+  "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+  "approval_status": "APPROVED_WITH_EXCEPTIONS",
+  "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+  "rationale": "QA2 verification report with all NOT_VERIFIED outcomes retained as exceptions; no physical testing",
+  "approved_at": "1794114802 s since Unix epoch UTC",
+  "run": {
+    "id": "VRUN-001",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+    "requirements_baseline": "REQBASE:1a153a91d95a2abc8619a8ab9aaf21f4c3b89652f9e31e16027c76f9969bce74",
+    "architecture_id": "SYSARCH-001",
+    "functional_baseline_id": "FBASE-001",
+    "power_baseline_id": "PBASE-001",
+    "component_baseline_id": "COMPBASE-001",
+    "component_baseline_version": 1,
+    "status": "COMPLETED",
+    "requested_requirement_ids": [],
+    "results": [
+      {
+        "id": "VER-001",
+        "requirement_id": "REQ-001",
+        "plan_id": "VPLAN-001",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-001",
+            "plan_id": "VPLAN-001",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-001"
+              ],
+              "check_type": "OTHER",
+              "parameter": "EXPLICIT_MAPPING_REQUIRED",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Bluetooth Low Energy communication"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-001 content revision 2; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "5ce98db430bcea8a15db30fb9020f049dedb0f876e35764ad45a69415a523e2f",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-002",
+        "requirement_id": "REQ-002",
+        "plan_id": "VPLAN-002",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-002",
+            "plan_id": "VPLAN-002",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-002"
+              ],
+              "check_type": "NUMERIC_MINIMUM",
+              "parameter": "ADC_RESOLUTION",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Temperature measurement"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-002 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "5509ded95a8eef8968e71aa522ef720eaa42cfe041ffa5a662539cf05c634d78",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-003",
+        "requirement_id": "REQ-003",
+        "plan_id": "VPLAN-003",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-003",
+            "plan_id": "VPLAN-003",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-003"
+              ],
+              "check_type": "NUMERIC_MINIMUM",
+              "parameter": "ADC_RESOLUTION",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Humidity measurement"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-003 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "1331d35d901c249ffa9f793e27c702b566161c822f86695f50309b1e9feaa60b",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-004",
+        "requirement_id": "REQ-004",
+        "plan_id": "VPLAN-004",
+        "method": "ANALYSIS",
+        "scope": "POWER_ARCHITECTURE_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within PowerArchitectureLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-004",
+            "plan_id": "VPLAN-004",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-004"
+              ],
+              "check_type": "BATTERY_RUNTIME",
+              "parameter": "BATTERY_RUNTIME",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Rechargeable single-cell Li-ion battery"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-004 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "6882d82933d00c1cb7152288db537458d65f55cfd565a9fa26620db73f75024c",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-005",
+        "requirement_id": "REQ-005",
+        "plan_id": "VPLAN-005",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-005",
+            "plan_id": "VPLAN-005",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-005"
+              ],
+              "check_type": "CURRENT_CAPABILITY",
+              "parameter": "CURRENT_MAXIMUM",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "USB-C charging"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-005 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "331c102e208037c439eb8ce6c7efa266eafe500f79ce4fd21734d6808ca1cd4e",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-006",
+        "requirement_id": "REQ-006",
+        "plan_id": "VPLAN-006",
+        "method": "ANALYSIS",
+        "scope": "POWER_ARCHITECTURE_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within PowerArchitectureLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-006",
+            "plan_id": "VPLAN-006",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-006"
+              ],
+              "check_type": "POWER_BUDGET",
+              "parameter": "AVERAGE_POWER",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Low-power operation"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-006 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          },
+          {
+            "id": "VCHK-007",
+            "plan_id": "VPLAN-006",
+            "spec": {
+              "key": "POWER_CAPACITY",
+              "requirement_ids": [
+                "REQ-006"
+              ],
+              "check_type": "POWER_BUDGET",
+              "parameter": "POWER_CAPACITY",
+              "operation": "UNRESOLVED",
+              "expected": {
+                "kind": "UNKNOWN"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved requirement; unknown mapping/acceptance remains explicit"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "5b67c57b4321e187f4355c6ca6221a042f80751667c9ef4b2a85cb3785372f5f",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-007",
+        "requirement_id": "REQ-007",
+        "plan_id": "VPLAN-007",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-008",
+            "plan_id": "VPLAN-007",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-007"
+              ],
+              "check_type": "MEMORY_CAPACITY",
+              "parameter": "RAM",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Programming/debug access"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-007 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "ce4a90cc49d3e2dcde1970874e25482c060ba66043b776d52daefe06bbd0b08c",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      },
+      {
+        "id": "VER-008",
+        "requirement_id": "REQ-008",
+        "plan_id": "VPLAN-008",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "outcome": "NOT_VERIFIED",
+        "execution_state": "COMPLETED",
+        "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+        "checks": [
+          {
+            "id": "VCHK-009",
+            "plan_id": "VPLAN-008",
+            "spec": {
+              "key": "PRIMARY",
+              "requirement_ids": [
+                "REQ-008"
+              ],
+              "check_type": "OTHER",
+              "parameter": "EXPLICIT_MAPPING_REQUIRED",
+              "operation": "EQUALS",
+              "expected": {
+                "kind": "ENUM",
+                "value": "Suitable BLE antenna implementation"
+              },
+              "unit": "none",
+              "conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "peer_conditions": {
+                "basis": "OTHER",
+                "operating_mode": null,
+                "supply_domain": null,
+                "temperature": null,
+                "supply_voltage": null,
+                "sampling": "UNSPECIFIED",
+                "notes": ""
+              },
+              "selection_ids": [],
+              "peer_selection_id": null,
+              "implementation_id": null,
+              "quantity_mode": "EACH_COMPONENT",
+              "mandatory": true,
+              "critical": true,
+              "rationale": "Approved REQ-008 content revision 1; target and units preserved. Scoped assessment only"
+            },
+            "status": "NOT_VERIFIED",
+            "actual_value": {
+              "kind": "UNKNOWN"
+            },
+            "actual_unit": null,
+            "explanation": "Verification plan is not engineer-reviewed",
+            "evidence_ids": [],
+            "input_references": [],
+            "calculation_ids": [],
+            "missing_information": [
+              "Verification plan is not engineer-reviewed"
+            ],
+            "limitations": [
+              "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+            ],
+            "calculated_at": "1794114782 s since Unix epoch UTC"
+          }
+        ],
+        "evidence_ids": [],
+        "calculation_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+          "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+        ],
+        "dependency_fingerprint": "8ec505986cbb5846c7e28a130f7eb19e9ee231aca59c3f93ed7baadd1b3c7d81",
+        "reviewed_status": "REVIEWED",
+        "created_at": "1794114782 s since Unix epoch UTC"
+      }
+    ],
+    "calculations": [],
+    "issues": [
+      {
+        "id": "VISSUE-001",
+        "requirement_id": "REQ-001",
+        "verification_id": "VER-001",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-002",
+        "requirement_id": "REQ-002",
+        "verification_id": "VER-002",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-003",
+        "requirement_id": "REQ-003",
+        "verification_id": "VER-003",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-004",
+        "requirement_id": "REQ-004",
+        "verification_id": "VER-004",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [
+          "SEL-005"
+        ],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-005",
+        "requirement_id": "REQ-005",
+        "verification_id": "VER-005",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [
+          "SEL-005"
+        ],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-006",
+        "requirement_id": "REQ-006",
+        "verification_id": "VER-006",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [
+          "SEL-004"
+        ],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-007",
+        "requirement_id": "REQ-006",
+        "verification_id": "VER-006",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [
+          "SEL-004"
+        ],
+        "severity": "HIGH",
+        "description": "POWER_CAPACITY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-008",
+        "requirement_id": "REQ-007",
+        "verification_id": "VER-007",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      },
+      {
+        "id": "VISSUE-009",
+        "requirement_id": "REQ-008",
+        "verification_id": "VER-008",
+        "issue_type": "MISSING_EVIDENCE",
+        "related_selection_ids": [],
+        "severity": "HIGH",
+        "description": "PRIMARY: NotVerified; Verification plan is not engineer-reviewed",
+        "evidence_ids": [],
+        "status": "OPEN",
+        "origin": "RULE_DETECTED"
+      }
+    ],
+    "coverage": {
+      "total_requirements": 8,
+      "with_plans": 8,
+      "with_evidence": 0,
+      "evaluated": 8,
+      "pass": 0,
+      "fail": 0,
+      "warning": 0,
+      "not_verified": 8,
+      "stale": 0,
+      "planning_percent": 100.0,
+      "evaluation_percent": 100.0,
+      "pass_percent": 0.0,
+      "success_rate_percent": 0.0
+    },
+    "started_at": "1794114782 s since Unix epoch UTC",
+    "completed_at": "1794114782 s since Unix epoch UTC",
+    "error_summary": null,
+    "engine_version": "verification-v1"
+  },
+  "plans": [
+    {
+      "id": "VPLAN-001",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-001",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "classification": "NUMERIC_CONSTRAINT",
+        "acceptance_criteria": "Bluetooth Low Energy communication — Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.. Approved target Enum { value: \"Bluetooth Low Energy communication\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "COMPONENT_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-001"
+            ],
+            "check_type": "OTHER",
+            "parameter": "EXPLICIT_MAPPING_REQUIRED",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Bluetooth Low Energy communication"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-001 content revision 2; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 2,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-002",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-002",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "classification": "NUMERIC_CONSTRAINT",
+        "acceptance_criteria": "Temperature measurement — Measure ambient temperature. No accuracy, resolution or range specified.. Approved target Enum { value: \"Temperature measurement\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "COMPONENT_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-002"
+            ],
+            "check_type": "NUMERIC_MINIMUM",
+            "parameter": "ADC_RESOLUTION",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Temperature measurement"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-002 content revision 1; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-003",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-003",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "classification": "NUMERIC_CONSTRAINT",
+        "acceptance_criteria": "Humidity measurement — Measure relative humidity. No accuracy, resolution or range specified.. Approved target Enum { value: \"Humidity measurement\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "COMPONENT_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-003"
+            ],
+            "check_type": "NUMERIC_MINIMUM",
+            "parameter": "ADC_RESOLUTION",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Humidity measurement"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-003 content revision 1; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-004",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-004",
+        "method": "ANALYSIS",
+        "scope": "POWER_ARCHITECTURE_LEVEL",
+        "classification": "POWER_REQUIREMENT",
+        "acceptance_criteria": "Rechargeable single-cell Li-ion battery — Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.. Approved target Enum { value: \"Rechargeable single-cell Li-ion battery\" } unit UNKNOWN; all mandatory checks must pass within PowerArchitectureLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "POWER_ARCHITECTURE_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-004"
+            ],
+            "check_type": "BATTERY_RUNTIME",
+            "parameter": "BATTERY_RUNTIME",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Rechargeable single-cell Li-ion battery"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-004 content revision 1; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-005",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-005",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "classification": "NUMERIC_CONSTRAINT",
+        "acceptance_criteria": "USB-C charging — Charge through a USB-C connector. Charging current not specified.. Approved target Enum { value: \"USB-C charging\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "COMPONENT_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-005"
+            ],
+            "check_type": "CURRENT_CAPABILITY",
+            "parameter": "CURRENT_MAXIMUM",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "USB-C charging"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-005 content revision 1; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-006",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-006",
+        "method": "ANALYSIS",
+        "scope": "POWER_ARCHITECTURE_LEVEL",
+        "classification": "POWER_REQUIREMENT",
+        "acceptance_criteria": "Low-power operation — Support low-power operation. No current or duty-cycle limit specified.. Approved target Enum { value: \"Low-power operation\" } unit UNKNOWN; all mandatory checks must pass within PowerArchitectureLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "POWER_ARCHITECTURE_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-006"
+            ],
+            "check_type": "POWER_BUDGET",
+            "parameter": "AVERAGE_POWER",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Low-power operation"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-006 content revision 1; target and units preserved. Scoped assessment only"
+          },
+          {
+            "key": "POWER_CAPACITY",
+            "requirement_ids": [
+              "REQ-006"
+            ],
+            "check_type": "POWER_BUDGET",
+            "parameter": "POWER_CAPACITY",
+            "operation": "UNRESOLVED",
+            "expected": {
+              "kind": "UNKNOWN"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved requirement; unknown mapping/acceptance remains explicit"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-007",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-007",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "classification": "NUMERIC_CONSTRAINT",
+        "acceptance_criteria": "Programming/debug access — Provide a programming/debug interface. Interface type not specified.. Approved target Enum { value: \"Programming/debug access\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "COMPONENT_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-007"
+            ],
+            "check_type": "MEMORY_CAPACITY",
+            "parameter": "RAM",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Programming/debug access"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-007 content revision 1; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    },
+    {
+      "id": "VPLAN-008",
+      "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "input": {
+        "requirement_id": "REQ-008",
+        "method": "ANALYSIS",
+        "scope": "COMPONENT_LEVEL",
+        "classification": "NUMERIC_CONSTRAINT",
+        "acceptance_criteria": "Suitable BLE antenna implementation — Provide a suitable BLE antenna implementation. Antenna type and gain not specified.. Approved target Enum { value: \"Suitable BLE antenna implementation\" } unit UNKNOWN; all mandatory checks must pass within ComponentLevel scope",
+        "required_inputs": [
+          "Current approved baseline revisions and explicit implementation/evidence mappings"
+        ],
+        "required_evidence": [
+          {
+            "evidence_type": "Reviewed exact-variant manufacturer parameters and/or reproducible approved power calculation",
+            "required_scope": "COMPONENT_LEVEL",
+            "required_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "rationale": "Datasheet capability is not physical product verification"
+          }
+        ],
+        "planned_checks": [
+          {
+            "key": "PRIMARY",
+            "requirement_ids": [
+              "REQ-008"
+            ],
+            "check_type": "OTHER",
+            "parameter": "EXPLICIT_MAPPING_REQUIRED",
+            "operation": "EQUALS",
+            "expected": {
+              "kind": "ENUM",
+              "value": "Suitable BLE antenna implementation"
+            },
+            "unit": "none",
+            "conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "peer_conditions": {
+              "basis": "OTHER",
+              "operating_mode": null,
+              "supply_domain": null,
+              "temperature": null,
+              "supply_voltage": null,
+              "sampling": "UNSPECIFIED",
+              "notes": ""
+            },
+            "selection_ids": [],
+            "peer_selection_id": null,
+            "implementation_id": null,
+            "quantity_mode": "EACH_COMPONENT",
+            "mandatory": true,
+            "critical": true,
+            "rationale": "Approved REQ-008 content revision 1; target and units preserved. Scoped assessment only"
+          }
+        ],
+        "status": "DRAFT",
+        "rationale": "Rule-generated proposal for engineer review; unresolved criteria remain NOT VERIFIED"
+      },
+      "requirement_revision": 1,
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114587 s since Unix epoch UTC",
+      "updated_at": "1794114587 s since Unix epoch UTC",
+      "origin": "RULE_GENERATED"
+    }
+  ],
+  "links": [
+    {
+      "id": "DERIVED:ALLOC-004",
+      "input": {
+        "requirement_id": "REQ-001",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-003",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-005",
+      "input": {
+        "requirement_id": "REQ-002",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-004",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-006",
+      "input": {
+        "requirement_id": "REQ-003",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-004",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-007",
+      "input": {
+        "requirement_id": "REQ-006",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-005",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-008",
+      "input": {
+        "requirement_id": "REQ-004",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-006",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-009",
+      "input": {
+        "requirement_id": "REQ-005",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-007",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-010",
+      "input": {
+        "requirement_id": "REQ-008",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-008",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:ALLOC-011",
+      "input": {
+        "requirement_id": "REQ-007",
+        "implementation_type": "FUNCTIONAL_BLOCK",
+        "implementation_id": "BLOCK-009",
+        "relationship": "Existing approved M5 requirement allocation (not duplicated in verification storage)",
+        "evidence_ids": [],
+        "rationale": "Explicitly requested in QA2 product description"
+      },
+      "revision": 2,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M5_DERIVED",
+      "created_at": "2026-11-08T05:03:42.711Z"
+    },
+    {
+      "id": "DERIVED:CALLOC-001:REQ-006",
+      "input": {
+        "requirement_id": "REQ-006",
+        "implementation_type": "COMPONENT_SELECTION",
+        "implementation_id": "SEL-004",
+        "relationship": "Existing frozen M8 component/block allocation",
+        "evidence_ids": [
+          "CEVID-004"
+        ],
+        "rationale": "QA2 allocation; no rail voltage defined"
+      },
+      "revision": 3,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M8_DERIVED",
+      "created_at": "1794114573 s since Unix epoch UTC"
+    },
+    {
+      "id": "DERIVED:CALLOC-002:REQ-005",
+      "input": {
+        "requirement_id": "REQ-005",
+        "implementation_type": "COMPONENT_SELECTION",
+        "implementation_id": "SEL-005",
+        "relationship": "Existing frozen M8 component/block allocation",
+        "evidence_ids": [
+          "CEVID-003"
+        ],
+        "rationale": "QA2 allocation"
+      },
+      "revision": 3,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M8_DERIVED",
+      "created_at": "1794114573 s since Unix epoch UTC"
+    },
+    {
+      "id": "DERIVED:CALLOC-003:REQ-004",
+      "input": {
+        "requirement_id": "REQ-004",
+        "implementation_type": "COMPONENT_SELECTION",
+        "implementation_id": "SEL-005",
+        "relationship": "Existing frozen M8 component/block allocation",
+        "evidence_ids": [
+          "CEVID-003"
+        ],
+        "rationale": "QA2: one component allocated to two blocks"
+      },
+      "revision": 3,
+      "actor": "EXISTING_APPROVED_BASELINE",
+      "origin": "M8_DERIVED",
+      "created_at": "1794114574 s since Unix epoch UTC"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "VREVIEW-001",
+      "input": {
+        "verification_id": "VER-001",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114792 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-002",
+      "input": {
+        "verification_id": "VER-002",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-002"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114793 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-003",
+      "input": {
+        "verification_id": "VER-003",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-003"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114794 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-004",
+      "input": {
+        "verification_id": "VER-004",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-004"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114796 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-005",
+      "input": {
+        "verification_id": "VER-005",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-005"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114797 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-006",
+      "input": {
+        "verification_id": "VER-006",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-006"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114798 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-007",
+      "input": {
+        "verification_id": "VER-007",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-007"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114799 s since Unix epoch UTC"
+    },
+    {
+      "id": "VREVIEW-008",
+      "input": {
+        "verification_id": "VER-008",
+        "issue_id": null,
+        "requirement_ids": [
+          "REQ-008"
+        ],
+        "action": "EXCEPTION",
+        "rationale": "QA2 retained unknown; no verified product claim",
+        "known_risk": "Physical and manufacturer evidence incomplete",
+        "corrective_action": "Collect reviewed evidence and perform hardware tests"
+      },
+      "fingerprint": "271addd3ec8dd9e20aa3fe03bf9f15672814b9aced8e202adcaca7078f1025fd",
+      "revision": 1,
+      "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+      "created_at": "1794114800 s since Unix epoch UTC"
+    }
+  ],
+  "assumptions": [],
+  "manual_evidence": []
+}

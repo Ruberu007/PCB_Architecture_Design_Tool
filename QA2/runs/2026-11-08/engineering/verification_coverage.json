@@ -1,0 +1,15 @@
+{
+  "total_requirements": 8,
+  "with_plans": 8,
+  "with_evidence": 0,
+  "evaluated": 8,
+  "pass": 0,
+  "fail": 0,
+  "warning": 0,
+  "not_verified": 8,
+  "stale": 0,
+  "planning_percent": 100.0,
+  "evaluation_percent": 100.0,
+  "pass_percent": 0.0,
+  "success_rate_percent": 0.0
+}

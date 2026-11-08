@@ -1,0 +1,68 @@
+[
+  {
+    "id": "BUG001-5",
+    "raw_status": "FAIL",
+    "reviewed_status": "PASS",
+    "reason": "Unsupported protected field returned 422 INVALID_JSON, not the inherited assertion's expected 400. Both reject the mutation; ID/intent persistence was independently checked."
+  },
+  {
+    "id": "SEC-DIAGRAM-OWNER",
+    "raw_status": "FAIL",
+    "reviewed_status": "PASS",
+    "reason": "Cross-project lookup returned HTTP 400 INVALID_REQUEST / Diagram not found in this project. The inherited exact-404 assertion was too narrow; the actual request was rejected without returning another project artifact."
+  },
+  {
+    "id": "M3-004",
+    "raw_status": "FAIL",
+    "reviewed_status": "PASS",
+    "reason": "The current source DTO uses status, not review_status. Saved fresh workspace contains two REVIEW_REQUIRED sources."
+  },
+  {
+    "id": "M4-003",
+    "raw_status": "FAIL",
+    "reviewed_status": "PASS",
+    "reason": "evaluate returns an evaluation ID; fresh comparison-workspace carries the coverage rows. Missing mandatory debug capability is explicitly flagged missing_capability with UNKNOWN outcome, never PASS. This check covers API disclosure, not a confirmed hard failure."
+  },
+  {
+    "id": "M4-004",
+    "raw_status": "FAIL",
+    "reviewed_status": "NOT_APPLICABLE",
+    "reason": "The probe submitted explicit acknowledgement plus all unverified requirement IDs. The candidate was insufficient-evidence/UNKNOWN, not a proven FAIL; asserting an unconditional rejection would invent a mandatory failure. Selection-with-unknowns is an engineer decision."
+  },
+  {
+    "id": "M5-006",
+    "raw_status": "FAIL",
+    "reviewed_status": "NOT_APPLICABLE",
+    "reason": "The inherited expectation assumed extra regulation hardware without a voltage constraint. Empty validation issues do not independently establish a missing physical function. Conditional protection investigation is recorded separately as an observation."
+  },
+  {
+    "id": "M7-001",
+    "raw_status": "PASS",
+    "reviewed_status": "NOT_APPLICABLE",
+    "reason": "An empty body returned INVALID_JSON; that request does not prove recommendation prerequisites were exercised. Live recommendations are separately BLOCKED."
+  },
+  {
+    "id": "M7-002",
+    "raw_status": "PASS",
+    "reviewed_status": "NOT_APPLICABLE",
+    "reason": "The initial import body used unsupported urls/block_ids fields. Valid manual component imports were separately run with exact manufacturer variants."
+  },
+  {
+    "id": "M9-001",
+    "raw_status": "PASS",
+    "reviewed_status": "PASS",
+    "reason": "An initial malformed request was followed by a valid verification-run request with a current fingerprint (API2-0342). The latter refused missing approved component baseline with HTTP 400."
+  },
+  {
+    "id": "M5-005",
+    "raw_status": "FAIL",
+    "reviewed_status": "NOT_APPLICABLE",
+    "reason": "Manual numeric input is allowed; no evidence of an automatic VERIFIED outcome was found. Granular interface provenance is an observation, not a confirmed failure."
+  },
+  {
+    "id": "M10-003",
+    "raw_status": "FAIL",
+    "reviewed_status": "NOT_APPLICABLE",
+    "reason": "Protection coverage needs review, but no protected-pack evidence or explicit implementation requirement permits a confirmed hardware-absence assertion. Recorded as OBS-002."
+  }
+]

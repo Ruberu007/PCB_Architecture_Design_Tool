@@ -297,7 +297,22 @@ export default function SystemDiagramWorkbench({
   const [message, setMessage] = useState('');
   const [advice, setAdvice] = useState<unknown>(null);
   const d = detail?.diagram;
-  const current = w.data?.diagrams.filter((v) => v.diagram_type === type).at(-1);
+  const current = w.data?.diagrams
+    .filter(
+      (v) =>
+        v.diagram_type === type &&
+        v.lifecycle_status !== 'STALE' &&
+        v.source_fingerprint === w.data?.fingerprint,
+    )
+    .sort((a, b) => {
+      const time = (d: Diagram) => {
+        const epoch = Number.parseFloat(d.created_at);
+        return d.created_at.includes('since Unix epoch')
+          ? epoch * 1000
+          : Date.parse(d.created_at) || 0;
+      };
+      return time(b) - time(a) || b.revision - a.revision || b.id.localeCompare(a.id);
+    })[0];
   async function run(fn: () => Promise<unknown>, msg: string) {
     if (busy) return;
     setBusy(true);

@@ -1,0 +1,6 @@
+{
+  "scratch": "/private/tmp/pcb-qa2-20261108-mmpt1_ew",
+  "backend_port": 3250,
+  "mock_port": 18090,
+  "frontend_port": 5173
+}

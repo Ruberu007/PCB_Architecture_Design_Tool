@@ -1,0 +1,78 @@
+{
+  "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+  "scope": "Source identity review only; no electrical claim approved",
+  "workspace": {
+    "extraction_reports": [
+      {
+        "status": "FAILED",
+        "source_id": "SRC-001",
+        "provider": "OPENAI_COMPATIBLE",
+        "model": "qa2-mock-nousage",
+        "prompt_version": "evidence-v1",
+        "unsupported": [],
+        "conflicts": [],
+        "notes": "Provider returned an invalid or oversized response"
+      }
+    ],
+    "sessions": [
+      {
+        "id": "RS-001",
+        "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "status": "PARTIAL",
+        "search_provider": "MANUAL_URLS",
+        "provider": "OPENAI_COMPATIBLE",
+        "model": "qa2-mock-nousage",
+        "started_at": "2026-11-08T05:21:41.919Z",
+        "completed_at": "2026-11-08T05:21:49.865Z",
+        "query_count": 0,
+        "sources_discovered": 1,
+        "sources_accepted": 1,
+        "extraction_calls": 1,
+        "error_summary": "Some sources or extraction steps were unavailable. Review individual records; source import remains usable without AI.",
+        "queries": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "SRC-001",
+        "project_id": "1aff0801-a7dc-44ff-82ed-f99b05a0e538",
+        "title": "TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B)",
+        "publisher": "Texas Instruments",
+        "manufacturer": "Texas Instruments",
+        "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+        "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+        "domain": "www.ti.com",
+        "source_type": "DATASHEET",
+        "trust_tier": "TIER_1_MANUFACTURER",
+        "document_number": null,
+        "document_revision": null,
+        "publication_date": null,
+        "retrieved_at": "2026-11-08T05:21:49.731Z",
+        "content_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+        "status": "REVIEW_REQUIRED",
+        "error_summary": null,
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "revision": 2,
+        "created_at": "2026-11-08T05:21:41.925Z",
+        "updated_at": "2026-11-08T05:21:49.731Z"
+      }
+    ],
+    "evidence": [],
+    "architectures": [],
+    "coverage": [
+      {
+        "requirement_id": "REQ-001",
+        "status": "NO_EVIDENCE",
+        "tier_1_evidence": 0,
+        "lower_tier_evidence": 0,
+        "approved_evidence": 0,
+        "conflicting_evidence": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,803 @@
+{
+  "coverage": {
+    "allocation_percent": 0.0,
+    "approved_requirements": 8,
+    "broken_links": 0,
+    "current_traceability_percent": 0.0,
+    "evidence_percent": 0.0,
+    "implementation_percent": 0.0,
+    "open_issues": 48,
+    "orphan_components": 0,
+    "partial": 0,
+    "review_required": 0,
+    "stale": 0,
+    "stale_links": 0,
+    "traceable": 0,
+    "untraceable": 8,
+    "verification_percent": 0.0,
+    "with_current_verification": 0,
+    "with_evidence": 0,
+    "with_functional_allocation": 0,
+    "with_implementation": 0,
+    "with_verification": 0
+  },
+  "diagrams": [],
+  "final_baselines": [],
+  "fingerprint": "06343aba09ec7263af525f7859443716eb989562aac8df86a2b47cba3b34cb44",
+  "issues": [
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-001"
+      ],
+      "description": "REQ-001 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-001:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-001"
+      ],
+      "description": "REQ-001 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-001:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-001"
+      ],
+      "description": "REQ-001 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-001:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-001"
+      ],
+      "description": "REQ-001 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-001:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-001"
+      ],
+      "description": "REQ-001 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-001:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-001"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-001",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-002"
+      ],
+      "description": "REQ-002 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-002:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-002"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-002"
+      ],
+      "description": "REQ-002 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-002:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-002"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-002"
+      ],
+      "description": "REQ-002 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-002:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-002"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-002"
+      ],
+      "description": "REQ-002 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-002:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-002"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-002"
+      ],
+      "description": "REQ-002 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-002:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-002"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-002"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-002",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-002"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-003"
+      ],
+      "description": "REQ-003 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-003:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-003"
+      ],
+      "description": "REQ-003 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-003:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-003"
+      ],
+      "description": "REQ-003 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-003:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-003"
+      ],
+      "description": "REQ-003 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-003:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-003"
+      ],
+      "description": "REQ-003 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-003:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-003"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-003",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-004"
+      ],
+      "description": "REQ-004 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-004:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-004"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-004"
+      ],
+      "description": "REQ-004 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-004:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-004"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-004"
+      ],
+      "description": "REQ-004 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-004:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-004"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-004"
+      ],
+      "description": "REQ-004 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-004:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-004"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-004"
+      ],
+      "description": "REQ-004 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-004:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-004"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-004"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-004",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-004"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-005"
+      ],
+      "description": "REQ-005 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-005:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-005"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-005"
+      ],
+      "description": "REQ-005 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-005:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-005"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-005"
+      ],
+      "description": "REQ-005 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-005:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-005"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-005"
+      ],
+      "description": "REQ-005 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-005:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-005"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-005"
+      ],
+      "description": "REQ-005 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-005:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-005"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-005"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-005",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-005"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-006"
+      ],
+      "description": "REQ-006 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-006:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-006"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-006"
+      ],
+      "description": "REQ-006 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-006:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-006"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-006"
+      ],
+      "description": "REQ-006 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-006:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-006"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-006"
+      ],
+      "description": "REQ-006 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-006:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-006"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-006"
+      ],
+      "description": "REQ-006 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-006:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-006"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-006"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-006",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-006"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-007"
+      ],
+      "description": "REQ-007 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-007:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-007"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-007"
+      ],
+      "description": "REQ-007 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-007:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-007"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-007"
+      ],
+      "description": "REQ-007 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-007:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-007"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-007"
+      ],
+      "description": "REQ-007 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-007:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-007"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-007"
+      ],
+      "description": "REQ-007 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-007:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-007"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-007"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-007",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-007"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-008"
+      ],
+      "description": "REQ-008 lacks FUNCTIONAL_ALLOCATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNALLOCATED_REQUIREMENT:REQ-008:FUNCTIONAL_ALLOCATION",
+      "issue_type": "UNALLOCATED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-008"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-008"
+      ],
+      "description": "REQ-008 lacks IMPLEMENTATION_MAPPING; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:UNIMPLEMENTED_REQUIREMENT:REQ-008:IMPLEMENTATION_MAPPING",
+      "issue_type": "UNIMPLEMENTED_REQUIREMENT",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-008"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-008"
+      ],
+      "description": "REQ-008 lacks EVIDENCE_ASSOCIATION; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_EVIDENCE_LINK:REQ-008:EVIDENCE_ASSOCIATION",
+      "issue_type": "MISSING_EVIDENCE_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-008"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-008"
+      ],
+      "description": "REQ-008 lacks VERIFICATION_PLAN; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-008:VERIFICATION_PLAN",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-008"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-008"
+      ],
+      "description": "REQ-008 lacks VERIFICATION_RESULT; this is a traceability defect, not a new verification outcome",
+      "id": "TISSUE:MISSING_VERIFICATION_LINK:REQ-008:VERIFICATION_RESULT",
+      "issue_type": "MISSING_VERIFICATION_LINK",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-008"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    },
+    {
+      "affected_artifact_ids": [
+        "REQUIREMENT:REQ-008"
+      ],
+      "description": "Associated artifacts require review, or bounded traversal did not establish an exhaustive trace",
+      "id": "TISSUE:INCOMPLETE_TRACEABILITY:REQ-008",
+      "issue_type": "INCOMPLETE_TRACEABILITY",
+      "origin": "RULE_DERIVED",
+      "recommended_action": "Review the authoritative source relationship, its versions and rationale; do not infer missing physical hardware",
+      "related_requirement_ids": [
+        "REQ-008"
+      ],
+      "severity": "MEDIUM",
+      "source_record_ids": [],
+      "status": "OPEN"
+    }
+  ],
+  "message": "Current mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.",
+  "packages": [],
+  "prerequisite_met": false,
+  "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+  "project_name": "QA2 — BLE Environmental Monitoring Device",
+  "reviews": []
+}

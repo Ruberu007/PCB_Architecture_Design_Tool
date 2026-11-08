@@ -717,7 +717,7 @@ pub fn evaluate(
     let mut unresolved = coverage
         .iter()
         .filter(|c| c.status != Coverage::Supported)
-        .map(|c| format!("{}: {:?}", c.requirement_id, c.status))
+        .map(|c| if c.mandatory && c.missing_capability { format!("{}: MISSING MANDATORY CAPABILITY; implementation and evidence require investigation", c.requirement_id) } else { format!("{}: {:?}", c.requirement_id, c.status) })
         .collect::<Vec<_>>();
     unresolved.extend(
         a.assumptions

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "rust_fmt",
+    "command": "cargo fmt --all -- --check",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 1.39,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/rust_fmt.log"
+  },
+  {
+    "name": "rust_check",
+    "command": "cargo check --workspace --locked --offline",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 110.52,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/rust_check.log"
+  },
+  {
+    "name": "rust_clippy",
+    "command": "cargo clippy --workspace --all-targets --all-features --locked --offline -- -D warnings",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 39.35,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/rust_clippy.log"
+  },
+  {
+    "name": "rust_tests",
+    "command": "cargo test --workspace --locked --offline",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 404.67,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/rust_tests.log"
+  }
+]

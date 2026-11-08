@@ -1,0 +1,770 @@
+{
+  "source_route_declarations": [
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/health"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/ai/providers"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/ai/config"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/ai/usage"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/ai/test"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements/analyze"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements/baseline"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements/{rid}"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements/{rid}/approve"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements/{rid}/reject"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirements/{rid}/review"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirement-issues/{iid}"
+    },
+    {
+      "source": "crates/server/src/lib.rs",
+      "route_pattern": "/api/projects/{id}/requirement-issues/{iid}/accept"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/research/config"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/research"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/research/{sid}"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/sources"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/sources/import"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/sources/{rid}"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/sources/{rid}/review"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/evidence"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/evidence/{rid}"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/evidence/{rid}/approve"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/evidence/{rid}/reject"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/architectures"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/architectures/{rid}"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/architectures/{rid}/approve"
+    },
+    {
+      "source": "crates/server/src/research/mod.rs",
+      "route_pattern": "/api/projects/{id}/architectures/{rid}/reject"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-workspace"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-records"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-records/{id}"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-records/{id}/review"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-records/{id}/history"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/calculate"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/validate"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/approve"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/suggest"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/budget"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/battery-runtime"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/issues"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/issues/{id}/review"
+    },
+    {
+      "source": "crates/server/src/power/mod.rs",
+      "route_pattern": "/api/projects/{p}/power-architecture/baseline"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/generate"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/history"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/layout"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/auto-layout"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/presentation-ai"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/validate"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/review"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/approve"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/diagrams/{id}/export"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/architecture/finalize"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/architecture/final-baseline"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/engineering-package"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/engineering-package/generate"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/engineering-package/{id}"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/engineering-package/{id}/cancel"
+    },
+    {
+      "source": "crates/server/src/diagrams/mod.rs",
+      "route_pattern": "/api/projects/{p}/engineering-package/{id}/download"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/relationships"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/relationships/{id}"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/relationships/{id}/review"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/issues/review"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/impact/analyze"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/impact/{id}/review"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/artifacts/{kind}/{id}"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/forward/{kind}/{id}"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/backward/{kind}/{id}"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/rebuild"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/analyze-ai"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/approve"
+    },
+    {
+      "source": "crates/server/src/traceability/mod.rs",
+      "route_pattern": "/api/projects/{p}/traceability/export"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/workspace"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/plans"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/plans/generate"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/plans/{id}"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/links"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/links/{id}"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/checks"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/run"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/runs"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/runs/{id}"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/runs/{id}/cancel"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/runs/{id}/inputs"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/results"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/results/{id}"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/coverage"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/issues"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/evidence"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/evidence/{id}"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/evidence/{id}/review"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/assumptions"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/assumptions/{id}"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/review"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/approve"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/baseline"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/history"
+    },
+    {
+      "source": "crates/server/src/verification/mod.rs",
+      "route_pattern": "/api/projects/{p}/verification/analyze-ai"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-workspace"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-search-plans"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-research"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-research/{id}"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-research/{id}/cancel"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/import"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/{id}"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/{id}/parameters"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/{id}/parameters/{parameter_id}"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-parameters/{id}/review"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/{id}/evidence"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-sources/{id}/chunks"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/{id}/compatibility"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/components/{id}/evaluate"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-candidates"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-candidates/{id}/review"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-comparison"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-ranking"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-recommendations"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-recommendations/generate"
+    },
+    {
+      "source": "crates/server/src/components/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-candidate-baselines"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/dependencies/{id}"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/analyze"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/dependencies"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/findings/{id}/review"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/findings/{id}/resolution"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/approve"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/analyze-ai"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/runs/{id}"
+    },
+    {
+      "source": "crates/server/src/completeness/mod.rs",
+      "route_pattern": "/api/projects/{p}/completeness/findings/{id}"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/workspace"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/records/{kind}"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/records/{kind}/{id}"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/replace/{id}"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/validate"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/approve"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/baseline"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/history"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/issues"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/completeness"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/power-impact"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selection/review-ai"
+    },
+    {
+      "source": "crates/server/src/selection/mod.rs",
+      "route_pattern": "/api/projects/{p}/component-selections"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparison-workspace"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/from-references"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/generate"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/selected"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/status"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/coverage"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/risks"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/risks/{rid}"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/risks/{rid}/review"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/assumptions/{aid}"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/system-architectures/{id}/select"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparison-risk-bands"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}/criteria"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}/ratings"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}/evaluate"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}/ai-analysis"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}/recommendations/{rid}/risks"
+    },
+    {
+      "source": "crates/server/src/comparison/mod.rs",
+      "route_pattern": "/api/projects/{p}/comparisons/{id}/recommendations/{rid}/review"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-workspace"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/generate"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/derive"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/{id}"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/{id}/approve"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/{id}/reject"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/{id}/review"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-blocks/{id}/history"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-dependencies"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-dependencies/{id}"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-dependencies/{id}/review"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-interfaces"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-interfaces/{id}"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-interfaces/{id}/review"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-allocations"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-allocations/{id}/review"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-issues"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-issues/{id}/review"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-architecture/validate"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-architecture/approve"
+    },
+    {
+      "source": "crates/server/src/functional/mod.rs",
+      "route_pattern": "/api/projects/{p}/functional-architecture/baseline"
+    }
+  ],
+  "actual_request_count": 784,
+  "notes": "Source route declarations are not a claim of exhaustive runtime endpoint coverage."
+}

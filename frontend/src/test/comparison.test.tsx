@@ -344,13 +344,18 @@ describe('Live architecture comparison', () => {
       within(d).getByRole('textbox', { name: 'Selection rationale' }),
       'Accept uncertainty for the next engineering investigation',
     );
+    const gap = within(d).getByRole('checkbox', { name: /missing mandatory capability/ });
+    expect(gap).not.toBeChecked();
+    await user.click(gap);
     await user.click(within(d).getByRole('button', { name: 'Confirm selection' }));
     await waitFor(() =>
       expect(
         within(d).getByText('Explicit acknowledgment is required for unknowns and open risks'),
       ).toBeInTheDocument(),
     );
-    await user.click(within(d).getByRole('checkbox'));
+    await user.click(
+      within(d).getByRole('checkbox', { name: /explicitly acknowledge mandatory failures/ }),
+    );
     await user.click(within(d).getByRole('button', { name: 'Confirm selection' }));
     await screen.findByText('LOCAL_ENGINEER · today · CMP-001 / EVAL-001');
     expect(screen.getAllByText('SELECTED BY ENGINEER').length).toBeGreaterThan(0);

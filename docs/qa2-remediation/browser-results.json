@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "test": "populated-research",
+      "width": 390,
+      "document": 390,
+      "cards": 3,
+      "overflow": [],
+      "status": "PASS"
+    },
+    {
+      "test": "populated-research",
+      "width": 768,
+      "document": 768,
+      "cards": 3,
+      "overflow": [],
+      "status": "PASS"
+    },
+    {
+      "test": "populated-research",
+      "width": 1440,
+      "document": 1440,
+      "cards": 3,
+      "overflow": [],
+      "status": "PASS"
+    },
+    {
+      "test": "populated-research",
+      "width": 1920,
+      "document": 1920,
+      "cards": 3,
+      "overflow": [],
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

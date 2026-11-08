@@ -1,0 +1,57 @@
+[
+  {
+    "id": "API2-0001",
+    "method": "GET",
+    "route": "/api/health",
+    "purpose": "Freshly built backend starts",
+    "http_status": 200,
+    "duration_seconds": 0.071,
+    "timestamp": "2026-11-08T05:28:11.114857+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "milestone": 12,
+      "status": "ok"
+    }
+  },
+  {
+    "id": "API2-0002",
+    "method": "GET",
+    "route": "/api/projects/28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "purpose": "Identity after restart",
+    "http_status": 200,
+    "duration_seconds": 0.041,
+    "timestamp": "2026-11-08T05:28:11.160802+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "identity_revision": 2,
+      "updated_at": "2026-11-08T04:59:45.531Z",
+      "id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+      "name": "QA2 — BLE Environmental Monitoring Device",
+      "description": "Disposable isolated QA2 assessment project. Not production hardware; no numeric specification assumed.",
+      "natural_language_requirements": "Design a rechargeable BLE environmental monitoring device using a temperature and humidity sensor, a low-power MCU, a single-cell Li-ion battery, USB-C charging, a suitable BLE antenna, and a programming/debug interface. The device must support low-power operation. Identify missing engineering requirements instead of inventing specifications.",
+      "verification_state": "UNVERIFIED"
+    }
+  },
+  {
+    "id": "API2-0003",
+    "method": "GET",
+    "route": "/api/ai/config",
+    "purpose": "Credentials are memory-only after restart",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:28:11.167981+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "configured": false,
+      "config": null,
+      "has_api_key": false,
+      "persistence": "session; restart restores PCB_CONFIG and PCB_AI_API_KEY"
+    }
+  }
+]

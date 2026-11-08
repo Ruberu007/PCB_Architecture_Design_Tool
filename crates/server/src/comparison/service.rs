@@ -745,6 +745,18 @@ impl ArchitectureSelectionService {
                 "Explicit acknowledgment is required for mandatory failures, conflicts, incomplete scoring, unknowns or open risks",
             ));
         }
+        for gap in result
+            .coverage
+            .iter()
+            .filter(|c| c.mandatory && c.missing_capability)
+        {
+            if !input.unverified_requirements.contains(&gap.requirement_id) {
+                return Err(ApiError::bad_request(format!(
+                    "Explicitly acknowledge missing mandatory capability {} before selecting",
+                    gap.requirement_id
+                )));
+            }
+        }
         let mut known_risks = input.known_risks.clone();
         known_risks.extend(open_risks.iter().map(|r| {
             format!(
@@ -760,8 +772,21 @@ impl ArchitectureSelectionService {
             )
         }));
         unverified.extend(result.unresolved.clone());
+        // Reconfirmation of an unchanged architecture carries the editable graph
+        // forward. Frozen baselines remain immutable and require renewed review.
+        let previous = c.workspace.selections.last();
+        let carry = if previous
+            .is_some_and(|s| s.architecture_id == id && s.architecture_revision == a.revision)
+        {
+            Some(crate::functional::service::FunctionalBlockService::workspace(store, p).await?)
+        } else {
+            None
+        };
         let mut tx = store.pool.begin().await?;
         store::guard(&mut tx, p, &input.expected_fingerprint).await?;
+        if let Some(w) = &carry {
+            crate::functional::store::guard(&mut tx, p, &w.fingerprint).await?;
+        }
         let latest: Option<String> = sqlx::query_scalar("SELECT id FROM comparison_evaluations WHERE project_id=? AND comparison_id=? ORDER BY rowid DESC LIMIT 1")
             .bind(p.to_string()).bind(&cmp.id).fetch_optional(&mut *tx).await?;
         if latest.as_deref() != Some(run.id.as_str()) {
@@ -772,6 +797,32 @@ impl ArchitectureSelectionService {
         let sid = store::next(&mut tx, p, "SEL").await?;
         sqlx::query("UPDATE architecture_selections SET status='SUPERSEDED' WHERE project_id=? AND status='CURRENT'").bind(p.to_string()).execute(&mut *tx).await?;
         sqlx::query("INSERT INTO architecture_selections(project_id,id,architecture_id,architecture_revision,comparison_id,evaluation_id,fingerprint,rationale,actor,acknowledged,known_risks,unverified_requirements,baseline) VALUES (?,?,?,?,?,?,?,?,'LOCAL_ENGINEER',?,?,?,?)").bind(p.to_string()).bind(&sid).bind(id).bind(a.revision).bind(&cmp.id).bind(&run.id).bind(&input.expected_fingerprint).bind(&input.rationale).bind(input.acknowledged).bind(store::encode(&known_risks)).bind(store::encode(&unverified)).bind(store::encode(a)).execute(&mut *tx).await?;
+        if let (Some(w), Some(old)) = (&carry, previous) {
+            use crate::functional::store as fs;
+            for b in &w.blocks {
+                fs::archive(&mut tx, p, &b.id, b.revision, "BLOCK", b).await?;
+            }
+            for b in &w.allocations {
+                fs::archive(&mut tx, p, &b.id, b.revision, "ALLOC", b).await?;
+            }
+            for b in &w.dependencies {
+                fs::archive(&mut tx, p, &b.id, b.revision, "DEP", b).await?;
+            }
+            for b in &w.interfaces {
+                fs::archive(&mut tx, p, &b.id, b.revision, "IF", b).await?;
+            }
+            for table in [
+                "functional_blocks",
+                "functional_allocations",
+                "functional_dependencies",
+                "functional_interfaces",
+            ] {
+                sqlx::query(&format!("UPDATE {table} SET selection_id=?, revision=revision+1, status=CASE WHEN status='APPROVED' THEN 'PENDING_REVIEW' ELSE status END WHERE project_id=? AND selection_id=?"))
+                    .bind(&sid).bind(p.to_string()).bind(&old.id).execute(&mut *tx).await?;
+            }
+            sqlx::query("UPDATE functional_decompositions SET selection_id=? WHERE project_id=? AND selection_id=?")
+                .bind(&sid).bind(p.to_string()).bind(&old.id).execute(&mut *tx).await?;
+        }
         for r in c
             .requirements
             .iter()

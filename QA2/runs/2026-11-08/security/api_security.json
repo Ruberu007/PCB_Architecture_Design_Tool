@@ -1,0 +1,799 @@
+{
+  "cases": [
+    {
+      "id": "SEC-PROJECT-ISOLATION",
+      "category": "Security",
+      "status": "PASS",
+      "title": "Same local requirement ID in another disposable project does not change main requirement"
+    },
+    {
+      "id": "SEC-URL-0",
+      "category": "Security",
+      "status": "PASS",
+      "title": "Unsafe source URL rejected",
+      "http": 400
+    },
+    {
+      "id": "SEC-URL-1",
+      "category": "Security",
+      "status": "PASS",
+      "title": "Unsafe source URL rejected",
+      "http": 400
+    },
+    {
+      "id": "SEC-URL-2",
+      "category": "Security",
+      "status": "PASS",
+      "title": "Unsafe source URL rejected",
+      "http": 400
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "route": "/api/projects",
+      "status": 201,
+      "duration_seconds": 0.04453404099967884,
+      "response": {
+        "identity_revision": 0,
+        "updated_at": null,
+        "id": "22e8d346-756c-4742-bfce-754a5f4f29dd",
+        "name": "QA2 \u2014 Empty-state fixture",
+        "description": "QA2 disposable security/empty-state fixture. Not product data.",
+        "natural_language_requirements": "Controlled UI security fixture; no engineering specifications.",
+        "verification_state": "UNVERIFIED"
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects",
+      "status": 201,
+      "duration_seconds": 0.00873245799994038,
+      "response": {
+        "identity_revision": 0,
+        "updated_at": null,
+        "id": "f101c4f9-af06-4bd1-9789-cdf896f53797",
+        "name": "<img src=x onerror=\"window.__qa2xss=true\">",
+        "description": "QA2 disposable security/empty-state fixture. Not product data.",
+        "natural_language_requirements": "Controlled UI security fixture; no engineering specifications.",
+        "verification_state": "UNVERIFIED"
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/f101c4f9-af06-4bd1-9789-cdf896f53797/requirements",
+      "status": 201,
+      "duration_seconds": 0.027282582999760052,
+      "response": {
+        "requirements": [
+          {
+            "id": "REQ-001",
+            "project_id": "f101c4f9-af06-4bd1-9789-cdf896f53797",
+            "analysis_id": null,
+            "content": {
+              "category": "OTHER",
+              "title": "<img src=x onerror=\"window.__qa2xss=true\">",
+              "description": "Literal escaping probe only",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "test fixture"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "LOW"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "PENDING_REVIEW",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 1,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:15:04.664Z",
+            "updated_at": "2026-11-08T05:15:04.664Z"
+          }
+        ],
+        "analyses": [],
+        "missing_information": [],
+        "ambiguities": [],
+        "assumptions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/28a44e03-7fe9-47e8-adb0-d6f4505df8ad/requirements",
+      "status": 200,
+      "duration_seconds": 0.012249041000359284,
+      "response": {
+        "requirements": [
+          {
+            "id": "REQ-001",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "BLE",
+              "title": "Bluetooth Low Energy communication",
+              "description": "Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Bluetooth Low Energy communication"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 3,
+            "content_revision": 2,
+            "created_at": "2026-11-08T05:01:26.501Z",
+            "updated_at": "2026-11-08T05:01:26.731Z"
+          },
+          {
+            "id": "REQ-002",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "SENSOR",
+              "title": "Temperature measurement",
+              "description": "Measure ambient temperature. No accuracy, resolution or range specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Temperature measurement"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.518Z",
+            "updated_at": "2026-11-08T05:01:26.746Z"
+          },
+          {
+            "id": "REQ-003",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "SENSOR",
+              "title": "Humidity measurement",
+              "description": "Measure relative humidity. No accuracy, resolution or range specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Humidity measurement"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.530Z",
+            "updated_at": "2026-11-08T05:01:26.763Z"
+          },
+          {
+            "id": "REQ-004",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "BATTERY",
+              "title": "Rechargeable single-cell Li-ion battery",
+              "description": "Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Rechargeable single-cell Li-ion battery"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.543Z",
+            "updated_at": "2026-11-08T05:01:26.778Z"
+          },
+          {
+            "id": "REQ-005",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "CHARGING",
+              "title": "USB-C charging",
+              "description": "Charge through a USB-C connector. Charging current not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "USB-C charging"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.556Z",
+            "updated_at": "2026-11-08T05:01:26.796Z"
+          },
+          {
+            "id": "REQ-006",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "POWER",
+              "title": "Low-power operation",
+              "description": "Support low-power operation. No current or duty-cycle limit specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Low-power operation"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.568Z",
+            "updated_at": "2026-11-08T05:01:26.812Z"
+          },
+          {
+            "id": "REQ-007",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "FIRMWARE",
+              "title": "Programming/debug access",
+              "description": "Provide a programming/debug interface. Interface type not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Programming/debug access"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.583Z",
+            "updated_at": "2026-11-08T05:01:26.829Z"
+          },
+          {
+            "id": "REQ-008",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "RF",
+              "title": "Suitable BLE antenna implementation",
+              "description": "Provide a suitable BLE antenna implementation. Antenna type and gain not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Suitable BLE antenna implementation"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.596Z",
+            "updated_at": "2026-11-08T05:01:26.846Z"
+          },
+          {
+            "id": "REQ-009",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "OTHER",
+              "title": "QA2 rejection probe",
+              "description": "Not product intent; created only to test rejection.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "probe"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "LOW"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "REJECTED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.681Z",
+            "updated_at": "2026-11-08T05:01:26.699Z"
+          }
+        ],
+        "analyses": [],
+        "missing_information": [],
+        "ambiguities": [],
+        "assumptions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/22e8d346-756c-4742-bfce-754a5f4f29dd/requirements",
+      "status": 201,
+      "duration_seconds": 0.008519999999862193,
+      "response": {
+        "requirements": [
+          {
+            "id": "REQ-001",
+            "project_id": "22e8d346-756c-4742-bfce-754a5f4f29dd",
+            "analysis_id": null,
+            "content": {
+              "category": "OTHER",
+              "title": "Separate QA2 isolation fixture",
+              "description": "Literal escaping probe only",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "test fixture"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "LOW"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "PENDING_REVIEW",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 1,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:15:04.696Z",
+            "updated_at": "2026-11-08T05:15:04.696Z"
+          }
+        ],
+        "analyses": [],
+        "missing_information": [],
+        "ambiguities": [],
+        "assumptions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/28a44e03-7fe9-47e8-adb0-d6f4505df8ad/requirements",
+      "status": 200,
+      "duration_seconds": 0.0056185409998761315,
+      "response": {
+        "requirements": [
+          {
+            "id": "REQ-001",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "BLE",
+              "title": "Bluetooth Low Energy communication",
+              "description": "Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Bluetooth Low Energy communication"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 3,
+            "content_revision": 2,
+            "created_at": "2026-11-08T05:01:26.501Z",
+            "updated_at": "2026-11-08T05:01:26.731Z"
+          },
+          {
+            "id": "REQ-002",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "SENSOR",
+              "title": "Temperature measurement",
+              "description": "Measure ambient temperature. No accuracy, resolution or range specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Temperature measurement"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.518Z",
+            "updated_at": "2026-11-08T05:01:26.746Z"
+          },
+          {
+            "id": "REQ-003",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "SENSOR",
+              "title": "Humidity measurement",
+              "description": "Measure relative humidity. No accuracy, resolution or range specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Humidity measurement"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.530Z",
+            "updated_at": "2026-11-08T05:01:26.763Z"
+          },
+          {
+            "id": "REQ-004",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "BATTERY",
+              "title": "Rechargeable single-cell Li-ion battery",
+              "description": "Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Rechargeable single-cell Li-ion battery"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.543Z",
+            "updated_at": "2026-11-08T05:01:26.778Z"
+          },
+          {
+            "id": "REQ-005",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "CHARGING",
+              "title": "USB-C charging",
+              "description": "Charge through a USB-C connector. Charging current not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "USB-C charging"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.556Z",
+            "updated_at": "2026-11-08T05:01:26.796Z"
+          },
+          {
+            "id": "REQ-006",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "POWER",
+              "title": "Low-power operation",
+              "description": "Support low-power operation. No current or duty-cycle limit specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Low-power operation"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.568Z",
+            "updated_at": "2026-11-08T05:01:26.812Z"
+          },
+          {
+            "id": "REQ-007",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "FIRMWARE",
+              "title": "Programming/debug access",
+              "description": "Provide a programming/debug interface. Interface type not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Programming/debug access"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.583Z",
+            "updated_at": "2026-11-08T05:01:26.829Z"
+          },
+          {
+            "id": "REQ-008",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "RF",
+              "title": "Suitable BLE antenna implementation",
+              "description": "Provide a suitable BLE antenna implementation. Antenna type and gain not specified.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Suitable BLE antenna implementation"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "MANDATORY"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "APPROVED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.596Z",
+            "updated_at": "2026-11-08T05:01:26.846Z"
+          },
+          {
+            "id": "REQ-009",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "analysis_id": null,
+            "content": {
+              "category": "OTHER",
+              "title": "QA2 rejection probe",
+              "description": "Not product intent; created only to test rejection.",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "probe"
+              },
+              "unit": null,
+              "tolerance": null,
+              "minimum": null,
+              "maximum": null,
+              "priority": "LOW"
+            },
+            "origin": "ENGINEER_ADDED",
+            "confidence": null,
+            "verification_status": "UNVERIFIED",
+            "review_status": "REJECTED",
+            "rationale": "Manually added by engineer",
+            "source_text": "",
+            "assumptions": [],
+            "dependencies": [],
+            "revision": 2,
+            "content_revision": 1,
+            "created_at": "2026-11-08T05:01:26.681Z",
+            "updated_at": "2026-11-08T05:01:26.699Z"
+          }
+        ],
+        "analyses": [],
+        "missing_information": [],
+        "ambiguities": [],
+        "assumptions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/22e8d346-756c-4742-bfce-754a5f4f29dd/sources/import",
+      "status": 400,
+      "duration_seconds": 0.006210250000094675,
+      "response": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Sources require HTTPS without credentials or nonstandard ports"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/22e8d346-756c-4742-bfce-754a5f4f29dd/sources/import",
+      "status": 400,
+      "duration_seconds": 0.003567083000234561,
+      "response": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Sources require HTTPS without credentials or nonstandard ports"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/22e8d346-756c-4742-bfce-754a5f4f29dd/sources/import",
+      "status": 400,
+      "duration_seconds": 0.003796833000251354,
+      "response": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Sources require HTTPS without credentials or nonstandard ports"
+        }
+      }
+    }
+  ]
+}

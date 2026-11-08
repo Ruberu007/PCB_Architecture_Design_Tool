@@ -150,6 +150,16 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
               ['Implemented', m.implemented],
               ['Partially Implemented', m.partially_implemented],
               ['Missing', m.missing],
+              [
+                'Unallocated Required Blocks',
+                w.functions.filter(
+                  (f) =>
+                    f.origin === 'M5_APPROVED_BLOCK' &&
+                    f.obligation_type !== 'OPTIONAL' &&
+                    f.applicability !== 'NOT_APPLICABLE' &&
+                    f.selection_ids.length === 0,
+                ).length,
+              ],
               ['Not Verified', m.not_verified],
               ['Confirmed Missing Findings', m.confirmed_missing],
               ['Likely Missing Findings', m.likely_missing],
@@ -161,6 +171,11 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
             <Metric key={label} label={label} value={latest ? value : '—'} />
           ))}
         </div>
+        <p className="engineering-note">
+          Unallocated required blocks are gaps in the recorded implementation. Confirm integrated,
+          external or non-component implementation before making a missing-hardware determination. A
+          zero missing count does not establish hardware completeness.
+        </p>
         <p>
           Functional coverage: {m.functional_coverage_percent?.toFixed(1) ?? '—'}% · Dependency
           review coverage: {m.dependency_review_percent?.toFixed(1) ?? '—'}% · Finding resolution

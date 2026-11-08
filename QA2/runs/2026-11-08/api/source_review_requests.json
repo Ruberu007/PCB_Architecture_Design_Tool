@@ -1,0 +1,1861 @@
+[
+  {
+    "id": "API2-0001",
+    "method": "POST",
+    "route": "/api/projects",
+    "purpose": "Separate source review fixture",
+    "http_status": 201,
+    "duration_seconds": 0.068,
+    "timestamp": "2026-11-08T05:20:07.107127+00:00",
+    "request_body": {
+      "name": "QA2 — Manufacturer source review fixture",
+      "description": "Disposable document-identity review only; not a product baseline",
+      "natural_language_requirements": "Review a manufacturer regulator datasheet; no board targets specified."
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "identity_revision": 0,
+      "updated_at": null,
+      "id": "471de018-7817-4e55-a8e1-72a45a6695dd",
+      "name": "QA2 — Manufacturer source review fixture",
+      "description": "Disposable document-identity review only; not a product baseline",
+      "natural_language_requirements": "Review a manufacturer regulator datasheet; no board targets specified.",
+      "verification_state": "UNVERIFIED"
+    }
+  },
+  {
+    "id": "API2-0002",
+    "method": "POST",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/requirements",
+    "purpose": "Source-review test requirement",
+    "http_status": 201,
+    "duration_seconds": 0.057,
+    "timestamp": "2026-11-08T05:20:07.166044+00:00",
+    "request_body": {
+      "content": {
+        "category": "POWER",
+        "title": "Review regulator document",
+        "description": "Source identity test only",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Review document"
+        },
+        "unit": null,
+        "minimum": null,
+        "maximum": null,
+        "tolerance": null,
+        "priority": "LOW"
+      }
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "project_id": "471de018-7817-4e55-a8e1-72a45a6695dd",
+          "analysis_id": null,
+          "content": {
+            "category": "POWER",
+            "title": "Review regulator document",
+            "description": "Source identity test only",
+            "requirement_type": "TEXT",
+            "target": {
+              "kind": "TEXT",
+              "value": "Review document"
+            },
+            "unit": null,
+            "tolerance": null,
+            "minimum": null,
+            "maximum": null,
+            "priority": "LOW"
+          },
+          "origin": "ENGINEER_ADDED",
+          "confidence": null,
+          "verification_status": "UNVERIFIED",
+          "review_status": "PENDING_REVIEW",
+          "rationale": "Manually added by engineer",
+          "source_text": "",
+          "assumptions": [],
+          "dependencies": [],
+          "revision": 1,
+          "content_revision": 1,
+          "created_at": "2026-11-08T05:20:07.140Z",
+          "updated_at": "2026-11-08T05:20:07.140Z"
+        }
+      ],
+      "analyses": [],
+      "missing_information": [],
+      "ambiguities": [],
+      "assumptions": [],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "API2-0003",
+    "method": "POST",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/sources/import",
+    "purpose": "Retrieve real TI source for isolated review",
+    "http_status": 400,
+    "duration_seconds": 0.023,
+    "timestamp": "2026-11-08T05:20:07.190411+00:00",
+    "request_body": {
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/tps62740.pdf"
+      ]
+    },
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "Research requires current approved requirements"
+      }
+    }
+  },
+  {
+    "id": "API2-0004",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.249,
+    "timestamp": "2026-11-08T05:20:08.449903+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0005",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:09.459161+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0006",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.301,
+    "timestamp": "2026-11-08T05:20:10.770787+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0007",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.053,
+    "timestamp": "2026-11-08T05:20:11.838190+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0008",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:12.853076+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0009",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.011,
+    "timestamp": "2026-11-08T05:20:13.872861+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0010",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:14.883960+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0011",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:15.898026+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0012",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.011,
+    "timestamp": "2026-11-08T05:20:16.913781+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0013",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:17.926109+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0014",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:18.936281+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0015",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:19.949225+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0016",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:20.958785+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0017",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:21.966962+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0018",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:22.976488+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0019",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:23.988649+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0020",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:25.000454+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0021",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.007,
+    "timestamp": "2026-11-08T05:20:26.009638+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0022",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:27.018279+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0023",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:28.031718+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0024",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.015,
+    "timestamp": "2026-11-08T05:20:29.051301+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0025",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:30.076145+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0026",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:31.090304+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0027",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:32.098384+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0028",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.006,
+    "timestamp": "2026-11-08T05:20:33.108968+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0029",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:34.123285+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0030",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:35.137858+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0031",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:36.149756+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0032",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.011,
+    "timestamp": "2026-11-08T05:20:37.168947+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0033",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:38.182876+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0034",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:39.197069+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0035",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.017,
+    "timestamp": "2026-11-08T05:20:40.223181+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0036",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:41.235121+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0037",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:42.240535+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0038",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:43.254730+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0039",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:44.265957+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0040",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:45.277224+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0041",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:46.291094+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0042",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:47.300865+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0043",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:48.311935+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0044",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:49.324099+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0045",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:50.335051+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0046",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:51.348531+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0047",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:52.357252+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0048",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:53.367047+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0049",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:20:54.373910+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0050",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.291,
+    "timestamp": "2026-11-08T05:20:55.670898+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0051",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.031,
+    "timestamp": "2026-11-08T05:20:56.706137+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0052",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:57.714874+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0053",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:20:58.723309+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0054",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:20:59.733385+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0055",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:00.743569+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0056",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:21:01.754479+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0057",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:02.764321+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0058",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:03.775202+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0059",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.005,
+    "timestamp": "2026-11-08T05:21:04.782082+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0060",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:05.788861+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0061",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:06.798557+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0062",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.003,
+    "timestamp": "2026-11-08T05:21:07.808461+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "API2-0063",
+    "method": "GET",
+    "route": "/api/projects/471de018-7817-4e55-a8e1-72a45a6695dd/research",
+    "purpose": "Wait for actual document retrieval",
+    "http_status": 200,
+    "duration_seconds": 0.004,
+    "timestamp": "2026-11-08T05:21:08.819716+00:00",
+    "request_body": null,
+    "dummy_key_in_response": false,
+    "content_type": "application/json",
+    "response": {
+      "extraction_reports": [],
+      "sessions": [],
+      "sources": [],
+      "evidence": [],
+      "architectures": [],
+      "coverage": [
+        {
+          "requirement_id": "REQ-001",
+          "status": "NO_EVIDENCE",
+          "tier_1_evidence": 0,
+          "lower_tier_evidence": 0,
+          "approved_evidence": 0,
+          "conflicting_evidence": 0
+        }
+      ]
+    }
+  }
+]

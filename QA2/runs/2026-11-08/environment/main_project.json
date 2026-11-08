@@ -1,0 +1,9 @@
+{
+  "identity_revision": 0,
+  "updated_at": null,
+  "id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+  "name": "QA2 — BLE Environmental Monitoring Device",
+  "description": "Disposable isolated QA2 assessment project. Not production hardware; no numeric specification assumed.",
+  "natural_language_requirements": "Design a rechargeable BLE environmental monitoring device using a temperature and humidity sensor, a low-power MCU, a single-cell Li-ion battery, USB-C charging, a suitable BLE antenna, and a programming/debug interface. The device must support low-power operation. Identify missing engineering requirements instead of inventing specifications.",
+  "verification_state": "UNVERIFIED"
+}

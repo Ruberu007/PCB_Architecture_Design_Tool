@@ -1,0 +1,38 @@
+[
+  {
+    "name": "frontend_types",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 9.56,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/frontend_types.log"
+  },
+  {
+    "name": "frontend_lint",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/eslint/bin/eslint.js . --max-warnings 0",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 37.82,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/frontend_lint.log"
+  },
+  {
+    "name": "frontend_tests",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/vitest/vitest.mjs run --config <repo>/QA2/runs/2026-11-08/scripts/config/qa2.vitest.config.mjs",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 81.68,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/frontend_tests.log"
+  },
+  {
+    "name": "frontend_build",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/vite/bin/vite.js build --config <repo>/QA2/runs/2026-11-08/scripts/config/qa2.vite.config.mjs",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 15.71,
+    "result": "PASS",
+    "log": "QA2/runs/2026-11-08/logs/frontend_build.log"
+  }
+]

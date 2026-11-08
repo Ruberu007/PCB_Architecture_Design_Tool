@@ -563,3 +563,124 @@ async fn ai_cannot_overwrite_an_existing_engineer_allocation_decision() {
     assert_eq!(after["allocations"][0]["partial"], false);
     assert_eq!(after["allocations"][0]["status"], "APPROVED");
 }
+
+#[tokio::test]
+async fn reconfirming_same_architecture_preserves_work_and_requires_review() {
+    let (f, _) = selected_fixture().await;
+    let id = add(&f, "Retained GNSS function").await;
+    review(&f, &id, 1, "APPROVED").await;
+    let old = functional(&f).await;
+    let c = workspace(&f).await;
+    let selection = &c["workspace"]["selections"][0];
+    let cmp = selection["comparison_id"].as_str().unwrap();
+    let (_, evaluation) = call(
+        &f,
+        "POST",
+        &format!("comparisons/{cmp}/evaluate"),
+        Value::Null,
+    )
+    .await;
+    let c = workspace(&f).await;
+    let (status, out) = call(&f, "POST", &format!("system-architectures/{}/select", selection["architecture_id"].as_str().unwrap()),
+        json!({"comparison_id":cmp,"evaluation_id":evaluation["evaluation_id"],"expected_fingerprint":c["workspace"]["fingerprint"],"rationale":"Reconfirm unchanged architecture after review","acknowledged":true,"known_risks":[],"unverified_requirements":[]})).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    let w = functional(&f).await;
+    assert_ne!(w["selection"]["id"], old["selection"]["id"]);
+    assert_eq!(w["blocks"][0]["id"], id);
+    assert_eq!(w["blocks"][0]["status"], "PENDING_REVIEW");
+    assert_eq!(w["blocks"][0]["revision"], 3);
+    assert_eq!(
+        w["allocations"].as_array().unwrap().len(),
+        old["allocations"].as_array().unwrap().len()
+    );
+    assert_eq!(
+        call(&f, "GET", &format!("functional-blocks/{id}"), Value::Null)
+            .await
+            .0,
+        StatusCode::OK
+    );
+    review(&f, &id, 3, "APPROVED").await;
+}
+
+#[tokio::test]
+async fn unrelated_source_discovery_keeps_selection_current() {
+    let (f, _) = selected_fixture().await;
+    let before = workspace(&f).await;
+    let p = Uuid::parse_str(&f.p).unwrap();
+    let requirements = f.store.requirement_workspace(p).await.unwrap().requirements;
+    let session = f
+        .store
+        .begin_research(p, &requirements, "MOCK", None, None)
+        .await
+        .unwrap();
+    f.store
+        .register_source(
+            p,
+            &session,
+            &pcb_server::research::search::SearchResult {
+                title: "Unrelated research discovery".into(),
+                url: "https://www.ti.com/reference-design/unrelated-qa2".into(),
+            },
+            &TrustedSourceRegistry::default(),
+            &requirements,
+        )
+        .await
+        .unwrap();
+    let after = workspace(&f).await;
+    assert_eq!(
+        before["workspace"]["fingerprint"],
+        after["workspace"]["fingerprint"]
+    );
+    assert_eq!(functional(&f).await["selection_current"], true);
+    let (_, research) = call(&f, "GET", "research", Value::Null).await;
+    let source = research["sources"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s["id"] == "SRC-001")
+        .unwrap();
+    let (status, out) = call(
+        &f,
+        "POST",
+        "sources/SRC-001/review",
+        json!({"status":"REJECTED","expected_revision":source["revision"]}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    assert_ne!(
+        after["workspace"]["fingerprint"],
+        workspace(&f).await["workspace"]["fingerprint"]
+    );
+}
+
+#[tokio::test]
+async fn approving_an_interface_does_not_verify_unsupported_parameter_values() {
+    let (f, _) = selected_fixture().await;
+    let first = add(&f, "Processor").await;
+    let second = add(&f, "Debug function").await;
+    let mut input = decomposition()["interfaces"][0].clone();
+    input["source_block_id"] = json!(first);
+    input["target_block_id"] = json!(second);
+    input["interface_type"] = json!("SWD");
+    input["direction"] = json!("BIDIRECTIONAL");
+    input["parameters"] =
+        json!([{"name":"Clock frequency","value":"4","unit":"MHz","evidence_ids":[]}]);
+    let (status, body) = call(&f, "POST", "functional-interfaces", input).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let id = body["id"].as_str().unwrap();
+    let (status, body) = call(
+        &f,
+        "POST",
+        &format!("functional-interfaces/{id}/review"),
+        json!({"expected_revision":1,"status":"APPROVED"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert!(
+        functional(&f).await["issues"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|i| i["category"] == "UNVERIFIED_INTERFACE_PARAMETER")
+    );
+}

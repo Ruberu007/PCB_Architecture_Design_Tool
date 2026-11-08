@@ -675,3 +675,90 @@ async fn provider_failure_classes_are_controlled_without_raw_output() {
         assert_eq!(error.0.as_u16(), status);
     }
 }
+
+#[tokio::test]
+async fn invented_numeric_inference_is_rejected_without_persistence() {
+    let mut output: Value = serde_json::from_str(OUTPUT).unwrap();
+    output["requirements"][8]["content"] = json!({"category":"BATTERY","title":"Battery capacity","description":"Invented 500 mAh","requirement_type":"NUMERIC","target":{"kind":"NUMBER","value":500},"unit":"mAh","minimum":null,"maximum":null,"tolerance":null,"priority":"MANDATORY"});
+    output["requirements"][8]["source_text"] = json!("");
+    assert!(
+        RequirementExtractionService::extract(provider(&output.to_string()).as_ref(), INPUT)
+            .await
+            .is_err()
+    );
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let p = pcb_domain::Project::new(pcb_domain::CreateProject {
+        name: "Numeric probe".into(),
+        description: "test".into(),
+        natural_language_requirements: INPUT.into(),
+    })
+    .unwrap();
+    store.insert(&p).await.unwrap();
+    let result: RequirementExtractionResult = serde_json::from_value(output).unwrap();
+    assert!(
+        store
+            .persist_analysis(p.id, INPUT, "MOCK", "test", result)
+            .await
+            .is_err()
+    );
+    assert!(
+        store
+            .requirement_workspace(p.id)
+            .await
+            .unwrap()
+            .requirements
+            .is_empty()
+    );
+}
+
+#[tokio::test]
+async fn identical_pending_analysis_is_idempotent_but_reviewed_history_is_retained() {
+    let app = application().await;
+    let p = project(&app).await;
+    let root = format!("/api/projects/{p}/requirements");
+    let path = format!("{root}/analyze");
+    let (s, first) = request(&app, "POST", &path, json!({"text":INPUT})).await;
+    assert_eq!(s, StatusCode::OK, "{first}");
+    let (s, second) = request(&app, "POST", &path, json!({"text":INPUT})).await;
+    assert_eq!(s, StatusCode::OK, "{second}");
+    assert_eq!(first["requirements"], second["requirements"]);
+    assert_eq!(first["issues"], second["issues"]);
+    assert_eq!(first["analyses"], second["analyses"]);
+}
+
+#[tokio::test]
+async fn pending_analysis_from_before_dedup_migration_is_reused_even_if_model_output_varies() {
+    let path = std::env::temp_dir().join(format!("pcb-qa2-analysis-{}.db", uuid::Uuid::new_v4()));
+    let url = format!("sqlite://{}", path.display());
+    let store = ProjectStore::connect(&url).await.unwrap();
+    let p = pcb_domain::Project::new(pcb_domain::CreateProject {
+        name: "Legacy pending analysis".into(),
+        description: "Test".into(),
+        natural_language_requirements: INPUT.into(),
+    })
+    .unwrap();
+    store.insert(&p).await.unwrap();
+    let result: RequirementExtractionResult = serde_json::from_str(OUTPUT).unwrap();
+    let first = store
+        .persist_analysis(p.id, INPUT, "MOCK", "test", result.clone())
+        .await
+        .unwrap();
+    let pool = sqlx::SqlitePool::connect(&url).await.unwrap();
+    sqlx::query("DELETE FROM requirement_analysis_fingerprints")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let mut variant = result;
+    variant.summary = "A nondeterministic model returned a different summary".into();
+    let second = store
+        .persist_analysis(p.id, INPUT, "MOCK", "test", variant)
+        .await
+        .unwrap();
+    assert_eq!(first, second);
+    let w = store.requirement_workspace(p.id).await.unwrap();
+    assert_eq!(w.requirements.len(), 9);
+    assert_eq!(w.analyses.len(), 1);
+    pool.close().await;
+    drop(store);
+    std::fs::remove_file(path).unwrap();
+}

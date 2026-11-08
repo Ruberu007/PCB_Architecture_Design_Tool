@@ -1,0 +1,442 @@
+{
+  "BATTERY": {
+    "assumptions": [],
+    "chemistry": "LI_PO",
+    "configuration": "",
+    "continuous_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "energy": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "Wh",
+      "value": null
+    },
+    "evidence_ids": [],
+    "name": "",
+    "peak_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "pulse_duration": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "rated_capacity": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "Ah",
+      "value": null
+    },
+    "runtime_requirement_id": null,
+    "source_id": "",
+    "target_runtime": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "temperature_constraints": "",
+    "usable_fraction": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "ratio",
+      "value": null
+    },
+    "voltage": {
+      "maximum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "minimum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "nominal": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      }
+    }
+  },
+  "CHARGING": {
+    "assumptions": [],
+    "battery_id": "",
+    "charge_current": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "charge_time_target": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "charge_voltage": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "V",
+      "value": null
+    },
+    "evidence_ids": [],
+    "functional_block_id": "",
+    "input_source_id": "",
+    "name": "",
+    "power_path_requirement": "",
+    "temperature_monitoring": "",
+    "termination_requirement": ""
+  },
+  "LOAD": {
+    "assumptions": [],
+    "evidence_ids": [],
+    "functional_block_id": "",
+    "name": "",
+    "rail_id": "",
+    "voltage": {
+      "maximum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "minimum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "nominal": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      }
+    }
+  },
+  "MODE": {
+    "description": "",
+    "mode_type": "OFF",
+    "name": ""
+  },
+  "PATH": {
+    "assumptions": [],
+    "condition": "",
+    "evidence_ids": [],
+    "expected_behavior": "",
+    "hold_up_time": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "name": "",
+    "power_path_block_id": null,
+    "priority": 0,
+    "selection_group": "",
+    "source_id": "",
+    "transition_requirement": "",
+    "transition_time": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    }
+  },
+  "PROFILE": {
+    "assumptions": [],
+    "evidence_ids": [],
+    "inrush": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "load_id": "",
+    "maximum": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "mode_id": "",
+    "name": "",
+    "peak": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "peak_duration": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "typical": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    }
+  },
+  "RAIL": {
+    "assumptions": [],
+    "current_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "evidence_ids": [],
+    "name": "",
+    "peak_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "tolerance": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "ratio",
+      "value": null
+    },
+    "voltage": {
+      "maximum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "minimum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "nominal": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      }
+    }
+  },
+  "SCENARIO": {
+    "active_path_ids": [],
+    "active_stage_ids": [],
+    "assignments": [],
+    "assumptions": [],
+    "concurrency_reason": "",
+    "description": "",
+    "duty_percent": 0,
+    "name": "",
+    "peak_groups": [],
+    "peak_policy": "UNKNOWN",
+    "stage_quiescent_overrides": []
+  },
+  "SEQUENCE": {
+    "condition": "",
+    "delay": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "evidence_ids": [],
+    "name": "",
+    "predecessor_rail_id": "",
+    "successor_rail_id": ""
+  },
+  "SOURCE": {
+    "assumptions": [],
+    "current_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "evidence_ids": [],
+    "name": "",
+    "peak_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "power_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "W",
+      "value": null
+    },
+    "pulse_duration": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "source_type": "BATTERY",
+    "voltage": {
+      "maximum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "minimum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "nominal": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      }
+    }
+  },
+  "STAGE": {
+    "assumptions": [],
+    "conversion_type": "BUCK",
+    "dropout": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "V",
+      "value": null
+    },
+    "efficiency": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "ratio",
+      "value": null
+    },
+    "efficiency_model": "CONSTANT_EFFICIENCY",
+    "efficiency_points": [],
+    "evidence_ids": [],
+    "input_node_id": "",
+    "input_voltage": {
+      "maximum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "minimum": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      },
+      "nominal": {
+        "evidence_ids": [],
+        "origin": "ENGINEER_ENTERED",
+        "rationale": "UNKNOWN; engineer input required",
+        "unit": "V",
+        "value": null
+      }
+    },
+    "name": "",
+    "output_current_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "output_power_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "W",
+      "value": null
+    },
+    "output_rail_id": "",
+    "peak_limit": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "pulse_duration": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "h",
+      "value": null
+    },
+    "quiescent_current": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "shutdown_current": {
+      "evidence_ids": [],
+      "origin": "ENGINEER_ENTERED",
+      "rationale": "UNKNOWN; engineer input required",
+      "unit": "A",
+      "value": null
+    },
+    "transient_characterized": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": "UI-CURRENT-DIAGRAM",
+      "title": "Open current revision selects current approved diagram",
+      "status": "FAIL",
+      "scope": "Duplicate system-overview snapshots on disposable main project",
+      "stale_invalid_opened": true,
+      "nodes_rendered": 1,
+      "evidence": "screenshots/focused-current-diagram-1794115529047.png",
+      "visible_status": [
+        "STALE · STALE",
+        "STALE_BASELINE: regenerate and reapprove"
+      ]
+    },
+    {
+      "id": "UI-MOBILE-DIALOG",
+      "title": "390px requirement dialog fits and closes by Escape",
+      "status": "PASS",
+      "box": {
+        "x": 29.25,
+        "y": 63.3046875,
+        "width": 331.5,
+        "height": 717.390625
+      },
+      "evidence": "screenshots/focused-mobile-requirement-dialog-1794115529316.png"
+    }
+  ],
+  "errors": []
+}

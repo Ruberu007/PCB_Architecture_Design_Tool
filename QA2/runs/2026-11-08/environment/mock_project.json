@@ -1,0 +1,9 @@
+{
+  "identity_revision": 0,
+  "updated_at": null,
+  "id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+  "name": "QA2 — Mock AI harness (NOT engineering data)",
+  "description": "Canned loopback mock responses only; validates parsing and error handling.",
+  "natural_language_requirements": "Design a rechargeable BLE environmental monitoring device using a temperature and humidity sensor, a low-power MCU, a single-cell Li-ion battery, USB-C charging, a suitable BLE antenna, and a programming/debug interface. The device must support low-power operation. Identify missing engineering requirements instead of inventing specifications.",
+  "verification_state": "UNVERIFIED"
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "selection_id": "SEL-004",
+    "power_baseline_id": "PBASE-001",
+    "rail_ids": [
+      "RAIL-001"
+    ],
+    "load_ids": [
+      "LOAD-001"
+    ],
+    "status": "NOT_VERIFIED",
+    "observed_differences": [
+      "Mode/domain/voltage/current/startup or quantity applicability remains NOT VERIFIED"
+    ],
+    "proposed_updates": [],
+    "evidence_ids": []
+  },
+  {
+    "selection_id": "SEL-005",
+    "power_baseline_id": "PBASE-001",
+    "rail_ids": [],
+    "load_ids": [],
+    "status": "NOT_VERIFIED",
+    "observed_differences": [
+      "No unambiguous selected-component to approved power-load mapping",
+      "Mode/domain/voltage/current/startup or quantity applicability remains NOT VERIFIED"
+    ],
+    "proposed_updates": [],
+    "evidence_ids": []
+  }
+]

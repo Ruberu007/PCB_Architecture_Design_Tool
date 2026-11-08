@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "expected": "DIAG-b3cbbd1c-c814-41b2-8529-2d1b268c9d87",
+  "opened": [
+    "http://127.0.0.1:3142/api/projects/59ecf43d-4099-4c08-86b2-44b7bf19dac8/diagrams/DIAG-b3cbbd1c-c814-41b2-8529-2d1b268c9d87"
+  ],
+  "nodes": 7,
+  "errors": [],
+  "scope": "Live synthetic Rust fixture with stale-last browser response injection"
+}

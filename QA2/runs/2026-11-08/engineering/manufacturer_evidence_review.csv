@@ -1,0 +1,6 @@
+ID,Manufacturer,MPN,Claim checked,Locator,Primary source,Result
+MFG-001,Texas Instruments,TPS62740DSSR,Exact orderable variant and WSON DSS 12-pin package,"Package addendum, PDF page 25",https://www.ti.com/lit/ds/symlink/tps62740.pdf,PASS
+MFG-002,Texas Instruments,TPS62740,Recommended supply range 2.2 to 5.5 V,"Section 8.3, printed page 5",https://www.ti.com/lit/ds/symlink/tps62740.pdf,PASS
+MFG-003,Texas Instruments,TPS62740 vs TPS62742,300 mA vs 400 mA device distinction; operating conditions apply,Pages 1 and 5,https://www.ti.com/lit/ds/symlink/tps62740.pdf,PASS
+MFG-004,Microchip,MCP73831T-2ACI/OT,Exact device code appears in manufacturer package marking table,Printed page 19,https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf,PASS
+MFG-005,Microchip,MCP73831T-2ACI/OT,-2 regulation code is 4.20 V; OT is 5-lead SOT-23,"Product identification, printed page 26",https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf,PASS

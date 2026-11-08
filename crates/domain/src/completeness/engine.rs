@@ -250,6 +250,36 @@ pub fn inventory(c: &Context<'_>) -> Vec<RequiredFunction> {
             out.push(x);
         }
     }
+    let rechargeable = c
+        .requirements
+        .iter()
+        .filter(|r| r.review_status == crate::requirements::ReviewStatus::Approved)
+        .filter(|r| {
+            let text = format!(
+                "{} {} {:?}",
+                r.content.title, r.content.description, r.content.target
+            )
+            .to_ascii_lowercase();
+            ["li-po", "lipo", "li-ion", "lithium", "rechargeable"]
+                .iter()
+                .any(|term| text.contains(term))
+        })
+        .map(|r| r.id.clone())
+        .collect::<Vec<_>>();
+    let battery_records = c.power.records.iter().filter(|r| r.status == crate::power::Review::Approved)
+        .filter(|r| matches!(&r.entity, crate::power::Entity::Battery(b) if matches!(b.chemistry, crate::power::Chemistry::LiIon | crate::power::Chemistry::LiPo | crate::power::Chemistry::LiFePo4)))
+        .map(|r| r.id.clone()).collect::<Vec<_>>();
+    if !rechargeable.is_empty() || !battery_records.is_empty() {
+        let mut x = function("FUNC:BATTERY_PROTECTION".into(),
+            "Rechargeable battery protection: protected pack, integrated or external implementation".into(),
+            "PROTECTION".into(), "BATTERY_PROTECTION_INVESTIGATION");
+        x.requirement_ids = rechargeable;
+        x.dependency_ids = battery_records;
+        x.applicability = Applicability::Unknown;
+        x.obligation_type = "CONDITIONALLY_REQUIRED".into();
+        x.reason = "Confirm pack/device protection, charging safety and operating limits with evidence; no external protection IC is assumed missing".into();
+        out.push(x);
+    }
     for selection in c
         .component
         .selections

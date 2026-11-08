@@ -1,0 +1,9 @@
+{
+  "identity_revision": 0,
+  "updated_at": null,
+  "id": "df1b827c-2631-4a90-8a85-87a82c5c8c52",
+  "name": "QA2 — SYNTHETIC arithmetic vectors (not device specifications)",
+  "description": "Isolated software arithmetic oracle only. Numbers are controlled test data, not product requirements or measured values.",
+  "natural_language_requirements": "SYNTHETIC SOFTWARE TEST: exercise a single processing load and supply path.",
+  "verification_state": "UNVERIFIED"
+}

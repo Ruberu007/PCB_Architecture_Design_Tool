@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-08 Asia/Colombo",
+  "commit": "529d70cf414c05296c1b22223503ff03c2fc7b63",
+  "release_readiness": "BLOCKED - NOT RELEASE-READY",
+  "managed_cases": {
+    "PASS": 173,
+    "FAIL": 3,
+    "BLOCKED": 11,
+    "NOT_APPLICABLE": 6,
+    "NOT_RUN": 1
+  },
+  "managed_total": 194,
+  "rust_tests": {
+    "PASS": 186,
+    "ignored": 5
+  },
+  "frontend_tests": {
+    "PASS": 92,
+    "skipped": 12
+  },
+  "synthetic_diagram_package_integration": "PASS",
+  "automated_checks": [
+    {
+      "name": "rust_fmt",
+      "command": "cargo fmt --all -- --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_seconds": 1.39,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/rust_fmt.log"
+    },
+    {
+      "name": "rust_check",
+      "command": "cargo check --workspace --locked --offline",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_seconds": 110.52,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/rust_check.log"
+    },
+    {
+      "name": "rust_clippy",
+      "command": "cargo clippy --workspace --all-targets --all-features --locked --offline -- -D warnings",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_seconds": 39.35,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/rust_clippy.log"
+    },
+    {
+      "name": "rust_tests",
+      "command": "cargo test --workspace --locked --offline",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_seconds": 404.67,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/rust_tests.log"
+    },
+    {
+      "name": "frontend_types",
+      "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 9.56,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/frontend_types.log"
+    },
+    {
+      "name": "frontend_lint",
+      "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/eslint/bin/eslint.js . --max-warnings 0",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 37.82,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/frontend_lint.log"
+    },
+    {
+      "name": "frontend_tests",
+      "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/vitest/vitest.mjs run --config <repo>/QA2/runs/2026-11-08/scripts/config/qa2.vitest.config.mjs",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 81.68,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/frontend_tests.log"
+    },
+    {
+      "name": "frontend_build",
+      "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/vite/bin/vite.js build --config <repo>/QA2/runs/2026-11-08/scripts/config/qa2.vite.config.mjs",
+      "cwd": "frontend",
+      "exit_code": 0,
+      "duration_seconds": 15.71,
+      "result": "PASS",
+      "log": "QA2/runs/2026-11-08/logs/frontend_build.log"
+    }
+  ],
+  "route_loads": 48,
+  "route_loads_pass": 48,
+  "tab_interactions": 171,
+  "responsive_checks": 192,
+  "responsive_failures": 2,
+  "unique_route_viewport_combinations": 64,
+  "responsive_contexts": [
+    "partial real-source project",
+    "synthetic approved fixture",
+    "completed-with-exceptions project"
+  ],
+  "special_browser_cases": 29,
+  "focused_browser_cases": [
+    {
+      "id": "UI-CURRENT-DIAGRAM",
+      "title": "Open current revision selects current approved diagram",
+      "status": "FAIL",
+      "scope": "Duplicate system-overview snapshots on disposable main project",
+      "stale_invalid_opened": true,
+      "nodes_rendered": 1,
+      "evidence": "screenshots/focused-current-diagram-1794115529047.png",
+      "visible_status": [
+        "STALE \u00b7 STALE",
+        "STALE_BASELINE: regenerate and reapprove"
+      ]
+    },
+    {
+      "id": "UI-MOBILE-DIALOG",
+      "title": "390px requirement dialog fits and closes by Escape",
+      "status": "PASS",
+      "box": {
+        "x": 29.25,
+        "y": 63.3046875,
+        "width": 331.5,
+        "height": 717.390625
+      },
+      "evidence": "screenshots/focused-mobile-requirement-dialog-1794115529316.png"
+    }
+  ],
+  "screenshots": 447,
+  "uncaught_browser_errors": 0,
+  "api_requests": 793,
+  "live_provider": null,
+  "live_model": null,
+  "live_requests": 0,
+  "estimated_live_cost": "UNKNOWN - no paid request issued; pricing not assessed",
+  "mock_only_requests": 21,
+  "defect_severity": {
+    "HIGH": 2,
+    "MEDIUM": 2,
+    "LOW": 1
+  },
+  "new_defects_beyond_previous_QA2": 0,
+  "confirmed_findings": 5,
+  "defects_fixed": 0,
+  "repository_integrity": "PASS",
+  "database_persistence": {
+    "status": "PASS",
+    "table_count": 146,
+    "changed_tables": [],
+    "populated_tables": 97,
+    "sqlite_integrity": "ok",
+    "foreign_key_violations": []
+  }
+}

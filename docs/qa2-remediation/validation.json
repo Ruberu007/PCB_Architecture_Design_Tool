@@ -1,0 +1,93 @@
+{
+  "timestamp_utc": "2026-11-08T06:20:16.648878+00:00",
+  "rust_workspace": {
+    "status": "PASS",
+    "passed": 197,
+    "ignored": 5,
+    "note": "Full suite before the final legacy-analysis reuse refinement; affected requirement suite rerun below."
+  },
+  "rust_requirements_final": {
+    "status": "PASS",
+    "passed": 15,
+    "includes_legacy_pending_analysis_reuse": true
+  },
+  "frontend": {
+    "status": "PASS",
+    "passed": 94,
+    "skipped_opt_in": 12
+  },
+  "react_rust_diagram_package_integration": {
+    "status": "PASS",
+    "passed": 1,
+    "live_provider": false
+  },
+  "clippy": {
+    "status": "PASS",
+    "warnings_denied": true
+  },
+  "eslint": {
+    "status": "PASS"
+  },
+  "typescript": {
+    "status": "PASS"
+  },
+  "production_build": {
+    "status": "PASS"
+  },
+  "cargo_fmt": {
+    "status": "PASS"
+  },
+  "git_diff_check": {
+    "status": "PASS"
+  },
+  "populated_chromium_responsive": {
+    "results": [
+      {
+        "test": "populated-research",
+        "width": 390,
+        "document": 390,
+        "cards": 3,
+        "overflow": [],
+        "status": "PASS"
+      },
+      {
+        "test": "populated-research",
+        "width": 768,
+        "document": 768,
+        "cards": 3,
+        "overflow": [],
+        "status": "PASS"
+      },
+      {
+        "test": "populated-research",
+        "width": 1440,
+        "document": 1440,
+        "cards": 3,
+        "overflow": [],
+        "status": "PASS"
+      },
+      {
+        "test": "populated-research",
+        "width": 1920,
+        "document": 1920,
+        "cards": 3,
+        "overflow": [],
+        "status": "PASS"
+      }
+    ],
+    "errors": []
+  },
+  "current_diagram_chromium": {
+    "status": "PASS",
+    "expected": "DIAG-b3cbbd1c-c814-41b2-8529-2d1b268c9d87",
+    "opened": [
+      "http://127.0.0.1:3142/api/projects/59ecf43d-4099-4c08-86b2-44b7bf19dac8/diagrams/DIAG-b3cbbd1c-c814-41b2-8529-2d1b268c9d87"
+    ],
+    "nodes": 7,
+    "errors": [],
+    "scope": "Live synthetic Rust fixture with stale-last browser response injection"
+  },
+  "live_paid_provider_requests": 0,
+  "production_database_modified": false,
+  "original_qa2_evidence_modified": false
+}

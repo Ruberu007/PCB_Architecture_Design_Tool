@@ -1,0 +1,564 @@
+{
+  "id": "",
+  "fingerprint": "93b1578e18f4380b9d86be67e802d263b44a41e32b62a4746217ed3a53416594",
+  "status": "CURRENT",
+  "can_approve": true,
+  "summary": {
+    "functional_blocks": 7,
+    "implemented": 0,
+    "partial": 1,
+    "not_implemented": 4,
+    "not_verified": 2,
+    "component_types": 2,
+    "physical_components": 2,
+    "power_review_required": 2,
+    "critical_issues": 0
+  },
+  "completeness": [
+    {
+      "block_id": "BLOCK-003",
+      "status": "NOT_IMPLEMENTED",
+      "selection_ids": [],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    },
+    {
+      "block_id": "BLOCK-004",
+      "status": "NOT_IMPLEMENTED",
+      "selection_ids": [],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    },
+    {
+      "block_id": "BLOCK-005",
+      "status": "NOT_VERIFIED",
+      "selection_ids": [
+        "SEL-004"
+      ],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    },
+    {
+      "block_id": "BLOCK-006",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "selection_ids": [
+        "SEL-005"
+      ],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    },
+    {
+      "block_id": "BLOCK-007",
+      "status": "NOT_VERIFIED",
+      "selection_ids": [
+        "SEL-005"
+      ],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    },
+    {
+      "block_id": "BLOCK-008",
+      "status": "NOT_IMPLEMENTED",
+      "selection_ids": [],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    },
+    {
+      "block_id": "BLOCK-009",
+      "status": "NOT_IMPLEMENTED",
+      "selection_ids": [],
+      "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage"
+    }
+  ],
+  "issues": [
+    {
+      "key": "LIFECYCLE:SEL-004",
+      "issue_type": "LIFECYCLE_RISK",
+      "severity": "MEDIUM",
+      "description": "Lifecycle is unknown or carries a manufacturer lifecycle risk",
+      "selection_id": "SEL-004",
+      "block_ids": [],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-020"
+    },
+    {
+      "key": "AVAILABILITY:SEL-004",
+      "issue_type": "AVAILABILITY_RISK",
+      "severity": "LOW",
+      "description": "Procurement availability, cost and lead time are UNKNOWN; no distributor integration",
+      "selection_id": "SEL-004",
+      "block_ids": [],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "blocking": false,
+      "waivable": true,
+      "exception_id": null
+    },
+    {
+      "key": "EVALUATION:SEL-004:BLOCK-005",
+      "issue_type": "MISSING_EVIDENCE",
+      "severity": "HIGH",
+      "description": "No current Milestone 7 evaluation for this component/block allocation",
+      "selection_id": "SEL-004",
+      "block_ids": [
+        "BLOCK-005"
+      ],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-021"
+    },
+    {
+      "key": "POWER:SEL-004",
+      "issue_type": "MISSING_EVIDENCE",
+      "severity": "HIGH",
+      "description": "Power NotVerified: Mode/domain/voltage/current/startup or quantity applicability remains NOT VERIFIED",
+      "selection_id": "SEL-004",
+      "block_ids": [
+        "BLOCK-005"
+      ],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-022"
+    },
+    {
+      "key": "LIFECYCLE:SEL-005",
+      "issue_type": "LIFECYCLE_RISK",
+      "severity": "MEDIUM",
+      "description": "Lifecycle is unknown or carries a manufacturer lifecycle risk",
+      "selection_id": "SEL-005",
+      "block_ids": [],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-023"
+    },
+    {
+      "key": "AVAILABILITY:SEL-005",
+      "issue_type": "AVAILABILITY_RISK",
+      "severity": "LOW",
+      "description": "Procurement availability, cost and lead time are UNKNOWN; no distributor integration",
+      "selection_id": "SEL-005",
+      "block_ids": [],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "blocking": false,
+      "waivable": true,
+      "exception_id": null
+    },
+    {
+      "key": "EVALUATION:SEL-005:BLOCK-007",
+      "issue_type": "MISSING_EVIDENCE",
+      "severity": "HIGH",
+      "description": "No current Milestone 7 evaluation for this component/block allocation",
+      "selection_id": "SEL-005",
+      "block_ids": [
+        "BLOCK-007"
+      ],
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "component_ids": [
+        "COMP-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-024"
+    },
+    {
+      "key": "EVALUATION:SEL-005:BLOCK-006",
+      "issue_type": "MISSING_EVIDENCE",
+      "severity": "HIGH",
+      "description": "No current Milestone 7 evaluation for this component/block allocation",
+      "selection_id": "SEL-005",
+      "block_ids": [
+        "BLOCK-006"
+      ],
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "component_ids": [
+        "COMP-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-025"
+    },
+    {
+      "key": "POWER:SEL-005",
+      "issue_type": "MISSING_EVIDENCE",
+      "severity": "HIGH",
+      "description": "Power NotVerified: No unambiguous selected-component to approved power-load mapping; Mode/domain/voltage/current/startup or quantity applicability remains NOT VERIFIED",
+      "selection_id": "SEL-005",
+      "block_ids": [
+        "BLOCK-007",
+        "BLOCK-006"
+      ],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-026"
+    },
+    {
+      "key": "BLOCK:BLOCK-003",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "BLE communication: NOT_IMPLEMENTED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-003"
+      ],
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-027"
+    },
+    {
+      "key": "BLOCK:BLOCK-004",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "Temperature/humidity sensing: NOT_IMPLEMENTED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-004"
+      ],
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-028"
+    },
+    {
+      "key": "BLOCK:BLOCK-005",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "Processing (low-power MCU): NOT_VERIFIED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-005"
+      ],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-029"
+    },
+    {
+      "key": "BLOCK:BLOCK-006",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "Rechargeable battery: PARTIALLY_IMPLEMENTED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-006"
+      ],
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-030"
+    },
+    {
+      "key": "BLOCK:BLOCK-007",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "USB-C charging: NOT_VERIFIED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-007"
+      ],
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-031"
+    },
+    {
+      "key": "BLOCK:BLOCK-008",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "BLE antenna implementation: NOT_IMPLEMENTED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-008"
+      ],
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-032"
+    },
+    {
+      "key": "BLOCK:BLOCK-009",
+      "issue_type": "MISSING_SELECTION",
+      "severity": "HIGH",
+      "description": "Programming/debug access: NOT_IMPLEMENTED",
+      "selection_id": null,
+      "block_ids": [
+        "BLOCK-009"
+      ],
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "component_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-033"
+    },
+    {
+      "key": "INTEGRATION:SEL-004:POWER_SUPPLY",
+      "issue_type": "INTEGRATION_DEPENDENCY",
+      "severity": "HIGH",
+      "description": "Power supply mapping, startup and shutdown conditions",
+      "selection_id": "SEL-004",
+      "block_ids": [],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-034"
+    },
+    {
+      "key": "INTEGRATION:SEL-004:FUNCTIONAL:DEP-001",
+      "issue_type": "INTEGRATION_DEPENDENCY",
+      "severity": "HIGH",
+      "description": "Approved dependency CommunicatesWith: MCU reads sensor",
+      "selection_id": "SEL-004",
+      "block_ids": [
+        "BLOCK-004"
+      ],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-035"
+    },
+    {
+      "key": "INTEGRATION:SEL-004:INTERFACE:IF-001",
+      "issue_type": "INTEGRATION_DEPENDENCY",
+      "severity": "HIGH",
+      "description": "I2c Bidirectional: protocol, direction, logic levels, performance and pin availability require review",
+      "selection_id": "SEL-004",
+      "block_ids": [
+        "BLOCK-004"
+      ],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-036"
+    },
+    {
+      "key": "INTEGRATION:SEL-004:INTERFACE:IF-002",
+      "issue_type": "INTEGRATION_DEPENDENCY",
+      "severity": "HIGH",
+      "description": "Swd Bidirectional: protocol, direction, logic levels, performance and pin availability require review",
+      "selection_id": "SEL-004",
+      "block_ids": [
+        "BLOCK-009"
+      ],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-037"
+    },
+    {
+      "key": "INTEGRATION:SEL-005:POWER_SUPPLY",
+      "issue_type": "INTEGRATION_DEPENDENCY",
+      "severity": "HIGH",
+      "description": "Power supply mapping, startup and shutdown conditions",
+      "selection_id": "SEL-005",
+      "block_ids": [],
+      "requirement_ids": [],
+      "component_ids": [
+        "COMP-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "ACCEPTED_RISK",
+      "blocking": true,
+      "waivable": true,
+      "exception_id": "CEXC-038"
+    }
+  ],
+  "integration": [
+    {
+      "key": "INTEGRATION:SEL-004:POWER_SUPPLY",
+      "selection_id": "SEL-004",
+      "dependency_type": "POWER_SUPPLY",
+      "description": "Power supply mapping, startup and shutdown conditions",
+      "related_block_id": null,
+      "status": "NOT_VERIFIED",
+      "evidence_ids": []
+    },
+    {
+      "key": "INTEGRATION:SEL-004:FUNCTIONAL:DEP-001",
+      "selection_id": "SEL-004",
+      "dependency_type": "FUNCTIONAL:DEP-001",
+      "description": "Approved dependency CommunicatesWith: MCU reads sensor",
+      "related_block_id": "BLOCK-004",
+      "status": "NOT_VERIFIED",
+      "evidence_ids": []
+    },
+    {
+      "key": "INTEGRATION:SEL-004:INTERFACE:IF-001",
+      "selection_id": "SEL-004",
+      "dependency_type": "INTERFACE:IF-001",
+      "description": "I2c Bidirectional: protocol, direction, logic levels, performance and pin availability require review",
+      "related_block_id": "BLOCK-004",
+      "status": "NOT_VERIFIED",
+      "evidence_ids": []
+    },
+    {
+      "key": "INTEGRATION:SEL-004:INTERFACE:IF-002",
+      "selection_id": "SEL-004",
+      "dependency_type": "INTERFACE:IF-002",
+      "description": "Swd Bidirectional: protocol, direction, logic levels, performance and pin availability require review",
+      "related_block_id": "BLOCK-009",
+      "status": "NOT_VERIFIED",
+      "evidence_ids": []
+    },
+    {
+      "key": "INTEGRATION:SEL-005:POWER_SUPPLY",
+      "selection_id": "SEL-005",
+      "dependency_type": "POWER_SUPPLY",
+      "description": "Power supply mapping, startup and shutdown conditions",
+      "related_block_id": null,
+      "status": "NOT_VERIFIED",
+      "evidence_ids": []
+    }
+  ],
+  "power_impacts": [
+    {
+      "selection_id": "SEL-004",
+      "power_baseline_id": "PBASE-001",
+      "rail_ids": [
+        "RAIL-001"
+      ],
+      "load_ids": [
+        "LOAD-001"
+      ],
+      "status": "NOT_VERIFIED",
+      "observed_differences": [
+        "Mode/domain/voltage/current/startup or quantity applicability remains NOT VERIFIED"
+      ],
+      "proposed_updates": [],
+      "evidence_ids": []
+    },
+    {
+      "selection_id": "SEL-005",
+      "power_baseline_id": "PBASE-001",
+      "rail_ids": [],
+      "load_ids": [],
+      "status": "NOT_VERIFIED",
+      "observed_differences": [
+        "No unambiguous selected-component to approved power-load mapping",
+        "Mode/domain/voltage/current/startup or quantity applicability remains NOT VERIFIED"
+      ],
+      "proposed_updates": [],
+      "evidence_ids": []
+    }
+  ],
+  "created_at": ""
+}

@@ -594,3 +594,51 @@ async fn automatic_search_reuses_provider_and_keeps_extracted_specs_pending() {
             .is_empty()
     );
 }
+
+struct HeldFetcher(Arc<tokio::sync::Notify>);
+#[async_trait]
+impl pcb_server::research::documents::DocumentFetcher for HeldFetcher {
+    async fn fetch(&self, _: &str, _: usize) -> Result<FetchedDocument, String> {
+        self.0.notified().await;
+        Err("Released synthetic request".into())
+    }
+}
+#[tokio::test]
+async fn busy_import_does_not_persist_a_component_or_candidate() {
+    let (mut f, _) = component_ready(false).await;
+    let gate = Arc::new(tokio::sync::Notify::new());
+    f.app = app(AppState::new(f.store.clone()).with_research(
+        pcb_server::research::ResearchRuntime::new(
+            Arc::new(ComponentSearch),
+            Arc::new(HeldFetcher(gate.clone())),
+            Arc::new(pcb_server::research::documents::TechnicalDocumentParser),
+            TrustedSourceRegistry::default(),
+            Default::default(),
+        ),
+    ));
+    let mut input = component_input();
+    input["product_url"] = json!("https://www.ti.com/m7-held.html");
+    let (status, body) = call(
+        &f,
+        "POST",
+        "components/import",
+        json!({"functional_block_id":"BLOCK-001","component":input}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let before = component_workspace(&f).await;
+    input["manufacturer_part_number"] = json!("MUST-NOT-BE-SAVED");
+    let (status, body) = call(
+        &f,
+        "POST",
+        "components/import",
+        json!({"functional_block_id":"BLOCK-001","component":input}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+    let after = component_workspace(&f).await;
+    assert_eq!(before["components"], after["components"]);
+    assert_eq!(before["candidates"], after["candidates"]);
+    assert_eq!(before["plans"], after["plans"]);
+    gate.notify_one();
+}

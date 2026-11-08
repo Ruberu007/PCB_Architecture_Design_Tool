@@ -1,0 +1,374 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "BLE",
+        "title": "Bluetooth Low Energy communication",
+        "description": "Bluetooth Low Energy communication. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Bluetooth Low Energy communication"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "rechargeable BLE environmental monitoring device",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.777Z",
+      "updated_at": "2026-11-08T04:59:45.777Z"
+    },
+    {
+      "id": "REQ-002",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "SENSOR",
+        "title": "Temperature and humidity sensing",
+        "description": "Temperature and humidity sensing. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Temperature and humidity sensing"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "a temperature and humidity sensor",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.777Z",
+      "updated_at": "2026-11-08T04:59:45.777Z"
+    },
+    {
+      "id": "REQ-003",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "PROCESSING",
+        "title": "Low-power microcontroller",
+        "description": "Low-power microcontroller. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Low-power microcontroller"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "a low-power MCU",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.778Z",
+      "updated_at": "2026-11-08T04:59:45.778Z"
+    },
+    {
+      "id": "REQ-004",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "BATTERY",
+        "title": "Single-cell Li-ion rechargeable battery",
+        "description": "Single-cell Li-ion rechargeable battery. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Single-cell Li-ion rechargeable battery"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "a single-cell Li-ion battery",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.778Z",
+      "updated_at": "2026-11-08T04:59:45.778Z"
+    },
+    {
+      "id": "REQ-005",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "CHARGING",
+        "title": "USB-C charging",
+        "description": "USB-C charging. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "USB-C charging"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "USB-C charging",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.779Z",
+      "updated_at": "2026-11-08T04:59:45.779Z"
+    },
+    {
+      "id": "REQ-006",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "RF",
+        "title": "Suitable BLE antenna implementation",
+        "description": "Suitable BLE antenna implementation. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Suitable BLE antenna implementation"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "a suitable BLE antenna",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.779Z",
+      "updated_at": "2026-11-08T04:59:45.779Z"
+    },
+    {
+      "id": "REQ-007",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "FIRMWARE",
+        "title": "Programming/debug interface",
+        "description": "Programming/debug interface. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Programming/debug interface"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "a programming/debug interface",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.779Z",
+      "updated_at": "2026-11-08T04:59:45.779Z"
+    },
+    {
+      "id": "REQ-008",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "content": {
+        "category": "POWER",
+        "title": "Low-power operation",
+        "description": "Low-power operation. No numeric target was stated.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Low-power operation"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "USER_STATED",
+      "confidence": "HIGH",
+      "verification_status": "UNVERIFIED",
+      "review_status": "PENDING_REVIEW",
+      "rationale": "Directly stated in the submitted text",
+      "source_text": "The device must support low-power operation.",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 1,
+      "content_revision": 1,
+      "created_at": "2026-11-08T04:59:45.780Z",
+      "updated_at": "2026-11-08T04:59:45.780Z"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "project_id": "7fdfd98b-de92-46b4-8636-1a5e439e5c57",
+      "source_text": "Design a rechargeable BLE environmental monitoring device using a temperature and humidity sensor, a low-power MCU, a single-cell Li-ion battery, USB-C charging, a suitable BLE antenna, and a programming/debug interface. The device must support low-power operation. Identify missing engineering requirements instead of inventing specifications.",
+      "provider": "OPENAI_COMPATIBLE",
+      "model": "qa2-mock-ok",
+      "prompt_version": "requirements-v1",
+      "summary": "QA2 MOCK: stated functions captured; numeric targets left unknown for engineer review.",
+      "created_at": "2026-11-08T04:59:45.775Z"
+    }
+  ],
+  "missing_information": [
+    {
+      "id": "MISS-85e8ba19-c750-4cb7-aa28-5c496af23687",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "BATTERY",
+      "source_text": "",
+      "question": "What battery capacity is required?",
+      "reason": "Capacity was not stated; it must not be invented.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    },
+    {
+      "id": "MISS-d8650894-524a-4d70-a69a-83d220c4fa27",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "POWER",
+      "source_text": "",
+      "question": "What minimum runtime between charges is required?",
+      "reason": "Runtime was not stated.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    },
+    {
+      "id": "MISS-4a3e58b3-4e07-4530-9c25-9fdabf98ffeb",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "SENSOR",
+      "source_text": "",
+      "question": "What temperature and humidity accuracy and range are required?",
+      "reason": "Sensor accuracy was not stated.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    },
+    {
+      "id": "MISS-c7f07388-b34e-4f0e-8685-cbaf7dae68c1",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "MECHANICAL",
+      "source_text": "",
+      "question": "What PCB/enclosure dimensions are required?",
+      "reason": "Dimensions were not stated.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    },
+    {
+      "id": "MISS-576fce0e-84ae-406a-ba84-a9a88844b996",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "RF",
+      "source_text": "",
+      "question": "What BLE range and antenna gain/type are required?",
+      "reason": "Range and antenna gain were not stated.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    },
+    {
+      "id": "MISS-ada8e05e-dac4-4e3d-be2a-5a5bd3d7337f",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "CHARGING",
+      "source_text": "",
+      "question": "What charging current/time is required?",
+      "reason": "Charging current was not stated.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    },
+    {
+      "id": "MISS-1a5d8f47-3e97-4aba-af27-83add6fa5ff6",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "MISSING_INFORMATION",
+      "category": "ENVIRONMENTAL",
+      "source_text": "",
+      "question": "What operating temperature range applies?",
+      "reason": "Environmental limits were not stated.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "AMB-11990f2b-01c0-49dc-838b-1ca633f559bf",
+      "analysis_id": "c9bc21ac-5029-4d6f-80f3-c3bc88765eab",
+      "kind": "AMBIGUITY",
+      "category": "POWER",
+      "source_text": "The device must support low-power operation.",
+      "question": "What quantitative limit defines low-power operation?",
+      "reason": "\"Low-power\" is not quantified.",
+      "importance": "HIGH",
+      "status": "OPEN",
+      "answer": null
+    }
+  ],
+  "assumptions": [],
+  "conflicts": []
+}

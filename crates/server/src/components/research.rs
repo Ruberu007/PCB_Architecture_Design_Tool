@@ -32,6 +32,8 @@ struct ExtractedPart {
     parameters: Vec<ParameterInput>,
 }
 pub async fn manual(s: &AppState, p: Uuid, input: ImportInput) -> Result<String, ApiError> {
+    let _launch = s.research.component_launches.lock().await;
+    let permit = reserve(s, p).await?;
     let id = service::upsert(s, p, &input.functional_block_id, input.component.clone()).await?;
     let w = service::workspace(s, p).await?;
     let plan = if let Some(v) = w.plans.iter().rev().find(|v| {
@@ -58,10 +60,12 @@ pub async fn manual(s: &AppState, p: Uuid, input: ImportInput) -> Result<String,
         .into_iter()
         .flatten()
         .collect::<Vec<_>>();
-    launch(s, p, plan, Some((id.clone(), urls))).await?;
+    launch(s, p, plan, Some((id.clone(), urls)), permit).await?;
     Ok(id)
 }
 pub async fn start(s: &AppState, p: Uuid, id: &str) -> Result<String, ApiError> {
+    let _launch = s.research.component_launches.lock().await;
+    let permit = reserve(s, p).await?;
     let w = service::workspace(s, p).await?;
     service::ready(&w)?;
     let plan = w
@@ -77,14 +81,11 @@ pub async fn start(s: &AppState, p: Uuid, id: &str) -> Result<String, ApiError> 
             "Search plan belongs to stale engineering baselines",
         ));
     }
-    launch(s, p, plan, None).await
+    launch(s, p, plan, None, permit).await
 }
-async fn launch(
-    s: &AppState,
-    p: Uuid,
-    plan: SearchPlan,
-    manual: Option<(String, Vec<String>)>,
-) -> Result<String, ApiError> {
+// Reserve capacity and reject an active project before manual import writes.
+// The launch mutex closes the gap between the preflight and session creation.
+async fn reserve(s: &AppState, p: Uuid) -> Result<tokio::sync::OwnedSemaphorePermit, ApiError> {
     if let Some(e) = &s.research.configuration_error {
         return Err(service::bad(e));
     }
@@ -95,6 +96,22 @@ async fn launch(
             "Research concurrency budget is full".into(),
         )
     })?;
+    let busy: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM component_research_sessions WHERE project_id=? AND status IN ('QUEUED','SEARCHING','FETCHING','EXTRACTING','EVALUATING'))")
+        .bind(p.to_string()).fetch_one(&s.store.pool).await?;
+    if busy {
+        return Err(service::bad(
+            "Component research is already running for this project",
+        ));
+    }
+    Ok(permit)
+}
+async fn launch(
+    s: &AppState,
+    p: Uuid,
+    plan: SearchPlan,
+    manual: Option<(String, Vec<String>)>,
+    permit: tokio::sync::OwnedSemaphorePermit,
+) -> Result<String, ApiError> {
     let w = service::workspace(s, p).await?;
     service::block(&w, &plan.functional_block_id)?;
     if Some(&plan.functional_baseline_id) != w.functional_baseline_id.as_ref()

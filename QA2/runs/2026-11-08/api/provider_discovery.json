@@ -1,0 +1,30 @@
+[
+  {
+    "provider": "OPENAI",
+    "available": true
+  },
+  {
+    "provider": "ANTHROPIC",
+    "available": false
+  },
+  {
+    "provider": "GOOGLE_GEMINI",
+    "available": false
+  },
+  {
+    "provider": "OPENROUTER",
+    "available": true
+  },
+  {
+    "provider": "OLLAMA",
+    "available": true
+  },
+  {
+    "provider": "OPENAI_COMPATIBLE",
+    "available": true
+  },
+  {
+    "provider": "CUSTOM",
+    "available": false
+  }
+]

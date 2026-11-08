@@ -1,0 +1,118 @@
+{
+  "status": 200,
+  "body": {
+    "id": "DIAG-ed5c45b8-c09b-4faa-930f-3384d24e4c20",
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "name": "SYSTEM_OVERVIEW",
+    "diagram_type": "SYSTEM_OVERVIEW",
+    "revision": 1,
+    "lifecycle_status": "GENERATED",
+    "source_fingerprint": "06343aba09ec7263af525f7859443716eb989562aac8df86a2b47cba3b34cb44",
+    "source_baseline_context": {
+      "architecture": {
+        "id": "SEL-003",
+        "revision": 1,
+        "status": "CURRENT"
+      },
+      "completeness": null,
+      "component": null,
+      "consistent": false,
+      "requirements": null,
+      "source_fingerprint": "10b4054ae06e13ee83c8512d8d3c5a4daa8a0b701861b6c8d9bff8e425228131",
+      "traceability": null,
+      "verification": null
+    },
+    "nodes": [
+      {
+        "id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "artifact": {
+          "id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+          "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+          "artifact_type": "SYSTEM_ARCHITECTURE",
+          "artifact_id": "SYSARCH-001",
+          "artifact_version": "1",
+          "title": "Integrated BLE SoC concept",
+          "summary": "Integrated BLE SoC concept",
+          "lifecycle_status": "CURRENT",
+          "source_baseline_id": "SEL-003",
+          "data": {
+            "architecture_type": "ENGINEER_DEFINED",
+            "assumptions": [],
+            "capabilities": [
+              {
+                "assumptions": [],
+                "coverage_status": "UNKNOWN",
+                "description": "Conceptual coverage; implementation unknown",
+                "evidence_ids": [],
+                "id": "CAP-001",
+                "kind": "BLE",
+                "limitations": [
+                  "No component or electrical verification"
+                ],
+                "name": "Monitoring + BLE",
+                "requirement_ids": [
+                  "REQ-001",
+                  "REQ-002",
+                  "REQ-003",
+                  "REQ-004",
+                  "REQ-005",
+                  "REQ-006",
+                  "REQ-007",
+                  "REQ-008"
+                ]
+              }
+            ],
+            "created_at": "2026-11-08T05:02:03.645Z",
+            "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+            "id": "SYSARCH-001",
+            "integration_compatibility": "NOT_VERIFIED",
+            "limitations": [
+              "QA2 conceptual; no manufacturer evidence"
+            ],
+            "name": "Integrated BLE SoC concept",
+            "origin": "ENGINEER_CREATED",
+            "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+            "reference_ids": [],
+            "revision": 1,
+            "status": "DRAFT",
+            "updated_at": "2026-11-08T05:02:03.645Z",
+            "verification_status": "UNVERIFIED"
+          }
+        },
+        "node_type": "SUBSYSTEM",
+        "parent_node_id": null,
+        "verification": [],
+        "verification_summary": "NOT_VERIFIED",
+        "evidence_reviews": [],
+        "completeness_states": [],
+        "traceability": [],
+        "finding_ids": []
+      }
+    ],
+    "edges": [],
+    "layout": {
+      "navigation_path": [],
+      "groups": [],
+      "styles": {},
+      "edge_routes": {},
+      "mode": "LEFT_TO_RIGHT",
+      "positions": {
+        "SYSTEM_ARCHITECTURE:SYSARCH-001": {
+          "x": 40.0,
+          "y": 100.0,
+          "width": 260.0,
+          "height": 110.0
+        }
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "collapsed_groups": [],
+      "visible_layers": [],
+      "annotations": []
+    },
+    "created_at": "2026-11-08T05:03:54.258905Z"
+  }
+}

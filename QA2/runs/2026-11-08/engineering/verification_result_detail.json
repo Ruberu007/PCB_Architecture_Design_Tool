@@ -1,0 +1,81 @@
+{
+  "id": "VER-001",
+  "requirement_id": "REQ-001",
+  "plan_id": "VPLAN-001",
+  "method": "ANALYSIS",
+  "scope": "COMPONENT_LEVEL",
+  "outcome": "NOT_VERIFIED",
+  "execution_state": "COMPLETED",
+  "summary": "NotVerified within ComponentLevel using Analysis; mandatory FAIL takes precedence over missing critical checks, then warnings, then complete PASS",
+  "checks": [
+    {
+      "id": "VCHK-001",
+      "plan_id": "VPLAN-001",
+      "spec": {
+        "key": "PRIMARY",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "check_type": "OTHER",
+        "parameter": "EXPLICIT_MAPPING_REQUIRED",
+        "operation": "EQUALS",
+        "expected": {
+          "kind": "ENUM",
+          "value": "Bluetooth Low Energy communication"
+        },
+        "unit": "none",
+        "conditions": {
+          "basis": "OTHER",
+          "operating_mode": null,
+          "supply_domain": null,
+          "temperature": null,
+          "supply_voltage": null,
+          "sampling": "UNSPECIFIED",
+          "notes": ""
+        },
+        "peer_conditions": {
+          "basis": "OTHER",
+          "operating_mode": null,
+          "supply_domain": null,
+          "temperature": null,
+          "supply_voltage": null,
+          "sampling": "UNSPECIFIED",
+          "notes": ""
+        },
+        "selection_ids": [],
+        "peer_selection_id": null,
+        "implementation_id": null,
+        "quantity_mode": "EACH_COMPONENT",
+        "mandatory": true,
+        "critical": true,
+        "rationale": "Approved REQ-001 content revision 2; target and units preserved. Scoped assessment only"
+      },
+      "status": "NOT_VERIFIED",
+      "actual_value": {
+        "kind": "UNKNOWN"
+      },
+      "actual_unit": null,
+      "explanation": "Verification plan is not engineer-reviewed",
+      "evidence_ids": [],
+      "input_references": [],
+      "calculation_ids": [],
+      "missing_information": [
+        "Verification plan is not engineer-reviewed"
+      ],
+      "limitations": [
+        "Assessment is limited to the stated verification scope; no physical or certification claim from analytical data"
+      ],
+      "calculated_at": "1794114782 s since Unix epoch UTC"
+    }
+  ],
+  "evidence_ids": [],
+  "calculation_ids": [],
+  "assumptions": [],
+  "limitations": [
+    "Component selected ≠ requirement verified; analytical PASS ≠ physical test or product certification; report approval preserves original outcomes",
+    "Component architecture has explicit exceptions; relevant missing verification remains unverified and exceptions do not establish evidence"
+  ],
+  "dependency_fingerprint": "5ce98db430bcea8a15db30fb9020f049dedb0f876e35764ad45a69415a523e2f",
+  "reviewed_status": "PENDING_REVIEW",
+  "created_at": "1794114782 s since Unix epoch UTC"
+}

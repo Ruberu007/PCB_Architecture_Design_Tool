@@ -1,0 +1,36 @@
+{
+  "id": "COMPONENT_SELECTION:SEL-004",
+  "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+  "artifact_type": "COMPONENT_SELECTION",
+  "artifact_id": "SEL-004",
+  "artifact_version": "2",
+  "title": "Texas Instruments TPS62740DSSR ×1",
+  "summary": "Texas Instruments TPS62740DSSR ×1",
+  "lifecycle_status": "CURRENT",
+  "source_baseline_id": "COMPBASE-001",
+  "data": {
+    "actor": "LOCAL_UNAUTHENTICATED:Independent QA2 reviewer",
+    "created_at": "1794114507 s since Unix epoch UTC",
+    "deleted": false,
+    "id": "SEL-004",
+    "input": {
+      "acknowledged_unknowns": true,
+      "component_id": "COMP-001",
+      "evidence_ids": [
+        "CEVID-004"
+      ],
+      "origin": "ENGINEER_SELECTED",
+      "quantity": 1,
+      "rationale": "QA2 explicitly re-reviewed this disposable selection after grounded source evidence changed. Unknown board suitability retained.",
+      "reference_designators": [
+        "U2"
+      ],
+      "role": "PRIMARY",
+      "status": "SELECTED"
+    },
+    "project_id": "28a44e03-7fe9-47e8-adb0-d6f4505df8ad",
+    "revision": 2,
+    "updated_at": "1794114638 s since Unix epoch UTC",
+    "upstream_stamp": "e1fa8e3152f35e288c96774ef42ea2dfda8ccfc321f920a0cc4e583d304dd222"
+  }
+}
