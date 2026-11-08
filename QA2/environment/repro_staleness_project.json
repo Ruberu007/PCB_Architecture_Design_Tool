@@ -1,0 +1,9 @@
+{
+  "identity_revision": 0,
+  "updated_at": null,
+  "id": "73189c57-0a1d-4e87-ac8d-32a235c84fa4",
+  "name": "QA2 — Staleness reproduction (disposable)",
+  "description": "Reproduces selection staleness after M3 source approval",
+  "natural_language_requirements": "Device must communicate over BLE.",
+  "verification_state": "UNVERIFIED"
+}

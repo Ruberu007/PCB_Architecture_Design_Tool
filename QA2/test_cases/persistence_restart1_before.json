@@ -1,0 +1,23 @@
+{
+  "projects": [
+    {
+      "identity_revision": 0,
+      "updated_at": null,
+      "id": "988874f8-87cb-431b-8f43-a80c4a4d5976",
+      "name": "QA2 — Mock AI harness (NOT engineering data)",
+      "description": "Canned loopback mock responses only; validates parsing and error handling.",
+      "natural_language_requirements": "Design a rechargeable BLE environmental monitoring device using a temperature and humidity sensor, a low-power MCU, a single-cell Li-ion battery, USB-C charging, a suitable BLE antenna, and a programming/debug interface. The device must support low-power operation. Identify missing engineering requirements instead of inventing specifications.",
+      "verification_state": "UNVERIFIED"
+    },
+    {
+      "identity_revision": 2,
+      "updated_at": "2026-10-31T19:24:53.539Z",
+      "id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "name": "QA2 — BLE Environmental Monitoring Device",
+      "description": "Disposable isolated QA2 assessment project. Not production hardware; no numeric specification assumed.",
+      "natural_language_requirements": "Design a rechargeable BLE environmental monitoring device using a temperature and humidity sensor, a low-power MCU, a single-cell Li-ion battery, USB-C charging, a suitable BLE antenna, and a programming/debug interface. The device must support low-power operation. Identify missing engineering requirements instead of inventing specifications.",
+      "verification_state": "UNVERIFIED"
+    }
+  ],
+  "mock_requirement_count": 17
+}

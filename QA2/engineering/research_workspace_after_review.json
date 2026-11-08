@@ -1,0 +1,199 @@
+{
+  "extraction_reports": [],
+  "sessions": [
+    {
+      "id": "RS-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "status": "PARTIAL",
+      "search_provider": "MANUAL_URLS",
+      "provider": null,
+      "model": null,
+      "started_at": "2026-10-31T19:29:48.068Z",
+      "completed_at": "2026-10-31T19:29:55.559Z",
+      "query_count": 0,
+      "sources_discovered": 2,
+      "sources_accepted": 2,
+      "extraction_calls": 0,
+      "error_summary": "Some sources or extraction steps were unavailable. Review individual records; source import remains usable without AI.",
+      "queries": []
+    },
+    {
+      "id": "RS-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "status": "PARTIAL",
+      "search_provider": "MANUAL_URLS",
+      "provider": null,
+      "model": null,
+      "started_at": "2026-10-31T19:30:18.642Z",
+      "completed_at": "2026-10-31T19:30:18.688Z",
+      "query_count": 0,
+      "sources_discovered": 1,
+      "sources_accepted": 0,
+      "extraction_calls": 0,
+      "error_summary": "Some sources or extraction steps were unavailable. Review individual records; source import remains usable without AI.",
+      "queries": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B)",
+      "publisher": "Texas Instruments",
+      "manufacturer": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "domain": "www.ti.com",
+      "source_type": "DATASHEET",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "2026-10-31T19:29:52.083Z",
+      "content_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+      "status": "APPROVED",
+      "error_summary": null,
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "revision": 3,
+      "created_at": "2026-10-31T19:29:48.071Z",
+      "updated_at": "2026-10-31T19:31:00.172Z"
+    },
+    {
+      "id": "SRC-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "MCP73831/MCP73832 Data Sheet",
+      "publisher": "Microchip",
+      "manufacturer": "Microchip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "canonical_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "domain": "ww1.microchip.com",
+      "source_type": "OTHER",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "2026-10-31T19:29:55.555Z",
+      "content_hash": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+      "status": "REVIEW_REQUIRED",
+      "error_summary": null,
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "revision": 2,
+      "created_at": "2026-10-31T19:29:52.087Z",
+      "updated_at": "2026-10-31T19:29:55.555Z"
+    },
+    {
+      "id": "SRC-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "Manually imported source",
+      "publisher": null,
+      "manufacturer": null,
+      "url": "https://evil.example/datasheet.pdf",
+      "canonical_url": "https://evil.example/datasheet.pdf",
+      "domain": "evil.example",
+      "source_type": "DATASHEET",
+      "trust_tier": "UNKNOWN",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": null,
+      "content_hash": null,
+      "status": "UNAVAILABLE",
+      "error_summary": "Source DNS lookup failed",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.645Z",
+      "updated_at": "2026-10-31T19:30:18.686Z"
+    }
+  ],
+  "evidence": [],
+  "architectures": [],
+  "coverage": [
+    {
+      "requirement_id": "REQ-001",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-002",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-003",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-004",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-005",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-006",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-007",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-008",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    },
+    {
+      "requirement_id": "REQ-009",
+      "status": "NO_EVIDENCE",
+      "tier_1_evidence": 0,
+      "lower_tier_evidence": 0,
+      "approved_evidence": 0,
+      "conflicting_evidence": 0
+    }
+  ]
+}

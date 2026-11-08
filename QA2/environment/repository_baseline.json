@@ -1,0 +1,109 @@
+{
+  "schema": "qa2-repository-baseline-v1",
+  "captured_at_utc": "2026-10-31T19:14:26.712147+00:00",
+  "git": {
+    "branch": "main",
+    "commit": "5c27c493fb83dd117d458bcb3dbca9417dc6f8be",
+    "head_tree": "7423c490a9e70efb0b97c1d8537be0b2a6a4c981",
+    "status_porcelain": [
+      "?? PCB_Architecture_Development_AI_Agent/",
+      "?? QA2/"
+    ],
+    "worktree_diff_stat": "none (tracked files clean)"
+  },
+  "source_files": {
+    "count": 294,
+    "aggregate_sha256": "a0422e3795e0be959575d1b010476174bb78af04cab39f0d5e3d43b77f24856b",
+    "per_file_hashes": "QA2/environment/hash_snapshot_before.json"
+  },
+  "all_hashed_files": 834,
+  "heavy_tree_fingerprints": {
+    "desktop/target": {
+      "files": 10236,
+      "digest": "04debc2b6885e6acac5b801f3b1290108b78138f942c03118e71d09785855da6"
+    },
+    "frontend/node_modules": {
+      "files": 15116,
+      "digest": "e32e9063599be4b1ef761ba51a4caa233134c7de7a3fac487db05bac19e6a80e"
+    },
+    "target": {
+      "files": 203420,
+      "digest": "a79163187d027db456845bdc897b8093bba66ba06ce2bc6ce56690613ff76e16"
+    }
+  },
+  "frontend_configuration": {
+    "frontend/package.json": "cb583b819e69fc874a6e8a48328412e188db794a97da487ce408c6a1eab3c7e0",
+    "frontend/package-lock.json": "c3141998d10a3897d4e660c9588baac27e28ce902b986648065c53aee0f700aa",
+    "frontend/vite.config.ts": "f4af28ec2baa658c019905c03e656468c4fb2cbe0de5501a6d0c7b5afe01aac3",
+    "frontend/vitest.config.ts": "d3a4c2b46d194c3263e8d9f1c4ad699f0e19c3c9809fbf04f3b82486c8df8876",
+    "frontend/tsconfig.json": "cda06e0eedac4a29c64508b8a5d8922be9b956d1ce3b114c942db77b484596e3",
+    "frontend/eslint.config.js": "3f2bd99fbd088f10c040cdae1bd08254a3b60102c2c24d568251f056c2c28fe4",
+    "frontend/.env.development": "610f6c99c6b42aa15771848c6befd635a5eb2d3d722b4cf259053f785b8192e7",
+    "frontend/.env.demo": "bb57d74456e1c8dabd6b8791fab155aec6cfec0c934a10fb0d6b723f6328ead4",
+    "frontend/.env.desktop": "d5f22c85843d6c172698900e3197c0e89e6cabd8e91876bc7e07d821a7052c29",
+    "frontend/.env.example": "78ba6baf77893900f06f679325e3e5939b6d349549191a910335795847166e2b",
+    "frontend/tsconfig.tsbuildinfo": "a7d1cd69304329352b28cc3fcf5b0ca8e2f43bba8b7c45ce05238dbbad9e81c8"
+  },
+  "frontend_notes": "React 19 + Vite 6 + Vitest 3; hash routing; dev API default VITE_API_BASE_URL=http://127.0.0.1:3030; backend CORS allowlist http://127.0.0.1:5173, http://localhost:5173, tauri://localhost",
+  "backend_configuration": {
+    "Cargo.toml": "00c139258fab32682df8d968de0eb634dc42f594f34b472ae9f4fa03dd5746c1",
+    "Cargo.lock": "f99ecd33a6f7a9570ce8b1acbc0c646caf283e37fa852f7a16f2f2e6a643ffea",
+    "config/example.toml": "5e69838328dea37c9a07c6d11c77f77bacb22b22884b9c94c71e899f0a4c2e71",
+    "config/trusted-sources.toml": "f4657ff25d702002699a951a77b12904886a992f82f026e68946cb6fbca731e9",
+    "crates/server/migrations/0001_projects.sql": "124762485428ef5ee0aedea5d379b8c162bcad8618c7449a0dfe82a310424d37",
+    "crates/server/migrations/0002_requirements.sql": "a9dc71658f8389dd05564496020fdcf4a38848913301dfa54ab00616b960af48",
+    "crates/server/migrations/0003_research.sql": "57ffa80a46b47fa1417d8edb2e973f076c04c1a277ce9b8801766358ff0eee50",
+    "crates/server/migrations/0004_comparison.sql": "bfb0d7e6b4d5c2e225d74996576bc524d50066e979dce3974f3cb522fa4ce6a8",
+    "crates/server/migrations/0005_functional.sql": "278f4bab2246129f2f55131b63b4aa0e021f72fb30a22a904b8f90ca1e52bd79",
+    "crates/server/migrations/0006_power.sql": "8ec50c8413fc39b88dc862df2489528f5018ff45db74bb34bbb9e1af2e4c334b",
+    "crates/server/migrations/0007_components.sql": "d9e33a032d11a8675575331f0ec5d7c67392cf7dfc00b624d6007b91dc4f211d",
+    "crates/server/migrations/0008_selection.sql": "1530a57e7c5352abbac14e3df15b355886059ea8dc43625c2577ff1d0ebb6014",
+    "crates/server/migrations/0009_verification.sql": "0da43e42ef326983c6c5b91976cf4705d89aa05587ab60407f743506a6f7cf8e",
+    "crates/server/migrations/0010_completeness.sql": "39aeac7ada7ca0a57cb060fca6c48d5382a1f50fd6a7322b94c95a1dd1146a4b",
+    "crates/server/migrations/0011_traceability.sql": "b6c113f8eb0170f1aa203f5854434f1d17e6974f58b9f066c039de1e933fb500",
+    "crates/server/migrations/0012_diagrams.sql": "53c496915e9efce461e29b257e493c4b5e32d8185edd17dfd84603d22c28ef1e",
+    "crates/server/migrations/0013_project_identity.sql": "f2fb0dbbd1a75f81b6c0da7d6c600a042bca6d5184e920d83c7f27e528b5d864"
+  },
+  "backend_notes": "Axum/Tokio server pcb-server; env PCB_CONFIG, PCB_AI_API_KEY, PCB_DATABASE_URL (default sqlite://data/pcb-architect.db), PCB_PORT (default 3030), loopback only. config/local.toml absent.",
+  "database": {
+    "default_location": "data/pcb-architect.db",
+    "sha256": "af9162dbb588dcc10e93ce337abc693eac3e3a59e259909f83a5e9e026ee5c75",
+    "bytes": 454656,
+    "projects_rows_read_only": 0,
+    "qa2_policy": "Never opened read-write. QA2 uses an isolated SQLite DB in the OS temp/scratch directory."
+  },
+  "ai_provider_configuration": {
+    "adapter": "Single OpenAI-compatible chat/completions adapter (crates/ai-providers/src/lib.rs)",
+    "supported_kinds": [
+      "OPENAI",
+      "OPENROUTER",
+      "OLLAMA",
+      "OPENAI_COMPATIBLE"
+    ],
+    "declared_but_unsupported_kinds": [
+      "ANTHROPIC",
+      "GOOGLE_GEMINI",
+      "CUSTOM"
+    ],
+    "configured_provider_file": "none (config/local.toml absent)",
+    "credential_env_present": {
+      "PCB_AI_API_KEY": false,
+      "OPENROUTER/GEMINI/GOOGLE/ANTHROPIC-style variables": false
+    },
+    "local_ollama": "not installed; 127.0.0.1:11434 not listening",
+    "credential_values_recorded": false
+  },
+  "qa1_artifacts": {
+    "QA/ files hashed": 234,
+    "QA/manifest.json": "e9a94512ada615d41029a0c9735c279e2035e52bf77e091749aac5e7fa3bb3bb",
+    "PCB_Architect_AI_QA_Handoff.zip": "d6bc9149dea53b1515d8775beb900090007d4f353587da9a8dd29f5453b228fe",
+    "QA/reports/PCB_Architect_AI_QA_Report.pdf": "1545620db6a26baa5c6c60b44b95ef66d15061565eec69e6fc7fb10c5bce907d"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "node": "v24.19.0 (bundled runtime; node not on PATH)",
+    "python": "3.14.0",
+    "browser": "Playwright Chromium (bundled)"
+  }
+}

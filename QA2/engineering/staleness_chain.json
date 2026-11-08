@@ -1,0 +1,11 @@
+{
+  "comparison_status_before": "STALE_REVIEW_REQUIRED",
+  "trigger": "POST /sources/SRC-001/review APPROVED (source not linked to any capability evidence)",
+  "functional_baselines": [
+    [
+      "FBASE-001",
+      "STALE_REVIEW_REQUIRED"
+    ]
+  ],
+  "power_prerequisite": false
+}

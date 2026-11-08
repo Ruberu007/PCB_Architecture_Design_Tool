@@ -1,0 +1,14 @@
+{
+  "TPS62740DSSR": [
+    200,
+    "{'id': 'COMP-001'}"
+  ],
+  "MCP73831T-2ACI/OT": [
+    400,
+    "{'error': {'code': 'INVALID_REQUEST', 'message': 'Component research is already running for this project'}}"
+  ],
+  "TPS62740QA2FAKE": [
+    400,
+    "{'error': {'code': 'INVALID_REQUEST', 'message': 'Component research is already running for this project'}}"
+  ]
+}

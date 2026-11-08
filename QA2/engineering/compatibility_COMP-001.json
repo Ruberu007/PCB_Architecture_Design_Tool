@@ -1,0 +1,368 @@
+[
+  {
+    "id": "CEVAL-001",
+    "component_id": "COMP-001",
+    "functional_block_id": "BLOCK-010",
+    "fingerprint": "89098e646e93f952b9a1545982f27f0d195985f972d3269c4af70df979eb7c1c",
+    "status": "STALE",
+    "suitability": "INSUFFICIENT_EVIDENCE",
+    "results": [
+      {
+        "id": "CHECK-001",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-001",
+        "requirement_ids": [
+          "REQ-006"
+        ],
+        "parameter": "REQUIREMENT:REQ-006",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "none",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-002",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-002",
+        "requirement_ids": [],
+        "parameter": "SUPPLY_VOLTAGE",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "V",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-003",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-003",
+        "requirement_ids": [],
+        "parameter": "CURRENT_MAXIMUM",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "A",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-004",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-004",
+        "requirement_ids": [],
+        "parameter": "CURRENT_PEAK",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "A",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-005",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-005",
+        "requirement_ids": [],
+        "parameter": "INTERFACES",
+        "required": {
+          "kind": "LIST",
+          "values": [
+            "I2C"
+          ]
+        },
+        "component_value": null,
+        "unit": "none",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-006",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-006",
+        "requirement_ids": [],
+        "parameter": "LOGIC_LEVELS",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "V",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-007",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-007",
+        "requirement_ids": [],
+        "parameter": "OPERATING_TEMPERATURE",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "C",
+        "status": "NOT_VERIFIED",
+        "mandatory": false,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-008",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-008",
+        "requirement_ids": [],
+        "parameter": "PACKAGE_DIMENSIONS",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "mm",
+        "status": "NOT_VERIFIED",
+        "mandatory": false,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      }
+    ],
+    "warnings": [
+      "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+      "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+    ],
+    "evaluated_at": "1793475348 s since Unix epoch UTC"
+  },
+  {
+    "id": "CEVAL-004",
+    "component_id": "COMP-001",
+    "functional_block_id": "BLOCK-010",
+    "fingerprint": "d20a40271437b2ab3d5df102eb95329f95b17229e90e2af20d05a81cc2815e6e",
+    "status": "STALE",
+    "suitability": "INSUFFICIENT_EVIDENCE",
+    "results": [
+      {
+        "id": "CHECK-001",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-001",
+        "requirement_ids": [
+          "REQ-006"
+        ],
+        "parameter": "REQUIREMENT:REQ-006",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "none",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-002",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-002",
+        "requirement_ids": [],
+        "parameter": "SUPPLY_VOLTAGE",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": {
+          "kind": "RANGE",
+          "minimum": 2.2,
+          "maximum": 5.5
+        },
+        "unit": "V",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [
+          "CEVID-003"
+        ],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-003",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-003",
+        "requirement_ids": [],
+        "parameter": "CURRENT_MAXIMUM",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "A",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-004",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-004",
+        "requirement_ids": [],
+        "parameter": "CURRENT_PEAK",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "A",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-005",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-005",
+        "requirement_ids": [],
+        "parameter": "INTERFACES",
+        "required": {
+          "kind": "LIST",
+          "values": [
+            "I2C"
+          ]
+        },
+        "component_value": null,
+        "unit": "none",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-006",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-006",
+        "requirement_ids": [],
+        "parameter": "LOGIC_LEVELS",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "V",
+        "status": "NOT_VERIFIED",
+        "mandatory": true,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-007",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-007",
+        "requirement_ids": [],
+        "parameter": "OPERATING_TEMPERATURE",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "C",
+        "status": "NOT_VERIFIED",
+        "mandatory": false,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      },
+      {
+        "id": "CHECK-008",
+        "component_id": "COMP-001",
+        "functional_block_id": "BLOCK-010",
+        "constraint_id": "CRIT-008",
+        "requirement_ids": [],
+        "parameter": "PACKAGE_DIMENSIONS",
+        "required": {
+          "kind": "UNKNOWN"
+        },
+        "component_value": null,
+        "unit": "mm",
+        "status": "NOT_VERIFIED",
+        "mandatory": false,
+        "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+        "evidence_ids": [],
+        "missing_information": [
+          "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+        ]
+      }
+    ],
+    "warnings": [
+      "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+      "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+    ],
+    "evaluated_at": "1793475511 s since Unix epoch UTC"
+  }
+]

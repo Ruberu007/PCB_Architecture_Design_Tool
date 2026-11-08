@@ -1,0 +1,7 @@
+{
+  "empty": "dc040fec-8f61-4b2d-875b-941045da03e0",
+  "xss": "b6a2d625-7893-42f8-b2e2-7ff88b41418a",
+  "xss_payload": "<img src=x onerror=\"window.__qa2xss=1\"><script>window.__qa2xss=2</script>",
+  "main": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+  "mock": "988874f8-87cb-431b-8f43-a80c4a4d5976"
+}

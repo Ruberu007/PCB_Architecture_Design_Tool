@@ -1,0 +1,47 @@
+[
+  {
+    "defect": "BUG-001",
+    "title": "Existing project editing",
+    "previous": "PATCH /api/projects/{id} \u2192 405; UI offered only \"Save as new project\".",
+    "current": "PATCH preserves ID, increments identity revision, rejects stale revision (409), empty name (400) and protected-field tampering (422); identity survived backend restart; UI shows 6 editable identity fields.",
+    "evidence": "BUG001-1..5, M1-005, PER-001, BUG001-UI; QA2/screenshots/063_main_project-settings.png",
+    "result": "PASS (resolved)",
+    "limitations": "Single-user local model; extra metadata session-only (by design)."
+  },
+  {
+    "defect": "BUG-002",
+    "title": "Insufficient quota error handling",
+    "previous": "Exhausted OpenAI credit reported as PROVIDER_RATE_LIMITED.",
+    "current": "Mock insufficient_quota and credit_balance_exhausted \u2192 502 PROVIDER_INSUFFICIENT_QUOTA; transient 429 \u2192 PROVIDER_RATE_LIMITED; upstream messages not leaked; UI shows billing/quota guidance with code.",
+    "evidence": "BUG002-1..3, BUG002-UI, BUG002-UI-RATE; QA2/screenshots/145_special_ai_settings_quota_error.png",
+    "result": "PASS (resolved) \u2014 verified with loopback mock only",
+    "limitations": "No live provider quota event reproduced (live AI BLOCKED). Allowlist is OpenAI-style codes; other providers' quota codes would fall back to generic errors."
+  },
+  {
+    "defect": "BUG-003",
+    "title": "Power Architecture overflow",
+    "previous": "Document width 1867 px at 1280/1440 px viewport.",
+    "current": "No document overflow on /power-architecture at 1440/1280/768/390 for both the real QA2 project and synthetic fixture: 1440=1440, 1280=1280, 768=768, 390=390, 1440=1440, 1280=1280, 768=768, 390=390",
+    "evidence": "RESP2-*-power-architecture; QA2/screenshots/030_main_power-architecture.png, 101_main_responsive_1280_power-architecture.png",
+    "result": "PASS (resolved)",
+    "limitations": "A different page (Reference Architectures) overflows at 390 px with real data \u2014 QA2-DEF-008."
+  },
+  {
+    "defect": "BUG-004",
+    "title": "Outdated footer",
+    "previous": "Footer \"Milestone 5 \u00b7 functional architecture APIs\".",
+    "current": "Footer \"Local engineering services / AI suggestions require evidence and engineer review.\"; no \"Milestone 5\" text on any page.",
+    "evidence": "BUG004-UI; QA2/screenshots/149_special_footer_bug004.png",
+    "result": "PASS (resolved)",
+    "limitations": "Header still shows v0.1 product version (by design)."
+  },
+  {
+    "defect": "BUG-005",
+    "title": "AI provider usage telemetry",
+    "previous": "Provider usage discarded; no token telemetry.",
+    "current": "GET /api/ai/usage: null before any request; 123/45/168 tokens after mock success, configured model (not upstream echo); FAILED with null usage after error; null (NOT_AVAILABLE) when provider omits usage. AI Settings shows model, status, input/output/total tokens and states cost is not calculated.",
+    "evidence": "BUG005-1..4, BUG005-UI, BUG005-UI-NA; QA2/screenshots/147_special_ai_settings_usage_tokens.png",
+    "result": "PASS (resolved) \u2014 mock provider only",
+    "limitations": "Latest-request snapshot only (no ledger); session memory; no cost estimate; no live provider usage observed."
+  }
+]

@@ -1,0 +1,269 @@
+[
+  {
+    "id": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+    "category": "UNRESOLVED_INTERFACE",
+    "severity": "HIGH",
+    "description": "IF-001: interface review/type/direction/parameters remain unresolved. Unknown electrical values remain UNKNOWN",
+    "block_ids": [
+      "BLOCK-003",
+      "BLOCK-002"
+    ],
+    "requirement_ids": [],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": null,
+    "suggested_name": null
+  },
+  {
+    "id": "FI-127d00f7ba29683ee8b5019e1af37dd1b59d05ab524a2a0521b84d81e854f233",
+    "category": "CONDITIONAL_SUPPORT",
+    "severity": "MEDIUM",
+    "description": "Investigate Reset / startup function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+    "block_ids": [
+      "BLOCK-003"
+    ],
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "RESET",
+    "suggested_name": "Reset / startup function"
+  },
+  {
+    "id": "FI-15a20c6b72055e58062b20024fc66a9046712447f631066f58f5cb46dfb160c8",
+    "category": "CONDITIONAL_SUPPORT",
+    "severity": "MEDIUM",
+    "description": "Investigate Processing clock function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+    "block_ids": [
+      "BLOCK-003"
+    ],
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "CLOCK",
+    "suggested_name": "Processing clock function"
+  },
+  {
+    "id": "FI-2a511dcdffef8997a724aebe0b50fb561dd35a5297e61b3869ece047383814d3",
+    "category": "CONDITIONAL_SUPPORT",
+    "severity": "MEDIUM",
+    "description": "Investigate Charging input / battery protection function for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+    "block_ids": [
+      "BLOCK-005"
+    ],
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "PROTECTION",
+    "suggested_name": "Charging input / battery protection function"
+  },
+  {
+    "id": "FI-46b6ec74322a22ebdbcd87ec0c291c0f4d9b5cc9667d1823ae814a544c628b94",
+    "category": "CONDITIONAL_SUPPORT",
+    "severity": "MEDIUM",
+    "description": "Investigate Programming / debug function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+    "block_ids": [
+      "BLOCK-003"
+    ],
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "DEBUG",
+    "suggested_name": "Programming / debug function"
+  },
+  {
+    "id": "FI-62c3a9afcd07c4341eb9d3a202d9ce45cce8deffc1be4d2b3aeab4b125f3036f",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-004: Rechargeable single-cell Li-ion battery — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-004"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "BATTERY",
+    "suggested_name": "Rechargeable single-cell Li-ion battery"
+  },
+  {
+    "id": "FI-68ebbf42ebf6745da719eedc4860f2a6220cbb6c7bde535fcdef0dc9ebb8c649",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-007: Programming/debug access — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-007"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "PROCESSING",
+    "suggested_name": "Programming/debug access"
+  },
+  {
+    "id": "FI-7791d680f99658406dbd6dda841f227bce5218557f33889af97e987668c53416",
+    "category": "SELECTION",
+    "severity": "CRITICAL",
+    "description": "No current selected system architecture. Historical functional records require review",
+    "block_ids": [],
+    "requirement_ids": [],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": null,
+    "suggested_name": null
+  },
+  {
+    "id": "FI-7960959c7bf42af234a74d65b3f9e453ef5976657d7510e4bfa5e682388ba07e",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-008: Suitable BLE antenna implementation — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-008"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "RF",
+    "suggested_name": "Suitable BLE antenna implementation"
+  },
+  {
+    "id": "FI-808ff935d9c3695f8115f4cfb96efabda0ec972849349923376cd115ceb553aa",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-002: Temperature measurement — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-002"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "SENSOR",
+    "suggested_name": "Temperature measurement"
+  },
+  {
+    "id": "FI-917e1470e867043d568fd46a7f969a841fd2b0f90595289e00f0cff98699e21f",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-001: Bluetooth Low Energy communication — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "BLE",
+    "suggested_name": "Bluetooth Low Energy communication"
+  },
+  {
+    "id": "FI-9223d4c06d1553adf52505432426db4db66979335b8133aa1a29000d19e8a8f2",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-003: Humidity measurement — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-003"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "SENSOR",
+    "suggested_name": "Humidity measurement"
+  },
+  {
+    "id": "FI-998b74c9f30caa76f7ca682d5fb74783bb24529aab257e40a5d795ac78203503",
+    "category": "CONDITIONAL_SUPPORT",
+    "severity": "MEDIUM",
+    "description": "Investigate Processing supply function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+    "block_ids": [
+      "BLOCK-003"
+    ],
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "POWER",
+    "suggested_name": "Processing supply function"
+  },
+  {
+    "id": "FI-9a3d21c5f5c83d7ba7694ed325dcac9ea0eac583736a2afce29859546a7bd9b8",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-005: USB-C charging — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "CHARGING",
+    "suggested_name": "USB-C charging"
+  },
+  {
+    "id": "FI-a14d888f11d1fce0e06a9c88b2780bd713e7d3584cec8cc0a4143ab6db30de4c",
+    "category": "MISSING_ALLOCATION",
+    "severity": "CRITICAL",
+    "description": "REQ-006: Low-power operation — NeedsReview. Add or review an adequately justified functional allocation",
+    "block_ids": [],
+    "requirement_ids": [
+      "REQ-006"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "POWER",
+    "suggested_name": "Low-power operation"
+  },
+  {
+    "id": "FI-db314d7a7c311cb7c18916d65b5615f8a1c9698d558e71493b63275e68b8f614",
+    "category": "CONDITIONAL_SUPPORT",
+    "severity": "MEDIUM",
+    "description": "Investigate Charging input interface for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+    "block_ids": [
+      "BLOCK-005"
+    ],
+    "requirement_ids": [
+      "REQ-005"
+    ],
+    "evidence_ids": [],
+    "origin": "RULE_DETECTED",
+    "status": "OPEN",
+    "rationale": "",
+    "suggested_category": "INTERFACE",
+    "suggested_name": "Charging input interface"
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "requests_received_by_mock": 15,
+  "paid_requests": 0,
+  "note": "Loopback mock only. No external AI provider was contacted."
+}

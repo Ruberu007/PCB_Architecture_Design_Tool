@@ -1,0 +1,1669 @@
+{
+  "assessments": [
+    {
+      "architecture_id": "SYSARCH-001",
+      "architecture_revision": 1,
+      "coverage": [
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-001",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-002",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-003",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-004",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-005",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-006",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-007",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-001",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-008",
+          "status": "UNKNOWN"
+        }
+      ],
+      "eligibility": "INSUFFICIENT_EVIDENCE",
+      "feasibility": "INSUFFICIENT_EVIDENCE",
+      "known_contribution": 0.0,
+      "risk_ids": [],
+      "score_completeness": 0.0,
+      "scores": [
+        {
+          "contribution": null,
+          "criterion_id": "COVERAGE",
+          "evidence_ids": [],
+          "method": "Deterministic",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "POWER",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "RISK",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "COST",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "COMPLEXITY",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "SUPPLY",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        }
+      ],
+      "unresolved": [
+        "REQ-001: Unknown",
+        "REQ-002: Unknown",
+        "REQ-003: Unknown",
+        "REQ-004: Unknown",
+        "REQ-005: Unknown",
+        "REQ-006: Unknown",
+        "REQ-007: Unknown",
+        "REQ-008: Unknown",
+        "QA2 conceptual; no manufacturer evidence"
+      ],
+      "weighted_score": null
+    },
+    {
+      "architecture_id": "SYSARCH-002",
+      "architecture_revision": 1,
+      "coverage": [
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-001",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-002",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-003",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-004",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-005",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-006",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": true,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-007",
+          "status": "UNKNOWN"
+        },
+        {
+          "architecture_id": "SYSARCH-002",
+          "assessment_method": "EVIDENCE_BASED",
+          "evidence_ids": [],
+          "explanation": "No current approved supporting evidence linked to this capability",
+          "mandatory": true,
+          "missing_capability": false,
+          "missing_information": [
+            "Engineering investigation and architecture-specific evidence required"
+          ],
+          "requirement_id": "REQ-008",
+          "status": "UNKNOWN"
+        }
+      ],
+      "eligibility": "INSUFFICIENT_EVIDENCE",
+      "feasibility": "INSUFFICIENT_EVIDENCE",
+      "known_contribution": 0.0,
+      "risk_ids": [],
+      "score_completeness": 0.0,
+      "scores": [
+        {
+          "contribution": null,
+          "criterion_id": "COVERAGE",
+          "evidence_ids": [],
+          "method": "Deterministic",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "POWER",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "RISK",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "COST",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "COMPLEXITY",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        },
+        {
+          "contribution": null,
+          "criterion_id": "SUPPLY",
+          "evidence_ids": [],
+          "method": "EngineerRated",
+          "normalized": null,
+          "rationale": "No independent criterion assessment supplied",
+          "raw_value": null
+        }
+      ],
+      "unresolved": [
+        "REQ-001: Unknown",
+        "REQ-002: Unknown",
+        "REQ-003: Unknown",
+        "REQ-004: Unknown",
+        "REQ-005: Unknown",
+        "REQ-006: Unknown",
+        "REQ-007: Unknown",
+        "REQ-008: Unknown",
+        "QA2 conceptual; no manufacturer evidence"
+      ],
+      "weighted_score": null
+    }
+  ],
+  "workspace": {
+    "architectures": [
+      {
+        "architecture_type": "ENGINEER_DEFINED",
+        "assumptions": [],
+        "capabilities": [
+          {
+            "assumptions": [],
+            "coverage_status": "UNKNOWN",
+            "description": "Conceptual coverage; implementation unknown",
+            "evidence_ids": [],
+            "id": "CAP-001",
+            "kind": "BLE",
+            "limitations": [
+              "No component or electrical verification"
+            ],
+            "name": "Monitoring + BLE",
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-004",
+              "REQ-005",
+              "REQ-006",
+              "REQ-007",
+              "REQ-008"
+            ]
+          }
+        ],
+        "created_at": "2026-10-31T19:30:18.676Z",
+        "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+        "id": "SYSARCH-001",
+        "integration_compatibility": "NOT_VERIFIED",
+        "limitations": [
+          "QA2 conceptual; no manufacturer evidence"
+        ],
+        "name": "Integrated BLE SoC concept",
+        "origin": "ENGINEER_CREATED",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "reference_ids": [],
+        "revision": 1,
+        "status": "DRAFT",
+        "updated_at": "2026-10-31T19:30:18.676Z",
+        "verification_status": "UNVERIFIED"
+      },
+      {
+        "architecture_type": "ENGINEER_DEFINED",
+        "assumptions": [],
+        "capabilities": [
+          {
+            "assumptions": [],
+            "coverage_status": "UNKNOWN",
+            "description": "Conceptual coverage; implementation unknown",
+            "evidence_ids": [],
+            "id": "CAP-002",
+            "kind": "BLE",
+            "limitations": [
+              "No component or electrical verification"
+            ],
+            "name": "Monitoring + BLE",
+            "requirement_ids": [
+              "REQ-001",
+              "REQ-002",
+              "REQ-003",
+              "REQ-004",
+              "REQ-005",
+              "REQ-006",
+              "REQ-008"
+            ]
+          }
+        ],
+        "created_at": "2026-10-31T19:30:18.695Z",
+        "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+        "id": "SYSARCH-002",
+        "integration_compatibility": "NOT_VERIFIED",
+        "limitations": [
+          "QA2 conceptual; no manufacturer evidence"
+        ],
+        "name": "Separate MCU + BLE radio concept (no debug capability declared)",
+        "origin": "ENGINEER_CREATED",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "reference_ids": [],
+        "revision": 1,
+        "status": "DRAFT",
+        "updated_at": "2026-10-31T19:30:18.695Z",
+        "verification_status": "UNVERIFIED"
+      }
+    ],
+    "comparisons": [
+      {
+        "architecture_ids": [
+          "SYSARCH-001",
+          "SYSARCH-002"
+        ],
+        "created_at": "2026-10-31T19:30:18.713Z",
+        "criteria": [
+          {
+            "category": "REQUIREMENT_COVERAGE",
+            "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+            "direction": "HIGHER_IS_BETTER",
+            "enabled": true,
+            "evaluation_method": "DETERMINISTIC",
+            "id": "COVERAGE",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "name": "Requirement coverage",
+            "normalization": "MIN_MAX",
+            "target": null,
+            "unit": null,
+            "weight": 30.0
+          },
+          {
+            "category": "POWER",
+            "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+            "direction": "HIGHER_IS_BETTER",
+            "enabled": true,
+            "evaluation_method": "ENGINEER_RATED",
+            "id": "POWER",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "name": "Power efficiency",
+            "normalization": "ENGINEER_RATED",
+            "target": null,
+            "unit": null,
+            "weight": 20.0
+          },
+          {
+            "category": "ENGINEERING_RISK",
+            "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+            "direction": "HIGHER_IS_BETTER",
+            "enabled": true,
+            "evaluation_method": "ENGINEER_RATED",
+            "id": "RISK",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "name": "Engineering risk",
+            "normalization": "ENGINEER_RATED",
+            "target": null,
+            "unit": null,
+            "weight": 20.0
+          },
+          {
+            "category": "COST",
+            "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+            "direction": "HIGHER_IS_BETTER",
+            "enabled": true,
+            "evaluation_method": "ENGINEER_RATED",
+            "id": "COST",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "name": "Cost",
+            "normalization": "ENGINEER_RATED",
+            "target": null,
+            "unit": null,
+            "weight": 15.0
+          },
+          {
+            "category": "PROCESSING",
+            "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+            "direction": "HIGHER_IS_BETTER",
+            "enabled": true,
+            "evaluation_method": "ENGINEER_RATED",
+            "id": "COMPLEXITY",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "name": "Implementation simplicity",
+            "normalization": "ENGINEER_RATED",
+            "target": null,
+            "unit": null,
+            "weight": 10.0
+          },
+          {
+            "category": "SUPPLY_CHAIN",
+            "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+            "direction": "HIGHER_IS_BETTER",
+            "enabled": true,
+            "evaluation_method": "ENGINEER_RATED",
+            "id": "SUPPLY",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "name": "Supply support",
+            "normalization": "ENGINEER_RATED",
+            "target": null,
+            "unit": null,
+            "weight": 5.0
+          }
+        ],
+        "evaluations": [
+          {
+            "evaluated_at": "2026-10-31T19:30:18.729Z",
+            "fingerprint": "a639751a462535354101b1ceae5fd93815a8d2e01dbed0d40e4f45356f78d22e",
+            "id": "EVAL-001",
+            "inputs": {
+              "architectures": [
+                {
+                  "architecture_type": "ENGINEER_DEFINED",
+                  "assumptions": [],
+                  "capabilities": [
+                    {
+                      "assumptions": [],
+                      "coverage_status": "UNKNOWN",
+                      "description": "Conceptual coverage; implementation unknown",
+                      "evidence_ids": [],
+                      "id": "CAP-001",
+                      "kind": "BLE",
+                      "limitations": [
+                        "No component or electrical verification"
+                      ],
+                      "name": "Monitoring + BLE",
+                      "requirement_ids": [
+                        "REQ-001",
+                        "REQ-002",
+                        "REQ-003",
+                        "REQ-004",
+                        "REQ-005",
+                        "REQ-006",
+                        "REQ-007",
+                        "REQ-008"
+                      ]
+                    }
+                  ],
+                  "created_at": "2026-10-31T19:30:18.676Z",
+                  "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+                  "id": "SYSARCH-001",
+                  "integration_compatibility": "NOT_VERIFIED",
+                  "limitations": [
+                    "QA2 conceptual; no manufacturer evidence"
+                  ],
+                  "name": "Integrated BLE SoC concept",
+                  "origin": "ENGINEER_CREATED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "reference_ids": [],
+                  "revision": 1,
+                  "status": "DRAFT",
+                  "updated_at": "2026-10-31T19:30:18.676Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "architecture_type": "ENGINEER_DEFINED",
+                  "assumptions": [],
+                  "capabilities": [
+                    {
+                      "assumptions": [],
+                      "coverage_status": "UNKNOWN",
+                      "description": "Conceptual coverage; implementation unknown",
+                      "evidence_ids": [],
+                      "id": "CAP-002",
+                      "kind": "BLE",
+                      "limitations": [
+                        "No component or electrical verification"
+                      ],
+                      "name": "Monitoring + BLE",
+                      "requirement_ids": [
+                        "REQ-001",
+                        "REQ-002",
+                        "REQ-003",
+                        "REQ-004",
+                        "REQ-005",
+                        "REQ-006",
+                        "REQ-008"
+                      ]
+                    }
+                  ],
+                  "created_at": "2026-10-31T19:30:18.695Z",
+                  "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+                  "id": "SYSARCH-002",
+                  "integration_compatibility": "NOT_VERIFIED",
+                  "limitations": [
+                    "QA2 conceptual; no manufacturer evidence"
+                  ],
+                  "name": "Separate MCU + BLE radio concept (no debug capability declared)",
+                  "origin": "ENGINEER_CREATED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "reference_ids": [],
+                  "revision": 1,
+                  "status": "DRAFT",
+                  "updated_at": "2026-10-31T19:30:18.695Z",
+                  "verification_status": "UNVERIFIED"
+                }
+              ],
+              "criteria": [
+                {
+                  "category": "REQUIREMENT_COVERAGE",
+                  "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+                  "direction": "HIGHER_IS_BETTER",
+                  "enabled": true,
+                  "evaluation_method": "DETERMINISTIC",
+                  "id": "COVERAGE",
+                  "maximum": 100.0,
+                  "minimum": 0.0,
+                  "name": "Requirement coverage",
+                  "normalization": "MIN_MAX",
+                  "target": null,
+                  "unit": null,
+                  "weight": 30.0
+                },
+                {
+                  "category": "POWER",
+                  "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+                  "direction": "HIGHER_IS_BETTER",
+                  "enabled": true,
+                  "evaluation_method": "ENGINEER_RATED",
+                  "id": "POWER",
+                  "maximum": 100.0,
+                  "minimum": 0.0,
+                  "name": "Power efficiency",
+                  "normalization": "ENGINEER_RATED",
+                  "target": null,
+                  "unit": null,
+                  "weight": 20.0
+                },
+                {
+                  "category": "ENGINEERING_RISK",
+                  "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+                  "direction": "HIGHER_IS_BETTER",
+                  "enabled": true,
+                  "evaluation_method": "ENGINEER_RATED",
+                  "id": "RISK",
+                  "maximum": 100.0,
+                  "minimum": 0.0,
+                  "name": "Engineering risk",
+                  "normalization": "ENGINEER_RATED",
+                  "target": null,
+                  "unit": null,
+                  "weight": 20.0
+                },
+                {
+                  "category": "COST",
+                  "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+                  "direction": "HIGHER_IS_BETTER",
+                  "enabled": true,
+                  "evaluation_method": "ENGINEER_RATED",
+                  "id": "COST",
+                  "maximum": 100.0,
+                  "minimum": 0.0,
+                  "name": "Cost",
+                  "normalization": "ENGINEER_RATED",
+                  "target": null,
+                  "unit": null,
+                  "weight": 15.0
+                },
+                {
+                  "category": "PROCESSING",
+                  "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+                  "direction": "HIGHER_IS_BETTER",
+                  "enabled": true,
+                  "evaluation_method": "ENGINEER_RATED",
+                  "id": "COMPLEXITY",
+                  "maximum": 100.0,
+                  "minimum": 0.0,
+                  "name": "Implementation simplicity",
+                  "normalization": "ENGINEER_RATED",
+                  "target": null,
+                  "unit": null,
+                  "weight": 10.0
+                },
+                {
+                  "category": "SUPPLY_CHAIN",
+                  "description": "Independent assessment required; engineer rating 0–5 expresses preference, not measured technical values",
+                  "direction": "HIGHER_IS_BETTER",
+                  "enabled": true,
+                  "evaluation_method": "ENGINEER_RATED",
+                  "id": "SUPPLY",
+                  "maximum": 100.0,
+                  "minimum": 0.0,
+                  "name": "Supply support",
+                  "normalization": "ENGINEER_RATED",
+                  "target": null,
+                  "unit": null,
+                  "weight": 5.0
+                }
+              ],
+              "evidence": [],
+              "ratings": [],
+              "references": [],
+              "requirements": [
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "BLE",
+                    "description": "Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Bluetooth Low Energy communication"
+                    },
+                    "title": "Bluetooth Low Energy communication",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 2,
+                  "created_at": "2026-10-31T19:29:01.607Z",
+                  "dependencies": [],
+                  "id": "REQ-001",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 3,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:47.948Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "SENSOR",
+                    "description": "Measure ambient temperature. No accuracy, resolution or range specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Temperature measurement"
+                    },
+                    "title": "Temperature measurement",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.614Z",
+                  "dependencies": [],
+                  "id": "REQ-002",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:47.957Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "SENSOR",
+                    "description": "Measure relative humidity. No accuracy, resolution or range specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Humidity measurement"
+                    },
+                    "title": "Humidity measurement",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.621Z",
+                  "dependencies": [],
+                  "id": "REQ-003",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:47.966Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "BATTERY",
+                    "description": "Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Rechargeable single-cell Li-ion battery"
+                    },
+                    "title": "Rechargeable single-cell Li-ion battery",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.627Z",
+                  "dependencies": [],
+                  "id": "REQ-004",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:47.975Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "CHARGING",
+                    "description": "Charge through a USB-C connector. Charging current not specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "USB-C charging"
+                    },
+                    "title": "USB-C charging",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.633Z",
+                  "dependencies": [],
+                  "id": "REQ-005",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:47.984Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "POWER",
+                    "description": "Support low-power operation. No current or duty-cycle limit specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Low-power operation"
+                    },
+                    "title": "Low-power operation",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.639Z",
+                  "dependencies": [],
+                  "id": "REQ-006",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:47.992Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "FIRMWARE",
+                    "description": "Provide a programming/debug interface. Interface type not specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Programming/debug access"
+                    },
+                    "title": "Programming/debug access",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.646Z",
+                  "dependencies": [],
+                  "id": "REQ-007",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:48.001Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "RF",
+                    "description": "Provide a suitable BLE antenna implementation. Antenna type and gain not specified.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "MANDATORY",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "Suitable BLE antenna implementation"
+                    },
+                    "title": "Suitable BLE antenna implementation",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.653Z",
+                  "dependencies": [],
+                  "id": "REQ-008",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "APPROVED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:48.010Z",
+                  "verification_status": "UNVERIFIED"
+                },
+                {
+                  "analysis_id": null,
+                  "assumptions": [],
+                  "confidence": null,
+                  "content": {
+                    "category": "OTHER",
+                    "description": "Not product intent; created only to test rejection.",
+                    "maximum": null,
+                    "minimum": null,
+                    "priority": "LOW",
+                    "requirement_type": "TEXT",
+                    "target": {
+                      "kind": "TEXT",
+                      "value": "probe"
+                    },
+                    "title": "QA2 rejection probe",
+                    "tolerance": null,
+                    "unit": null
+                  },
+                  "content_revision": 1,
+                  "created_at": "2026-10-31T19:29:01.689Z",
+                  "dependencies": [],
+                  "id": "REQ-009",
+                  "origin": "ENGINEER_ADDED",
+                  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+                  "rationale": "Manually added by engineer",
+                  "review_status": "REJECTED",
+                  "revision": 2,
+                  "source_text": "",
+                  "updated_at": "2026-10-31T19:29:01.697Z",
+                  "verification_status": "UNVERIFIED"
+                }
+              ],
+              "risks": [],
+              "severity_bands": {
+                "critical": 17,
+                "high": 10,
+                "medium": 5
+              },
+              "sources": []
+            },
+            "results": [
+              {
+                "architecture_id": "SYSARCH-001",
+                "architecture_revision": 1,
+                "coverage": [
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-001",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-002",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-003",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-004",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-005",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-006",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-007",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-001",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-008",
+                    "status": "UNKNOWN"
+                  }
+                ],
+                "eligibility": "INSUFFICIENT_EVIDENCE",
+                "feasibility": "INSUFFICIENT_EVIDENCE",
+                "known_contribution": 0.0,
+                "risk_ids": [],
+                "score_completeness": 0.0,
+                "scores": [
+                  {
+                    "contribution": null,
+                    "criterion_id": "COVERAGE",
+                    "evidence_ids": [],
+                    "method": "Deterministic",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "POWER",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "RISK",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "COST",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "COMPLEXITY",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "SUPPLY",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  }
+                ],
+                "unresolved": [
+                  "REQ-001: Unknown",
+                  "REQ-002: Unknown",
+                  "REQ-003: Unknown",
+                  "REQ-004: Unknown",
+                  "REQ-005: Unknown",
+                  "REQ-006: Unknown",
+                  "REQ-007: Unknown",
+                  "REQ-008: Unknown",
+                  "QA2 conceptual; no manufacturer evidence"
+                ],
+                "weighted_score": null
+              },
+              {
+                "architecture_id": "SYSARCH-002",
+                "architecture_revision": 1,
+                "coverage": [
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-001",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-002",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-003",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-004",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-005",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-006",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": true,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-007",
+                    "status": "UNKNOWN"
+                  },
+                  {
+                    "architecture_id": "SYSARCH-002",
+                    "assessment_method": "EVIDENCE_BASED",
+                    "evidence_ids": [],
+                    "explanation": "No current approved supporting evidence linked to this capability",
+                    "mandatory": true,
+                    "missing_capability": false,
+                    "missing_information": [
+                      "Engineering investigation and architecture-specific evidence required"
+                    ],
+                    "requirement_id": "REQ-008",
+                    "status": "UNKNOWN"
+                  }
+                ],
+                "eligibility": "INSUFFICIENT_EVIDENCE",
+                "feasibility": "INSUFFICIENT_EVIDENCE",
+                "known_contribution": 0.0,
+                "risk_ids": [],
+                "score_completeness": 0.0,
+                "scores": [
+                  {
+                    "contribution": null,
+                    "criterion_id": "COVERAGE",
+                    "evidence_ids": [],
+                    "method": "Deterministic",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "POWER",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "RISK",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "COST",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "COMPLEXITY",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  },
+                  {
+                    "contribution": null,
+                    "criterion_id": "SUPPLY",
+                    "evidence_ids": [],
+                    "method": "EngineerRated",
+                    "normalized": null,
+                    "rationale": "No independent criterion assessment supplied",
+                    "raw_value": null
+                  }
+                ],
+                "unresolved": [
+                  "REQ-001: Unknown",
+                  "REQ-002: Unknown",
+                  "REQ-003: Unknown",
+                  "REQ-004: Unknown",
+                  "REQ-005: Unknown",
+                  "REQ-006: Unknown",
+                  "REQ-007: Unknown",
+                  "REQ-008: Unknown",
+                  "QA2 conceptual; no manufacturer evidence"
+                ],
+                "weighted_score": null
+              }
+            ],
+            "status": "STALE_REVIEW_REQUIRED"
+          }
+        ],
+        "id": "CMP-001",
+        "name": "QA2 BLE concepts",
+        "ratings": [],
+        "recommendations": [],
+        "revision": 1,
+        "status": "STALE_REVIEW_REQUIRED"
+      }
+    ],
+    "fingerprint": "210fdd925a97312c186f92a4cef7cefa4f9824431d4b93c46d7269fda3fec0b3",
+    "risks": [],
+    "selections": [
+      {
+        "acknowledged": true,
+        "actor": "LOCAL_ENGINEER",
+        "architecture_id": "SYSARCH-002",
+        "architecture_revision": 1,
+        "baseline": {
+          "architecture_type": "ENGINEER_DEFINED",
+          "assumptions": [],
+          "capabilities": [
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "Conceptual coverage; implementation unknown",
+              "evidence_ids": [],
+              "id": "CAP-002",
+              "kind": "BLE",
+              "limitations": [
+                "No component or electrical verification"
+              ],
+              "name": "Monitoring + BLE",
+              "requirement_ids": [
+                "REQ-001",
+                "REQ-002",
+                "REQ-003",
+                "REQ-004",
+                "REQ-005",
+                "REQ-006",
+                "REQ-008"
+              ]
+            }
+          ],
+          "created_at": "2026-10-31T19:30:18.695Z",
+          "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+          "id": "SYSARCH-002",
+          "integration_compatibility": "NOT_VERIFIED",
+          "limitations": [
+            "QA2 conceptual; no manufacturer evidence"
+          ],
+          "name": "Separate MCU + BLE radio concept (no debug capability declared)",
+          "origin": "ENGINEER_CREATED",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reference_ids": [],
+          "revision": 1,
+          "status": "DRAFT",
+          "updated_at": "2026-10-31T19:30:18.695Z",
+          "verification_status": "UNVERIFIED"
+        },
+        "comparison_id": "CMP-001",
+        "evaluation_id": "EVAL-001",
+        "evidence_revisions": [],
+        "fingerprint": "a639751a462535354101b1ceae5fd93815a8d2e01dbed0d40e4f45356f78d22e",
+        "id": "SEL-001",
+        "known_risks": [],
+        "rationale": "QA2 probe: try to select candidate with mandatory gap",
+        "requirement_revisions": [
+          [
+            "REQ-001",
+            2
+          ],
+          [
+            "REQ-002",
+            1
+          ],
+          [
+            "REQ-003",
+            1
+          ],
+          [
+            "REQ-004",
+            1
+          ],
+          [
+            "REQ-005",
+            1
+          ],
+          [
+            "REQ-006",
+            1
+          ],
+          [
+            "REQ-007",
+            1
+          ],
+          [
+            "REQ-008",
+            1
+          ]
+        ],
+        "selected_at": "2026-10-31T19:30:18.774Z",
+        "status": "SUPERSEDED",
+        "unverified_requirements": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-008",
+          "REQ-001: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-002: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-003: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-004: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-005: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-006: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-007: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-008: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-001: Unknown",
+          "REQ-002: Unknown",
+          "REQ-003: Unknown",
+          "REQ-004: Unknown",
+          "REQ-005: Unknown",
+          "REQ-006: Unknown",
+          "REQ-007: Unknown",
+          "REQ-008: Unknown",
+          "QA2 conceptual; no manufacturer evidence"
+        ]
+      },
+      {
+        "acknowledged": true,
+        "actor": "LOCAL_ENGINEER",
+        "architecture_id": "SYSARCH-001",
+        "architecture_revision": 1,
+        "baseline": {
+          "architecture_type": "ENGINEER_DEFINED",
+          "assumptions": [],
+          "capabilities": [
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "Conceptual coverage; implementation unknown",
+              "evidence_ids": [],
+              "id": "CAP-001",
+              "kind": "BLE",
+              "limitations": [
+                "No component or electrical verification"
+              ],
+              "name": "Monitoring + BLE",
+              "requirement_ids": [
+                "REQ-001",
+                "REQ-002",
+                "REQ-003",
+                "REQ-004",
+                "REQ-005",
+                "REQ-006",
+                "REQ-007",
+                "REQ-008"
+              ]
+            }
+          ],
+          "created_at": "2026-10-31T19:30:18.676Z",
+          "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+          "id": "SYSARCH-001",
+          "integration_compatibility": "NOT_VERIFIED",
+          "limitations": [
+            "QA2 conceptual; no manufacturer evidence"
+          ],
+          "name": "Integrated BLE SoC concept",
+          "origin": "ENGINEER_CREATED",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reference_ids": [],
+          "revision": 1,
+          "status": "DRAFT",
+          "updated_at": "2026-10-31T19:30:18.676Z",
+          "verification_status": "UNVERIFIED"
+        },
+        "comparison_id": "CMP-001",
+        "evaluation_id": "EVAL-001",
+        "evidence_revisions": [],
+        "fingerprint": "a639751a462535354101b1ceae5fd93815a8d2e01dbed0d40e4f45356f78d22e",
+        "id": "SEL-002",
+        "known_risks": [],
+        "rationale": "QA2 explicit engineer choice with all requirements still unverified",
+        "requirement_revisions": [
+          [
+            "REQ-001",
+            2
+          ],
+          [
+            "REQ-002",
+            1
+          ],
+          [
+            "REQ-003",
+            1
+          ],
+          [
+            "REQ-004",
+            1
+          ],
+          [
+            "REQ-005",
+            1
+          ],
+          [
+            "REQ-006",
+            1
+          ],
+          [
+            "REQ-007",
+            1
+          ],
+          [
+            "REQ-008",
+            1
+          ]
+        ],
+        "selected_at": "2026-10-31T19:30:18.815Z",
+        "status": "STALE_REVIEW_REQUIRED",
+        "unverified_requirements": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-008",
+          "REQ-001: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-002: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-003: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-004: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-005: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-006: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-007: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-008: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-001: Unknown",
+          "REQ-002: Unknown",
+          "REQ-003: Unknown",
+          "REQ-004: Unknown",
+          "REQ-005: Unknown",
+          "REQ-006: Unknown",
+          "REQ-007: Unknown",
+          "REQ-008: Unknown",
+          "QA2 conceptual; no manufacturer evidence"
+        ]
+      }
+    ],
+    "severity_bands": {
+      "critical": 17,
+      "high": 10,
+      "medium": 5
+    }
+  }
+}

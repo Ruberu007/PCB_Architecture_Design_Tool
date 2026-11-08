@@ -1,0 +1,27 @@
+{
+  "credential_sources_checked": [
+    "backend env (none present)",
+    "browser localStorage/sessionStorage/cookies (main, fixture, special)",
+    "screenshots (key field always blank; no key text)",
+    "backend logs",
+    "API responses (dummy key never returned: SEC-004, SEC-008)",
+    "engineering package ZIP/PDF/JSON (SEC-010)",
+    "QA2 artifacts (regex scan for sk-, sk-ant-, AIza, Bearer): 0 hits"
+  ],
+  "dummy_key_note": "A fake value qa2-dummy-credential-not-a-secret-7Q2 was used only against the loopback mock; it remains in QA2 scripts for reproducibility and was redacted from api_requests.json.",
+  "results": {
+    "missing_client_header": "SEC-001 PASS",
+    "foreign_origin": "SEC-002 PASS",
+    "dns_rebinding_host": "SEC-003 PASS",
+    "credential_echo": "SEC-004 PASS",
+    "insecure_base_url": "SEC-005..007 PASS",
+    "config_view": "SEC-008 PASS",
+    "ssrf_loopback_source": "SEC-009 PASS",
+    "package_contents": "SEC-010 PASS",
+    "xss_escaping": "SEC-UI-03/04 PASS",
+    "browser_storage": "SEC-UI-02 PASS; secret_pattern_hits=[] for main and fixture",
+    "error_sanitization": "AI-016..018 PASS (upstream messages/URLs not leaked)",
+    "project_isolation": "Unknown/other project IDs return 404; selection/fixture IDs cross-checked"
+  },
+  "not_run": "No destructive, fuzzing, authentication-bypass or multi-user tests (application is local single-user by design)."
+}

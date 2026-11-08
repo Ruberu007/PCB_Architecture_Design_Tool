@@ -1,0 +1,208 @@
+{
+  "results": [
+    {
+      "id": "BUG002-UI",
+      "title": "BUG-002 UI: quota exhaustion shown as billing/quota, not rate limit",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/145_special_ai_settings_quota_error.png",
+      "actual": "Provider credit is exhausted. Check provider billing and quota before retrying. (PROVIDER_INSUFFICIENT_QUOTA)"
+    },
+    {
+      "id": "SEC-UI-01",
+      "title": "API key field cleared/not displayed after save; key absent from page text",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/145_special_ai_settings_quota_error.png",
+      "actual": "field value length=0"
+    },
+    {
+      "id": "BUG002-UI-RATE",
+      "title": "Transient rate limit shown distinctly from quota",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/146_special_ai_settings_rate_limit_error.png",
+      "actual": "Provider rate limit reached (PROVIDER_RATE_LIMITED)"
+    },
+    {
+      "id": "BUG005-UI",
+      "title": "BUG-005 UI: latest-request token usage displayed (123/45/168) after success",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/147_special_ai_settings_usage_tokens.png",
+      "actual": "Refresh usage"
+    },
+    {
+      "id": "BUG005-UI-NA",
+      "title": "Absent usage shown as NOT_AVAILABLE (not 0)",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/148_special_ai_settings_usage_unavailable.png",
+      "actual": "Refresh usage"
+    },
+    {
+      "id": "SEC-UI-02",
+      "title": "Credential not present in localStorage/sessionStorage after UI configuration",
+      "status": "PASS",
+      "evidence": "QA2/security/browser_storage_special.json",
+      "actual": "storage bytes=15"
+    },
+    {
+      "id": "BUG004-UI",
+      "title": "BUG-004: footer no longer shows obsolete milestone text",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/149_special_footer_bug004.png",
+      "actual": "Local engineering services\nAI suggestions require evidence and engineer review."
+    },
+    {
+      "id": "SEC-UI-04",
+      "title": "Escaping on project settings/description",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/151_special_xss_probe_project_settings.png",
+      "actual": ""
+    },
+    {
+      "id": "EMPTY-/",
+      "title": "Empty state renders for /",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/152_special_empty_dashboard.png",
+      "actual": "Project QA2 — Empty-state project Project Dashboard PROJECT OVERVIEW Project dashboard Engineering readiness, decisions, and coverage at a glance. Review requirements Project verification: Unverified Baseline approval: i"
+    },
+    {
+      "id": "EMPTY-/requirements",
+      "title": "Empty state renders for /requirements",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/153_special_empty_requirements.png",
+      "actual": "Project QA2 — Empty-state project 01. Requirements Natural Language Input 01. REQUIREMENTS Product requirements Capture product intent before making engineering decisions. Project verification: Unverified Baseline approv"
+    },
+    {
+      "id": "EMPTY-/engineering-requirements",
+      "title": "Empty state renders for /engineering-requirements",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/154_special_empty_engineering-requirements.png",
+      "actual": "Project QA2 — Empty-state project 01. Requirements Structured Requirements 01. REQUIREMENTS Engineering requirements Review measurable targets, uncertainty, and provenance. Project verification: Unverified Baseline appro"
+    },
+    {
+      "id": "EMPTY-/reference-architectures",
+      "title": "Empty state renders for /reference-architectures",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/155_special_empty_reference-architectures.png",
+      "actual": "Project QA2 — Empty-state project 02. Architecture Research Manufacturer References 02. ARCHITECTURE RESEARCH Reference architectures Manufacturer-first research with explicit source trust and evidence. Project verificat"
+    },
+    {
+      "id": "EMPTY-/architecture-comparison",
+      "title": "Empty state renders for /architecture-comparison",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/156_special_empty_architecture-comparison.png",
+      "actual": "Project QA2 — Empty-state project 02. Architecture Research Architecture Comparison 02. ARCHITECTURE RESEARCH Architecture comparison Compare tradeoffs. The final decision belongs to the engineer. Project verification: U"
+    },
+    {
+      "id": "EMPTY-/functional-blocks",
+      "title": "Empty state renders for /functional-blocks",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/157_special_empty_functional-blocks.png",
+      "actual": "Project QA2 — Empty-state project 03. System Design Functional Architecture 03. SYSTEM DESIGN Functional blocks Define system functions independently from component choices. Project verification: Unverified Baseline appr"
+    },
+    {
+      "id": "EMPTY-/power-architecture",
+      "title": "Empty state renders for /power-architecture",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/158_special_empty_power-architecture.png",
+      "actual": "Project QA2 — Empty-state project 03. System Design Power Architecture 03. SYSTEM DESIGN Power architecture Inspect source paths, supply rails, loads, and unresolved limits. Project verification: Unverified Baseline appr"
+    },
+    {
+      "id": "EMPTY-/components",
+      "title": "Empty state renders for /components",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/159_special_empty_components.png",
+      "actual": "Project QA2 — Empty-state project 04. Component Engineering Component Recommendations 04. COMPONENT ENGINEERING Component recommendations Evaluate candidates against requirements and evidence. Project verification: Unver"
+    },
+    {
+      "id": "EMPTY-/component-selection",
+      "title": "Empty state renders for /component-selection",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/160_special_empty_component-selection.png",
+      "actual": "Project QA2 — Empty-state project 04. Component Engineering Human Component Selection 04. COMPONENT ENGINEERING Human component selection Engineer decisions are separate from AI recommendations. Project verification: Unv"
+    },
+    {
+      "id": "EMPTY-/verification",
+      "title": "Empty state renders for /verification",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/161_special_empty_verification.png",
+      "actual": "Project QA2 — Empty-state project 05. Engineering Validation Requirement Verification 05. ENGINEERING VALIDATION Engineering verification Review explained results, dependencies, and evidence gaps. Project verification: U"
+    },
+    {
+      "id": "EMPTY-/traceability",
+      "title": "Empty state renders for /traceability",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/162_special_empty_traceability.png",
+      "actual": "Project QA2 — Empty-state project 06. Traceability Traceability 06. TRACEABILITY Engineering traceability Follow requirements through blocks, selections, evidence, and verification. Project verification: Unverified Basel"
+    },
+    {
+      "id": "EMPTY-/system-diagram",
+      "title": "Empty state renders for /system-diagram",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/163_special_empty_system-diagram.png",
+      "actual": "Project QA2 — Empty-state project 07. System Diagrams System Diagram 07. SYSTEM DIAGRAMS System architecture diagram Explore power paths and communication interfaces. Project verification: Unverified Baseline approval: i"
+    },
+    {
+      "id": "EMPTY-/ai-settings",
+      "title": "Empty state renders for /ai-settings",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/164_special_empty_ai-settings.png",
+      "actual": "Project QA2 — Empty-state project Settings AI Provider Settings WORKSPACE CONFIGURATION AI provider settings Configure and test the existing provider abstraction. Project verification: Unverified Baseline approval: inspe"
+    },
+    {
+      "id": "EMPTY-/project-settings",
+      "title": "Empty state renders for /project-settings",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/165_special_empty_project-settings.png",
+      "actual": "Project QA2 — Empty-state project Settings Project Settings WORKSPACE CONFIGURATION Project settings Project identity and engineering metadata. Project verification: Unverified Baseline approval: inspect the recorded sta"
+    },
+    {
+      "id": "EMPTY-/verification?view=completeness",
+      "title": "Empty state renders for /verification?view=completeness",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/166_special_empty_verification-view-completeness.png",
+      "actual": "Project QA2 — Empty-state project 05. Engineering Validation Hardware Completeness 05. ENGINEERING VALIDATION Hardware completeness Review findings, dependencies, and explicit human resolution decisions. Project verifica"
+    },
+    {
+      "id": "EMPTY-/final-engineering-package",
+      "title": "Empty state renders for /final-engineering-package",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/167_special_empty_final-engineering-package.png",
+      "actual": "Project QA2 — Empty-state project 08. Final Engineering Package Final Engineering Package 08. FINAL ENGINEERING PACKAGE Final engineering package Review frozen architecture baselines and export supported engineering outp"
+    },
+    {
+      "id": "ERR-/power-architecture",
+      "title": "Error state on /power-architecture (500) is explicit and non-crashing",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/168_special_error_state_power-architecture_500.png",
+      "actual": "QA2 injected failureRetry"
+    },
+    {
+      "id": "ERR-/components",
+      "title": "Error state on /components (abort) is explicit and non-crashing",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/169_special_error_state_components_abort.png",
+      "actual": "The application backend could not be reached. Check the server and API base URL.Retry"
+    },
+    {
+      "id": "ERR-/traceability",
+      "title": "Error state on /traceability (503) is explicit and non-crashing",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/170_special_error_state_traceability_503.png",
+      "actual": "QA2 injected failure"
+    },
+    {
+      "id": "BUG001-UI",
+      "title": "BUG-001 UI: identity fields editable on existing project",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/171_special_project_settings_identity_editable.png",
+      "actual": "editable fields=6"
+    },
+    {
+      "id": "SEC-UI-03",
+      "title": "Script-like requirement title rendered literally; no execution",
+      "status": "PASS",
+      "evidence": "QA2/screenshots/172_special_xss_probe_requirement_visible.png",
+      "actual": "{\"literal\":true,\"injected_img_elements\":0,\"file\":\"QA2/screenshots/172_special_xss_probe_requirement_visible.png\"} (first attempt: requirement hidden by default \"Approved baseline only\" filter)"
+    }
+  ],
+  "page_errors": []
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "rust_fmt",
+    "command": "cargo fmt --all -- --check",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 1.0,
+    "result": "PASS",
+    "log": "QA2/logs/rust_fmt.log"
+  },
+  {
+    "name": "rust_check",
+    "command": "cargo check --workspace --locked",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 47.8,
+    "result": "PASS",
+    "log": "QA2/logs/rust_check.log"
+  },
+  {
+    "name": "rust_clippy",
+    "command": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 23.0,
+    "result": "PASS",
+    "log": "QA2/logs/rust_clippy.log"
+  },
+  {
+    "name": "rust_tests",
+    "command": "cargo test --workspace --locked",
+    "cwd": ".",
+    "exit_code": 0,
+    "duration_seconds": 214.25,
+    "result": "PASS",
+    "log": "QA2/logs/rust_tests.log"
+  },
+  {
+    "name": "frontend_types",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 6.48,
+    "result": "PASS",
+    "log": "QA2/logs/frontend_types.log"
+  },
+  {
+    "name": "frontend_lint",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/eslint/bin/eslint.js . --max-warnings 0",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 8.34,
+    "result": "PASS",
+    "log": "QA2/logs/frontend_lint.log"
+  },
+  {
+    "name": "frontend_tests",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/vitest/vitest.mjs run --config <repo>/QA2/scripts/config/qa2.vitest.config.mjs",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 33.93,
+    "result": "PASS",
+    "log": "QA2/logs/frontend_tests.log",
+    "note": "First attempt failed due to a QA2 harness path-encoding bug in the mirror config (logs/*.harness_attempt1.log); application not involved. Rerun result recorded."
+  },
+  {
+    "name": "frontend_build",
+    "command": "/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/vite/bin/vite.js build --config <repo>/QA2/scripts/config/qa2.vite.config.mjs",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 2.82,
+    "result": "PASS",
+    "log": "QA2/logs/frontend_build.log",
+    "note": "First attempt failed due to a QA2 harness path-encoding bug in the mirror config (logs/*.harness_attempt1.log); application not involved. Rerun result recorded."
+  },
+  {
+    "name": "diagram_package_integration",
+    "command": "vitest run --config QA2/scripts/config/qa2.vitest.config.mjs src/test/diagrams.integration.test.tsx (PCB_DIAGRAM_TEST_API_BASE_URL=http://127.0.0.1:3142; ignored Rust test serve_diagram_fixture with PCB_DIAGRAM_FIXTURE=1, in-memory SQLite)",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "duration_seconds": 12,
+    "result": "PASS",
+    "log": "QA2/logs/diagram_package_integration.log",
+    "scope": "Synthetic fixture only; not real-device data"
+  }
+]

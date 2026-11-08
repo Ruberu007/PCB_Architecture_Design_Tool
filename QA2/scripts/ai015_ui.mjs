@@ -1,0 +1,15 @@
+import { chromium } from '/Users/milindaruberu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs';
+const Q='/Volumes/Mili External/PCB Tools for Design/PCB_Architecture_Design_Tool/QA2';
+const P=JSON.parse(fs.readFileSync(Q+'/environment/browser_projects.json','utf8'));
+const shots=JSON.parse(fs.readFileSync(Q+'/screenshots/index.json','utf8'));
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
+await p.goto('http://127.0.0.1:5173/#/engineering-requirements',{waitUntil:'networkidle'});
+await p.locator('#project-switch').selectOption(P.mock);await p.waitForTimeout(800);
+await p.getByLabel('Approved baseline only').uncheck();await p.waitForTimeout(600);
+const t=await p.locator('main').innerText();const x=await p.evaluate(()=>window.__qa2xss);const imgs=await p.locator('main img[src="x"]').count();
+const file=`screenshots/${String(shots.length+1).padStart(3,'0')}_special_mock_ai_drafts_invented_numeric.png`;
+await p.screenshot({path:Q+'/'+file,fullPage:true});shots.push({id:`SS2-${shots.length+1}`,label:'special',test_case_id:'AI-015-UI',file:'QA2/'+file});
+fs.writeFileSync(Q+'/screenshots/index.json',JSON.stringify(shots,null,2));
+const row=t.split(String.fromCharCode(10)).filter(l=>/500|Battery capacity/.test(l));console.log(JSON.stringify(row.slice(0,6)));
+fs.writeFileSync(Q+'/test_cases/ui_ai015.json',JSON.stringify({rows:row,file:'QA2/'+file},null,2));await b.close();

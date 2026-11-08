@@ -1,0 +1,585 @@
+{
+  "id": "DIAG-2b8c5cdb-25c6-4e15-b2dd-8a2c1e8fb88c",
+  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+  "name": "POWER_DISTRIBUTION",
+  "diagram_type": "POWER_DISTRIBUTION",
+  "revision": 1,
+  "lifecycle_status": "GENERATED",
+  "source_fingerprint": "ca07cfcbb717fc42af4b00070fd1cb8abdc9015dacd659c4f09e426831e5ab4c",
+  "source_baseline_context": {
+    "architecture": {
+      "id": "SEL-003",
+      "revision": 1,
+      "status": "CURRENT"
+    },
+    "completeness": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "HCBASE-001",
+      "version": 1
+    },
+    "component": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "COMPBASE-001",
+      "version": 1
+    },
+    "consistent": true,
+    "requirements": {
+      "architecture_id": "SYSARCH-001",
+      "component_baseline_id": "COMPBASE-001",
+      "component_baseline_version": 1,
+      "functional_baseline_id": "FBASE-002",
+      "power_baseline_id": "PBASE-001",
+      "requirements_baseline": "REQBASE:313436d729233b8d7062f964eca251f1e25dcb52aae850d9f91aee9ff2faf09e"
+    },
+    "source_fingerprint": "662864c305f7038ba5fc601aea2f979a5f7ef884d62e8593b766c883d82bd7bc",
+    "traceability": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "fingerprint": "caa7663f855bd23e17db0b9ef92a60bf02d4c9c65be06a7f0b8d1fec30816c0c",
+      "id": "TRACEBASE-001",
+      "version": 1
+    },
+    "verification": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "VBASE-001",
+      "version": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "POWER_CONVERSION_STAGE:STAGE-002",
+      "artifact": {
+        "id": "POWER_CONVERSION_STAGE:STAGE-002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_CONVERSION_STAGE",
+        "artifact_id": "STAGE-002",
+        "artifact_version": "2",
+        "title": "Regulator stage (type/efficiency unknown)",
+        "summary": "Regulator stage (type/efficiency unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "conversion_type": "BUCK",
+            "dropout": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "V",
+              "value": null
+            },
+            "efficiency": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "ratio",
+              "value": null
+            },
+            "efficiency_model": "CONSTANT_EFFICIENCY",
+            "efficiency_points": [],
+            "evidence_ids": [],
+            "input_node_id": "SOURCE-003",
+            "input_voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            },
+            "name": "Regulator stage (type/efficiency unknown)",
+            "output_current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "output_power_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "W",
+              "value": null
+            },
+            "output_rail_id": "RAIL-002",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "pulse_duration": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "h",
+              "value": null
+            },
+            "quiescent_current": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "shutdown_current": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "transient_characterized": false
+          },
+          "kind": "STAGE"
+        }
+      },
+      "node_type": "POWER_CONVERSION",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_LOAD:LOAD-002",
+      "artifact": {
+        "id": "POWER_LOAD:LOAD-002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_LOAD",
+        "artifact_id": "LOAD-002",
+        "artifact_version": "2",
+        "title": "MCU + BLE load (current unknown)",
+        "summary": "MCU + BLE load (current unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "evidence_ids": [],
+            "functional_block_id": "BLOCK-010",
+            "name": "MCU + BLE load (current unknown)",
+            "rail_id": "RAIL-002",
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "LOAD"
+        }
+      },
+      "node_type": "POWER_LOAD",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_RAIL:RAIL-002",
+      "artifact": {
+        "id": "POWER_RAIL:RAIL-002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_RAIL",
+        "artifact_id": "RAIL-002",
+        "artifact_version": "2",
+        "title": "System rail (voltage unknown)",
+        "summary": "System rail (voltage unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "evidence_ids": [],
+            "name": "System rail (voltage unknown)",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "tolerance": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "ratio",
+              "value": null
+            },
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "RAIL"
+        }
+      },
+      "node_type": "POWER_RAIL",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_SOURCE:SOURCE-003",
+      "artifact": {
+        "id": "POWER_SOURCE:SOURCE-003",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_SOURCE",
+        "artifact_id": "SOURCE-003",
+        "artifact_version": "2",
+        "title": "Single-cell Li-ion battery (values unknown)",
+        "summary": "Single-cell Li-ion battery (values unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "evidence_ids": [],
+            "name": "Single-cell Li-ion battery (values unknown)",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "power_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "W",
+              "value": null
+            },
+            "pulse_duration": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "h",
+              "value": null
+            },
+            "source_type": "BATTERY",
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "SOURCE"
+        }
+      },
+      "node_type": "POWER_SOURCE",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_SOURCE:SOURCE-004",
+      "artifact": {
+        "id": "POWER_SOURCE:SOURCE-004",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_SOURCE",
+        "artifact_id": "SOURCE-004",
+        "artifact_version": "2",
+        "title": "USB-C input (values unknown)",
+        "summary": "USB-C input (values unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "evidence_ids": [],
+            "name": "USB-C input (values unknown)",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "power_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "W",
+              "value": null
+            },
+            "pulse_duration": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "h",
+              "value": null
+            },
+            "source_type": "USB",
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "SOURCE"
+        }
+      },
+      "node_type": "POWER_SOURCE",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "TRACE-1968050683a1190b606ac31a",
+      "source_node_id": "POWER_SOURCE:SOURCE-003",
+      "target_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-1968050683a1190b606ac31a",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+        "target_node_id": "POWER_SOURCE:SOURCE-003",
+        "source_version": "2",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "STAGE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Existing conversion input path",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-746529eaf361c67d9e19fbe4",
+      "source_node_id": "POWER_RAIL:RAIL-002",
+      "target_node_id": "POWER_LOAD:LOAD-002",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-746529eaf361c67d9e19fbe4",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "POWER_LOAD:LOAD-002",
+        "target_node_id": "POWER_RAIL:RAIL-002",
+        "source_version": "2",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "LOAD-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Approved supply rail assignment",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-0061b49ce2a0a56bca048a7a",
+      "source_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+      "target_node_id": "POWER_RAIL:RAIL-002",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-0061b49ce2a0a56bca048a7a",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "POWER_RAIL:RAIL-002",
+        "target_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+        "source_version": "2",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "STAGE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Existing conversion output path",
+        "created_at": "",
+        "updated_at": ""
+      }
+    }
+  ],
+  "layout": {
+    "navigation_path": [],
+    "groups": [],
+    "styles": {},
+    "edge_routes": {},
+    "mode": "LEFT_TO_RIGHT",
+    "positions": {
+      "POWER_CONVERSION_STAGE:STAGE-002": {
+        "x": 460.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_LOAD:LOAD-002": {
+        "x": 1300.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_RAIL:RAIL-002": {
+        "x": 880.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_SOURCE:SOURCE-003": {
+        "x": 40.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_SOURCE:SOURCE-004": {
+        "x": 40.0,
+        "y": 270.0,
+        "width": 260.0,
+        "height": 110.0
+      }
+    },
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "collapsed_groups": [],
+    "visible_layers": [],
+    "annotations": []
+  },
+  "created_at": "2026-10-31T19:46:16.925791Z"
+}

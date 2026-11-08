@@ -1,0 +1,2027 @@
+{
+  "id": "DIAG-4d749d82-868e-4011-ad56-af7df446278c",
+  "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+  "name": "SYSTEM_OVERVIEW",
+  "diagram_type": "SYSTEM_OVERVIEW",
+  "revision": 1,
+  "lifecycle_status": "GENERATED",
+  "source_fingerprint": "ca07cfcbb717fc42af4b00070fd1cb8abdc9015dacd659c4f09e426831e5ab4c",
+  "source_baseline_context": {
+    "architecture": {
+      "id": "SEL-003",
+      "revision": 1,
+      "status": "CURRENT"
+    },
+    "completeness": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "HCBASE-001",
+      "version": 1
+    },
+    "component": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "COMPBASE-001",
+      "version": 1
+    },
+    "consistent": true,
+    "requirements": {
+      "architecture_id": "SYSARCH-001",
+      "component_baseline_id": "COMPBASE-001",
+      "component_baseline_version": 1,
+      "functional_baseline_id": "FBASE-002",
+      "power_baseline_id": "PBASE-001",
+      "requirements_baseline": "REQBASE:313436d729233b8d7062f964eca251f1e25dcb52aae850d9f91aee9ff2faf09e"
+    },
+    "source_fingerprint": "662864c305f7038ba5fc601aea2f979a5f7ef884d62e8593b766c883d82bd7bc",
+    "traceability": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "fingerprint": "caa7663f855bd23e17db0b9ef92a60bf02d4c9c65be06a7f0b8d1fec30816c0c",
+      "id": "TRACEBASE-001",
+      "version": 1
+    },
+    "verification": {
+      "approval_status": "APPROVED_WITH_EXCEPTIONS",
+      "id": "VBASE-001",
+      "version": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "COMPONENT_SELECTION:SEL-004",
+      "artifact": {
+        "id": "COMPONENT_SELECTION:SEL-004",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "COMPONENT_SELECTION",
+        "artifact_id": "SEL-004",
+        "artifact_version": "1",
+        "title": "Texas Instruments TPS62740DSSR ×1",
+        "summary": "Texas Instruments TPS62740DSSR ×1",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "COMPBASE-001",
+        "data": {
+          "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+          "created_at": "1793475566 s since Unix epoch UTC",
+          "deleted": false,
+          "id": "SEL-004",
+          "input": {
+            "acknowledged_unknowns": true,
+            "component_id": "COMP-001",
+            "evidence_ids": [
+              "CEVID-003"
+            ],
+            "origin": "ENGINEER_SELECTED",
+            "quantity": 1,
+            "rationale": "QA2 engineer choice; exact identity confirmed; electrical compatibility NOT verified",
+            "reference_designators": [
+              "U2"
+            ],
+            "role": "PRIMARY",
+            "status": "SELECTED"
+          },
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "revision": 1,
+          "updated_at": "1793475566 s since Unix epoch UTC",
+          "upstream_stamp": "1d775ad9624a794d6a15d45dd9d8ac436d166298abb24b6ff7e18bd0d88ce22b"
+        }
+      },
+      "node_type": "SELECTED_COMPONENT",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-006",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [
+        [
+          "CEVID-003",
+          "APPROVED"
+        ]
+      ],
+      "completeness_states": [
+        [
+          "GAP-003",
+          "CURRENT"
+        ],
+        [
+          "GAP-017",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-006",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-003",
+        "GAP-017"
+      ]
+    },
+    {
+      "id": "COMPONENT_SELECTION:SEL-005",
+      "artifact": {
+        "id": "COMPONENT_SELECTION:SEL-005",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "COMPONENT_SELECTION",
+        "artifact_id": "SEL-005",
+        "artifact_version": "1",
+        "title": "Microchip MCP73831T-2ACI/OT ×1",
+        "summary": "Microchip MCP73831T-2ACI/OT ×1",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "COMPBASE-001",
+        "data": {
+          "actor": "LOCAL_UNAUTHENTICATED:QA2 engineer",
+          "created_at": "1793475567 s since Unix epoch UTC",
+          "deleted": false,
+          "id": "SEL-005",
+          "input": {
+            "acknowledged_unknowns": true,
+            "component_id": "COMP-002",
+            "evidence_ids": [
+              "CEVID-004"
+            ],
+            "origin": "ENGINEER_SELECTED",
+            "quantity": 1,
+            "rationale": "QA2 engineer choice; exact identity confirmed; electrical compatibility NOT verified",
+            "reference_designators": [
+              "U3"
+            ],
+            "role": "PRIMARY",
+            "status": "SELECTED"
+          },
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "revision": 1,
+          "updated_at": "1793475567 s since Unix epoch UTC",
+          "upstream_stamp": "1d775ad9624a794d6a15d45dd9d8ac436d166298abb24b6ff7e18bd0d88ce22b"
+        }
+      },
+      "node_type": "SELECTED_COMPONENT",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-004",
+          "NOT_VERIFIED"
+        ],
+        [
+          "VER-005",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [
+        [
+          "CEVID-004",
+          "APPROVED"
+        ]
+      ],
+      "completeness_states": [
+        [
+          "GAP-004",
+          "CURRENT"
+        ],
+        [
+          "GAP-005",
+          "CURRENT"
+        ],
+        [
+          "GAP-015",
+          "CURRENT"
+        ],
+        [
+          "GAP-016",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-004",
+          "REVIEW_REQUIRED"
+        ],
+        [
+          "REQ-005",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-004",
+        "GAP-015",
+        "GAP-005",
+        "GAP-016"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-008",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-008",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-008",
+        "artifact_version": "3",
+        "title": "BLE communication",
+        "summary": "BLE communication",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "BLE",
+          "created_at": "2026-10-31T19:34:08.310Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-008",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "BLE communication",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "BLE",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "BLE communication",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-001"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "review_required": false,
+          "revision": 3,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:09.719Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "UNRESOLVED_FUNCTION",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-001",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [
+        [
+          "GAP-001",
+          "CURRENT"
+        ],
+        [
+          "GAP-012",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-001",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-001",
+        "GAP-012"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-009",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-009",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-009",
+        "artifact_version": "4",
+        "title": "Temperature/humidity sensing",
+        "summary": "Temperature/humidity sensing",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "SENSOR",
+          "created_at": "2026-10-31T19:34:08.386Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-009",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "Temperature/humidity sensing",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "SENSOR",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "Temperature/humidity sensing",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003"
+          ],
+          "review_required": false,
+          "revision": 4,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:09.796Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "UNRESOLVED_FUNCTION",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-002",
+          "NOT_VERIFIED"
+        ],
+        [
+          "VER-003",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [
+        [
+          "GAP-002",
+          "CURRENT"
+        ],
+        [
+          "GAP-013",
+          "CURRENT"
+        ],
+        [
+          "GAP-014",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-002",
+          "REVIEW_REQUIRED"
+        ],
+        [
+          "REQ-003",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-002",
+        "GAP-013",
+        "GAP-002",
+        "GAP-014"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-010",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-010",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-010",
+        "artifact_version": "3",
+        "title": "Processing (low-power MCU)",
+        "summary": "Processing (low-power MCU)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "PROCESSING",
+          "created_at": "2026-10-31T19:34:08.464Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-010",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "Processing (low-power MCU)",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "PROCESSING",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "Processing (low-power MCU)",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-006"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "review_required": false,
+          "revision": 3,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:09.874Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "FUNCTIONAL_BLOCK",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-006",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [
+        [
+          "CEVID-003",
+          "APPROVED"
+        ]
+      ],
+      "completeness_states": [
+        [
+          "GAP-003",
+          "CURRENT"
+        ],
+        [
+          "GAP-017",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-006",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-003",
+        "GAP-017"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-011",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-011",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-011",
+        "artifact_version": "3",
+        "title": "Rechargeable battery",
+        "summary": "Rechargeable battery",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "BATTERY",
+          "created_at": "2026-10-31T19:34:08.537Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-011",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "Rechargeable battery",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "BATTERY",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "Rechargeable battery",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-004"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "review_required": false,
+          "revision": 3,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:09.952Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "FUNCTIONAL_BLOCK",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-004",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [
+        [
+          "CEVID-004",
+          "APPROVED"
+        ]
+      ],
+      "completeness_states": [
+        [
+          "GAP-004",
+          "CURRENT"
+        ],
+        [
+          "GAP-015",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-004",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-004",
+        "GAP-015"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-012",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-012",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-012",
+        "artifact_version": "3",
+        "title": "USB-C charging",
+        "summary": "USB-C charging",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "CHARGING",
+          "created_at": "2026-10-31T19:34:08.611Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-012",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "USB-C charging",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "CHARGING",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "USB-C charging",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-005"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "review_required": false,
+          "revision": 3,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:10.030Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "FUNCTIONAL_BLOCK",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-005",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [
+        [
+          "CEVID-004",
+          "APPROVED"
+        ]
+      ],
+      "completeness_states": [
+        [
+          "GAP-005",
+          "CURRENT"
+        ],
+        [
+          "GAP-016",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-005",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-005",
+        "GAP-016"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-013",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-013",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-013",
+        "artifact_version": "3",
+        "title": "BLE antenna implementation",
+        "summary": "BLE antenna implementation",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "RF",
+          "created_at": "2026-10-31T19:34:08.685Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-013",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "BLE antenna implementation",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "RF",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "BLE antenna implementation",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-008"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-008"
+          ],
+          "review_required": false,
+          "revision": 3,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:10.106Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "UNRESOLVED_FUNCTION",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-008",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [
+        [
+          "GAP-006",
+          "CURRENT"
+        ],
+        [
+          "GAP-019",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-008",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-006",
+        "GAP-019"
+      ]
+    },
+    {
+      "id": "FUNCTIONAL_BLOCK:BLOCK-014",
+      "artifact": {
+        "id": "FUNCTIONAL_BLOCK:BLOCK-014",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "FUNCTIONAL_BLOCK",
+        "artifact_id": "BLOCK-014",
+        "artifact_version": "3",
+        "title": "Programming/debug access",
+        "summary": "Programming/debug access",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "architecture_id": "SYSARCH-001",
+          "assumptions": [],
+          "capability_ids": [],
+          "category": "DEBUG",
+          "created_at": "2026-10-31T19:34:08.778Z",
+          "description": "User-requested function (recreated after reselection); implementation unverified",
+          "evidence_ids": [],
+          "id": "BLOCK-014",
+          "integrated_into": null,
+          "integration": "UNDECIDED",
+          "limitations": [
+            "No selected physical component"
+          ],
+          "name": "Programming/debug access",
+          "necessity": "REQUIRED",
+          "origin": "ENGINEER_ADDED",
+          "original": {
+            "assumptions": [],
+            "capability_ids": [],
+            "category": "DEBUG",
+            "description": "User-requested function (recreated after reselection); implementation unverified",
+            "evidence_ids": [],
+            "integrated_into": null,
+            "integration": "UNDECIDED",
+            "limitations": [
+              "No selected physical component"
+            ],
+            "name": "Programming/debug access",
+            "necessity": "REQUIRED",
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-007"
+            ],
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ]
+          },
+          "parent_block_id": null,
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "review_required": false,
+          "revision": 3,
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "selection_id": "SEL-003",
+          "status": "APPROVED",
+          "updated_at": "2026-10-31T19:34:10.182Z",
+          "verification_status": "NOT_VERIFIED"
+        }
+      },
+      "node_type": "UNRESOLVED_FUNCTION",
+      "parent_node_id": null,
+      "verification": [
+        [
+          "VER-007",
+          "NOT_VERIFIED"
+        ]
+      ],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [
+        [
+          "GAP-007",
+          "CURRENT"
+        ],
+        [
+          "GAP-018",
+          "CURRENT"
+        ]
+      ],
+      "traceability": [
+        [
+          "REQ-007",
+          "REVIEW_REQUIRED"
+        ]
+      ],
+      "finding_ids": [
+        "GAP-007",
+        "GAP-018"
+      ]
+    },
+    {
+      "id": "INTER_BLOCK_INTERFACE:IF-003",
+      "artifact": {
+        "id": "INTER_BLOCK_INTERFACE:IF-003",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "INTER_BLOCK_INTERFACE",
+        "artifact_id": "IF-003",
+        "artifact_version": "2",
+        "title": "Conceptual sensor bus; speed and logic level unknown",
+        "summary": "Conceptual sensor bus; speed and logic level unknown",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "FBASE-002",
+        "data": {
+          "assumptions": [
+            "Interface type is a planning assumption"
+          ],
+          "description": "Conceptual sensor bus; speed and logic level unknown",
+          "direction": "BIDIRECTIONAL",
+          "evidence_ids": [],
+          "id": "IF-003",
+          "interface_type": "I2C",
+          "origin": "ENGINEER_ADDED",
+          "parameters": [
+            {
+              "evidence_ids": [],
+              "name": "Bus speed",
+              "unit": "Hz",
+              "value": null
+            },
+            {
+              "evidence_ids": [],
+              "name": "Logic voltage",
+              "unit": "V",
+              "value": null
+            }
+          ],
+          "revision": 2,
+          "source_block_id": "BLOCK-010",
+          "status": "APPROVED",
+          "target_block_id": "BLOCK-009"
+        }
+      },
+      "node_type": "INTERFACE",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_CONVERSION_STAGE:STAGE-002",
+      "artifact": {
+        "id": "POWER_CONVERSION_STAGE:STAGE-002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_CONVERSION_STAGE",
+        "artifact_id": "STAGE-002",
+        "artifact_version": "2",
+        "title": "Regulator stage (type/efficiency unknown)",
+        "summary": "Regulator stage (type/efficiency unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "conversion_type": "BUCK",
+            "dropout": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "V",
+              "value": null
+            },
+            "efficiency": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "ratio",
+              "value": null
+            },
+            "efficiency_model": "CONSTANT_EFFICIENCY",
+            "efficiency_points": [],
+            "evidence_ids": [],
+            "input_node_id": "SOURCE-003",
+            "input_voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            },
+            "name": "Regulator stage (type/efficiency unknown)",
+            "output_current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "output_power_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "W",
+              "value": null
+            },
+            "output_rail_id": "RAIL-002",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "pulse_duration": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "h",
+              "value": null
+            },
+            "quiescent_current": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "shutdown_current": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "transient_characterized": false
+          },
+          "kind": "STAGE"
+        }
+      },
+      "node_type": "POWER_CONVERSION",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_LOAD:LOAD-002",
+      "artifact": {
+        "id": "POWER_LOAD:LOAD-002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_LOAD",
+        "artifact_id": "LOAD-002",
+        "artifact_version": "2",
+        "title": "MCU + BLE load (current unknown)",
+        "summary": "MCU + BLE load (current unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "evidence_ids": [],
+            "functional_block_id": "BLOCK-010",
+            "name": "MCU + BLE load (current unknown)",
+            "rail_id": "RAIL-002",
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "LOAD"
+        }
+      },
+      "node_type": "POWER_LOAD",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_RAIL:RAIL-002",
+      "artifact": {
+        "id": "POWER_RAIL:RAIL-002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_RAIL",
+        "artifact_id": "RAIL-002",
+        "artifact_version": "2",
+        "title": "System rail (voltage unknown)",
+        "summary": "System rail (voltage unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "evidence_ids": [],
+            "name": "System rail (voltage unknown)",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "tolerance": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "ratio",
+              "value": null
+            },
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "RAIL"
+        }
+      },
+      "node_type": "POWER_RAIL",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_SOURCE:SOURCE-003",
+      "artifact": {
+        "id": "POWER_SOURCE:SOURCE-003",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_SOURCE",
+        "artifact_id": "SOURCE-003",
+        "artifact_version": "2",
+        "title": "Single-cell Li-ion battery (values unknown)",
+        "summary": "Single-cell Li-ion battery (values unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "evidence_ids": [],
+            "name": "Single-cell Li-ion battery (values unknown)",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "power_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "W",
+              "value": null
+            },
+            "pulse_duration": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "h",
+              "value": null
+            },
+            "source_type": "BATTERY",
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "SOURCE"
+        }
+      },
+      "node_type": "POWER_SOURCE",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "POWER_SOURCE:SOURCE-004",
+      "artifact": {
+        "id": "POWER_SOURCE:SOURCE-004",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "POWER_SOURCE",
+        "artifact_id": "SOURCE-004",
+        "artifact_version": "2",
+        "title": "USB-C input (values unknown)",
+        "summary": "USB-C input (values unknown)",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "PBASE-001",
+        "data": {
+          "input": {
+            "assumptions": [],
+            "current_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "evidence_ids": [],
+            "name": "USB-C input (values unknown)",
+            "peak_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "A",
+              "value": null
+            },
+            "power_limit": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "W",
+              "value": null
+            },
+            "pulse_duration": {
+              "evidence_ids": [],
+              "origin": "ENGINEER_ENTERED",
+              "rationale": "UNKNOWN; engineer input required",
+              "unit": "h",
+              "value": null
+            },
+            "source_type": "USB",
+            "voltage": {
+              "maximum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "minimum": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              },
+              "nominal": {
+                "evidence_ids": [],
+                "origin": "ENGINEER_ENTERED",
+                "rationale": "UNKNOWN; engineer input required",
+                "unit": "V",
+                "value": null
+              }
+            }
+          },
+          "kind": "SOURCE"
+        }
+      },
+      "node_type": "POWER_SOURCE",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    },
+    {
+      "id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "artifact": {
+        "id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "artifact_type": "SYSTEM_ARCHITECTURE",
+        "artifact_id": "SYSARCH-001",
+        "artifact_version": "1",
+        "title": "Integrated BLE SoC concept",
+        "summary": "Integrated BLE SoC concept",
+        "lifecycle_status": "CURRENT",
+        "source_baseline_id": "SEL-003",
+        "data": {
+          "architecture_type": "ENGINEER_DEFINED",
+          "assumptions": [],
+          "capabilities": [
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "Conceptual coverage; implementation unknown",
+              "evidence_ids": [],
+              "id": "CAP-001",
+              "kind": "BLE",
+              "limitations": [
+                "No component or electrical verification"
+              ],
+              "name": "Monitoring + BLE",
+              "requirement_ids": [
+                "REQ-001",
+                "REQ-002",
+                "REQ-003",
+                "REQ-004",
+                "REQ-005",
+                "REQ-006",
+                "REQ-007",
+                "REQ-008"
+              ]
+            }
+          ],
+          "created_at": "2026-10-31T19:30:18.676Z",
+          "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+          "id": "SYSARCH-001",
+          "integration_compatibility": "NOT_VERIFIED",
+          "limitations": [
+            "QA2 conceptual; no manufacturer evidence"
+          ],
+          "name": "Integrated BLE SoC concept",
+          "origin": "ENGINEER_CREATED",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "reference_ids": [],
+          "revision": 1,
+          "status": "DRAFT",
+          "updated_at": "2026-10-31T19:30:18.676Z",
+          "verification_status": "UNVERIFIED"
+        }
+      },
+      "node_type": "SUBSYSTEM",
+      "parent_node_id": null,
+      "verification": [],
+      "verification_summary": "NOT_VERIFIED",
+      "evidence_reviews": [],
+      "completeness_states": [],
+      "traceability": [],
+      "finding_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "TRACE-4408663abcda50ce390349e0",
+      "source_node_id": "POWER_LOAD:LOAD-002",
+      "target_node_id": "COMPONENT_SELECTION:SEL-004",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-4408663abcda50ce390349e0",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "COMPONENT_SELECTION:SEL-004",
+        "target_node_id": "POWER_LOAD:LOAD-002",
+        "source_version": "1",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "LOAD-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "M8 allocation to existing M6 functional load; no recalculated current claim",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-5059a98802bb6b72c451660e",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-008",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-5059a98802bb6b72c451660e",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-008",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-c0550666544386c60c614520",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-009",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-c0550666544386c60c614520",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-009",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "4",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-ee9729b5cfcd6f8fb7798acf",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-ee9729b5cfcd6f8fb7798acf",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-1ab13a47149be88e5ea821e4",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+      "target_node_id": "COMPONENT_SELECTION:SEL-004",
+      "edge_type": "ANNOTATION",
+      "label": "IMPLEMENTED_BY",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-1ab13a47149be88e5ea821e4",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+        "target_node_id": "COMPONENT_SELECTION:SEL-004",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "IMPLEMENTED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "CALLOC-001"
+        ],
+        "evidence_ids": [
+          "CEVID-003"
+        ],
+        "rationale": "QA2 allocation; no rail voltage defined",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-8f7c9316a7423b3d660c9803",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+      "target_node_id": "INTER_BLOCK_INTERFACE:IF-003",
+      "edge_type": "COMMUNICATION_INTERFACE",
+      "label": "INTERFACES_WITH",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-8f7c9316a7423b3d660c9803",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+        "target_node_id": "INTER_BLOCK_INTERFACE:IF-003",
+        "source_version": "3",
+        "target_version": "2",
+        "relationship_type": "INTERFACES_WITH",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "IF-003"
+        ],
+        "evidence_ids": [],
+        "rationale": "Existing interface source endpoint and signaling direction",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-e095b9777ca8ae143ca812f7",
+      "source_node_id": "POWER_LOAD:LOAD-002",
+      "target_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-e095b9777ca8ae143ca812f7",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-010",
+        "target_node_id": "POWER_LOAD:LOAD-002",
+        "source_version": "3",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "LOAD-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "M6 functional load mapping",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-cb28ae09c7155001eb9a6f27",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-011",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-cb28ae09c7155001eb9a6f27",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-011",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-62d4ea28fa767eaeaf727002",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-011",
+      "target_node_id": "COMPONENT_SELECTION:SEL-005",
+      "edge_type": "ANNOTATION",
+      "label": "IMPLEMENTED_BY",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-62d4ea28fa767eaeaf727002",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-011",
+        "target_node_id": "COMPONENT_SELECTION:SEL-005",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "IMPLEMENTED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "CALLOC-003"
+        ],
+        "evidence_ids": [
+          "CEVID-004"
+        ],
+        "rationale": "QA2: one component allocated to two blocks",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-336186853d621ba7b9a74114",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-012",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-336186853d621ba7b9a74114",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-012",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-02c80984dc1c50edd0ef600c",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-012",
+      "target_node_id": "COMPONENT_SELECTION:SEL-005",
+      "edge_type": "ANNOTATION",
+      "label": "IMPLEMENTED_BY",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-02c80984dc1c50edd0ef600c",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-012",
+        "target_node_id": "COMPONENT_SELECTION:SEL-005",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "IMPLEMENTED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "CALLOC-002"
+        ],
+        "evidence_ids": [
+          "CEVID-004"
+        ],
+        "rationale": "QA2 allocation",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-e36b7e04bb6552bd31df53bb",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-013",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-e36b7e04bb6552bd31df53bb",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-013",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-3382f42208858f1586419d65",
+      "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-014",
+      "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+      "edge_type": "ANNOTATION",
+      "label": "DERIVED_FROM",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-3382f42208858f1586419d65",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "FUNCTIONAL_BLOCK:BLOCK-014",
+        "target_node_id": "SYSTEM_ARCHITECTURE:SYSARCH-001",
+        "source_version": "3",
+        "target_version": "1",
+        "relationship_type": "DERIVED_FROM",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "FBASE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Frozen functional architecture context",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-717fcaa577c0e7381818fc2a",
+      "source_node_id": "INTER_BLOCK_INTERFACE:IF-003",
+      "target_node_id": "FUNCTIONAL_BLOCK:BLOCK-009",
+      "edge_type": "COMMUNICATION_INTERFACE",
+      "label": "INTERFACES_WITH",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-717fcaa577c0e7381818fc2a",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "INTER_BLOCK_INTERFACE:IF-003",
+        "target_node_id": "FUNCTIONAL_BLOCK:BLOCK-009",
+        "source_version": "2",
+        "target_version": "4",
+        "relationship_type": "INTERFACES_WITH",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "IF-003"
+        ],
+        "evidence_ids": [],
+        "rationale": "Existing interface destination endpoint; inspect stored direction",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-1968050683a1190b606ac31a",
+      "source_node_id": "POWER_SOURCE:SOURCE-003",
+      "target_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-1968050683a1190b606ac31a",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+        "target_node_id": "POWER_SOURCE:SOURCE-003",
+        "source_version": "2",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "STAGE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Existing conversion input path",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-746529eaf361c67d9e19fbe4",
+      "source_node_id": "POWER_RAIL:RAIL-002",
+      "target_node_id": "POWER_LOAD:LOAD-002",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-746529eaf361c67d9e19fbe4",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "POWER_LOAD:LOAD-002",
+        "target_node_id": "POWER_RAIL:RAIL-002",
+        "source_version": "2",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "LOAD-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Approved supply rail assignment",
+        "created_at": "",
+        "updated_at": ""
+      }
+    },
+    {
+      "id": "TRACE-0061b49ce2a0a56bca048a7a",
+      "source_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+      "target_node_id": "POWER_RAIL:RAIL-002",
+      "edge_type": "POWER_CONNECTION",
+      "label": "POWER_SUPPLIES",
+      "engineering_status": "FUNCTIONAL_ASSOCIATION_NOT_ELECTRICAL_VERIFICATION",
+      "source_artifact_reference": {
+        "id": "TRACE-0061b49ce2a0a56bca048a7a",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_node_id": "POWER_RAIL:RAIL-002",
+        "target_node_id": "POWER_CONVERSION_STAGE:STAGE-002",
+        "source_version": "2",
+        "target_version": "2",
+        "relationship_type": "POWERED_BY",
+        "origin": "EXISTING_DOMAIN_RELATIONSHIP",
+        "review_status": "SYSTEM_DERIVED",
+        "source_record_ids": [
+          "STAGE-002"
+        ],
+        "evidence_ids": [],
+        "rationale": "Existing conversion output path",
+        "created_at": "",
+        "updated_at": ""
+      }
+    }
+  ],
+  "layout": {
+    "navigation_path": [],
+    "groups": [],
+    "styles": {},
+    "edge_routes": {},
+    "mode": "LEFT_TO_RIGHT",
+    "positions": {
+      "COMPONENT_SELECTION:SEL-004": {
+        "x": 2140.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "COMPONENT_SELECTION:SEL-005": {
+        "x": 460.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-008": {
+        "x": 40.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-009": {
+        "x": 2560.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-010": {
+        "x": 1720.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-011": {
+        "x": 40.0,
+        "y": 270.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-012": {
+        "x": 40.0,
+        "y": 440.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-013": {
+        "x": 40.0,
+        "y": 610.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "FUNCTIONAL_BLOCK:BLOCK-014": {
+        "x": 40.0,
+        "y": 780.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "INTER_BLOCK_INTERFACE:IF-003": {
+        "x": 2140.0,
+        "y": 270.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_CONVERSION_STAGE:STAGE-002": {
+        "x": 460.0,
+        "y": 270.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_LOAD:LOAD-002": {
+        "x": 1300.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_RAIL:RAIL-002": {
+        "x": 880.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_SOURCE:SOURCE-003": {
+        "x": 40.0,
+        "y": 950.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "POWER_SOURCE:SOURCE-004": {
+        "x": 40.0,
+        "y": 1120.0,
+        "width": 260.0,
+        "height": 110.0
+      },
+      "SYSTEM_ARCHITECTURE:SYSARCH-001": {
+        "x": 2980.0,
+        "y": 100.0,
+        "width": 260.0,
+        "height": 110.0
+      }
+    },
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "collapsed_groups": [],
+    "visible_layers": [],
+    "annotations": []
+  },
+  "created_at": "2026-10-31T19:45:42.527631Z"
+}

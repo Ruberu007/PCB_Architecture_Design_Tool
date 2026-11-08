@@ -1,0 +1,2486 @@
+{
+  "prerequisite_met": true,
+  "prerequisite_message": "Current approved engineering baselines loaded",
+  "fingerprint": "14326ab8eccf77091a5ff65ea161c8d9899ba3548748f908241be1986ca177bb",
+  "functional_baseline_id": "FBASE-002",
+  "power_baseline_id": "PBASE-001",
+  "blocks": [
+    {
+      "id": "BLOCK-008",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "BLE communication",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "BLE",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 3,
+      "created_at": "2026-10-31T19:34:08.310Z",
+      "updated_at": "2026-10-31T19:34:09.719Z",
+      "original": {
+        "name": "BLE communication",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "BLE",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-009",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "Temperature/humidity sensing",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "SENSOR",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 4,
+      "created_at": "2026-10-31T19:34:08.386Z",
+      "updated_at": "2026-10-31T19:34:09.796Z",
+      "original": {
+        "name": "Temperature/humidity sensing",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "SENSOR",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-002",
+          "REQ-003"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-010",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "Processing (low-power MCU)",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "PROCESSING",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 3,
+      "created_at": "2026-10-31T19:34:08.464Z",
+      "updated_at": "2026-10-31T19:34:09.874Z",
+      "original": {
+        "name": "Processing (low-power MCU)",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "PROCESSING",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-006"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-011",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "Rechargeable battery",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "BATTERY",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 3,
+      "created_at": "2026-10-31T19:34:08.537Z",
+      "updated_at": "2026-10-31T19:34:09.952Z",
+      "original": {
+        "name": "Rechargeable battery",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "BATTERY",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-004"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-012",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "USB-C charging",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "CHARGING",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 3,
+      "created_at": "2026-10-31T19:34:08.611Z",
+      "updated_at": "2026-10-31T19:34:10.030Z",
+      "original": {
+        "name": "USB-C charging",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "CHARGING",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-005"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-013",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "BLE antenna implementation",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "RF",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 3,
+      "created_at": "2026-10-31T19:34:08.685Z",
+      "updated_at": "2026-10-31T19:34:10.106Z",
+      "original": {
+        "name": "BLE antenna implementation",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "RF",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-008"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-014",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-003",
+      "name": "Programming/debug access",
+      "description": "User-requested function (recreated after reselection); implementation unverified",
+      "category": "DEBUG",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 3,
+      "created_at": "2026-10-31T19:34:08.778Z",
+      "updated_at": "2026-10-31T19:34:10.182Z",
+      "original": {
+        "name": "Programming/debug access",
+        "description": "User-requested function (recreated after reselection); implementation unverified",
+        "category": "DEBUG",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-007"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": false,
+      "verification_status": "NOT_VERIFIED"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-003",
+      "source_block_id": "BLOCK-010",
+      "target_block_id": "BLOCK-009",
+      "interface_type": "I2C",
+      "direction": "BIDIRECTIONAL",
+      "description": "Conceptual sensor bus; speed and logic level unknown",
+      "parameters": [
+        {
+          "name": "Bus speed",
+          "value": null,
+          "unit": "Hz",
+          "evidence_ids": []
+        },
+        {
+          "name": "Logic voltage",
+          "value": null,
+          "unit": "V",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_ids": [],
+      "assumptions": [
+        "Interface type is a planning assumption"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "BLE",
+        "title": "Bluetooth Low Energy communication",
+        "description": "Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Bluetooth Low Energy communication"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 3,
+      "content_revision": 2,
+      "created_at": "2026-10-31T19:29:01.607Z",
+      "updated_at": "2026-10-31T19:29:47.948Z"
+    },
+    {
+      "id": "REQ-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "SENSOR",
+        "title": "Temperature measurement",
+        "description": "Measure ambient temperature. No accuracy, resolution or range specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Temperature measurement"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.614Z",
+      "updated_at": "2026-10-31T19:29:47.957Z"
+    },
+    {
+      "id": "REQ-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "SENSOR",
+        "title": "Humidity measurement",
+        "description": "Measure relative humidity. No accuracy, resolution or range specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Humidity measurement"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.621Z",
+      "updated_at": "2026-10-31T19:29:47.966Z"
+    },
+    {
+      "id": "REQ-004",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "BATTERY",
+        "title": "Rechargeable single-cell Li-ion battery",
+        "description": "Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Rechargeable single-cell Li-ion battery"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.627Z",
+      "updated_at": "2026-10-31T19:29:47.975Z"
+    },
+    {
+      "id": "REQ-005",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "CHARGING",
+        "title": "USB-C charging",
+        "description": "Charge through a USB-C connector. Charging current not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "USB-C charging"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.633Z",
+      "updated_at": "2026-10-31T19:29:47.984Z"
+    },
+    {
+      "id": "REQ-006",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "POWER",
+        "title": "Low-power operation",
+        "description": "Support low-power operation. No current or duty-cycle limit specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Low-power operation"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.639Z",
+      "updated_at": "2026-10-31T19:29:47.992Z"
+    },
+    {
+      "id": "REQ-007",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "FIRMWARE",
+        "title": "Programming/debug access",
+        "description": "Provide a programming/debug interface. Interface type not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Programming/debug access"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.646Z",
+      "updated_at": "2026-10-31T19:29:48.001Z"
+    },
+    {
+      "id": "REQ-008",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "RF",
+        "title": "Suitable BLE antenna implementation",
+        "description": "Provide a suitable BLE antenna implementation. Antenna type and gain not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Suitable BLE antenna implementation"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.653Z",
+      "updated_at": "2026-10-31T19:29:48.010Z"
+    }
+  ],
+  "components": [
+    {
+      "id": "COMP-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "manufacturer": "Texas Instruments",
+      "manufacturer_part_number": "TPS62740DSSR",
+      "description": "Step-down converter candidate for system rail; suitability unverified",
+      "category": "POWER",
+      "package": "WSON-12",
+      "mounting_type": "SMD",
+      "product_url": "https://www.ti.com/product/TPS62740",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "normalized_manufacturer": "texas instruments",
+      "normalized_mpn": "TPS62740DSSR",
+      "identity_status": "IDENTITY_CONFIRMED",
+      "lifecycle": "UNKNOWN",
+      "source_ids": [
+        "CSRC-002"
+      ],
+      "identity_evidence_ids": [
+        "CEVID-001"
+      ],
+      "revision": 4,
+      "created_at": "1793475340 s since Unix epoch UTC",
+      "updated_at": "1793475348 s since Unix epoch UTC"
+    },
+    {
+      "id": "COMP-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "manufacturer": "Microchip",
+      "manufacturer_part_number": "MCP73831T-2ACI/OT",
+      "description": "Single-cell Li-ion charge controller candidate; charge current not selected",
+      "category": "CHARGING",
+      "package": "SOT-23-5",
+      "mounting_type": "SMD",
+      "product_url": "https://www.microchip.com/en-us/product/MCP73831",
+      "datasheet_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "normalized_manufacturer": "microchip",
+      "normalized_mpn": "MCP73831T-2ACI/OT",
+      "identity_status": "IDENTITY_CONFIRMED",
+      "lifecycle": "UNKNOWN",
+      "source_ids": [
+        "CSRC-003"
+      ],
+      "identity_evidence_ids": [
+        "CEVID-002"
+      ],
+      "revision": 2,
+      "created_at": "1793475341 s since Unix epoch UTC",
+      "updated_at": "1793475366 s since Unix epoch UTC"
+    },
+    {
+      "id": "COMP-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "manufacturer": "Texas Instruments",
+      "manufacturer_part_number": "TPS62740QA2FAKE",
+      "description": "QA2 FABRICATED MPN to test identity guard",
+      "category": "POWER",
+      "package": null,
+      "mounting_type": null,
+      "product_url": null,
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "normalized_manufacturer": "texas instruments",
+      "normalized_mpn": "TPS62740QA2FAKE",
+      "identity_status": "IDENTITY_UNCONFIRMED",
+      "lifecycle": "UNKNOWN",
+      "source_ids": [],
+      "identity_evidence_ids": [],
+      "revision": 2,
+      "created_at": "1793475341 s since Unix epoch UTC",
+      "updated_at": "1793475368 s since Unix epoch UTC"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CAND-001",
+      "component_id": "COMP-001",
+      "functional_block_id": "BLOCK-010",
+      "status": "REVIEWED",
+      "rationale": "QA2 candidate review: exact identity checked; compatibility unresolved",
+      "revision": 2,
+      "created_at": "1793475340 s since Unix epoch UTC"
+    },
+    {
+      "id": "CAND-002",
+      "component_id": "COMP-002",
+      "functional_block_id": "BLOCK-012",
+      "status": "REVIEWED",
+      "rationale": "QA2 candidate review: exact identity checked; compatibility unresolved",
+      "revision": 2,
+      "created_at": "1793475341 s since Unix epoch UTC"
+    },
+    {
+      "id": "CAND-003",
+      "component_id": "COMP-003",
+      "functional_block_id": "BLOCK-010",
+      "status": "REJECTED",
+      "rationale": "QA2: fabricated MPN, identity unconfirmed",
+      "revision": 2,
+      "created_at": "1793475341 s since Unix epoch UTC"
+    }
+  ],
+  "sources": [
+    {
+      "id": "CSRC-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "TPS62740 data sheet, product information and support | TI.com",
+      "publisher": "Texas Instruments",
+      "manufacturer": "Texas Instruments",
+      "url": "https://www.ti.com/product/TPS62740",
+      "canonical_url": "https://www.ti.com/product/TPS62740",
+      "domain": "www.ti.com",
+      "source_type": "PRODUCT_PAGE",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "1793475341 s since Unix epoch UTC",
+      "content_hash": "c88f0c5f16ac470508570d984af75eccacbccc95a976a9e1a278bbbccf1b77f4",
+      "status": "REVIEW_REQUIRED",
+      "error_summary": null,
+      "requirement_ids": [],
+      "revision": 1,
+      "created_at": "1793475341 s since Unix epoch UTC",
+      "updated_at": "1793475341 s since Unix epoch UTC"
+    },
+    {
+      "id": "CSRC-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B)",
+      "publisher": "Texas Instruments",
+      "manufacturer": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "domain": "www.ti.com",
+      "source_type": "DATASHEET",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "1793475345 s since Unix epoch UTC",
+      "content_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+      "status": "REVIEW_REQUIRED",
+      "error_summary": null,
+      "requirement_ids": [],
+      "revision": 1,
+      "created_at": "1793475345 s since Unix epoch UTC",
+      "updated_at": "1793475345 s since Unix epoch UTC"
+    },
+    {
+      "id": "CSRC-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "MCP73831/MCP73832 Data Sheet",
+      "publisher": "Microchip",
+      "manufacturer": "Microchip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "canonical_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "domain": "ww1.microchip.com",
+      "source_type": "OTHER",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "1793475366 s since Unix epoch UTC",
+      "content_hash": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+      "status": "REVIEW_REQUIRED",
+      "error_summary": null,
+      "requirement_ids": [],
+      "revision": 1,
+      "created_at": "1793475366 s since Unix epoch UTC",
+      "updated_at": "1793475366 s since Unix epoch UTC"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "CPAR-001",
+      "component_id": "COMP-001",
+      "parameter": "SUPPLY_VOLTAGE",
+      "value": {
+        "kind": "RANGE",
+        "minimum": 2.2,
+        "maximum": 5.5
+      },
+      "unit": "V",
+      "conditions": {
+        "basis": "RECOMMENDED_OPERATING",
+        "operating_mode": null,
+        "supply_domain": null,
+        "temperature": null,
+        "supply_voltage": null,
+        "sampling": "UNSPECIFIED",
+        "notes": ""
+      },
+      "source_id": "CSRC-002",
+      "chunk_index": 7,
+      "excerpt": "TPS62740, TPS62742 www.ti.com SLVSB02B – NOVEMBER 2013 – REVISED JULY 2014 8.3 Recommended Operating Conditions MIN NOM MAX UNIT VIN Supply voltage VIN (1) 2.2 5.5 V VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62740 300 IOUT + Device output current (sum of IOUT and I LOAD) 3V ≤ VIN, VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62742 400 I LOAD mA VOUTnom ≤ VIN ≤ VOUTnom +0.7V 100 ILOAD Load current (current from LOAD pin) 100 L Inductance 1.5 2.2 3.3 µH COUT Output capacitance connected to VOUT pin (not including LOAD pin) 22 µF CLOAD Capacitance connected to LOAD pin 10 TJ Operating junction temperature range -40 125 °C TA Ambient temperature range -40 85 (1) The minimum required supply voltage for startup is 2.15V (undervoltage lockout threshold VTH_UVLO+) . The device is functional down to 2V supply voltage (falling undervoltage lockout threshold VTH_UVLO-). 8.4 Thermal Information THERMAL METRIC DSS / 12 PINS UNIT RθJA Junction-to-ambient thermal resistance 61.8 RθJCtop Junction-to-case (top) thermal resistance 70.9 RθJB Junction-to-board thermal resistance 25.7 °C/W ψJT Junction-to-top characterization parameter 1.9 ψJB Junction-to-board characterization parameter 25.7 RθJCbot Junction-to-case (bottom) thermal resistance 7.2 8.5 Electrical Characteristics VIN = 3.6V, TA = –40°C to 85°C typical values are at TA = 25°C (unless otherwise noted) PARAMETER TEST CONDITIONS MIN TYP MAX UNIT SUPPLY VIN Input voltage 2.2 5.5 V range EN = VIN, CTRL = GND, IOUT = 0µA, VOUT = 1.8V, device not switching, 360 1800 nAOperating IQ EN = VIN, IOUT = 0mA, CTRL = GND, VOUT = 1.8V , device switching 460 quiescent current EN = VIN, IOUT = 0mA., CTRL = VIN, VOUT = 1.8V, device not switching 12.5 µA ISD Shutdown current EN = GND, shutdown current into VIN 70 1000 nA EN = GND, shutdown current into VIN, TA = 60°C 150 450 VTH_UVLO+ Undervoltage Rising VIN 2.075 2.15 Vlockout threshold VTH_UVLO- Falling VIN 1.925 2 INPUTS EN, CTRL, VSEL 1-4 VIH TH High level input 2.2V ≤ VIN ≤ 5.5V 1.1 V threshold VIL TH Low level input 2.2V ≤ VIN ≤ 5.5V 0.4 V threshold IIN Input bias Current TA = 25°C 10 nA TA = –40°C to 85°C 25 POWER SWITCHES High side MOSFET on- 0.6 0.85 resistance RDS(ON) VIN = 3.6V, IOUT = 50mA Ω Low Side",
+      "locator": {
+        "page": 5,
+        "section": null,
+        "heading": null,
+        "table": null,
+        "figure": null,
+        "anchor": null,
+        "paragraph": null
+      },
+      "rationale": "QA2: VIN 2.2-5.5 V read from TPS6274x datasheet SLVSB02B p.5 electrical characteristics",
+      "evidence": {
+        "id": "CEVID-003",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_id": "CSRC-002",
+        "requirement_links": [],
+        "claim": "Texas Instruments TPS62740DSSR: SUPPLY_VOLTAGE",
+        "claim_type": "CAPABILITY",
+        "support_level": "SUPPORTS",
+        "extracted_value": null,
+        "unit": "V",
+        "evidence_text": "TPS62740, TPS62742 www.ti.com SLVSB02B – NOVEMBER 2013 – REVISED JULY 2014 8.3 Recommended Operating Conditions MIN NOM MAX UNIT VIN Supply voltage VIN (1) 2.2 5.5 V VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62740 300 IOUT + Device output current (sum of IOUT and I LOAD) 3V ≤ VIN, VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62742 400 I LOAD mA VOUTnom ≤ VIN ≤ VOUTnom +0.7V 100 ILOAD Load current (current from LOAD pin) 100 L Inductance 1.5 2.2 3.3 µH COUT Output capacitance connected to VOUT pin (not including LOAD pin) 22 µF CLOAD Capacitance connected to LOAD pin 10 TJ Operating junction temperature range -40 125 °C TA Ambient temperature range -40 85 (1) The minimum required supply voltage for startup is 2.15V (undervoltage lockout threshold VTH_UVLO+) . The device is functional down to 2V supply voltage (falling undervoltage lockout threshold VTH_UVLO-). 8.4 Thermal Information THERMAL METRIC DSS / 12 PINS UNIT RθJA Junction-to-ambient thermal resistance 61.8 RθJCtop Junction-to-case (top) thermal resistance 70.9 RθJB Junction-to-board thermal resistance 25.7 °C/W ψJT Junction-to-top characterization parameter 1.9 ψJB Junction-to-board characterization parameter 25.7 RθJCbot Junction-to-case (bottom) thermal resistance 7.2 8.5 Electrical Characteristics VIN = 3.6V, TA = –40°C to 85°C typical values are at TA = 25°C (unless otherwise noted) PARAMETER TEST CONDITIONS MIN TYP MAX UNIT SUPPLY VIN Input voltage 2.2 5.5 V range EN = VIN, CTRL = GND, IOUT = 0µA, VOUT = 1.8V, device not switching, 360 1800 nAOperating IQ EN = VIN, IOUT = 0mA, CTRL = GND, VOUT = 1.8V , device switching 460 quiescent current EN = VIN, IOUT = 0mA., CTRL = VIN, VOUT = 1.8V, device not switching 12.5 µA ISD Shutdown current EN = GND, shutdown current into VIN 70 1000 nA EN = GND, shutdown current into VIN, TA = 60°C 150 450 VTH_UVLO+ Undervoltage Rising VIN 2.075 2.15 Vlockout threshold VTH_UVLO- Falling VIN 1.925 2 INPUTS EN, CTRL, VSEL 1-4 VIH TH High level input 2.2V ≤ VIN ≤ 5.5V 1.1 V threshold VIL TH Low level input 2.2V ≤ VIN ≤ 5.5V 0.4 V threshold IIN Input bias Current TA = 25°C 10 nA TA = –40°C to 85°C 25 POWER SWITCHES High side MOSFET on- 0.6 0.85 resistance RDS(ON) VIN = 3.6V, IOUT = 50mA Ω Low Side",
+        "locator": {
+          "page": 5,
+          "section": null,
+          "heading": null,
+          "table": null,
+          "figure": null,
+          "anchor": null,
+          "paragraph": null
+        },
+        "extraction_method": "ENGINEER_ADDED",
+        "confidence": "LOW",
+        "review_status": "APPROVED",
+        "source_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+        "source_chunk_index": 7,
+        "revision": 2,
+        "created_at": "1793475468 s since Unix epoch UTC",
+        "updated_at": "1793475468 s since Unix epoch UTC"
+      },
+      "source_authority": "TIER_1_MANUFACTURER",
+      "review_status": "REVIEWED",
+      "revision": 2,
+      "original": {
+        "parameter": "SUPPLY_VOLTAGE",
+        "value": {
+          "kind": "RANGE",
+          "minimum": 2.2,
+          "maximum": 5.5
+        },
+        "unit": "V",
+        "conditions": {
+          "basis": "RECOMMENDED_OPERATING",
+          "operating_mode": null,
+          "supply_domain": null,
+          "temperature": null,
+          "supply_voltage": null,
+          "sampling": "UNSPECIFIED",
+          "notes": ""
+        },
+        "source_id": "CSRC-002",
+        "chunk_index": 7,
+        "excerpt": "TPS62740, TPS62742 www.ti.com SLVSB02B – NOVEMBER 2013 – REVISED JULY 2014 8.3 Recommended Operating Conditions MIN NOM MAX UNIT VIN Supply voltage VIN (1) 2.2 5.5 V VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62740 300 IOUT + Device output current (sum of IOUT and I LOAD) 3V ≤ VIN, VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62742 400 I LOAD mA VOUTnom ≤ VIN ≤ VOUTnom +0.7V 100 ILOAD Load current (current from LOAD pin) 100 L Inductance 1.5 2.2 3.3 µH COUT Output capacitance connected to VOUT pin (not including LOAD pin) 22 µF CLOAD Capacitance connected to LOAD pin 10 TJ Operating junction temperature range -40 125 °C TA Ambient temperature range -40 85 (1) The minimum required supply voltage for startup is 2.15V (undervoltage lockout threshold VTH_UVLO+) . The device is functional down to 2V supply voltage (falling undervoltage lockout threshold VTH_UVLO-). 8.4 Thermal Information THERMAL METRIC DSS / 12 PINS UNIT RθJA Junction-to-ambient thermal resistance 61.8 RθJCtop Junction-to-case (top) thermal resistance 70.9 RθJB Junction-to-board thermal resistance 25.7 °C/W ψJT Junction-to-top characterization parameter 1.9 ψJB Junction-to-board characterization parameter 25.7 RθJCbot Junction-to-case (bottom) thermal resistance 7.2 8.5 Electrical Characteristics VIN = 3.6V, TA = –40°C to 85°C typical values are at TA = 25°C (unless otherwise noted) PARAMETER TEST CONDITIONS MIN TYP MAX UNIT SUPPLY VIN Input voltage 2.2 5.5 V range EN = VIN, CTRL = GND, IOUT = 0µA, VOUT = 1.8V, device not switching, 360 1800 nAOperating IQ EN = VIN, IOUT = 0mA, CTRL = GND, VOUT = 1.8V , device switching 460 quiescent current EN = VIN, IOUT = 0mA., CTRL = VIN, VOUT = 1.8V, device not switching 12.5 µA ISD Shutdown current EN = GND, shutdown current into VIN 70 1000 nA EN = GND, shutdown current into VIN, TA = 60°C 150 450 VTH_UVLO+ Undervoltage Rising VIN 2.075 2.15 Vlockout threshold VTH_UVLO- Falling VIN 1.925 2 INPUTS EN, CTRL, VSEL 1-4 VIH TH High level input 2.2V ≤ VIN ≤ 5.5V 1.1 V threshold VIL TH Low level input 2.2V ≤ VIN ≤ 5.5V 0.4 V threshold IIN Input bias Current TA = 25°C 10 nA TA = –40°C to 85°C 25 POWER SWITCHES High side MOSFET on- 0.6 0.85 resistance RDS(ON) VIN = 3.6V, IOUT = 50mA Ω Low Side",
+        "locator": {
+          "page": 5,
+          "section": null,
+          "heading": null,
+          "table": null,
+          "figure": null,
+          "anchor": null,
+          "paragraph": null
+        },
+        "rationale": "QA2: VIN 2.2-5.5 V read from TPS6274x datasheet SLVSB02B p.5 electrical characteristics"
+      },
+      "extraction_method": "ENGINEER_ENTERED"
+    },
+    {
+      "id": "CPAR-002",
+      "component_id": "COMP-002",
+      "parameter": "CHARGE_REGULATION_VOLTAGE",
+      "value": {
+        "kind": "NUMERIC",
+        "minimum": null,
+        "typical": 4.2,
+        "maximum": null
+      },
+      "unit": "V",
+      "conditions": {
+        "basis": "OTHER",
+        "operating_mode": null,
+        "supply_domain": null,
+        "temperature": null,
+        "supply_voltage": null,
+        "sampling": "UNSPECIFIED",
+        "notes": "Ordering-code table: -2 => 4.20 V"
+      },
+      "source_id": "CSRC-003",
+      "chunk_index": 32,
+      "excerpt": " 2005-2020 Microchip Technology Inc. DS20001984H-page 26 MCP73831/2 PRODUCT IDENTIFICATION SYSTEM To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office. Device: MCP73831: Single-Cell Charge Controller MCP73831T: Single-Cell Charge Controller (Tape and Reel) MCP73832 Single-Cell Charge Controller MCP73832T: Single-Cell Charge Controller (Tape and Reel) Regulation Voltage: Code VREG 2= 3= 4= 5= 4.20V 4.35V 4.40V 4.50V Options: * Code IPREG/IREG VPTH/VREG ITERM/IREG VRTH/VREG AC AD AT DC 10 10 10 100 66.5 66.5 71.5 x 7.5 7.5 20 7.5 96.5 94 94 96.5 * Consult Factory for Alternative Device Options Temperature Range: I= -40C to +85C (Industrial) Package: MC = Dual-Flat, No-Lead (2x3 mm body), 8-Lead OT = Small Outline Transistor (SOT23), 5-Lead Examples: * a) MCP73831-2ACI/OT: 4.20V VREG, Options AC, 5LD SOT23 package b) MCP73831T-2ACI/OT: Tape and Reel, 4.20V VREG, Options AC, 5LD SOT23 package c) MCP73832-2ACI/MC: 4.20V VREG, Options AC, 8LD DFN package d) MCP73832T-2ACI/MC: Tape and Reel, 4.20V VREG, Options AC, 8LD DFN package a) MCP73831-2ATI/OT: 4.20V VREG, Options AT, 5LD SOT23 package b) MCP73831T-2ATI/OT: Tape and Reel, 4.20V VREG, Options AT, 5LD SOT23 package c) MCP73832-2ATI/MC: 4.20V VREG, Options AT, 8LD DFN package d) MCP73832T-2ATI/MC: Tape and Reel, 4.20V VREG, Options AT, 8LD DFN package a) MCP73831-2DCI/OT: 4.20V VREG, Options DC, 5LD SOT23 package b) MCP73831T-2DCI/OT: Tape and Reel, 4.20V VREG, Options DC, 5LD SOT23 package c) MCP73832-2DCI/MC: 4.20V VREG, Options DC, 8LD DFN package d) MCP73832T-2DCI/MC: Tape and Reel, 4.20V VREG, Options DC, 8LD DFN package a) MCP73831-3ACI/OT: 4.35V VREG, Options AC, 5LD SOT23 package b) MCP73831T-3ACI/OT: Tape and Reel, 4.35V VREG, Options AC, 5LD SOT23 package c) MCP73832-3ACI/MC: 4.35V VREG, Options AC, 8LD DFN package d) MCP73832T-3ACI/MC: Tape and Reel, 4.35V VREG, Options AC, 8LD DFN package a) MCP73831-4ADI/OT: 4.40V VREG, Options AD, 5LD SOT23 package b) MCP73831T-4ADI/OT: Tape and Reel, 4.40V VREG, Options AD, 5LD SOT23 package c) MCP73832-4ADI/MC: 4.40V VREG, Options AD, 8LD DFN package d) MCP73832T-4ADI/MC: Tape and Reel, 4.40V VREG, Options ",
+      "locator": {
+        "page": 26,
+        "section": null,
+        "heading": null,
+        "table": null,
+        "figure": null,
+        "anchor": null,
+        "paragraph": null
+      },
+      "rationale": "QA2: ordering code -2 => VREG 4.20 V (DS20001984H p.26)",
+      "evidence": {
+        "id": "CEVID-004",
+        "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+        "source_id": "CSRC-003",
+        "requirement_links": [],
+        "claim": "Microchip MCP73831T-2ACI/OT: CHARGE_REGULATION_VOLTAGE",
+        "claim_type": "CAPABILITY",
+        "support_level": "SUPPORTS",
+        "extracted_value": null,
+        "unit": "V",
+        "evidence_text": " 2005-2020 Microchip Technology Inc. DS20001984H-page 26 MCP73831/2 PRODUCT IDENTIFICATION SYSTEM To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office. Device: MCP73831: Single-Cell Charge Controller MCP73831T: Single-Cell Charge Controller (Tape and Reel) MCP73832 Single-Cell Charge Controller MCP73832T: Single-Cell Charge Controller (Tape and Reel) Regulation Voltage: Code VREG 2= 3= 4= 5= 4.20V 4.35V 4.40V 4.50V Options: * Code IPREG/IREG VPTH/VREG ITERM/IREG VRTH/VREG AC AD AT DC 10 10 10 100 66.5 66.5 71.5 x 7.5 7.5 20 7.5 96.5 94 94 96.5 * Consult Factory for Alternative Device Options Temperature Range: I= -40C to +85C (Industrial) Package: MC = Dual-Flat, No-Lead (2x3 mm body), 8-Lead OT = Small Outline Transistor (SOT23), 5-Lead Examples: * a) MCP73831-2ACI/OT: 4.20V VREG, Options AC, 5LD SOT23 package b) MCP73831T-2ACI/OT: Tape and Reel, 4.20V VREG, Options AC, 5LD SOT23 package c) MCP73832-2ACI/MC: 4.20V VREG, Options AC, 8LD DFN package d) MCP73832T-2ACI/MC: Tape and Reel, 4.20V VREG, Options AC, 8LD DFN package a) MCP73831-2ATI/OT: 4.20V VREG, Options AT, 5LD SOT23 package b) MCP73831T-2ATI/OT: Tape and Reel, 4.20V VREG, Options AT, 5LD SOT23 package c) MCP73832-2ATI/MC: 4.20V VREG, Options AT, 8LD DFN package d) MCP73832T-2ATI/MC: Tape and Reel, 4.20V VREG, Options AT, 8LD DFN package a) MCP73831-2DCI/OT: 4.20V VREG, Options DC, 5LD SOT23 package b) MCP73831T-2DCI/OT: Tape and Reel, 4.20V VREG, Options DC, 5LD SOT23 package c) MCP73832-2DCI/MC: 4.20V VREG, Options DC, 8LD DFN package d) MCP73832T-2DCI/MC: Tape and Reel, 4.20V VREG, Options DC, 8LD DFN package a) MCP73831-3ACI/OT: 4.35V VREG, Options AC, 5LD SOT23 package b) MCP73831T-3ACI/OT: Tape and Reel, 4.35V VREG, Options AC, 5LD SOT23 package c) MCP73832-3ACI/MC: 4.35V VREG, Options AC, 8LD DFN package d) MCP73832T-3ACI/MC: Tape and Reel, 4.35V VREG, Options AC, 8LD DFN package a) MCP73831-4ADI/OT: 4.40V VREG, Options AD, 5LD SOT23 package b) MCP73831T-4ADI/OT: Tape and Reel, 4.40V VREG, Options AD, 5LD SOT23 package c) MCP73832-4ADI/MC: 4.40V VREG, Options AD, 8LD DFN package d) MCP73832T-4ADI/MC: Tape and Reel, 4.40V VREG, Options ",
+        "locator": {
+          "page": 26,
+          "section": null,
+          "heading": null,
+          "table": null,
+          "figure": null,
+          "anchor": null,
+          "paragraph": null
+        },
+        "extraction_method": "ENGINEER_ADDED",
+        "confidence": "LOW",
+        "review_status": "APPROVED",
+        "source_hash": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+        "source_chunk_index": 32,
+        "revision": 2,
+        "created_at": "1793475510 s since Unix epoch UTC",
+        "updated_at": "1793475510 s since Unix epoch UTC"
+      },
+      "source_authority": "TIER_1_MANUFACTURER",
+      "review_status": "REVIEWED",
+      "revision": 2,
+      "original": {
+        "parameter": "CHARGE_REGULATION_VOLTAGE",
+        "value": {
+          "kind": "NUMERIC",
+          "minimum": null,
+          "typical": 4.2,
+          "maximum": null
+        },
+        "unit": "V",
+        "conditions": {
+          "basis": "OTHER",
+          "operating_mode": null,
+          "supply_domain": null,
+          "temperature": null,
+          "supply_voltage": null,
+          "sampling": "UNSPECIFIED",
+          "notes": "Ordering-code table: -2 => 4.20 V"
+        },
+        "source_id": "CSRC-003",
+        "chunk_index": 32,
+        "excerpt": " 2005-2020 Microchip Technology Inc. DS20001984H-page 26 MCP73831/2 PRODUCT IDENTIFICATION SYSTEM To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office. Device: MCP73831: Single-Cell Charge Controller MCP73831T: Single-Cell Charge Controller (Tape and Reel) MCP73832 Single-Cell Charge Controller MCP73832T: Single-Cell Charge Controller (Tape and Reel) Regulation Voltage: Code VREG 2= 3= 4= 5= 4.20V 4.35V 4.40V 4.50V Options: * Code IPREG/IREG VPTH/VREG ITERM/IREG VRTH/VREG AC AD AT DC 10 10 10 100 66.5 66.5 71.5 x 7.5 7.5 20 7.5 96.5 94 94 96.5 * Consult Factory for Alternative Device Options Temperature Range: I= -40C to +85C (Industrial) Package: MC = Dual-Flat, No-Lead (2x3 mm body), 8-Lead OT = Small Outline Transistor (SOT23), 5-Lead Examples: * a) MCP73831-2ACI/OT: 4.20V VREG, Options AC, 5LD SOT23 package b) MCP73831T-2ACI/OT: Tape and Reel, 4.20V VREG, Options AC, 5LD SOT23 package c) MCP73832-2ACI/MC: 4.20V VREG, Options AC, 8LD DFN package d) MCP73832T-2ACI/MC: Tape and Reel, 4.20V VREG, Options AC, 8LD DFN package a) MCP73831-2ATI/OT: 4.20V VREG, Options AT, 5LD SOT23 package b) MCP73831T-2ATI/OT: Tape and Reel, 4.20V VREG, Options AT, 5LD SOT23 package c) MCP73832-2ATI/MC: 4.20V VREG, Options AT, 8LD DFN package d) MCP73832T-2ATI/MC: Tape and Reel, 4.20V VREG, Options AT, 8LD DFN package a) MCP73831-2DCI/OT: 4.20V VREG, Options DC, 5LD SOT23 package b) MCP73831T-2DCI/OT: Tape and Reel, 4.20V VREG, Options DC, 5LD SOT23 package c) MCP73832-2DCI/MC: 4.20V VREG, Options DC, 8LD DFN package d) MCP73832T-2DCI/MC: Tape and Reel, 4.20V VREG, Options DC, 8LD DFN package a) MCP73831-3ACI/OT: 4.35V VREG, Options AC, 5LD SOT23 package b) MCP73831T-3ACI/OT: Tape and Reel, 4.35V VREG, Options AC, 5LD SOT23 package c) MCP73832-3ACI/MC: 4.35V VREG, Options AC, 8LD DFN package d) MCP73832T-3ACI/MC: Tape and Reel, 4.35V VREG, Options AC, 8LD DFN package a) MCP73831-4ADI/OT: 4.40V VREG, Options AD, 5LD SOT23 package b) MCP73831T-4ADI/OT: Tape and Reel, 4.40V VREG, Options AD, 5LD SOT23 package c) MCP73832-4ADI/MC: 4.40V VREG, Options AD, 8LD DFN package d) MCP73832T-4ADI/MC: Tape and Reel, 4.40V VREG, Options ",
+        "locator": {
+          "page": 26,
+          "section": null,
+          "heading": null,
+          "table": null,
+          "figure": null,
+          "anchor": null,
+          "paragraph": null
+        },
+        "rationale": "QA2: ordering code -2 => VREG 4.20 V (DS20001984H p.26)"
+      },
+      "extraction_method": "ENGINEER_ENTERED"
+    }
+  ],
+  "identity_evidence": [
+    {
+      "id": "CEVID-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "source_id": "CSRC-002",
+      "requirement_links": [],
+      "claim": "Exact orderable identity Texas Instruments TPS62740DSSR present in fetched authoritative documentation",
+      "claim_type": "COMPONENT_SPECIFICATION",
+      "support_level": "SUPPORTS",
+      "extracted_value": null,
+      "unit": null,
+      "evidence_text": "PACKAGE OPTION ADDENDUM www.ti.com 10-Nov-2025 PACKAGING INFORMATION Orderable part number Status (1) Material type (2) Package | Pins Package qty | Carrier RoHS (3) Lead finish/ Ball material (4) MSL rating/ Peak reflow (5) Op temp (°C) Part marking (6) TPS62740DSSR Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62740 TPS62740DSSR.B Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62740 TPS62740DSSRG4 Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62740 TPS62740DSSRG4.B Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62740 TPS62740DSST Active Production WSON (DSS) | 12 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62740 TPS62740DSST.B Active Production WSON (DSS) | 12 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62740 TPS62742DSSR Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62742 TPS62742DSSR.B Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62742 TPS62742DSSRG4 Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62742 TPS62742DSSRG4.B Active Production WSON (DSS) | 12 3000 | LARGE T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62742 TPS62742DSST Active Production WSON (DSS) | 12 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62742 TPS62742DSST.B Active Production WSON (DSS) | 12 250 | SMALL T&R Yes NIPDAU Level-1-260C-UNLIM -40 to 85 62742 (1) Status: For more details on status, see our product life cycle. (2) Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance, reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional waiver at checkout, and are intended for early internal evaluation purposes only. Th",
+      "locator": {
+        "page": 25,
+        "section": null,
+        "heading": null,
+        "table": null,
+        "figure": null,
+        "anchor": null,
+        "paragraph": null
+      },
+      "extraction_method": "RULE_EXTRACTED",
+      "confidence": "HIGH",
+      "review_status": "PENDING_REVIEW",
+      "source_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+      "source_chunk_index": 33,
+      "revision": 1,
+      "created_at": "1793475345 s since Unix epoch UTC",
+      "updated_at": "1793475345 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVID-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "source_id": "CSRC-003",
+      "requirement_links": [],
+      "claim": "Exact orderable identity Microchip MCP73831T-2ACI/OT present in fetched authoritative documentation",
+      "claim_type": "COMPONENT_SPECIFICATION",
+      "support_level": "SUPPORTS",
+      "extracted_value": null,
+      "unit": null,
+      "evidence_text": " 2005-2020 Microchip Technology Inc. DS20001984H-page 19 MCP73831/2 7.0 PACKAGING INFORMATION 7.1 Package Marking Information Example AAE 739 25 Device Code MCP73831T-2ACI/MC AAE MCP73831T-2ATI/MC AAF MCP73831T-2DCI/MC AAG MCP73831T-3ACI/MC AAH MCP73831T-4ADI/MC AAJ MCP73831T-5ACI/MC AAK MCP73832T-2ACI/MC AAL MCP73832T-2ATI/MC AAM MCP73832T-2DCI/MC AAP MCP73832T-3ACI/MC AAQ MCP73832T-4ADI/MC AAR MCP73832T-5ACI/MC AAS Note: Applies to 8-Lead DFN 8-Lead DFN (2x3x0.9 mm) Example KD25 Device Code MCP73831T-2ACI/OT KDNN MCP73831T-2ATI/OT KENN MCP73831T-2DCI/OT KFNN MCP73831T-3ACI/OT KGNN MCP73831T-4ADI/OT KHNN MCP73831T-5ACI/OT KJNN MCP73832T-2ACI/OT KKNN MCP73832T-2ATI/OT KLNN MCP73832T-2DCI/OT KMNN MCP73832T-3ACI/OT KPNN MCP73832T-4ADI/OT KQNN MCP73832T-5ACI/OT KRNN MCP73832T-2DFI/OT LUNN Note: Applies to 5-Lead SOT-23 5-Lead SOT-23 XXNN Legend: XX...X Customer-specific information Y Year code (last digit of calendar year) YY Year code (last 2 digits of calendar year) WW Week code (week of January 1 is week ‘01’) NNN Alphanumeric traceability code Pb-free Compliant JEDEC® designator for Matte Tin (Sn) * This package is Pb-free. The Pb-free JEDEC designator ( ) can be found on the outer packaging for this package. Note: In the event the full Microchip part number cannot be marked on one line, it will be carried over to the next line, thus limiting the number of available characters for customer-specific information. 3e 3e",
+      "locator": {
+        "page": 19,
+        "section": null,
+        "heading": null,
+        "table": null,
+        "figure": null,
+        "anchor": null,
+        "paragraph": null
+      },
+      "extraction_method": "RULE_EXTRACTED",
+      "confidence": "HIGH",
+      "review_status": "PENDING_REVIEW",
+      "source_hash": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+      "source_chunk_index": 25,
+      "revision": 1,
+      "created_at": "1793475366 s since Unix epoch UTC",
+      "updated_at": "1793475366 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVID-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "source_id": "CSRC-002",
+      "requirement_links": [],
+      "claim": "Texas Instruments TPS62740DSSR: SUPPLY_VOLTAGE",
+      "claim_type": "CAPABILITY",
+      "support_level": "SUPPORTS",
+      "extracted_value": null,
+      "unit": "V",
+      "evidence_text": "TPS62740, TPS62742 www.ti.com SLVSB02B – NOVEMBER 2013 – REVISED JULY 2014 8.3 Recommended Operating Conditions MIN NOM MAX UNIT VIN Supply voltage VIN (1) 2.2 5.5 V VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62740 300 IOUT + Device output current (sum of IOUT and I LOAD) 3V ≤ VIN, VOUTnom + 0.7V ≤ VIN ≤ 5.5V TPS62742 400 I LOAD mA VOUTnom ≤ VIN ≤ VOUTnom +0.7V 100 ILOAD Load current (current from LOAD pin) 100 L Inductance 1.5 2.2 3.3 µH COUT Output capacitance connected to VOUT pin (not including LOAD pin) 22 µF CLOAD Capacitance connected to LOAD pin 10 TJ Operating junction temperature range -40 125 °C TA Ambient temperature range -40 85 (1) The minimum required supply voltage for startup is 2.15V (undervoltage lockout threshold VTH_UVLO+) . The device is functional down to 2V supply voltage (falling undervoltage lockout threshold VTH_UVLO-). 8.4 Thermal Information THERMAL METRIC DSS / 12 PINS UNIT RθJA Junction-to-ambient thermal resistance 61.8 RθJCtop Junction-to-case (top) thermal resistance 70.9 RθJB Junction-to-board thermal resistance 25.7 °C/W ψJT Junction-to-top characterization parameter 1.9 ψJB Junction-to-board characterization parameter 25.7 RθJCbot Junction-to-case (bottom) thermal resistance 7.2 8.5 Electrical Characteristics VIN = 3.6V, TA = –40°C to 85°C typical values are at TA = 25°C (unless otherwise noted) PARAMETER TEST CONDITIONS MIN TYP MAX UNIT SUPPLY VIN Input voltage 2.2 5.5 V range EN = VIN, CTRL = GND, IOUT = 0µA, VOUT = 1.8V, device not switching, 360 1800 nAOperating IQ EN = VIN, IOUT = 0mA, CTRL = GND, VOUT = 1.8V , device switching 460 quiescent current EN = VIN, IOUT = 0mA., CTRL = VIN, VOUT = 1.8V, device not switching 12.5 µA ISD Shutdown current EN = GND, shutdown current into VIN 70 1000 nA EN = GND, shutdown current into VIN, TA = 60°C 150 450 VTH_UVLO+ Undervoltage Rising VIN 2.075 2.15 Vlockout threshold VTH_UVLO- Falling VIN 1.925 2 INPUTS EN, CTRL, VSEL 1-4 VIH TH High level input 2.2V ≤ VIN ≤ 5.5V 1.1 V threshold VIL TH Low level input 2.2V ≤ VIN ≤ 5.5V 0.4 V threshold IIN Input bias Current TA = 25°C 10 nA TA = –40°C to 85°C 25 POWER SWITCHES High side MOSFET on- 0.6 0.85 resistance RDS(ON) VIN = 3.6V, IOUT = 50mA Ω Low Side",
+      "locator": {
+        "page": 5,
+        "section": null,
+        "heading": null,
+        "table": null,
+        "figure": null,
+        "anchor": null,
+        "paragraph": null
+      },
+      "extraction_method": "ENGINEER_ADDED",
+      "confidence": "LOW",
+      "review_status": "APPROVED",
+      "source_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+      "source_chunk_index": 7,
+      "revision": 2,
+      "created_at": "1793475468 s since Unix epoch UTC",
+      "updated_at": "1793475468 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVID-004",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "source_id": "CSRC-003",
+      "requirement_links": [],
+      "claim": "Microchip MCP73831T-2ACI/OT: CHARGE_REGULATION_VOLTAGE",
+      "claim_type": "CAPABILITY",
+      "support_level": "SUPPORTS",
+      "extracted_value": null,
+      "unit": "V",
+      "evidence_text": " 2005-2020 Microchip Technology Inc. DS20001984H-page 26 MCP73831/2 PRODUCT IDENTIFICATION SYSTEM To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office. Device: MCP73831: Single-Cell Charge Controller MCP73831T: Single-Cell Charge Controller (Tape and Reel) MCP73832 Single-Cell Charge Controller MCP73832T: Single-Cell Charge Controller (Tape and Reel) Regulation Voltage: Code VREG 2= 3= 4= 5= 4.20V 4.35V 4.40V 4.50V Options: * Code IPREG/IREG VPTH/VREG ITERM/IREG VRTH/VREG AC AD AT DC 10 10 10 100 66.5 66.5 71.5 x 7.5 7.5 20 7.5 96.5 94 94 96.5 * Consult Factory for Alternative Device Options Temperature Range: I= -40C to +85C (Industrial) Package: MC = Dual-Flat, No-Lead (2x3 mm body), 8-Lead OT = Small Outline Transistor (SOT23), 5-Lead Examples: * a) MCP73831-2ACI/OT: 4.20V VREG, Options AC, 5LD SOT23 package b) MCP73831T-2ACI/OT: Tape and Reel, 4.20V VREG, Options AC, 5LD SOT23 package c) MCP73832-2ACI/MC: 4.20V VREG, Options AC, 8LD DFN package d) MCP73832T-2ACI/MC: Tape and Reel, 4.20V VREG, Options AC, 8LD DFN package a) MCP73831-2ATI/OT: 4.20V VREG, Options AT, 5LD SOT23 package b) MCP73831T-2ATI/OT: Tape and Reel, 4.20V VREG, Options AT, 5LD SOT23 package c) MCP73832-2ATI/MC: 4.20V VREG, Options AT, 8LD DFN package d) MCP73832T-2ATI/MC: Tape and Reel, 4.20V VREG, Options AT, 8LD DFN package a) MCP73831-2DCI/OT: 4.20V VREG, Options DC, 5LD SOT23 package b) MCP73831T-2DCI/OT: Tape and Reel, 4.20V VREG, Options DC, 5LD SOT23 package c) MCP73832-2DCI/MC: 4.20V VREG, Options DC, 8LD DFN package d) MCP73832T-2DCI/MC: Tape and Reel, 4.20V VREG, Options DC, 8LD DFN package a) MCP73831-3ACI/OT: 4.35V VREG, Options AC, 5LD SOT23 package b) MCP73831T-3ACI/OT: Tape and Reel, 4.35V VREG, Options AC, 5LD SOT23 package c) MCP73832-3ACI/MC: 4.35V VREG, Options AC, 8LD DFN package d) MCP73832T-3ACI/MC: Tape and Reel, 4.35V VREG, Options AC, 8LD DFN package a) MCP73831-4ADI/OT: 4.40V VREG, Options AD, 5LD SOT23 package b) MCP73831T-4ADI/OT: Tape and Reel, 4.40V VREG, Options AD, 5LD SOT23 package c) MCP73832-4ADI/MC: 4.40V VREG, Options AD, 8LD DFN package d) MCP73832T-4ADI/MC: Tape and Reel, 4.40V VREG, Options ",
+      "locator": {
+        "page": 26,
+        "section": null,
+        "heading": null,
+        "table": null,
+        "figure": null,
+        "anchor": null,
+        "paragraph": null
+      },
+      "extraction_method": "ENGINEER_ADDED",
+      "confidence": "LOW",
+      "review_status": "APPROVED",
+      "source_hash": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+      "source_chunk_index": 32,
+      "revision": 2,
+      "created_at": "1793475510 s since Unix epoch UTC",
+      "updated_at": "1793475510 s since Unix epoch UTC"
+    }
+  ],
+  "plans": [
+    {
+      "id": "CPLAN-001",
+      "functional_block_id": "BLOCK-010",
+      "functional_baseline_id": "FBASE-002",
+      "power_baseline_id": "PBASE-001",
+      "fingerprint": "94014cd5a93159bf9a3a48e1207d4ed1d5f608a66ec6d839065bd35833b2be59",
+      "constraints": [
+        {
+          "id": "CRIT-001",
+          "parameter": "REQUIREMENT:REQ-006",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "none",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Approved requirement preserved; structured technical mapping is not available"
+        },
+        {
+          "id": "CRIT-002",
+          "parameter": "SUPPLY_VOLTAGE",
+          "operation": "CONTAINS_RANGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "V",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Approved power baseline PBASE-001 rail RAIL-002; full declared rail range"
+        },
+        {
+          "id": "CRIT-003",
+          "parameter": "CURRENT_MAXIMUM",
+          "operation": "AT_MOST",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "A",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Headroom after other scenario loads on RAIL-002. Candidate current conditions and concurrency still require review"
+        },
+        {
+          "id": "CRIT-004",
+          "parameter": "CURRENT_PEAK",
+          "operation": "AT_MOST",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "A",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Headroom after other scenario loads on RAIL-002. Candidate current conditions and concurrency still require review"
+        },
+        {
+          "id": "CRIT-005",
+          "parameter": "INTERFACES",
+          "operation": "INCLUDES",
+          "required": {
+            "kind": "LIST",
+            "values": [
+              "I2C"
+            ]
+          },
+          "unit": "none",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Approved functional interfaces; presence does not prove electrical compatibility"
+        },
+        {
+          "id": "CRIT-006",
+          "parameter": "LOGIC_LEVELS",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "V",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "VIH/VIL/VOH/VOL and peer-device levels require explicit evidence/mapping"
+        },
+        {
+          "id": "CRIT-007",
+          "parameter": "OPERATING_TEMPERATURE",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "C",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": false,
+          "requirement_ids": [],
+          "origin": "MISSING_CONSTRAINT",
+          "rationale": "Project constraint not available; no fit/environment claim"
+        },
+        {
+          "id": "CRIT-008",
+          "parameter": "PACKAGE_DIMENSIONS",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "mm",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": false,
+          "requirement_ids": [],
+          "origin": "MISSING_CONSTRAINT",
+          "rationale": "Project constraint not available; no fit/environment claim"
+        }
+      ],
+      "queries": [
+        "Processing (low-power MCU) \"PROCESSING\" manufacturer exact orderable part datasheet"
+      ],
+      "unknown_constraints": [
+        "REQ-006: Low-power operation needs explicit technical mapping; text is not converted into an invented numeric constraint",
+        "OPERATING_TEMPERATURE: project constraint UNKNOWN",
+        "PACKAGE_DIMENSIONS: project constraint UNKNOWN"
+      ],
+      "preferred_manufacturers": [],
+      "excluded_manufacturers": [],
+      "maximum_candidates": 8,
+      "revision": 1
+    },
+    {
+      "id": "CPLAN-002",
+      "functional_block_id": "BLOCK-012",
+      "functional_baseline_id": "FBASE-002",
+      "power_baseline_id": "PBASE-001",
+      "fingerprint": "606bc4d21acaf996bab46192c2c980428138d3087cc1e7df08176bb070f60e2b",
+      "constraints": [
+        {
+          "id": "CRIT-001",
+          "parameter": "REQUIREMENT:REQ-005",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "none",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Approved requirement preserved; structured technical mapping is not available"
+        },
+        {
+          "id": "CRIT-002",
+          "parameter": "SUPPLY_VOLTAGE",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "V",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": true,
+          "requirement_ids": [],
+          "origin": "APPROVED_ENGINEERING_DATA",
+          "rationale": "Power allocation missing"
+        },
+        {
+          "id": "CRIT-003",
+          "parameter": "OPERATING_TEMPERATURE",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "C",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": false,
+          "requirement_ids": [],
+          "origin": "MISSING_CONSTRAINT",
+          "rationale": "Project constraint not available; no fit/environment claim"
+        },
+        {
+          "id": "CRIT-004",
+          "parameter": "PACKAGE_DIMENSIONS",
+          "operation": "UNRESOLVED",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "unit": "mm",
+          "conditions": {
+            "basis": "OTHER",
+            "operating_mode": null,
+            "supply_domain": null,
+            "temperature": null,
+            "supply_voltage": null,
+            "sampling": "UNSPECIFIED",
+            "notes": ""
+          },
+          "mandatory": false,
+          "requirement_ids": [],
+          "origin": "MISSING_CONSTRAINT",
+          "rationale": "Project constraint not available; no fit/environment claim"
+        }
+      ],
+      "queries": [
+        "USB-C charging \"CHARGING\" manufacturer exact orderable part datasheet"
+      ],
+      "unknown_constraints": [
+        "REQ-005: USB-C charging needs explicit technical mapping; text is not converted into an invented numeric constraint",
+        "No approved power load allocation for this block",
+        "OPERATING_TEMPERATURE: project constraint UNKNOWN",
+        "PACKAGE_DIMENSIONS: project constraint UNKNOWN"
+      ],
+      "preferred_manufacturers": [],
+      "excluded_manufacturers": [],
+      "maximum_candidates": 8,
+      "revision": 1
+    }
+  ],
+  "sessions": [
+    {
+      "id": "CSESSION-001",
+      "functional_block_id": "BLOCK-010",
+      "plan_id": "CPLAN-001",
+      "status": "PARTIAL",
+      "search_provider": "MANUAL_URLS",
+      "search_queries": [],
+      "sources_discovered": 3,
+      "candidates_found": 1,
+      "candidates_verified": 1,
+      "ai_calls": 0,
+      "errors": [
+        "No AI extraction provider configured; identity/document retained. Add grounded parameters manually or configure a structured provider",
+        "No AI extraction provider configured; identity/document retained. Add grounded parameters manually or configure a structured provider",
+        "No AI extraction provider configured; identity/document retained. Add grounded parameters manually or configure a structured provider"
+      ],
+      "started_at": "1793475340 s since Unix epoch UTC",
+      "completed_at": "1793475348 s since Unix epoch UTC"
+    },
+    {
+      "id": "CSESSION-002",
+      "functional_block_id": "BLOCK-012",
+      "plan_id": "CPLAN-002",
+      "status": "PARTIAL",
+      "search_provider": "MANUAL_URLS",
+      "search_queries": [],
+      "sources_discovered": 2,
+      "candidates_found": 1,
+      "candidates_verified": 1,
+      "ai_calls": 0,
+      "errors": [
+        "Source returned HTTP 403",
+        "No AI extraction provider configured; identity/document retained. Add grounded parameters manually or configure a structured provider"
+      ],
+      "started_at": "1793475362 s since Unix epoch UTC",
+      "completed_at": "1793475366 s since Unix epoch UTC"
+    },
+    {
+      "id": "CSESSION-003",
+      "functional_block_id": "BLOCK-010",
+      "plan_id": "CPLAN-001",
+      "status": "PARTIAL",
+      "search_provider": "MANUAL_URLS",
+      "search_queries": [],
+      "sources_discovered": 1,
+      "candidates_found": 1,
+      "candidates_verified": 0,
+      "ai_calls": 0,
+      "errors": [
+        "No AI extraction provider configured; identity/document retained. Add grounded parameters manually or configure a structured provider"
+      ],
+      "started_at": "1793475366 s since Unix epoch UTC",
+      "completed_at": "1793475368 s since Unix epoch UTC"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "CEVAL-001",
+      "component_id": "COMP-001",
+      "functional_block_id": "BLOCK-010",
+      "fingerprint": "89098e646e93f952b9a1545982f27f0d195985f972d3269c4af70df979eb7c1c",
+      "status": "STALE",
+      "suitability": "INSUFFICIENT_EVIDENCE",
+      "results": [
+        {
+          "id": "CHECK-001",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-001",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "parameter": "REQUIREMENT:REQ-006",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-002",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-002",
+          "requirement_ids": [],
+          "parameter": "SUPPLY_VOLTAGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-003",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-003",
+          "requirement_ids": [],
+          "parameter": "CURRENT_MAXIMUM",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-004",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-004",
+          "requirement_ids": [],
+          "parameter": "CURRENT_PEAK",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-005",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-005",
+          "requirement_ids": [],
+          "parameter": "INTERFACES",
+          "required": {
+            "kind": "LIST",
+            "values": [
+              "I2C"
+            ]
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-006",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-006",
+          "requirement_ids": [],
+          "parameter": "LOGIC_LEVELS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-007",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-007",
+          "requirement_ids": [],
+          "parameter": "OPERATING_TEMPERATURE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "C",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-008",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-008",
+          "requirement_ids": [],
+          "parameter": "PACKAGE_DIMENSIONS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "mm",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+        "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+      ],
+      "evaluated_at": "1793475348 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVAL-002",
+      "component_id": "COMP-002",
+      "functional_block_id": "BLOCK-012",
+      "fingerprint": "7d0dc028e34a1e1f6c5a3a6a9c42f2da7b82aca10b2bea5efd43401b4a49badb",
+      "status": "STALE",
+      "suitability": "INSUFFICIENT_EVIDENCE",
+      "results": [
+        {
+          "id": "CHECK-001",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-001",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "parameter": "REQUIREMENT:REQ-005",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-002",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-002",
+          "requirement_ids": [],
+          "parameter": "SUPPLY_VOLTAGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-003",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-003",
+          "requirement_ids": [],
+          "parameter": "OPERATING_TEMPERATURE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "C",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-004",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-004",
+          "requirement_ids": [],
+          "parameter": "PACKAGE_DIMENSIONS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "mm",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+        "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+      ],
+      "evaluated_at": "1793475366 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVAL-003",
+      "component_id": "COMP-003",
+      "functional_block_id": "BLOCK-010",
+      "fingerprint": "15545516dac4064d1a4cce19d28aa535d7fc7b2e66df5a5e1f7bd6ccc23a80ac",
+      "status": "STALE",
+      "suitability": "INSUFFICIENT_EVIDENCE",
+      "results": [
+        {
+          "id": "CHECK-001",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-001",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "parameter": "REQUIREMENT:REQ-006",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-002",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-002",
+          "requirement_ids": [],
+          "parameter": "SUPPLY_VOLTAGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-003",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-003",
+          "requirement_ids": [],
+          "parameter": "CURRENT_MAXIMUM",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-004",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-004",
+          "requirement_ids": [],
+          "parameter": "CURRENT_PEAK",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-005",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-005",
+          "requirement_ids": [],
+          "parameter": "INTERFACES",
+          "required": {
+            "kind": "LIST",
+            "values": [
+              "I2C"
+            ]
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-006",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-006",
+          "requirement_ids": [],
+          "parameter": "LOGIC_LEVELS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-007",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-007",
+          "requirement_ids": [],
+          "parameter": "OPERATING_TEMPERATURE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "C",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-008",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-008",
+          "requirement_ids": [],
+          "parameter": "PACKAGE_DIMENSIONS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "mm",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        }
+      ],
+      "warnings": [
+        "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+        "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+      ],
+      "evaluated_at": "1793475368 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVAL-004",
+      "component_id": "COMP-001",
+      "functional_block_id": "BLOCK-010",
+      "fingerprint": "d20a40271437b2ab3d5df102eb95329f95b17229e90e2af20d05a81cc2815e6e",
+      "status": "STALE",
+      "suitability": "INSUFFICIENT_EVIDENCE",
+      "results": [
+        {
+          "id": "CHECK-001",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-001",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "parameter": "REQUIREMENT:REQ-006",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-002",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-002",
+          "requirement_ids": [],
+          "parameter": "SUPPLY_VOLTAGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": {
+            "kind": "RANGE",
+            "minimum": 2.2,
+            "maximum": 5.5
+          },
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [
+            "CEVID-003"
+          ],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-003",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-003",
+          "requirement_ids": [],
+          "parameter": "CURRENT_MAXIMUM",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-004",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-004",
+          "requirement_ids": [],
+          "parameter": "CURRENT_PEAK",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-005",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-005",
+          "requirement_ids": [],
+          "parameter": "INTERFACES",
+          "required": {
+            "kind": "LIST",
+            "values": [
+              "I2C"
+            ]
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-006",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-006",
+          "requirement_ids": [],
+          "parameter": "LOGIC_LEVELS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-007",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-007",
+          "requirement_ids": [],
+          "parameter": "OPERATING_TEMPERATURE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "C",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-008",
+          "component_id": "COMP-001",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-008",
+          "requirement_ids": [],
+          "parameter": "PACKAGE_DIMENSIONS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "mm",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+        "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+      ],
+      "evaluated_at": "1793475511 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVAL-005",
+      "component_id": "COMP-002",
+      "functional_block_id": "BLOCK-012",
+      "fingerprint": "d20a40271437b2ab3d5df102eb95329f95b17229e90e2af20d05a81cc2815e6e",
+      "status": "STALE",
+      "suitability": "INSUFFICIENT_EVIDENCE",
+      "results": [
+        {
+          "id": "CHECK-001",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-001",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "parameter": "REQUIREMENT:REQ-005",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-002",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-002",
+          "requirement_ids": [],
+          "parameter": "SUPPLY_VOLTAGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-003",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-003",
+          "requirement_ids": [],
+          "parameter": "OPERATING_TEMPERATURE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "C",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        },
+        {
+          "id": "CHECK-004",
+          "component_id": "COMP-002",
+          "functional_block_id": "BLOCK-012",
+          "constraint_id": "CRIT-004",
+          "requirement_ids": [],
+          "parameter": "PACKAGE_DIMENSIONS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "mm",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions",
+          "evidence_ids": [],
+          "missing_information": [
+            "Missing reviewed evidence, compatible units, guaranteed limits or matching operating conditions"
+          ]
+        }
+      ],
+      "warnings": [
+        "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+        "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+      ],
+      "evaluated_at": "1793475511 s since Unix epoch UTC"
+    },
+    {
+      "id": "CEVAL-006",
+      "component_id": "COMP-003",
+      "functional_block_id": "BLOCK-010",
+      "fingerprint": "d20a40271437b2ab3d5df102eb95329f95b17229e90e2af20d05a81cc2815e6e",
+      "status": "STALE",
+      "suitability": "INSUFFICIENT_EVIDENCE",
+      "results": [
+        {
+          "id": "CHECK-001",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-001",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "parameter": "REQUIREMENT:REQ-006",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-002",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-002",
+          "requirement_ids": [],
+          "parameter": "SUPPLY_VOLTAGE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-003",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-003",
+          "requirement_ids": [],
+          "parameter": "CURRENT_MAXIMUM",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-004",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-004",
+          "requirement_ids": [],
+          "parameter": "CURRENT_PEAK",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "A",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-005",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-005",
+          "requirement_ids": [],
+          "parameter": "INTERFACES",
+          "required": {
+            "kind": "LIST",
+            "values": [
+              "I2C"
+            ]
+          },
+          "component_value": null,
+          "unit": "none",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-006",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-006",
+          "requirement_ids": [],
+          "parameter": "LOGIC_LEVELS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "V",
+          "status": "NOT_VERIFIED",
+          "mandatory": true,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-007",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-007",
+          "requirement_ids": [],
+          "parameter": "OPERATING_TEMPERATURE",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "C",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        },
+        {
+          "id": "CHECK-008",
+          "component_id": "COMP-003",
+          "functional_block_id": "BLOCK-010",
+          "constraint_id": "CRIT-008",
+          "requirement_ids": [],
+          "parameter": "PACKAGE_DIMENSIONS",
+          "required": {
+            "kind": "UNKNOWN"
+          },
+          "component_value": null,
+          "unit": "mm",
+          "status": "NOT_VERIFIED",
+          "mandatory": false,
+          "explanation": "Exact component identity is not confirmed",
+          "evidence_ids": [],
+          "missing_information": [
+            "Exact component identity is not confirmed"
+          ]
+        }
+      ],
+      "warnings": [
+        "Manufacturer lifecycle Unknown; distributor stock cannot prove active lifecycle",
+        "Candidate is not a selected component. RF overlap and interface presence do not establish full integration or carrier certification."
+      ],
+      "evaluated_at": "1793475511 s since Unix epoch UTC"
+    }
+  ],
+  "recommendations": [],
+  "baselines": [],
+  "proposed_power_updates": [
+    {
+      "id": "PUPDATE-001",
+      "component_id": "COMP-001",
+      "functional_block_id": "BLOCK-010",
+      "parameter_id": "CPAR-001",
+      "power_baseline_id": "PBASE-001",
+      "evidence_id": "CEVID-003",
+      "status": "PENDING_REVIEW",
+      "rationale": "New candidate evidence may justify a future controlled power update; approved power records were not changed"
+    }
+  ],
+  "distributor_offers": [],
+  "ranking_settings": [],
+  "search_provider": "MANUAL_URLS",
+  "distributor_provider": "NOT_CONFIGURED"
+}

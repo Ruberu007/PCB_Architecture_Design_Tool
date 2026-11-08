@@ -1,0 +1,2312 @@
+{
+  "selection": {
+    "id": "SEL-002",
+    "architecture_id": "SYSARCH-001",
+    "architecture_revision": 1,
+    "comparison_id": "CMP-001",
+    "evaluation_id": "EVAL-001",
+    "fingerprint": "a639751a462535354101b1ceae5fd93815a8d2e01dbed0d40e4f45356f78d22e",
+    "rationale": "QA2 explicit engineer choice with all requirements still unverified",
+    "actor": "LOCAL_ENGINEER",
+    "acknowledged": true,
+    "known_risks": [],
+    "unverified_requirements": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-006",
+      "REQ-007",
+      "REQ-008",
+      "REQ-001: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-002: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-003: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-004: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-005: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-006: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-007: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-008: Unknown; system technical verification NOT_PERFORMED",
+      "REQ-001: Unknown",
+      "REQ-002: Unknown",
+      "REQ-003: Unknown",
+      "REQ-004: Unknown",
+      "REQ-005: Unknown",
+      "REQ-006: Unknown",
+      "REQ-007: Unknown",
+      "REQ-008: Unknown",
+      "QA2 conceptual; no manufacturer evidence"
+    ],
+    "selected_at": "2026-10-31T19:30:18.815Z",
+    "status": "STALE_REVIEW_REQUIRED",
+    "requirement_revisions": [
+      [
+        "REQ-001",
+        2
+      ],
+      [
+        "REQ-002",
+        1
+      ],
+      [
+        "REQ-003",
+        1
+      ],
+      [
+        "REQ-004",
+        1
+      ],
+      [
+        "REQ-005",
+        1
+      ],
+      [
+        "REQ-006",
+        1
+      ],
+      [
+        "REQ-007",
+        1
+      ],
+      [
+        "REQ-008",
+        1
+      ]
+    ],
+    "evidence_revisions": [],
+    "baseline": {
+      "id": "SYSARCH-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "name": "Integrated BLE SoC concept",
+      "description": "QA2 engineer-defined conceptual alternative. Parts and electrical implementation unverified.",
+      "architecture_type": "ENGINEER_DEFINED",
+      "origin": "ENGINEER_CREATED",
+      "status": "DRAFT",
+      "revision": 1,
+      "reference_ids": [],
+      "capabilities": [
+        {
+          "id": "CAP-001",
+          "kind": "BLE",
+          "name": "Monitoring + BLE",
+          "description": "Conceptual coverage; implementation unknown",
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005",
+            "REQ-006",
+            "REQ-007",
+            "REQ-008"
+          ],
+          "evidence_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No component or electrical verification"
+          ],
+          "coverage_status": "UNKNOWN"
+        }
+      ],
+      "assumptions": [],
+      "limitations": [
+        "QA2 conceptual; no manufacturer evidence"
+      ],
+      "integration_compatibility": "NOT_VERIFIED",
+      "verification_status": "UNVERIFIED",
+      "created_at": "2026-10-31T19:30:18.676Z",
+      "updated_at": "2026-10-31T19:30:18.676Z"
+    }
+  },
+  "selection_current": false,
+  "fingerprint": "759a4b4c1cfae8156929965aa7999bda7b2c2f7d42a11e30110487af9ca860d6",
+  "blocks": [
+    {
+      "id": "BLOCK-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "BLE communication",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "BLE",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.868Z",
+      "updated_at": "2026-10-31T19:30:19.215Z",
+      "original": {
+        "name": "BLE communication",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "BLE",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "Temperature/humidity sensing",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "SENSOR",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.892Z",
+      "updated_at": "2026-10-31T19:30:19.244Z",
+      "original": {
+        "name": "Temperature/humidity sensing",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "SENSOR",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-002",
+          "REQ-003"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "Processing (low-power MCU)",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "PROCESSING",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.917Z",
+      "updated_at": "2026-10-31T19:30:19.272Z",
+      "original": {
+        "name": "Processing (low-power MCU)",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "PROCESSING",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-006"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-004",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "Rechargeable battery",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "BATTERY",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.942Z",
+      "updated_at": "2026-10-31T19:30:19.301Z",
+      "original": {
+        "name": "Rechargeable battery",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "BATTERY",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-004"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-005",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "USB-C charging",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "CHARGING",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.969Z",
+      "updated_at": "2026-10-31T19:30:19.329Z",
+      "original": {
+        "name": "USB-C charging",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "CHARGING",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-005"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-006",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "BLE antenna implementation",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "RF",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.995Z",
+      "updated_at": "2026-10-31T19:30:19.357Z",
+      "original": {
+        "name": "BLE antenna implementation",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "RF",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-008"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    },
+    {
+      "id": "BLOCK-007",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "architecture_id": "SYSARCH-001",
+      "selection_id": "SEL-002",
+      "name": "Programming/debug access",
+      "description": "User-requested function; implementation and electrical specifications unverified",
+      "category": "DEBUG",
+      "roles": [
+        "PRIMARY_FUNCTION"
+      ],
+      "necessity": "REQUIRED",
+      "integration": "UNDECIDED",
+      "integrated_into": null,
+      "parent_block_id": null,
+      "reason": "Explicitly requested in QA2 product description",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "evidence_ids": [],
+      "capability_ids": [],
+      "assumptions": [],
+      "limitations": [
+        "No selected physical component"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:19.024Z",
+      "updated_at": "2026-10-31T19:30:19.385Z",
+      "original": {
+        "name": "Programming/debug access",
+        "description": "User-requested function; implementation and electrical specifications unverified",
+        "category": "DEBUG",
+        "roles": [
+          "PRIMARY_FUNCTION"
+        ],
+        "necessity": "REQUIRED",
+        "integration": "UNDECIDED",
+        "integrated_into": null,
+        "parent_block_id": null,
+        "reason": "Explicitly requested in QA2 product description",
+        "requirement_ids": [
+          "REQ-007"
+        ],
+        "evidence_ids": [],
+        "capability_ids": [],
+        "assumptions": [],
+        "limitations": [
+          "No selected physical component"
+        ]
+      },
+      "review_required": true,
+      "verification_status": "NOT_VERIFIED"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-001",
+      "source_block_id": "BLOCK-003",
+      "target_block_id": "BLOCK-002",
+      "dependency_type": "COMMUNICATES_WITH",
+      "necessity": "REQUIRED",
+      "reason": "MCU reads sensor",
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-001",
+      "source_block_id": "BLOCK-003",
+      "target_block_id": "BLOCK-002",
+      "interface_type": "I2C",
+      "direction": "BIDIRECTIONAL",
+      "description": "Conceptual sensor bus; speed and logic level unknown",
+      "parameters": [
+        {
+          "name": "Bus speed",
+          "value": null,
+          "unit": "Hz",
+          "evidence_ids": []
+        },
+        {
+          "name": "Logic voltage",
+          "value": null,
+          "unit": "V",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_ids": [],
+      "assumptions": [
+        "Interface type is a planning assumption"
+      ],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "IF-002",
+      "source_block_id": "BLOCK-003",
+      "target_block_id": "BLOCK-007",
+      "interface_type": "SWD",
+      "direction": "BIDIRECTIONAL",
+      "description": "Conceptual debug link",
+      "parameters": [
+        {
+          "name": "Clock",
+          "value": "4",
+          "unit": "MHz",
+          "evidence_ids": []
+        }
+      ],
+      "evidence_ids": [],
+      "assumptions": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    }
+  ],
+  "allocations": [
+    {
+      "id": "ALLOC-001",
+      "block_id": "BLOCK-001",
+      "requirement_id": "REQ-001",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-002",
+      "block_id": "BLOCK-002",
+      "requirement_id": "REQ-002",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-003",
+      "block_id": "BLOCK-002",
+      "requirement_id": "REQ-003",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-004",
+      "block_id": "BLOCK-003",
+      "requirement_id": "REQ-006",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-005",
+      "block_id": "BLOCK-004",
+      "requirement_id": "REQ-004",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-006",
+      "block_id": "BLOCK-005",
+      "requirement_id": "REQ-005",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-007",
+      "block_id": "BLOCK-006",
+      "requirement_id": "REQ-008",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    },
+    {
+      "id": "ALLOC-008",
+      "block_id": "BLOCK-007",
+      "requirement_id": "REQ-007",
+      "reason": "Explicitly requested in QA2 product description",
+      "partial": false,
+      "evidence_ids": [],
+      "origin": "ENGINEER_ADDED",
+      "status": "APPROVED",
+      "revision": 2
+    }
+  ],
+  "allocation_matrix": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Bluetooth Low Energy communication",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-001"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Temperature measurement",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-002"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Humidity measurement",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-002"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Rechargeable single-cell Li-ion battery",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-004"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "USB-C charging",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-005"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Low-power operation",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-003"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Programming/debug access",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-007"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Suitable BLE antenna implementation",
+      "mandatory": true,
+      "block_ids": [
+        "BLOCK-006"
+      ],
+      "evidence_ids": [],
+      "status": "NEEDS_REVIEW",
+      "explanation": "Functional allocation and human review only; not requirement verification"
+    }
+  ],
+  "issues": [
+    {
+      "id": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+      "category": "UNRESOLVED_INTERFACE",
+      "severity": "HIGH",
+      "description": "IF-001: interface review/type/direction/parameters remain unresolved. Unknown electrical values remain UNKNOWN",
+      "block_ids": [
+        "BLOCK-003",
+        "BLOCK-002"
+      ],
+      "requirement_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": null,
+      "suggested_name": null
+    },
+    {
+      "id": "FI-127d00f7ba29683ee8b5019e1af37dd1b59d05ab524a2a0521b84d81e854f233",
+      "category": "CONDITIONAL_SUPPORT",
+      "severity": "MEDIUM",
+      "description": "Investigate Reset / startup function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+      "block_ids": [
+        "BLOCK-003"
+      ],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "RESET",
+      "suggested_name": "Reset / startup function"
+    },
+    {
+      "id": "FI-15a20c6b72055e58062b20024fc66a9046712447f631066f58f5cb46dfb160c8",
+      "category": "CONDITIONAL_SUPPORT",
+      "severity": "MEDIUM",
+      "description": "Investigate Processing clock function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+      "block_ids": [
+        "BLOCK-003"
+      ],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "CLOCK",
+      "suggested_name": "Processing clock function"
+    },
+    {
+      "id": "FI-2a511dcdffef8997a724aebe0b50fb561dd35a5297e61b3869ece047383814d3",
+      "category": "CONDITIONAL_SUPPORT",
+      "severity": "MEDIUM",
+      "description": "Investigate Charging input / battery protection function for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+      "block_ids": [
+        "BLOCK-005"
+      ],
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "PROTECTION",
+      "suggested_name": "Charging input / battery protection function"
+    },
+    {
+      "id": "FI-46b6ec74322a22ebdbcd87ec0c291c0f4d9b5cc9667d1823ae814a544c628b94",
+      "category": "CONDITIONAL_SUPPORT",
+      "severity": "MEDIUM",
+      "description": "Investigate Programming / debug function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+      "block_ids": [
+        "BLOCK-003"
+      ],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "DEBUG",
+      "suggested_name": "Programming / debug function"
+    },
+    {
+      "id": "FI-62c3a9afcd07c4341eb9d3a202d9ce45cce8deffc1be4d2b3aeab4b125f3036f",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-004: Rechargeable single-cell Li-ion battery — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "BATTERY",
+      "suggested_name": "Rechargeable single-cell Li-ion battery"
+    },
+    {
+      "id": "FI-68ebbf42ebf6745da719eedc4860f2a6220cbb6c7bde535fcdef0dc9ebb8c649",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-007: Programming/debug access — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "PROCESSING",
+      "suggested_name": "Programming/debug access"
+    },
+    {
+      "id": "FI-7791d680f99658406dbd6dda841f227bce5218557f33889af97e987668c53416",
+      "category": "SELECTION",
+      "severity": "CRITICAL",
+      "description": "No current selected system architecture. Historical functional records require review",
+      "block_ids": [],
+      "requirement_ids": [],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": null,
+      "suggested_name": null
+    },
+    {
+      "id": "FI-7960959c7bf42af234a74d65b3f9e453ef5976657d7510e4bfa5e682388ba07e",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-008: Suitable BLE antenna implementation — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "RF",
+      "suggested_name": "Suitable BLE antenna implementation"
+    },
+    {
+      "id": "FI-808ff935d9c3695f8115f4cfb96efabda0ec972849349923376cd115ceb553aa",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-002: Temperature measurement — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "SENSOR",
+      "suggested_name": "Temperature measurement"
+    },
+    {
+      "id": "FI-917e1470e867043d568fd46a7f969a841fd2b0f90595289e00f0cff98699e21f",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-001: Bluetooth Low Energy communication — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "BLE",
+      "suggested_name": "Bluetooth Low Energy communication"
+    },
+    {
+      "id": "FI-9223d4c06d1553adf52505432426db4db66979335b8133aa1a29000d19e8a8f2",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-003: Humidity measurement — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "SENSOR",
+      "suggested_name": "Humidity measurement"
+    },
+    {
+      "id": "FI-998b74c9f30caa76f7ca682d5fb74783bb24529aab257e40a5d795ac78203503",
+      "category": "CONDITIONAL_SUPPORT",
+      "severity": "MEDIUM",
+      "description": "Investigate Processing supply function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+      "block_ids": [
+        "BLOCK-003"
+      ],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "POWER",
+      "suggested_name": "Processing supply function"
+    },
+    {
+      "id": "FI-9a3d21c5f5c83d7ba7694ed325dcac9ea0eac583736a2afce29859546a7bd9b8",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-005: USB-C charging — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "CHARGING",
+      "suggested_name": "USB-C charging"
+    },
+    {
+      "id": "FI-a14d888f11d1fce0e06a9c88b2780bd713e7d3584cec8cc0a4143ab6db30de4c",
+      "category": "MISSING_ALLOCATION",
+      "severity": "CRITICAL",
+      "description": "REQ-006: Low-power operation — NeedsReview. Add or review an adequately justified functional allocation",
+      "block_ids": [],
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "POWER",
+      "suggested_name": "Low-power operation"
+    },
+    {
+      "id": "FI-db314d7a7c311cb7c18916d65b5615f8a1c9698d558e71493b63275e68b8f614",
+      "category": "CONDITIONAL_SUPPORT",
+      "severity": "MEDIUM",
+      "description": "Investigate Charging input interface for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+      "block_ids": [
+        "BLOCK-005"
+      ],
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "evidence_ids": [],
+      "origin": "RULE_DETECTED",
+      "status": "OPEN",
+      "rationale": "",
+      "suggested_category": "INTERFACE",
+      "suggested_name": "Charging input interface"
+    }
+  ],
+  "validations": [
+    {
+      "id": "FVAL-001",
+      "fingerprint": "fb551c509e6956382a4b9c61cde10f2883220a76cbd235f2296856628049b29b",
+      "created_at": "2026-10-31T19:30:19.527Z",
+      "issues": [
+        {
+          "id": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+          "category": "UNRESOLVED_INTERFACE",
+          "severity": "HIGH",
+          "description": "IF-001: interface review/type/direction/parameters remain unresolved. Unknown electrical values remain UNKNOWN",
+          "block_ids": [
+            "BLOCK-003",
+            "BLOCK-002"
+          ],
+          "requirement_ids": [],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": null,
+          "suggested_name": null
+        },
+        {
+          "id": "FI-127d00f7ba29683ee8b5019e1af37dd1b59d05ab524a2a0521b84d81e854f233",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Reset / startup function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "RESET",
+          "suggested_name": "Reset / startup function"
+        },
+        {
+          "id": "FI-15a20c6b72055e58062b20024fc66a9046712447f631066f58f5cb46dfb160c8",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Processing clock function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "CLOCK",
+          "suggested_name": "Processing clock function"
+        },
+        {
+          "id": "FI-2a511dcdffef8997a724aebe0b50fb561dd35a5297e61b3869ece047383814d3",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Charging input / battery protection function for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-005"
+          ],
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "PROTECTION",
+          "suggested_name": "Charging input / battery protection function"
+        },
+        {
+          "id": "FI-46b6ec74322a22ebdbcd87ec0c291c0f4d9b5cc9667d1823ae814a544c628b94",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Programming / debug function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "DEBUG",
+          "suggested_name": "Programming / debug function"
+        },
+        {
+          "id": "FI-998b74c9f30caa76f7ca682d5fb74783bb24529aab257e40a5d795ac78203503",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Processing supply function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "POWER",
+          "suggested_name": "Processing supply function"
+        },
+        {
+          "id": "FI-db314d7a7c311cb7c18916d65b5615f8a1c9698d558e71493b63275e68b8f614",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Charging input interface for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-005"
+          ],
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "INTERFACE",
+          "suggested_name": "Charging input interface"
+        }
+      ],
+      "allocations": [
+        {
+          "requirement_id": "REQ-001",
+          "title": "Bluetooth Low Energy communication",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-001"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-002",
+          "title": "Temperature measurement",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-002"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-003",
+          "title": "Humidity measurement",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-002"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-004",
+          "title": "Rechargeable single-cell Li-ion battery",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-004"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-005",
+          "title": "USB-C charging",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-005"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-006",
+          "title": "Low-power operation",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-007",
+          "title": "Programming/debug access",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-007"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        },
+        {
+          "requirement_id": "REQ-008",
+          "title": "Suitable BLE antenna implementation",
+          "mandatory": true,
+          "block_ids": [
+            "BLOCK-006"
+          ],
+          "evidence_ids": [],
+          "status": "ALLOCATED",
+          "explanation": "Functional allocation and human review only; not requirement verification"
+        }
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "id": "FBASE-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "selection_id": "SEL-002",
+      "architecture_id": "SYSARCH-001",
+      "fingerprint": "fb551c509e6956382a4b9c61cde10f2883220a76cbd235f2296856628049b29b",
+      "status": "STALE_REVIEW_REQUIRED",
+      "rationale": "QA2 conceptual functional baseline; unresolved issues acknowledged",
+      "acknowledged": true,
+      "actor": "LOCAL_ENGINEER",
+      "created_at": "2026-10-31T19:30:19.590Z",
+      "blocks": [
+        {
+          "id": "BLOCK-001",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "BLE communication",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "BLE",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:18.868Z",
+          "updated_at": "2026-10-31T19:30:19.215Z",
+          "original": {
+            "name": "BLE communication",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "BLE",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-001"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        },
+        {
+          "id": "BLOCK-002",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "Temperature/humidity sensing",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "SENSOR",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:18.892Z",
+          "updated_at": "2026-10-31T19:30:19.244Z",
+          "original": {
+            "name": "Temperature/humidity sensing",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "SENSOR",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-002",
+              "REQ-003"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        },
+        {
+          "id": "BLOCK-003",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "Processing (low-power MCU)",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "PROCESSING",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:18.917Z",
+          "updated_at": "2026-10-31T19:30:19.272Z",
+          "original": {
+            "name": "Processing (low-power MCU)",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "PROCESSING",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-006"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        },
+        {
+          "id": "BLOCK-004",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "Rechargeable battery",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "BATTERY",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:18.942Z",
+          "updated_at": "2026-10-31T19:30:19.301Z",
+          "original": {
+            "name": "Rechargeable battery",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "BATTERY",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-004"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        },
+        {
+          "id": "BLOCK-005",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "USB-C charging",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "CHARGING",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:18.969Z",
+          "updated_at": "2026-10-31T19:30:19.329Z",
+          "original": {
+            "name": "USB-C charging",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "CHARGING",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-005"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        },
+        {
+          "id": "BLOCK-006",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "BLE antenna implementation",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "RF",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-008"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:18.995Z",
+          "updated_at": "2026-10-31T19:30:19.357Z",
+          "original": {
+            "name": "BLE antenna implementation",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "RF",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-008"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        },
+        {
+          "id": "BLOCK-007",
+          "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+          "architecture_id": "SYSARCH-001",
+          "selection_id": "SEL-002",
+          "name": "Programming/debug access",
+          "description": "User-requested function; implementation and electrical specifications unverified",
+          "category": "DEBUG",
+          "roles": [
+            "PRIMARY_FUNCTION"
+          ],
+          "necessity": "REQUIRED",
+          "integration": "UNDECIDED",
+          "integrated_into": null,
+          "parent_block_id": null,
+          "reason": "Explicitly requested in QA2 product description",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "evidence_ids": [],
+          "capability_ids": [],
+          "assumptions": [],
+          "limitations": [
+            "No selected physical component"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2,
+          "created_at": "2026-10-31T19:30:19.024Z",
+          "updated_at": "2026-10-31T19:30:19.385Z",
+          "original": {
+            "name": "Programming/debug access",
+            "description": "User-requested function; implementation and electrical specifications unverified",
+            "category": "DEBUG",
+            "roles": [
+              "PRIMARY_FUNCTION"
+            ],
+            "necessity": "REQUIRED",
+            "integration": "UNDECIDED",
+            "integrated_into": null,
+            "parent_block_id": null,
+            "reason": "Explicitly requested in QA2 product description",
+            "requirement_ids": [
+              "REQ-007"
+            ],
+            "evidence_ids": [],
+            "capability_ids": [],
+            "assumptions": [],
+            "limitations": [
+              "No selected physical component"
+            ]
+          },
+          "review_required": false,
+          "verification_status": "NOT_VERIFIED"
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "DEP-001",
+          "source_block_id": "BLOCK-003",
+          "target_block_id": "BLOCK-002",
+          "dependency_type": "COMMUNICATES_WITH",
+          "necessity": "REQUIRED",
+          "reason": "MCU reads sensor",
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "IF-001",
+          "source_block_id": "BLOCK-003",
+          "target_block_id": "BLOCK-002",
+          "interface_type": "I2C",
+          "direction": "BIDIRECTIONAL",
+          "description": "Conceptual sensor bus; speed and logic level unknown",
+          "parameters": [
+            {
+              "name": "Bus speed",
+              "value": null,
+              "unit": "Hz",
+              "evidence_ids": []
+            },
+            {
+              "name": "Logic voltage",
+              "value": null,
+              "unit": "V",
+              "evidence_ids": []
+            }
+          ],
+          "evidence_ids": [],
+          "assumptions": [
+            "Interface type is a planning assumption"
+          ],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "IF-002",
+          "source_block_id": "BLOCK-003",
+          "target_block_id": "BLOCK-007",
+          "interface_type": "SWD",
+          "direction": "BIDIRECTIONAL",
+          "description": "Conceptual debug link",
+          "parameters": [
+            {
+              "name": "Clock",
+              "value": "4",
+              "unit": "MHz",
+              "evidence_ids": []
+            }
+          ],
+          "evidence_ids": [],
+          "assumptions": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        }
+      ],
+      "allocations": [
+        {
+          "id": "ALLOC-001",
+          "block_id": "BLOCK-001",
+          "requirement_id": "REQ-001",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-002",
+          "block_id": "BLOCK-002",
+          "requirement_id": "REQ-002",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-003",
+          "block_id": "BLOCK-002",
+          "requirement_id": "REQ-003",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-004",
+          "block_id": "BLOCK-003",
+          "requirement_id": "REQ-006",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-005",
+          "block_id": "BLOCK-004",
+          "requirement_id": "REQ-004",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-006",
+          "block_id": "BLOCK-005",
+          "requirement_id": "REQ-005",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-007",
+          "block_id": "BLOCK-006",
+          "requirement_id": "REQ-008",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        },
+        {
+          "id": "ALLOC-008",
+          "block_id": "BLOCK-007",
+          "requirement_id": "REQ-007",
+          "reason": "Explicitly requested in QA2 product description",
+          "partial": false,
+          "evidence_ids": [],
+          "origin": "ENGINEER_ADDED",
+          "status": "APPROVED",
+          "revision": 2
+        }
+      ],
+      "issues": [
+        {
+          "id": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+          "category": "UNRESOLVED_INTERFACE",
+          "severity": "HIGH",
+          "description": "IF-001: interface review/type/direction/parameters remain unresolved. Unknown electrical values remain UNKNOWN",
+          "block_ids": [
+            "BLOCK-003",
+            "BLOCK-002"
+          ],
+          "requirement_ids": [],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": null,
+          "suggested_name": null
+        },
+        {
+          "id": "FI-127d00f7ba29683ee8b5019e1af37dd1b59d05ab524a2a0521b84d81e854f233",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Reset / startup function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "RESET",
+          "suggested_name": "Reset / startup function"
+        },
+        {
+          "id": "FI-15a20c6b72055e58062b20024fc66a9046712447f631066f58f5cb46dfb160c8",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Processing clock function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "CLOCK",
+          "suggested_name": "Processing clock function"
+        },
+        {
+          "id": "FI-2a511dcdffef8997a724aebe0b50fb561dd35a5297e61b3869ece047383814d3",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Charging input / battery protection function for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-005"
+          ],
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "PROTECTION",
+          "suggested_name": "Charging input / battery protection function"
+        },
+        {
+          "id": "FI-46b6ec74322a22ebdbcd87ec0c291c0f4d9b5cc9667d1823ae814a544c628b94",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Programming / debug function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "DEBUG",
+          "suggested_name": "Programming / debug function"
+        },
+        {
+          "id": "FI-998b74c9f30caa76f7ca682d5fb74783bb24529aab257e40a5d795ac78203503",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Processing supply function for BLOCK-003. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-003"
+          ],
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "POWER",
+          "suggested_name": "Processing supply function"
+        },
+        {
+          "id": "FI-db314d7a7c311cb7c18916d65b5615f8a1c9698d558e71493b63275e68b8f614",
+          "category": "CONDITIONAL_SUPPORT",
+          "severity": "MEDIUM",
+          "description": "Investigate Charging input interface for BLOCK-005. It may be integrated, external or unnecessary; no manufacturer obligation is inferred",
+          "block_ids": [
+            "BLOCK-005"
+          ],
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "evidence_ids": [],
+          "origin": "RULE_DETECTED",
+          "status": "OPEN",
+          "rationale": "",
+          "suggested_category": "INTERFACE",
+          "suggested_name": "Charging input interface"
+        }
+      ],
+      "assumptions": [],
+      "requirement_revisions": [
+        [
+          "REQ-001",
+          2
+        ],
+        [
+          "REQ-002",
+          1
+        ],
+        [
+          "REQ-003",
+          1
+        ],
+        [
+          "REQ-004",
+          1
+        ],
+        [
+          "REQ-005",
+          1
+        ],
+        [
+          "REQ-006",
+          1
+        ],
+        [
+          "REQ-007",
+          1
+        ],
+        [
+          "REQ-008",
+          1
+        ]
+      ],
+      "evidence_revisions": []
+    }
+  ],
+  "approved_requirements": [
+    {
+      "id": "REQ-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "BLE",
+        "title": "Bluetooth Low Energy communication",
+        "description": "Communicate over Bluetooth Low Energy. No range or throughput specified. Edited by QA2 reviewer.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Bluetooth Low Energy communication"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 3,
+      "content_revision": 2,
+      "created_at": "2026-10-31T19:29:01.607Z",
+      "updated_at": "2026-10-31T19:29:47.948Z"
+    },
+    {
+      "id": "REQ-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "SENSOR",
+        "title": "Temperature measurement",
+        "description": "Measure ambient temperature. No accuracy, resolution or range specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Temperature measurement"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.614Z",
+      "updated_at": "2026-10-31T19:29:47.957Z"
+    },
+    {
+      "id": "REQ-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "SENSOR",
+        "title": "Humidity measurement",
+        "description": "Measure relative humidity. No accuracy, resolution or range specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Humidity measurement"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.621Z",
+      "updated_at": "2026-10-31T19:29:47.966Z"
+    },
+    {
+      "id": "REQ-004",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "BATTERY",
+        "title": "Rechargeable single-cell Li-ion battery",
+        "description": "Operate from a rechargeable single-cell Li-ion battery. Capacity and runtime not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Rechargeable single-cell Li-ion battery"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.627Z",
+      "updated_at": "2026-10-31T19:29:47.975Z"
+    },
+    {
+      "id": "REQ-005",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "CHARGING",
+        "title": "USB-C charging",
+        "description": "Charge through a USB-C connector. Charging current not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "USB-C charging"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.633Z",
+      "updated_at": "2026-10-31T19:29:47.984Z"
+    },
+    {
+      "id": "REQ-006",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "POWER",
+        "title": "Low-power operation",
+        "description": "Support low-power operation. No current or duty-cycle limit specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Low-power operation"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.639Z",
+      "updated_at": "2026-10-31T19:29:47.992Z"
+    },
+    {
+      "id": "REQ-007",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "FIRMWARE",
+        "title": "Programming/debug access",
+        "description": "Provide a programming/debug interface. Interface type not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Programming/debug access"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.646Z",
+      "updated_at": "2026-10-31T19:29:48.001Z"
+    },
+    {
+      "id": "REQ-008",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "analysis_id": null,
+      "content": {
+        "category": "RF",
+        "title": "Suitable BLE antenna implementation",
+        "description": "Provide a suitable BLE antenna implementation. Antenna type and gain not specified.",
+        "requirement_type": "TEXT",
+        "target": {
+          "kind": "TEXT",
+          "value": "Suitable BLE antenna implementation"
+        },
+        "unit": null,
+        "tolerance": null,
+        "minimum": null,
+        "maximum": null,
+        "priority": "MANDATORY"
+      },
+      "origin": "ENGINEER_ADDED",
+      "confidence": null,
+      "verification_status": "UNVERIFIED",
+      "review_status": "APPROVED",
+      "rationale": "Manually added by engineer",
+      "source_text": "",
+      "assumptions": [],
+      "dependencies": [],
+      "revision": 2,
+      "content_revision": 1,
+      "created_at": "2026-10-31T19:29:01.653Z",
+      "updated_at": "2026-10-31T19:29:48.010Z"
+    }
+  ],
+  "evidence": [],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "TPS6274x 360nA IQ Step Down Converter For Low Power Applications datasheet (Rev. B)",
+      "publisher": "Texas Instruments",
+      "manufacturer": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "canonical_url": "https://www.ti.com/lit/ds/symlink/tps62740.pdf",
+      "domain": "www.ti.com",
+      "source_type": "DATASHEET",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "2026-10-31T19:29:52.083Z",
+      "content_hash": "aa57876f506a52e17c4b79cf608e13aa736eeefc94c3c154551a8d407f14ffea",
+      "status": "APPROVED",
+      "error_summary": null,
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "revision": 3,
+      "created_at": "2026-10-31T19:29:48.071Z",
+      "updated_at": "2026-10-31T19:31:00.172Z"
+    },
+    {
+      "id": "SRC-002",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "MCP73831/MCP73832 Data Sheet",
+      "publisher": "Microchip",
+      "manufacturer": "Microchip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "canonical_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf",
+      "domain": "ww1.microchip.com",
+      "source_type": "OTHER",
+      "trust_tier": "TIER_1_MANUFACTURER",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": "2026-10-31T19:29:55.555Z",
+      "content_hash": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+      "status": "REVIEW_REQUIRED",
+      "error_summary": null,
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "revision": 2,
+      "created_at": "2026-10-31T19:29:52.087Z",
+      "updated_at": "2026-10-31T19:29:55.555Z"
+    },
+    {
+      "id": "SRC-003",
+      "project_id": "4c9f044d-dabd-4338-83ea-1aefbbbb3609",
+      "title": "Manually imported source",
+      "publisher": null,
+      "manufacturer": null,
+      "url": "https://evil.example/datasheet.pdf",
+      "canonical_url": "https://evil.example/datasheet.pdf",
+      "domain": "evil.example",
+      "source_type": "DATASHEET",
+      "trust_tier": "UNKNOWN",
+      "document_number": null,
+      "document_revision": null,
+      "publication_date": null,
+      "retrieved_at": null,
+      "content_hash": null,
+      "status": "UNAVAILABLE",
+      "error_summary": "Source DNS lookup failed",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "revision": 2,
+      "created_at": "2026-10-31T19:30:18.645Z",
+      "updated_at": "2026-10-31T19:30:18.686Z"
+    }
+  ],
+  "decomposition_runs": []
+}

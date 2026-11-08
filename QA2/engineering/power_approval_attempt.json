@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "INVALID_REQUEST",
+      "message": "Validate the current inputs before approval"
+    }
+  }
+}

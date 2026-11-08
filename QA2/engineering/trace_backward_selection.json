@@ -1,0 +1,265 @@
+{
+  "paths": [
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPLETENESS_FINDING:GAP-003",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "COMPLETENESS_FINDING:GAP-003"
+      ],
+      "edge_sequence": [
+        "TRACE-21c2cdd6b61fbf13ae4154ca"
+      ],
+      "path_length": 1,
+      "provenance": [
+        "GAP-003"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPLETENESS_FINDING:GAP-010",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "COMPLETENESS_FINDING:GAP-010"
+      ],
+      "edge_sequence": [
+        "TRACE-acd79150c8d1dca1f7ba025d"
+      ],
+      "path_length": 1,
+      "provenance": [
+        "GAP-010"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPONENT_ALLOCATION:CALLOC-001",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "COMPONENT_ALLOCATION:CALLOC-001"
+      ],
+      "edge_sequence": [
+        "TRACE-d94a28d34251ee02755592f0"
+      ],
+      "path_length": 1,
+      "provenance": [
+        "CALLOC-001"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "FUNCTIONAL_BLOCK:BLOCK-010",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4"
+      ],
+      "path_length": 1,
+      "provenance": [
+        "CALLOC-001"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "OTHER:IMPLEMENTATION:DERIVED:CALLOC-001:REQ-006",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "OTHER:IMPLEMENTATION:DERIVED:CALLOC-001:REQ-006"
+      ],
+      "edge_sequence": [
+        "TRACE-cd84745fb03219b6462ac852"
+      ],
+      "path_length": 1,
+      "provenance": [
+        "DERIVED:CALLOC-001:REQ-006"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "REQUIREMENT:REQ-006",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "COMPLETENESS_FINDING:GAP-003",
+        "REQUIREMENT:REQ-006"
+      ],
+      "edge_sequence": [
+        "TRACE-21c2cdd6b61fbf13ae4154ca",
+        "TRACE-8668e0958de65a6a9a4d29dc"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "GAP-003",
+        "GAP-003"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPLETENESS_FINDING:GAP-003",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "COMPLETENESS_FINDING:GAP-003"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-f459577b27199d406ead5cb0"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "CALLOC-001",
+        "GAP-003"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPLETENESS_FINDING:GAP-008",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "COMPLETENESS_FINDING:GAP-008"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-a442935a4368066e027fc4e9"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "CALLOC-001",
+        "GAP-008"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPLETENESS_FINDING:GAP-009",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "COMPLETENESS_FINDING:GAP-009"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-1c57f1dbfc1e64652176113b"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "CALLOC-001",
+        "GAP-009"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPLETENESS_FINDING:GAP-010",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "COMPLETENESS_FINDING:GAP-010"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-f6f459d5abe93d312e8fcde0"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "CALLOC-001",
+        "GAP-010"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "COMPONENT_ALLOCATION:CALLOC-001",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "COMPONENT_ALLOCATION:CALLOC-001"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-fab06ec4b4dc6cb0a6c5655c"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "CALLOC-001",
+        "CALLOC-001"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "REQUIREMENT:REQ-006",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "REQUIREMENT:REQ-006"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-e1db99e404c95299f7cdbaa5"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "CALLOC-001",
+        "BLOCK-010",
+        "ALLOC-012",
+        "DERIVED:ALLOC-012"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "REQUIREMENT:REQ-006",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "OTHER:IMPLEMENTATION:DERIVED:CALLOC-001:REQ-006",
+        "REQUIREMENT:REQ-006"
+      ],
+      "edge_sequence": [
+        "TRACE-cd84745fb03219b6462ac852",
+        "TRACE-afcfd500b299ca97e08af4c2"
+      ],
+      "path_length": 2,
+      "provenance": [
+        "DERIVED:CALLOC-001:REQ-006",
+        "DERIVED:CALLOC-001:REQ-006"
+      ],
+      "status": "CURRENT"
+    },
+    {
+      "start_node": "COMPONENT_SELECTION:SEL-004",
+      "end_node": "REQUIREMENT:REQ-006",
+      "node_sequence": [
+        "COMPONENT_SELECTION:SEL-004",
+        "FUNCTIONAL_BLOCK:BLOCK-010",
+        "COMPLETENESS_FINDING:GAP-003",
+        "REQUIREMENT:REQ-006"
+      ],
+      "edge_sequence": [
+        "TRACE-1ab13a47149be88e5ea821e4",
+        "TRACE-f459577b27199d406ead5cb0",
+        "TRACE-8668e0958de65a6a9a4d29dc"
+      ],
+      "path_length": 3,
+      "provenance": [
+        "CALLOC-001",
+        "GAP-003",
+        "GAP-003"
+      ],
+      "status": "CURRENT"
+    }
+  ],
+  "truncated": false,
+  "examined": 15,
+  "next_offset": null,
+  "direction": "BACKWARD",
+  "included_noncurrent": false
+}

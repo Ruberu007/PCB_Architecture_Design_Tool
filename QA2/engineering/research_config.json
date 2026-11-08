@@ -1,0 +1,8 @@
+{
+  "automatic_search": false,
+  "configuration_error": null,
+  "max_extraction_calls": 4,
+  "max_queries": 6,
+  "max_sources": 8,
+  "search_provider": "MANUAL_URLS"
+}

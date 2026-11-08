@@ -1,0 +1,11 @@
+{
+  "inputs": "Source 3.7 V; buck 85 % eff, Iq 0.4 mA at input; load 12 mA typ at 1.8 V; 500 mAh, 80 % usable",
+  "oracle_average_w": 0.026891764705882355,
+  "app_average_w": 0.02689176470588235,
+  "oracle_runtime_h": 55.03543617114359,
+  "app_runtime_h": 55.035436171143594,
+  "peak_app_w": 0.08618588235294118,
+  "oracle_peak_w": 0.08618588235294118,
+  "feasibility": "CONDITIONALLY_FEASIBLE",
+  "target_runtime_h": 24
+}

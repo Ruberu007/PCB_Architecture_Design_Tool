@@ -1,0 +1,24 @@
+{
+  "managed_cases": 202,
+  "PASS": 174,
+  "BLOCKED": 11,
+  "FAIL": 16,
+  "NOT_RUN": 1,
+  "routes": 32,
+  "tabs": 121,
+  "responsive": 128,
+  "responsive_pass": 127,
+  "responsive_fail": 1,
+  "special_ui": 29,
+  "screenshots": 318,
+  "api_requests": 655,
+  "defects": {
+    "HIGH": 3,
+    "MEDIUM": 6,
+    "LOW": 5
+  },
+  "live_ai_requests": 0,
+  "estimated_cost_usd": 0.0,
+  "rust": "186 passed / 0 failed / 5 ignored",
+  "frontend": "92 passed / 12 skipped"
+}
