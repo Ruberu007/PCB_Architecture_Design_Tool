@@ -2,6 +2,8 @@
 No provider setup, AI requests, real project writes, or credential access.
 """
 import argparse
+import ctypes
+import ctypes.util
 import json
 import os
 from pathlib import Path
@@ -40,7 +42,37 @@ def close_window(pid):
     else:
         windows = subprocess.check_output(['xdotool', 'search', '--onlyvisible', '--pid', str(pid), '--name', 'PCB Architect AI'], text=True).splitlines()
         assert windows, 'No visible application window'
-        subprocess.run(['xdotool', 'windowclose', windows[0]], check=True)
+        # Send WM_DELETE_WINDOW directly: xdotool windowclose destroys an X11
+        # window instead of exercising the application's normal close handler.
+        class Data(ctypes.Union):
+            _fields_ = [('b', ctypes.c_char * 20), ('s', ctypes.c_short * 10), ('l', ctypes.c_long * 5)]
+        class ClientMessage(ctypes.Structure):
+            _fields_ = [('type', ctypes.c_int), ('serial', ctypes.c_ulong), ('send_event', ctypes.c_int), ('display', ctypes.c_void_p), ('window', ctypes.c_ulong), ('message_type', ctypes.c_ulong), ('format', ctypes.c_int), ('data', Data)]
+        class Event(ctypes.Union):
+            _fields_ = [('client', ClientMessage), ('pad', ctypes.c_long * 24)]
+        library = ctypes.CDLL(ctypes.util.find_library('X11'))
+        library.XOpenDisplay.argtypes = [ctypes.c_char_p]
+        library.XOpenDisplay.restype = ctypes.c_void_p
+        library.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+        library.XInternAtom.restype = ctypes.c_ulong
+        library.XSendEvent.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.c_int, ctypes.c_long, ctypes.POINTER(Event)]
+        library.XFlush.argtypes = [ctypes.c_void_p]
+        library.XCloseDisplay.argtypes = [ctypes.c_void_p]
+        display = library.XOpenDisplay(None)
+        assert display, 'Cannot open CI X11 display'
+        try:
+            event = Event()
+            event.client.type = 33  # ClientMessage
+            event.client.send_event = 1
+            event.client.display = display
+            event.client.window = int(windows[0])
+            event.client.message_type = library.XInternAtom(display, b'WM_PROTOCOLS', 0)
+            event.client.format = 32
+            event.client.data.l[0] = library.XInternAtom(display, b'WM_DELETE_WINDOW', 0)
+            assert library.XSendEvent(display, event.client.window, 0, 0, ctypes.byref(event)), 'Close event failed'
+            library.XFlush(display)
+        finally:
+            library.XCloseDisplay(display)
 
 
 def run(executable, output):
