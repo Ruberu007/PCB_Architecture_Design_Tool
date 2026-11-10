@@ -1,3 +1,4 @@
+import { version } from '../../../package.json';
 import { useState } from 'react';
 import { Button } from '../common/Button';
 import { DetailPanel } from '../common/DetailPanel';
@@ -17,6 +18,7 @@ export function AboutAcknowledgements() {
         modal
       >
         <div className="about-acknowledgements">
+          <p>Version {version}</p>
           <p>
             PCB Architect AI was developed entirely with the assistance of artificial intelligence.
             My contribution was the original concept, ideas, and engineering direction, while AI

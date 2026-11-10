@@ -228,3 +228,44 @@ async fn project_identity_edit_preserves_artifacts_and_rejects_stale_writes() {
         Value::Null
     );
 }
+
+#[tokio::test]
+async fn desktop_persistence_failure_leaves_provider_unconfigured_and_hides_secrets() {
+    struct Failing;
+    impl pcb_server::CredentialPersistence for Failing {
+        fn save(&self, _: &ai_providers::ProviderConfig, _: &str) -> Result<(), &'static str> {
+            Err("private credential implementation details")
+        }
+    }
+    let state = AppState::new(ProjectStore::connect("sqlite::memory:").await.unwrap())
+        .with_credentials(std::sync::Arc::new(Failing));
+    let app = app(state);
+    let (status, response)=request(&app,"PUT","/api/ai/config",json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"http://127.0.0.1:11434/v1","model":"test-model"},"api_key":"private-test-credential"})).await;
+    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+    assert!(!response.to_string().contains("private"));
+    let (_, config) = request(&app, "GET", "/api/ai/config", Value::Null).await;
+    assert_eq!(config["configured"], false);
+    assert_eq!(config["has_api_key"], false);
+}
+
+#[tokio::test]
+async fn removing_provider_clears_only_configuration_and_keeps_projects() {
+    let app = application().await;
+    let (_,project)=request(&app,"POST","/api/projects",json!({"name":"Kept project","description":"","natural_language_requirements":"Manual work"})).await;
+    assert!(project["id"].is_string());
+    let (status,_)=request(&app,"PUT","/api/ai/config",json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"http://127.0.0.1:11434/v1","model":"test-model"},"api_key":"private-test-credential"})).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, config) = request(&app, "DELETE", "/api/ai/config", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(config["configured"], false);
+    assert_eq!(config["has_api_key"], false);
+    assert_eq!(
+        request(&app, "GET", "/api/projects", Value::Null)
+            .await
+            .1
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+}

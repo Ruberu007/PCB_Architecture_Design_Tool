@@ -127,10 +127,37 @@ export function AiSettingsPage() {
               <li>API keys are password-masked and write-only.</li>
               <li>Keys are not returned by the backend.</li>
               <li>No key is stored in browser storage.</li>
-              <li>Re-enter the key whenever saving. A blank value clears it.</li>
-              <li>Provider settings remain in backend memory for this session.</li>
+              <li>
+                Re-enter the key whenever saving. Use Remove saved provider to remove credentials.
+              </li>
+              <li>
+                {window.__PCB_DESKTOP__
+                  ? 'Desktop settings and credentials use your OS credential store; unlock it before restarting.'
+                  : 'Provider settings remain in backend memory for this session.'}
+              </li>
             </ul>
           </Panel>
+          <Button
+            disabled={runtime.demoMode || ai.busy || ai.loading}
+            onClick={() => {
+              if (
+                window.confirm(
+                  'Remove this instance’s saved provider settings and API key? Projects are kept.',
+                )
+              ) {
+                void aiApi
+                  .remove()
+                  .then(() => ai.refresh())
+                  .catch(() =>
+                    setUsageError(
+                      'Could not remove credentials. Unlock your credential store and retry.',
+                    ),
+                  );
+              }
+            }}
+          >
+            Remove saved provider
+          </Button>
           <Panel title="Provider compatibility" className="mt-4">
             <p className="muted">
               OpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints share the current
@@ -179,7 +206,11 @@ function ProviderForm({
     setError('');
     try {
       await ai.save(config, submittedKey);
-      notify('AI settings saved for this backend session. Test the connection next.');
+      notify(
+        window.__PCB_DESKTOP__
+          ? 'AI settings saved in the OS credential store. Test the connection when ready; charges may apply.'
+          : 'AI settings saved for this backend session. Test the connection next.',
+      );
     } catch (cause) {
       setError(
         cause instanceof ApiError
@@ -277,8 +308,8 @@ function ProviderForm({
             aria-describedby="credential-help"
           />
           <small id="credential-help">
-            Stored key: {saved?.has_api_key ? 'set (never displayed)' : 'not set'}. Saving with a
-            blank key clears it.
+            Stored key: {saved?.has_api_key ? 'set (never displayed)' : 'not set'}. Re-enter the key
+            when saving, or use Remove saved provider.
           </small>
         </div>
         <div className="form-actions">

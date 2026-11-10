@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-09",
+  "app": "/Applications/PCB Architect AI.app",
+  "launch": "PASS",
+  "welcome": "PASS",
+  "skip_setup_dashboard": "PASS",
+  "cmd_w_quits_app": "PASS",
+  "desktop_lock_released": "PASS",
+  "signing": "ad-hoc; no Developer ID or notarization"
+}

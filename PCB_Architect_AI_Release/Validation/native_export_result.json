@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "native_save_dialog": true,
+  "file_size": 83853,
+  "sha256": "7e3d23aa4ada8fdaa64d6a1b8f69c15aa7d66b921c4e9eabec61ef8d96b5c6cd",
+  "zip_crc_errors": 0,
+  "members": [
+    "PCB_Architect_AI_Project/approvals/approval_summary.json",
+    "PCB_Architect_AI_Project/data/architecture.json",
+    "PCB_Architect_AI_Project/data/functional_allocations.csv",
+    "PCB_Architect_AI_Project/data/interfaces.csv",
+    "PCB_Architect_AI_Project/data/open_engineering_items.csv",
+    "PCB_Architect_AI_Project/data/power_rails.csv",
+    "PCB_Architect_AI_Project/data/requirements_traceability.csv",
+    "PCB_Architect_AI_Project/data/selected_components.csv",
+    "PCB_Architect_AI_Project/data/verification_summary.csv",
+    "PCB_Architect_AI_Project/diagrams/component_architecture.svg",
+    "PCB_Architect_AI_Project/diagrams/functional_architecture.svg",
+    "PCB_Architect_AI_Project/diagrams/interface_architecture.svg",
+    "PCB_Architect_AI_Project/diagrams/power_distribution.svg",
+    "PCB_Architect_AI_Project/diagrams/system_overview.svg",
+    "PCB_Architect_AI_Project/evidence/evidence_index.json",
+    "PCB_Architect_AI_Project/manifest.json",
+    "PCB_Architect_AI_Project/reports/engineering_architecture.pdf"
+  ]
+}

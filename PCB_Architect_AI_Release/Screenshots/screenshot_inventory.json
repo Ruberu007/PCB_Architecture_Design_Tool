@@ -1,0 +1,170 @@
+{
+  "captures": [
+    {
+      "file": "about.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "af8028eedb0170aee334ba3ab2f98e930983592c08ea4c1509ff319a181c17d7",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "ai-settings.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "984e2c2ba7dc7cb21a79c4e6ab6de9f9dee6e93043703e826d7073d56b9bdc2f",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "application-icon.png",
+      "width": 512,
+      "height": 512,
+      "sha256": "902051a16dc807ff0ab79670213fb97d9a683362bc40b40ac264e4bcea5f3faf",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "architecture-comparison.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "6cb8cbddca6fd68d77b7dd486f7175be5000d53fa61b9aa4d7c0ee51a9d43073",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "completeness.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "92e4d4463b6200e1850df4ec786b1cad22f918a8ace0fd80228490cd87c25a88",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "component-selection.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "40eb69a27506da24af5048f59ef9455fc53d74c530ddfd6f6ca6748efac88964",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "components.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "1adee77525a4c25864e74a66322bafbbad49a0ad9a90382c1c32cc7548942e82",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "dashboard.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "1cedcfe92495bdff5a64ec739a0d5552e7509da93aa7ee40dfccdf62a1ab7ac3",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "engineering-diagram.png",
+      "width": 936,
+      "height": 619,
+      "sha256": "de2550689dd857310df2c875230232e40b64bdd86dbe7152c72753a25be04865",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "engineering-requirements.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "2238cf28cd44ad71d4e65bcc520c41167377ef3ef145c3767587ba591665edff",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "final-package.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "61c31789e2999db696e34cea20c63b4fe95ae5afeb885496c958a626b0b80c1d",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "functional-blocks.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "85c6a7b8e0f248a3773eb1836ed535f772d6902df9a524f616b7997225bc9bcc",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "macos-app-running.png",
+      "width": 2360,
+      "height": 1720,
+      "sha256": "01b142aaa6578d958daa2db2511db7d8a36d1452002e0a4d33082646a92c1800",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "macos-export-dialog.png",
+      "width": 740,
+      "height": 364,
+      "sha256": "24e6ec9011780a2094e49a3bd5b59d180515387d4fb86c7d05ae85e5c6443d46",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "macos-first-launch.png",
+      "width": 2360,
+      "height": 1720,
+      "sha256": "eec8a13fee78c87897ddb0b626fe0d3a669975aa5a617b57a137453e0a4470f2",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "macos-project-created.png",
+      "width": 2360,
+      "height": 1720,
+      "sha256": "548c3e2a591463438ce7a28fdc1d7b01dadf853f7751417fc9773a857abe83a1",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "power-architecture.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "97d1f74396a84491d966513325819ca6708e07128ea9fb4c251e38a3b834b9b9",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "project-creation.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "f595ae8a4f290e9b5814b8e5cf29c76c1b9534b642d49610020333c7e0007a2f",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "reference-architectures.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "f0c5f82568cc9805f4112cc92a8d91e0aae68f10dedb715b623d2d628bfbbdeb",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "requirements.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "e9a25244275c220c5b1926f24dd66f5cce6eb39b369cd8c49beaf6f8e2423774",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "system-diagram.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "6868fc620164d9cf17400cd3586b15262a8e690fb6c536fc113c9f9b22210a52",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "traceability.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "db33927bc1902dd9a44108a2eb7f50c1a4414be343003a235b69d7a2e1fa7abd",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    },
+    {
+      "file": "verification.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "932e8b8c5dab05ce7d996e3ac4e4561c18ebe73770402118ecdbe23d726457be",
+      "context": "Synthetic local application; native macos captures from development acceptance; no real credentials"
+    }
+  ],
+  "unavailable": [
+    "Windows/Linux/Intel installer UI",
+    "Authenticated OpenAI Platform UI"
+  ],
+  "installed_candidate_launch_verified": "2026-11-09; no new screenshot saved"
+}

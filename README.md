@@ -1,4 +1,4 @@
-# PCB Architect AI — Milestone 12 development
+# PCB Architect AI — 0.1.0 release candidate
 
 A local engineering workspace for capturing product requirements and configuring a provider-neutral AI connection. The engineer retains final decision authority. No engineering claim is verified by an AI response.
 
@@ -7,6 +7,10 @@ Implemented: structured power architecture, source/rail/converter/load/scenario 
 The complete engineering frontend foundation is implemented: all workflow pages, tables, engineer decisions, traceability panels, and React Flow diagrams. Requirements and Engineering Requirements use the real Milestone 2 backend for live projects. Reference Architectures now uses the real Milestone 3 research backend. Architecture Comparison now uses the real Milestone 4 backend; Functional Blocks now uses the live Milestone 5 backend. See [Milestone 5 architecture and operation](docs/milestone-5.md) and the [31-point validation report](docs/milestone-5-report.md). Power Architecture now uses the live Milestone 6 backend; see [power architecture and operation](docs/milestone-6.md) and the [37-point report](docs/milestone-6-report.md). Native-browser visual verification remains pending. Component Recommendations now uses the live Milestone 7 backend for saved projects: real document retrieval, exact-part identity, grounded parameter review, compatibility matrices, comparison and reviewed candidate baselines. See [Milestone 7 operation](docs/milestone-7.md) and the [37-point status report](docs/milestone-7-report.md) for validation and outstanding work. Human Component Selection now uses the live Milestone 8 backend: reviewed candidate choices, quantities/instances, many-to-many allocation, alternatives, decisions, integration and power review, controlled exceptions and immutable approval revisions. See [Milestone 8 operation](docs/milestone-8.md) and [34-point status report](docs/milestone-8-report.md). Requirement Verification now uses the live Milestone 9 backend: scoped plans and mappings, deterministic checks, evidence/calculation inspection, coverage, asynchronous runs, human review/exceptions and immutable report revisions. See [Milestone 9 operation](docs/milestone-9.md) and [38-point implementation report](docs/milestone-9-report.md). Hardware Completeness is now available within Verification: evidence-traced functions/dependencies, deterministic investigations, engineer review, resolution proposals, immutable assessments and change detection. See [Milestone 10 operation](docs/milestone-10.md) and [40-point report](docs/milestone-10-report.md). Engineering Traceability now projects M2–M10 records into a live matrix and typed graph, with forward/backward paths, component justification, dry-run impact, reviews, versioned assessments and CSV/JSON exports. See [Milestone 11 operation](docs/milestone-11.md) and [43-point report](docs/milestone-11-report.md). Full milestone acceptance remains pending native-browser and complete real-part wearable/DAQ verification. See [Milestone 4 architecture and workflow](docs/milestone-4.md) and the [30-point validation report](docs/milestone-4-report.md). See [Milestone 3 research and operation](docs/milestone-3.md) and [validation report](docs/milestone-3-report.md). See [Milestone 2 architecture and workflow](docs/milestone-2.md) and [frontend architecture and operation](docs/frontend.md).
 
 System Diagram now uses live M2–M11 source records for versioned diagrams, layout/review, final architecture baselines and SVG/PNG/JSON/CSV/PDF/ZIP engineering handoff. See [Milestone 12 operation](docs/milestone-12.md) and [52-point implementation report](docs/milestone-12-report.md). Full acceptance remains pending the native-browser and complete wearable/DAQ checks documented there.
+
+## Release artifacts and user guides
+
+See [release validation](PCB_Architect_AI_Release/Release_Validation_Report.md), [build/signing instructions](PCB_Architect_AI_Release/Build_Instructions.md), and the illustrated guides under `PCB_Architect_AI_Release/Documentation`. Native platform status is explicit; prepared CI does not imply an installer was built/tested. No public hosted site or automatic updater is enabled. Desktop installers, when validated for your platform, require no Rust/Node/Python or manual backend startup.
 
 ## Run in a browser
 
@@ -38,9 +42,9 @@ npm ci
 npm run desktop:dev
 ```
 
-The Tauri shell starts the same Rust API internally. Stop any standalone server on port 3030 first; the desktop app fails on a port collision instead of connecting to an unrelated server. Desktop projects use the platform application-data directory under `com.pcbarchitect.ai`, separate from the browser development database. The desktop shell currently reserves port 3030 and ignores `PCB_PORT` and `PCB_DATABASE_URL`.
+The Tauri shell embeds the existing Rust API, reserves a dynamic loopback port, requires a per-launch authorization token, probes health before creating the window, and stops its server on exit. A data-directory lock prevents duplicate desktop instances. Projects use the OS per-user application-data directory under `com.pcbarchitect.ai`, separate from the browser development database; existing-data launches create a consistent SQLite backup before migrations. No development database is imported automatically.
 
-`npm run desktop:build` produces an executable with bundled frontend assets. Installer packaging/signing is deferred (`bundle.active = false`). The desktop crate is excluded from the main workspace so domain/server development does not require GUI libraries. Check it separately with `cargo check --manifest-path desktop/Cargo.toml` after building the frontend.
+From `desktop/`, run the installed Tauri CLI (`node ../frontend/node_modules/@tauri-apps/cli/tauri.js dev` or `build`). Installer targets are configured; signing/notarization is not implied. See the release report for actual artifacts and tested platforms. The desktop crate remains excluded from the core workspace; validate it separately with `cargo check --manifest-path desktop/Cargo.toml` after building frontend assets. Windows/Linux/Intel require their native CI runners and prerequisites.
 
 ## AI configuration
 
@@ -53,7 +57,9 @@ Choose the provider, full API base URL (including `/v1` if required), and exact 
 
 Use a model/endpoint that supports non-streaming `POST <base_url>/chat/completions`. The connection probe requests up to eight tokens using `max_tokens`; models requiring different request fields need an adapter extension. No live paid provider was used in automated tests.
 
-**UI settings are session-only.** Saving replaces the entire configuration, including the key. Re-enter the key when saving; an empty key explicitly clears it. The frontend clears the password field after submission and never writes it to browser storage. The backend never serializes the credential, stores it in SQLite, or returns it in errors. `GET /api/ai/config` exposes only `has_api_key`. Keys remain in backend process memory while in use; zeroization is best effort and is not a guarantee against memory inspection or copies made by HTTP libraries.
+**Standalone/browser-server UI settings are session-only.** Desktop UI settings and keys use the operating-system credential store with no plaintext fallback. A saved OS entry takes precedence; explicit PCB_CONFIG/PCB_AI_API_KEY startup configuration is preserved when no OS entry exists. Use Remove saved provider to remove stored credentials.
+
+For the standalone server, Saving replaces the entire configuration, including the key. Re-enter the key when saving; an empty key explicitly clears it. The frontend clears the password field after submission and never writes it to browser storage. The backend never serializes the credential, stores it in SQLite, or returns it in errors. `GET /api/ai/config` exposes only `has_api_key`. Keys remain in backend process memory while in use; zeroization is best effort and is not a guarantee against memory inspection or copies made by HTTP libraries.
 
 For repeatable startup, copy `config/example.toml` to ignored `config/local.toml`, edit the non-secret fields, and supply the key through the process environment:
 
@@ -81,7 +87,7 @@ Backend `.env` files are not automatically loaded. Vite loads public frontend mo
 | `RUST_LOG` | `pcb_server=info,tower_http=info` for standalone server |
 | `VITE_DEMO_MODE` | `true` enables frontend-only preview; no API calls |
 | `VITE_BASE_PATH` | `/`; static hosting asset prefix |
-| `VITE_API_BASE_URL` | Public API root without `/api`; development/desktop modes default to `http://127.0.0.1:3030` |
+| `VITE_API_BASE_URL` | Public API root without `/api`; development defaults to `http://127.0.0.1:3030`; desktop injects its runtime address/token |
 
 Requirement analysis sends the submitted product text to your configured provider, can incur charges, and saves only unapproved, unverified drafts. The engineer must review each requirement. **ENGINEER APPROVED ≠ ENGINEERING VERIFIED.**
 

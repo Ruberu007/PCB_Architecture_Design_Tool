@@ -1,3 +1,5 @@
+import { version } from '../../../package.json';
+import { FirstRunSetup } from './FirstRunSetup';
 import { AboutAcknowledgements } from './AboutAcknowledgements';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import {
@@ -51,6 +53,7 @@ export function AppShell() {
   const selectedId = workspace.project?.id || 'new';
   return (
     <div className={`app-shell ${collapsed ? 'shell-collapsed' : ''}`}>
+      <FirstRunSetup />
       <a
         className="skip-link"
         href="#workspace-main"
@@ -67,7 +70,7 @@ export function AppShell() {
           <span>
             PCB Architect <b>AI</b>
           </span>
-          <span className="version-label">v0.1</span>
+          <span className="version-label">v{version}</span>
         </div>
         <Button
           className="mobile-menu"

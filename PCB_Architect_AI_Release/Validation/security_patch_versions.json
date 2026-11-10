@@ -1,0 +1,44 @@
+[
+  {
+    "file": "Cargo.lock",
+    "security_patches": {
+      "rustls": {
+        "before": "0.23.45",
+        "after": "0.23.46"
+      },
+      "rustls-webpki": {
+        "before": "0.103.15",
+        "after": "0.103.16"
+      },
+      "webpki-roots": {
+        "before": "1.0.9",
+        "after": "1.0.10"
+      },
+      "tokio": {
+        "before": "1.53.2",
+        "after": "1.53.3"
+      }
+    }
+  },
+  {
+    "file": "desktop/Cargo.lock",
+    "security_patches": {
+      "rustls": {
+        "before": "0.23.45",
+        "after": "0.23.46"
+      },
+      "rustls-webpki": {
+        "before": "0.103.15",
+        "after": "0.103.16"
+      },
+      "webpki-roots": {
+        "before": "1.0.9",
+        "after": "1.0.10"
+      },
+      "tokio": {
+        "before": "1.53.2",
+        "after": "1.53.3"
+      }
+    }
+  }
+]

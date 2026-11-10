@@ -1,0 +1,28 @@
+{
+  "artifact": "Apple Silicon development app bundle, refreshed with final frontend",
+  "system": "macOS 27.2 ARM64",
+  "status": "PASS_FOR_LISTED_CHECKS",
+  "checks": {
+    "app_window_opened": "PASS",
+    "first_run_welcome_real_ui": "PASS",
+    "onboarding_marker_and_navigation": "PASS after managed-data-path correction",
+    "manual_project_creation_without_key": "PASS",
+    "project_survives_restart": "PASS",
+    "credential_write_only_field_cleared": "PASS",
+    "fake_credential_OS_persistence_after_restart": "PASS",
+    "no_provider_request_sent": "PASS; Test connection never invoked",
+    "remove_saved_provider": "PASS; OS entry deletion succeeded",
+    "existing_DB_pre_migration_backup": "PASS",
+    "SQLite_integrity": "PASS",
+    "backend_loopback_dynamic_port": "PASS",
+    "unauthenticated_native_API": "PASS; health/projects/config all401",
+    "duplicate_instance": "PASS; second instance rejected, one lock holder/backend",
+    "backend_socket_closed_after_quit": "PASS"
+  },
+  "not_tested": [
+    "installer upgrade from previous published version",
+    "Windows/Linux/Intel native runtime",
+    "real OpenAI connectivity",
+    "physical hardware"
+  ]
+}

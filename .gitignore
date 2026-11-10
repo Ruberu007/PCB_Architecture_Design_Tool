@@ -20,3 +20,19 @@
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Local release artifacts and private validation evidence (source/docs remain reviewable).
+/PCB_Architect_AI_Release/macOS/**/*.app/
+/PCB_Architect_AI_Release/macOS/**/*.dmg
+/PCB_Architect_AI_Release/Windows/installers/*.exe
+/PCB_Architect_AI_Release/Windows/installers/*.msi
+/PCB_Architect_AI_Release/Linux/**/*.AppImage
+/PCB_Architect_AI_Release/Linux/**/*.deb
+/PCB_Architect_AI_Release/Linux/**/*.rpm
+/PCB_Architect_AI_Release/Web/*.zip
+/PCB_Architect_AI_Release/*Source*.zip
+/PCB_Architect_AI_Release_*.zip
+/Release_Finalization/logs/
+/Release_Finalization/evidence/
+/Release_Finalization/initial_state.json
+/Release_Finalization/harness/

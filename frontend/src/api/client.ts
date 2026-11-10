@@ -1,3 +1,4 @@
+import { desktopHeaders } from './desktop-session';
 import { runtime } from '../config';
 
 export class ApiError extends Error {
@@ -28,7 +29,11 @@ export async function apiRequest<T>(
   try {
     response = await fetch(`${runtime.apiBaseUrl}/api${path}`, {
       method: options.method || 'GET',
-      headers: { 'Content-Type': 'application/json', 'X-PCB-Client': 'desktop-v1' },
+      headers: {
+        ...desktopHeaders(),
+        'Content-Type': 'application/json',
+        'X-PCB-Client': 'desktop-v1',
+      },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal || AbortSignal.timeout(35_000),
       cache: 'no-store',

@@ -1,0 +1,7 @@
+{
+  "Caddy_adapt_and_validate": "PASS",
+  "version": "2.11.9",
+  "TLS_issuance_and_Docker_deployment": "NOT_TESTED",
+  "Docker": "BLOCKED: no Docker executable on this host",
+  "public_multi_tenant_authorization": "NOT_IMPLEMENTED; single authenticated owner per isolated instance only"
+}

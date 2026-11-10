@@ -1,0 +1,26 @@
+{
+  "pid": 38935,
+  "bind": "127.0.0.1",
+  "dynamic_port": 58213,
+  "checks": [
+    {
+      "path": "/api/health",
+      "without_desktop_session": 401,
+      "status": "PASS"
+    },
+    {
+      "path": "/api/projects",
+      "without_desktop_session": 401,
+      "status": "PASS"
+    },
+    {
+      "path": "/api/ai/config",
+      "without_desktop_session": 401,
+      "status": "PASS"
+    }
+  ],
+  "duplicate_process_pids": [
+    38935,
+    39209
+  ]
+}

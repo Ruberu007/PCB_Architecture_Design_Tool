@@ -1,0 +1,22 @@
+[
+  {
+    "file": "PCB_Architect_AI_User_Guide.pdf",
+    "pages": 43,
+    "image_pages": 20,
+    "text_characters": 32848,
+    "bounds_violations": [],
+    "rendered_pages": 43,
+    "status": "PASS",
+    "visual_review": "PASS: all content contact sheets inspected; final screenshot refreshed, blank pages removed"
+  },
+  {
+    "file": "OpenAI_API_Key_Setup_Guide.pdf",
+    "pages": 8,
+    "image_pages": 1,
+    "text_characters": 9979,
+    "bounds_violations": [],
+    "rendered_pages": 8,
+    "status": "PASS",
+    "visual_review": "PASS: all content contact sheets inspected; final screenshot refreshed, blank pages removed"
+  }
+]

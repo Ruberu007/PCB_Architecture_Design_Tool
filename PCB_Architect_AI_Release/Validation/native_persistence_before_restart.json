@@ -1,0 +1,7 @@
+{
+  "project_persisted": true,
+  "database_integrity": "ok",
+  "onboarding_marker": true,
+  "backups": 2,
+  "backend_socket_closed_after_quit": true
+}
