@@ -18,3 +18,7 @@ Both native platforms passed 209 Rust tests (5 ignored), 102 frontend tests (12 
 `Validation/native-build-provenance.json` records hashes and build/acceptance lineage. Each platform has its original file manifest, GitHub ZIP digest receipt and smoke result. These are automated native window/process/HTTP/database checks, not visual/electrical or paid-provider validation. No public Release was published. Workflow artifacts have 14-day retention; local installers persist.
 
 Public release remains gated by the existing SQLite/SQLx and Linux GLib advisory review, trusted developer signing and remaining OS/installer-format acceptance. All original 543 protected data/project/QA files remain unchanged. Real API credentials were not used.
+
+## Separate repository lint result
+
+Project checks run 42739462215 failed under Clippy 1.99.0 on three pre-existing style warnings in unchanged production code (two needless closure borrows and one single-element loop). Native builds, 209 Rust tests per platform and installed-app acceptance passed. The earlier release-phase Clippy pass used the earlier toolchain. Strict repository lint is not reported as green.

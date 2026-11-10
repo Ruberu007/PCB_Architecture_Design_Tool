@@ -5819,8 +5819,8 @@
     },
     {
       "path": "Linux/.DS_Store",
-      "bytes": 8196,
-      "sha256": "c01997d04c61b0116241464ca418a6d470b453d2c42b797bb70f82c4ef75b487"
+      "bytes": 10244,
+      "sha256": "316c33f2cabf3e1daa29837c2f01c2132f35b35d8c1030c7cfd8d50478ef10bb"
     },
     {
       "path": "Linux/AppImage/PCB Architect AI_0.1.0_amd64.AppImage",
@@ -5844,8 +5844,8 @@
     },
     {
       "path": "Native_Platform_Validation.md",
-      "bytes": 2281,
-      "sha256": "747a5923acad9e59de43580ba111c1907d8763f40e7debec1bfecbdc99292d82"
+      "bytes": 2697,
+      "sha256": "fa93e98f32be252e517a16f7fb828bca3abb6d98731b132431453ed6c50d5756"
     },
     {
       "path": "Release_Notes.md",
@@ -5854,8 +5854,8 @@
     },
     {
       "path": "Release_Validation_Report.md",
-      "bytes": 12885,
-      "sha256": "bd49baddd7fefb66bbe1d5b2281bdb47d2f23a8b0f458c41da8c6faf0f7f5700"
+      "bytes": 13453,
+      "sha256": "310e67643789457bca35ca2368b702bc523514ea29130bb928b4dcf0fe50039f"
     },
     {
       "path": "Screenshots/about.png",
@@ -6049,8 +6049,8 @@
     },
     {
       "path": "Validation/native-regression-results.json",
-      "bytes": 506,
-      "sha256": "bd95d39b7a223f148476986e1a5f8c14a8dedfb8c00a9a2ac5872c95be37e3f3"
+      "bytes": 1056,
+      "sha256": "7943bd4e12916cb58523d6f83e6cceef060517144f0c03ec4f16022e0e54e876"
     },
     {
       "path": "Validation/native_acceptance_results.json",

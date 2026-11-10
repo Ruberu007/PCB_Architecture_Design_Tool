@@ -56,7 +56,7 @@ Official OSV batch scan covered 726 locked Rust/production JS packages. Patched 
 
 ## 14. Rust regression results
 
-Each native platform: 209 passed, 0 failed, 5 intentionally ignored. The test-only portability fixes also passed 63 local affected-suite tests (4 ignored) and a final 25-test API/comparison/power rerun; these overlap and are not added as unique tests. Existing Clippy application checks passed in the earlier release phase. Final formatting and diff checks passed. Active persistence fixtures now use OS temporary directories and bounded Windows sharing-violation cleanup; production persistence code and assertions were preserved. See Validation/native-regression-results.json.
+Each native platform: 209 passed, 0 failed, 5 intentionally ignored. The test-only portability fixes also passed 63 local affected-suite tests (4 ignored) and a final 25-test API/comparison/power rerun; these overlap and are not added as unique tests. Existing Clippy application checks passed in the earlier release phase. Final formatting and diff checks passed. Active persistence fixtures now use OS temporary directories and bounded Windows sharing-violation cleanup; production persistence code and assertions were preserved. See Validation/native-regression-results.json. Separate repository Project checks run 42739462215 FAILED under Clippy 1.99.0 because of three pre-existing style diagnostics in unchanged production code: two needless closure borrows in functional/service.rs:1047 and :1053, and a single-element loop in research/documents.rs:174. These are not native compilation/test failures. The earlier release-phase Clippy pass used the earlier toolchain; no current all-CI-green claim is made. See Validation/native-regression-results.json.
 
 ## 15. Frontend regression results
 
@@ -88,7 +88,7 @@ Windows EXE/MSI: unsigned; no Authenticode or SmartScreen trust claim. Linux pac
 
 ## 22. Remaining limitations
 
-Existing SQLite/SQLx security compatibility review and Linux GLib advisory review remain open; no core driver upgrade was silently made. macOS Intel/Windows ARM64 unbuilt. MSI/AppImage/RPM runtime and broader clean-machine OS, upgrade/uninstall and trust acceptance remain pending. Native provider credential SAVE/RESTORE on Windows/Linux was not exercised; Mac fake-key persistence/removal was previously proven. Docker/public hosting untested, no public multi-user authorization, one prior QA mock schema case blocked. Real paid-provider/manufacturer/electrical validation is not established by installer tests.
+Strict Clippy 1.99 style cleanup remains open in the separate repository quality job. Existing SQLite/SQLx security compatibility review and Linux GLib advisory review remain open; no core driver upgrade was silently made. macOS Intel/Windows ARM64 unbuilt. MSI/AppImage/RPM runtime and broader clean-machine OS, upgrade/uninstall and trust acceptance remain pending. Native provider credential SAVE/RESTORE on Windows/Linux was not exercised; Mac fake-key persistence/removal was previously proven. Docker/public hosting untested, no public multi-user authorization, one prior QA mock schema case blocked. Real paid-provider/manufacturer/electrical validation is not established by installer tests.
 
 ## 23. Release readiness
 
