@@ -67,7 +67,7 @@ jobs:
           sudo apt-get install -y "./${packages[0]}"
           executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
           printf 'Installed executable: %s\n' "$executable"
-          dbus-run-session -- xvfb-run -a python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
+          xvfb-run -a dbus-run-session -- python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
       - name: Install Windows NSIS and validate
         if: runner.os == 'Windows'
         shell: pwsh

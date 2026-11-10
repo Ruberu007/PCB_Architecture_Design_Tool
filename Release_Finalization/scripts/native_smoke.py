@@ -26,7 +26,7 @@ def ports(pid):
         value = powershell(f"@(Get-NetTCPConnection -State Listen -OwningProcess {pid} -ErrorAction SilentlyContinue | Select-Object -ExpandProperty LocalPort) | ConvertTo-Json -Compress")
         parsed = json.loads(value) if value else []
         return parsed if isinstance(parsed, list) else [parsed]
-    result = subprocess.run(['lsof', '-a', '-p', str(pid), '-iTCP', '-sTCP:LISTEN', '-Fn'], capture_output=True, text=True)
+    result = subprocess.run(['lsof', '-nP', '-a', '-p', str(pid), '-iTCP', '-sTCP:LISTEN', '-Fn'], capture_output=True, text=True)
     return [int(line.rsplit(':', 1)[1]) for line in result.stdout.splitlines() if line.startswith('n127.0.0.1:')]
 
 
