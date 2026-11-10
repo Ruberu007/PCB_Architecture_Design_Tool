@@ -1,3 +1,6 @@
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use axum::{
     Router,
     body::{Body, to_bytes},
@@ -157,7 +160,7 @@ async fn rejects_untrusted_origins_hosts_and_simple_browser_requests() {
 #[tokio::test]
 async fn sqlite_projects_survive_reopening() {
     let path = std::env::temp_dir().join(format!("pcb-test-{}.db", uuid::Uuid::new_v4()));
-    let url = format!("sqlite://{}", path.display());
+    let url = format!("sqlite://{}", path.to_string_lossy().replace('\\', "/"));
     let project = pcb_domain::Project::new(pcb_domain::CreateProject {
         name: "Persistence".into(),
         description: String::new(),
@@ -179,7 +182,7 @@ async fn sqlite_projects_survive_reopening() {
         "Keep requirements"
     );
     drop(store);
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 
 #[tokio::test]

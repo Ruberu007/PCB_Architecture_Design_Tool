@@ -2,6 +2,9 @@
 #[path = "support/research_fixture.rs"]
 #[allow(dead_code)]
 mod support;
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use support::*;
 fn block(name: &str) -> Value {
     json!({"name":name,"description":"Functional concept; no IC selected","category":"GNSS","roles":["PRIMARY_FUNCTION"],"necessity":"REQUIRED","integration":"UNDECIDED","integrated_into":null,"parent_block_id":null,"reason":"Approved GNSS requirement and explicit engineer allocation","requirement_ids":["REQ-001"],"evidence_ids":["EVID-001"],"capability_ids":[],"assumptions":["Antenna and electrical compatibility need review"],"limitations":[]})
@@ -825,10 +828,8 @@ async fn ai_advisory_schema_references_errors_and_no_approval() {
 
 #[tokio::test]
 async fn immutable_traceability_baseline_reopens_versions_and_exports_historical_snapshot() {
-    let url = format!(
-        "sqlite:///private/tmp/pcb-m11-persistence-{}.db?mode=rwc",
-        uuid::Uuid::new_v4()
-    );
+    let file = temp_database::path("pcb-m11-persistence");
+    let url = format!("sqlite://{file}?mode=rwc");
     let mut f = traceability_ready_at(&url).await;
     let w = tw(&f).await;
     for issue in w["assessment"]["issues"].as_array().unwrap() {

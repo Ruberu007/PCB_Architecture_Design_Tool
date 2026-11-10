@@ -22,3 +22,7 @@ After authentication, push only the reviewed workflow, smoke script and this sta
 ## Local validation
 
 Workflow YAML parsed using Ruby's YAML parser. Both native build helper dry runs passed. Python smoke script compiles locally; Windows/Linux execution requires the corresponding native CI runner. Initial HTTPS repository access failed because no usable GitHub login was available. SSH failed closed because no verified host key was configured. No TLS or SSH verification bypass was used.
+
+## Native test portability correction
+
+The first full Linux run reached the workspace tests and exposed a macOS-only `/private/tmp` path in an existing persistence test. Active persistence fixtures now use the operating-system temp directory and forward-slash SQLite URLs. Disposable DB cleanup retries bounded permission/sharing failures so asynchronous pool shutdown can release Windows handles. No production code, schema or test assertion was weakened. Native CI remains the acceptance gate.

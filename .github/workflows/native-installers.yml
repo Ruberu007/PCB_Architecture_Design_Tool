@@ -47,6 +47,7 @@ jobs:
             . -> target
             desktop -> target
           key: native-${{ matrix.target }}
+          cache-on-failure: true
       - run: python Release_Finalization/scripts/release_integrity.py --check-version
       - run: npm ci --prefix frontend
       - run: npm run lint --prefix frontend

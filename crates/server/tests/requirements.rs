@@ -1,3 +1,6 @@
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use ai_providers::{
     AiProvider, AiResponse, ConnectionTest, ProviderConfig, ProviderError, ProviderKind,
     StructuredRequest,
@@ -485,7 +488,7 @@ async fn missing_configuration_and_invalid_analysis_do_not_save() {
 #[tokio::test]
 async fn requirements_and_counters_survive_database_reopening() {
     let path = std::env::temp_dir().join(format!("pcb-m2-{}.db", uuid::Uuid::new_v4()));
-    let url = format!("sqlite://{}", path.display());
+    let url = format!("sqlite://{}", path.to_string_lossy().replace('\\', "/"));
     let pid;
     {
         let store = ProjectStore::connect(&url).await.unwrap();
@@ -531,7 +534,7 @@ async fn requirements_and_counters_survive_database_reopening() {
             "REQ-011"
         );
     }
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 
 #[tokio::test]
@@ -730,7 +733,7 @@ async fn identical_pending_analysis_is_idempotent_but_reviewed_history_is_retain
 #[tokio::test]
 async fn pending_analysis_from_before_dedup_migration_is_reused_even_if_model_output_varies() {
     let path = std::env::temp_dir().join(format!("pcb-qa2-analysis-{}.db", uuid::Uuid::new_v4()));
-    let url = format!("sqlite://{}", path.display());
+    let url = format!("sqlite://{}", path.to_string_lossy().replace('\\', "/"));
     let store = ProjectStore::connect(&url).await.unwrap();
     let p = pcb_domain::Project::new(pcb_domain::CreateProject {
         name: "Legacy pending analysis".into(),
@@ -761,7 +764,7 @@ async fn pending_analysis_from_before_dedup_migration_is_reused_even_if_model_ou
     assert_eq!(w.analyses.len(), 2);
     pool.close().await;
     drop(store);
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 
 struct CountingExtraction(std::sync::Arc<std::sync::atomic::AtomicUsize>);

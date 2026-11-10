@@ -1,5 +1,8 @@
 #[path = "support/research_fixture.rs"]
 mod support;
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use support::*;
 
 #[tokio::test]
@@ -343,7 +346,7 @@ async fn risk_edit_review_thresholds_and_assumptions_preserve_planning_uncertain
 }
 #[tokio::test]
 async fn selection_and_evaluation_inputs_survive_reopening_and_architecture_ids_remain_stable() {
-    let path = format!("/private/tmp/pcb-m4-{}.db", uuid::Uuid::new_v4());
+    let path = temp_database::path("pcb-m4");
     let url = format!("sqlite://{path}");
     let f = fixture_at(&url).await;
     let a = create(&f, "A", json!(["EVID-001"])).await;
@@ -378,7 +381,7 @@ async fn selection_and_evaluation_inputs_survive_reopening_and_architecture_ids_
         30.
     );
     drop(store);
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 
 #[tokio::test]

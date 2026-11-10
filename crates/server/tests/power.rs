@@ -1,6 +1,9 @@
 #[path = "support/research_fixture.rs"]
 #[allow(dead_code)]
 mod support;
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use support::*;
 fn block(name: &str) -> Value {
     json!({"name":name,"description":"Functional concept; no IC selected","category":"GNSS","roles":["PRIMARY_FUNCTION"],"necessity":"REQUIRED","integration":"UNDECIDED","integrated_into":null,"parent_block_id":null,"reason":"Approved GNSS requirement and explicit engineer allocation","requirement_ids":["REQ-001"],"evidence_ids":["EVID-001"],"capability_ids":[],"assumptions":["Antenna and electrical compatibility need review"],"limitations":[]})
@@ -355,7 +358,7 @@ async fn evidence_values_units_revisions_and_foreign_project_are_enforced() {
 #[tokio::test]
 async fn baseline_and_audit_survive_reopening_and_upstream_changes_invalidate() {
     let path = std::env::temp_dir().join(format!("pcb-power-test-{}.db", uuid::Uuid::new_v4()));
-    let url = format!("sqlite://{}", path.display());
+    let url = format!("sqlite://{}", path.to_string_lossy().replace('\\', "/"));
     let mut f = ready_at(&url).await;
     seed(&f).await;
     let (s, v) = call(&f, "POST", "power-architecture/validate", Value::Null).await;
@@ -413,7 +416,7 @@ async fn baseline_and_audit_survive_reopening_and_upstream_changes_invalidate() 
             .0,
         StatusCode::BAD_REQUEST
     );
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 
 #[tokio::test]
