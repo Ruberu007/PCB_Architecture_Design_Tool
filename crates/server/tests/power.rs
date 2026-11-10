@@ -416,6 +416,7 @@ async fn baseline_and_audit_survive_reopening_and_upstream_changes_invalidate() 
             .0,
         StatusCode::BAD_REQUEST
     );
+    drop(f);
     temp_database::remove(path).await;
 }
 
