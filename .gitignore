@@ -36,3 +36,6 @@
 /Release_Finalization/evidence/
 /Release_Finalization/initial_state.json
 /Release_Finalization/harness/
+
+# Local Python bytecode from release tooling.
+/Release_Finalization/scripts/__pycache__/

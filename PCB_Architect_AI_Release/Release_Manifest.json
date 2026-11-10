@@ -1,26 +1,31 @@
 {
   "application": "PCB Architect AI",
   "version": "0.1.0",
-  "date": "2026-11-09",
+  "date": "2026-11-10",
   "readiness": "NOT_RELEASE_READY_FOR_PUBLIC_DISTRIBUTION",
   "platforms": {
     "macOS_Apple_Silicon": "BUILT_INSTALLED_LAUNCH_AND_CLOSE_TESTED_ADHOC_UNNOTARIZED",
     "macOS_Intel": "BLOCKED_NATIVE_RUNNER",
-    "Windows_x64": "BLOCKED_NATIVE_RUNNER",
-    "Linux_x64": "BLOCKED_NATIVE_RUNNER",
+    "Windows_x64": "NSIS_INSTALLED_LIFECYCLE_SMOKE_PASS_MSI_BUILT_UNSIGNED",
+    "Linux_x64": "DEB_INSTALLED_LIFECYCLE_SMOKE_PASS_APPIMAGE_RPM_BUILT",
     "Web": "DEPLOYMENT_SOURCE_PREPARED_HTTPS_AUTH_TESTED_DOCKER_BUILD_NOT_RUN"
   },
   "blockers": [
     "SQLite driver security compatibility upgrade requires review",
     "Developer signing/notarization",
-    "Unavailable native platform build and installation tests",
+    "macOS Intel and additional clean-machine/platform-format acceptance remain unvalidated",
     "Public multi-user authorization is not implemented"
   ],
   "files": [
     {
+      "path": ".DS_Store",
+      "bytes": 12292,
+      "sha256": "5343470483c72397d67f967e6a89297ff1c05bf6b425ecc19eca6a1b4b78911a"
+    },
+    {
       "path": "Build_Instructions.md",
-      "bytes": 3778,
-      "sha256": "a18c281e7602762becd1482a9ab0d9ecd72d38e2870ace91e91dee514a6b4068"
+      "bytes": 4801,
+      "sha256": "63400deba24c84d8dd6e44f1892f62cae541911cb9e17bc7a7a1ec17873e38fd"
     },
     {
       "path": "Documentation/Example_BLE_Environmental_Monitor_Engineering_Package.zip",
@@ -5804,8 +5809,8 @@
     },
     {
       "path": "Files_Modified.txt",
-      "bytes": 1253,
-      "sha256": "4cd2cca9cbea980983b4e3b1b7507995177d0ee74b9506ae87a95de441138d1d"
+      "bytes": 1554,
+      "sha256": "f25f08c695647d5c52ce33d5a0d2a97efb4c1e3a0b5f0ff0afb0980ab3597caf"
     },
     {
       "path": "LICENSE",
@@ -5813,19 +5818,44 @@
       "sha256": "4dd4d977fbcb4e49d58ee881ce2546c1ad8d8cf4f7adacdfa7c87f563820d331"
     },
     {
+      "path": "Linux/.DS_Store",
+      "bytes": 8196,
+      "sha256": "c01997d04c61b0116241464ca418a6d470b453d2c42b797bb70f82c4ef75b487"
+    },
+    {
+      "path": "Linux/AppImage/PCB Architect AI_0.1.0_amd64.AppImage",
+      "bytes": 95521272,
+      "sha256": "2125e14bdd464aa725b65236fefc2a4cf4bd0475c0e7513de10ad9caff84805a"
+    },
+    {
+      "path": "Linux/Debian/PCB Architect AI_0.1.0_amd64.deb",
+      "bytes": 19257252,
+      "sha256": "cf5b462de64316d9e117bd46f5fd40122217cc99d068ab76f27ce5b5bf81f05b"
+    },
+    {
       "path": "Linux/README.md",
-      "bytes": 778,
-      "sha256": "c10fb36fd3a880aeefc69df9271b0e02f66ca86004b57a9ce6e75cbdd964c167"
+      "bytes": 1299,
+      "sha256": "732e3c054945cebaa454a1b0f0c988ff6b3e3c8a892822c6f4a06e266001c9cc"
+    },
+    {
+      "path": "Linux/RPM/PCB Architect AI-0.1.0-1.x86_64.rpm",
+      "bytes": 19366761,
+      "sha256": "a8a4b775d93947779a6f1d3ccfd009b05f85400d3a9c5565e3f9ac8028b353b5"
+    },
+    {
+      "path": "Native_Platform_Validation.md",
+      "bytes": 2281,
+      "sha256": "747a5923acad9e59de43580ba111c1907d8763f40e7debec1bfecbdc99292d82"
     },
     {
       "path": "Release_Notes.md",
-      "bytes": 2391,
-      "sha256": "0e0515a6c95d23b72268e3e2ec329f4ec718245e9fc9991244f8ce56b1da9868"
+      "bytes": 2835,
+      "sha256": "f9e4ac0ea2ac724c957a531242dc44fd8961e16ca91f10b09b27a88503131e55"
     },
     {
       "path": "Release_Validation_Report.md",
-      "bytes": 10842,
-      "sha256": "239b176ea7a69fea316e6976789e578a5e5d6d10246850a75ba83584bdca289f"
+      "bytes": 12885,
+      "sha256": "bd49baddd7fefb66bbe1d5b2281bdb47d2f23a8b0f458c41da8c6faf0f7f5700"
     },
     {
       "path": "Screenshots/about.png",
@@ -5949,8 +5979,8 @@
     },
     {
       "path": "Source/PCB_Architect_AI_0.1.0_Source.zip",
-      "bytes": 3644346,
-      "sha256": "1e0db4d051f3bc303b613ba01894635d0d8a01f28b2f1b8ffbf78a5ac8792e54"
+      "bytes": 3795746,
+      "sha256": "4e6a65373976e9ac87557416f8d0af26899f71a2d093895eaa16eddd3f2d7b5b"
     },
     {
       "path": "Validation/browser_release_results.json",
@@ -5981,6 +6011,46 @@
       "path": "Validation/m1-m12-patched.json",
       "bytes": 32786,
       "sha256": "ac3d9f34cf38f421a96c30ef51bf3ef0f5e47aafe3fafe1cd30b2bf5c0565b50"
+    },
+    {
+      "path": "Validation/native-Linux/Artifact_Manifest.json",
+      "bytes": 695,
+      "sha256": "ad188427ecc50573f0a869ce7c849e8cfc414c36e8f118663994f913c0baa145"
+    },
+    {
+      "path": "Validation/native-Linux/Download_Receipt.json",
+      "bytes": 172,
+      "sha256": "1567efaaf511922f39fc7ac58f57d1732ca1b410dee163af3c407d7b6a4b1151"
+    },
+    {
+      "path": "Validation/native-Linux/linux-smoke.json",
+      "bytes": 667,
+      "sha256": "1ada481db3fcbd23d3e81ea3341411b38c6255d3b55c0b5aa7fd8e2c0fe57d35"
+    },
+    {
+      "path": "Validation/native-Windows/Artifact_Manifest.json",
+      "bytes": 542,
+      "sha256": "07313c9d19bf92146446b8ee391a2f86ac647932398060cb6b8a0a177c12d6d5"
+    },
+    {
+      "path": "Validation/native-Windows/Download_Receipt.json",
+      "bytes": 174,
+      "sha256": "924f75d62d8ba013d1ed29f123c65bc407e4a26b423c3189fe0bb80c2950e267"
+    },
+    {
+      "path": "Validation/native-Windows/windows-smoke.json",
+      "bytes": 715,
+      "sha256": "e0ee8c570165f342f68787c8f498f135c5d4b79399f44420877d2f3baec9cd9b"
+    },
+    {
+      "path": "Validation/native-build-provenance.json",
+      "bytes": 1934,
+      "sha256": "eee4715c6642545cb88ecfb0572f66608dc84506dcf54637ac81a35014251290"
+    },
+    {
+      "path": "Validation/native-regression-results.json",
+      "bytes": 506,
+      "sha256": "bd95d39b7a223f148476986e1a5f8c14a8dedfb8c00a9a2ac5872c95be37e3f3"
     },
     {
       "path": "Validation/native_acceptance_results.json",
@@ -6029,8 +6099,8 @@
     },
     {
       "path": "Web/PCB_Architect_AI_0.1.0_Web_Deployment_Source.zip",
-      "bytes": 3644346,
-      "sha256": "1e0db4d051f3bc303b613ba01894635d0d8a01f28b2f1b8ffbf78a5ac8792e54"
+      "bytes": 3795746,
+      "sha256": "4e6a65373976e9ac87557416f8d0af26899f71a2d093895eaa16eddd3f2d7b5b"
     },
     {
       "path": "Web/README.md",
@@ -6068,9 +6138,29 @@
       "sha256": "300a702b91df0510373e7f62ebda80cdffdbcc0f635c29a7f1fe10353fcb886c"
     },
     {
+      "path": "Windows/.DS_Store",
+      "bytes": 6148,
+      "sha256": "8435c78cfa20f6c88ce14e56151c4574d82ca4d5d89f66fb70c1170dd71cb48a"
+    },
+    {
       "path": "Windows/README.md",
-      "bytes": 793,
-      "sha256": "ce50843d8635d44df6af6adf667f590d8a397a244ebd32cefd7c3375984f265f"
+      "bytes": 1259,
+      "sha256": "a4decb4f879ebd66687f5f59223e3112ee9f19550f0453413fa031f4cee5e12e"
+    },
+    {
+      "path": "Windows/installers/PCB Architect AI_0.1.0_x64-setup.exe",
+      "bytes": 11019169,
+      "sha256": "6ebfe0088164b1669d10d1de34cb0fa7542d522c2aee6dbe82762fc889215219"
+    },
+    {
+      "path": "Windows/installers/PCB Architect AI_0.1.0_x64_en-US.msi",
+      "bytes": 17047962,
+      "sha256": "75e40f4012f965299f8518420c196e76c73792cda3984d990ad1dd496158aa73"
+    },
+    {
+      "path": "macOS/.DS_Store",
+      "bytes": 6148,
+      "sha256": "2aa9228e9f6f5f285c2c75e7d44b0b25f45069b1cd19be27147f7742ded40008"
     },
     {
       "path": "macOS/Apple_Silicon/PCB Architect AI.app/Contents/Info.plist",
@@ -11862,5 +11952,6 @@
       "bytes": 1065,
       "sha256": "6e6766cef89bddb20cebafd38dd52234d78611e31687d2de2014e8f96dce6d45"
     }
-  ]
+  ],
+  "native_build_provenance": "Validation/native-build-provenance.json"
 }

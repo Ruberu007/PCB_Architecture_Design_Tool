@@ -42,3 +42,5 @@ frontend/src/pages/AiSettingsPage.tsx
 frontend/src/test/release.test.tsx
 frontend/src/vite-env.d.ts
 Release_Finalization/ and PCB_Architect_AI_Release/: new release tooling, documentation, evidence and artifacts.
+
+Windows/Linux continuation: native build/acceptance workflows, test-only persistence fixtures and temp_database.rs, native smoke/collection/download/packaging scripts, platform READMEs, validation report/provenance/checksums. Production application source unchanged from native build commit 144d253.

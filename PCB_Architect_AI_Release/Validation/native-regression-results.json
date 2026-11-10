@@ -1,0 +1,24 @@
+{
+  "linux-build": {
+    "rust": {
+      "passed": 209,
+      "failed": 0,
+      "ignored": 5
+    },
+    "frontend_summary": [
+      "2026-11-10T01:07:49.9492332Z       Tests  102 passed | 12 skipped (114)"
+    ],
+    "native_packages_built": true
+  },
+  "windows-build": {
+    "rust": {
+      "passed": 209,
+      "failed": 0,
+      "ignored": 5
+    },
+    "frontend_summary": [
+      "2026-11-10T01:08:48.0419569Z       Tests  102 passed | 12 skipped (114)"
+    ],
+    "native_packages_built": true
+  }
+}

@@ -24,3 +24,9 @@ Updates are manual: stop the old app, verify the new artifact hash/signature, ba
 Third-party dependency license/notice audit remains a public-distribution gate. The root MIT license now matches the existing Cargo license declaration. Bundled third-party notices and the generated license inventory still require the maintainer’s distribution review.
 
 The manual workflow offers opt-in signing inputs. Configure the protected `release-candidate` GitHub environment and the documented Apple secrets, or `PCB_WINDOWS_SIGN_COMMAND` for a reviewed Windows credential-store/cloud signer. The portable native_build.py helper fails if requested credentials are missing and does not print secret values. No signing was performed in this task. Signing commands must reference protected credential stores/environment variables rather than embed passwords. No public-release upload occurs.
+
+## Windows/Linux native workflow, 10 November 2026
+
+`.github/workflows/native-installers.yml` builds Windows x64 on Windows Server 2022 and Linux x64 on Ubuntu 22.04. A reviewed push to `ci/native-installers-*` triggers native tests and packaging, without publishing a Release. Native candidates are unsigned. The separate `native-installer-acceptance.yml` can validate an existing native build artifact without recompilation; supply the original build run ID and use a ref containing the reviewed acceptance workflow. Its default run ID is historical and its artifacts expire after 14 days.
+
+Build run `42733103999` produced all five installers. Final acceptance run `42739461987` passed installed NSIS/DEB lifecycle checks for the unchanged packages. See Native_Platform_Validation.md and Validation/native-build-provenance.json. MSI/AppImage/RPM runtime acceptance and broader clean-machine testing remain separate. GitHub authentication must authorize repository/workflow access; never paste tokens into code or chat.

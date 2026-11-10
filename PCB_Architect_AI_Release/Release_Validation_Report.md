@@ -1,10 +1,10 @@
 # PCB Architect AI — Release Validation Report
 
-Version 0.1.0 · 9 November 2026
+Version 0.1.0 · updated 10 November 2026
 
 ## 1. Executive summary
 
-Version 0.1.0 controlled release candidate, finalized 9 November 2026. Actual Apple Silicon app and DMG built, installed in Applications, launched and closed successfully. Public cross-platform distribution is NOT RELEASE READY. Windows/Linux/Intel need native runners; SQLite security compatibility review and developer signing remain open. No paid AI calls, public publication or hosted deployment were performed.
+Version 0.1.0 now includes actual Windows x64 EXE/MSI and Linux x64 AppImage/DEB/RPM candidates, alongside the previously tested Apple Silicon app/DMG. GitHub native builds passed 209 Rust tests and 102 frontend tests on EACH Windows/Linux runner. Installed Windows NSIS and Linux DEB each passed two native lifecycle cycles. Final acceptance run: https://github.com/Ruberu007/PCB_Architecture_Design_Tool/actions/runs/42739461987 . Candidates remain unsigned and NOT RELEASE READY for public distribution because the existing dependency/security review and signing gates remain. macOS Intel remains unbuilt. No paid AI requests or public release were performed.
 
 ## 2. Architecture selection
 
@@ -20,7 +20,7 @@ OS-specific application-data path, exclusive instance lock, SQLite online backup
 
 ## 5. Windows build results
 
-BLOCKED. NSIS/MSI x64 configuration and manual native CI matrix exist. No Windows runner, installer, clean-machine install, Authenticode or SmartScreen validation was available. No Windows artifact is included. ARM64 remains unvalidated.
+BUILT, x86_64-pc-windows-msvc on Windows Server 2022 CI. Actual EXE/NSIS and MSI produced. NSIS installed into a disposable runner folder; installed app opened a visible native window, rejected unauthenticated health/projects/config requests with 401, exited normally on close, released its backend port, preserved database integrity and created a pre-migration backup on restart. Both cycles passed. MSI was built but not installation-tested. Windows 10/11 clean desktop acceptance, SmartScreen and Authenticode signing remain unvalidated. ARM64 remains deferred. See Windows/README.md and Validation/native-build-provenance.json.
 
 ## 6. macOS build results
 
@@ -28,7 +28,7 @@ Apple Silicon optimized app built on this host and copied into macOS/Apple_Silic
 
 ## 7. Linux build results
 
-BLOCKED. Native CI targets AppImage, DEB and RPM on Ubuntu 24.04, with WebKitGTK 4.1/GTK3/Secret Service dependencies. No Linux installer, runtime, keyring or distro acceptance test was available. GLib security applicability remains open.
+BUILT, x86_64-unknown-linux-gnu on Ubuntu 22.04 CI. Actual AppImage, DEB and RPM produced. DEB installed through apt with declared WebKitGTK4.1/GTK3/Secret Service dependencies. Installed app passed two visible-window, 401 transport, close/shutdown, database-integrity and restart/backup cycles under Xvfb and D-Bus. AppImage and RPM were built but not runtime-tested; Fedora and other distro compatibility is not claimed. Initial failures were macOS-specific test paths and CI executable/listener/display discovery; these were corrected without changing production application code. Linux GLib advisory review remains a public-release gate.
 
 ## 8. Web build results
 
@@ -36,15 +36,15 @@ Production Vite build passed. Web deployment source ZIP includes Dockerfiles, co
 
 ## 9. Installer validation
 
-Final DMG created using standard hdiutil after the Tauri DMG helper failed on this host. Image verification passed, image mounted, application copied from it to /Applications/PCB Architect AI.app after confirming no prior app existed. Installed signature verified. Actual GUI launch showed welcome, Skip opened dashboard, Cmd+W quit and released the desktop lock. No Gatekeeper bypass was performed. Clean-machine quarantine, upgrade and uninstall acceptance remain untested.
+Apple Silicon DMG install/launch/close was tested on the original Mac as previously recorded. Windows NSIS and Linux DEB were now actually installed and launched on disposable native CI runners, with two lifecycle cycles each. MSI/AppImage/RPM were created but have not received separate installation/runtime acceptance. Clean-machine end-user OS versions, upgrades/uninstalls, signing and quarantine/trust behavior remain open. Final green acceptance run 42739461987 validates unchanged binaries from build run 42733103999; the original Linux build job failed AFTER successful packaging because its first executable-discovery harness was incorrect. This earlier red job is not concealed or counted as passing.
 
 ## 10. Backend lifecycle
 
-Actual development desktop tests verified token-required health/projects/config, dynamic loopback binding, duplicate-instance rejection and Cmd+Q socket shutdown. Final installed optimized app also passed launch and Cmd+W termination. Tokens are random per launch, injected only into the app and never written to logs. Existing Host/Origin/client-header guards remain in place.
+Actual native testing now covers Apple Silicon, Windows x64 and Linux x64. Windows/Linux acceptance verified a visible app window plus dynamic loopback listener, 401 for all three unauthenticated health/projects/config requests, normal window-close exit and closed backend port, twice. Earlier Mac tests additionally covered duplicate-instance rejection and native export. Tokens remain per launch and are never written to logs. No Host/Origin/client-header guard was weakened.
 
 ## 11. Database persistence
 
-Real disposable file-backed projects survived restart; integrity_check passed; backups created before migration. Backup/restore utility tested using synthetic data. Real project/database files were not used for release tests. Installed production app created its OS-managed directory; no real project was inserted. Backup retention is manual. Do not open/import untrusted database or WAL files while the SQLite advisory is unresolved.
+All original 543 protected data/project/QA files remain unchanged. Windows/Linux workspace persistence regression suites passed; installed-app smoke checks verified database schema/integrity and pre-migration backup across restart using disposable CI data. These smoke checks do not claim manual GUI project creation on those platforms. Windows uses the real OS known-folder path on a fresh runner and refuses any existing app directory; Linux uses isolated XDG paths. Existing Mac native saved-project/restart/backup evidence remains valid. Do not open/import untrusted DB/WAL files while the SQLite advisory is unresolved.
 
 ## 12. API configuration
 
@@ -56,11 +56,11 @@ Official OSV batch scan covered 726 locked Rust/production JS packages. Patched 
 
 ## 14. Rust regression results
 
-Final patched workspace tests: 209 passed, 0 failed, 5 ignored. Clippy with warnings denied passed. Workspace/desktop formatting checks and git diff --check passed. Earlier sandbox loopback failures were rerun with appropriate permissions; no failed attempt is counted as a pass.
+Each native platform: 209 passed, 0 failed, 5 intentionally ignored. The test-only portability fixes also passed 63 local affected-suite tests (4 ignored) and a final 25-test API/comparison/power rerun; these overlap and are not added as unique tests. Existing Clippy application checks passed in the earlier release phase. Final formatting and diff checks passed. Active persistence fixtures now use OS temporary directories and bounded Windows sharing-violation cleanup; production persistence code and assertions were preserved. See Validation/native-regression-results.json.
 
 ## 15. Frontend regression results
 
-Final source: TypeScript, ESLint warnings denied and production Vite build passed. Vitest: 102 passed, 0 failed, 12 skipped. Browser matrix: 80/80 route/viewport checks passed across 390, 768, 1280, 1440 and 1920 pixel widths; About passed at all five sizes, mobile navigation passed, console errors zero. Final helper-text changes passed the full frontend suite. Initial heavy-build timeout attempts were rerun under normal test defaults.
+Each native platform: ESLint warnings denied passed; Vitest 102 passed, 0 failed, 12 intentionally skipped; production desktop TypeScript/Vite build passed. Earlier browser matrix remains 80/80 checks across five viewport sizes, About 5/5, mobile navigation PASS and console errors zero. No frontend application source changed in the Windows/Linux continuation.
 
 ## 16. Milestone 1–12 regression results
 
@@ -76,7 +76,7 @@ Screenshots/screenshot_inventory.json lists actual PNGs with dimensions/hashes. 
 
 ## 19. Release artifacts
 
-Actual Apple Silicon .app and .dmg, source ZIP, deployable web source ZIP, two illustrated PDFs/Markdown, MIT license, third-party notices, icons/screenshots, synthetic example engineering ZIP and selected validation evidence. Source archives omit original QA exports, private databases, build caches, credentials and Git metadata. No empty or fake platform installer is supplied. Native CI is configured but has not been dispatched.
+Actual five Windows/Linux installer files, actual Apple Silicon app/DMG, curated source and web deployment ZIPs, two PDF/Markdown guides, icons, screenshots, licenses/notices, synthetic example export and selected validation evidence. The new Cross_Platform_Candidate outer ZIP and SHA-256 receipt supersede platform availability in the earlier macOS-only ZIP; the earlier outer ZIP is preserved. macOS Intel has no installer. GitHub workflow artifacts are not public Releases and expire after 14 days; downloaded release files remain local. Artifact provenance records original build and later acceptance commits separately.
 
 ## 20. Checksums
 
@@ -84,13 +84,12 @@ Release_Manifest.json records actual file sizes/SHA-256 and symlink targets. Che
 
 ## 21. Signing/notarization status
 
-macOS: valid AD-HOC resource sealing, not Developer ID signed, not notarized or stapled. Filename Unsigned refers to absence of trusted developer signing. Windows: no signing certificate/build. Linux: no package signing/build. Protected optional signing inputs exist in CI; no secrets/certificates were invented. No public release, updater or automatic publishing is enabled.
+Windows EXE/MSI: unsigned; no Authenticode or SmartScreen trust claim. Linux packages: no distribution signing. macOS: valid ad-hoc resource sealing, without Developer ID/notarization/stapling. No signing credentials were provided or invented. No public release, updater or automatic publishing was enabled.
 
 ## 22. Remaining limitations
 
-SQLite/SQLx security upgrade approval and compatibility regression required; Windows/Linux/Intel builds/install tests unavailable; developer signing/notarization pending; Docker/public hosting untested; no public multi-user authorization; one QA mock case blocked; paid provider compatibility/real manufacturer coverage not revalidated; OS minimum versions, clean-machine upgrade/uninstall and quarantine behavior not proven. Packaging cannot certify electrical safety or hardware correctness.
+Existing SQLite/SQLx security compatibility review and Linux GLib advisory review remain open; no core driver upgrade was silently made. macOS Intel/Windows ARM64 unbuilt. MSI/AppImage/RPM runtime and broader clean-machine OS, upgrade/uninstall and trust acceptance remain pending. Native provider credential SAVE/RESTORE on Windows/Linux was not exercised; Mac fake-key persistence/removal was previously proven. Docker/public hosting untested, no public multi-user authorization, one prior QA mock schema case blocked. Real paid-provider/manufacturer/electrical validation is not established by installer tests.
 
 ## 23. Release readiness
 
-Overall: NOT_RELEASE_READY_FOR_PUBLIC_DISTRIBUTION. Apple Silicon: candidate built/installed/launch-and-close tested, restricted to trusted local data and controlled maintainer testing subject to security review. Windows/Linux/Intel: BLOCKED_NATIVE_RUNNER. Web: SOURCE_PREPARED, LOCAL_HTTPS_AUTH_VALIDATED, CONTAINER_DEPLOYMENT_UNTESTED. Next approval-dependent engineering action is a reviewed SQLite/SQLx compatibility upgrade; signing certificates, native runners and hosting access are external prerequisites. No repository commit or push was performed.
-
+Windows x64: BUILT, NSIS INSTALL/LIFECYCLE PASS, MSI BUILT, UNSIGNED. Linux x64: BUILT, DEB INSTALL/LIFECYCLE PASS, APPIMAGE/RPM BUILT. Apple Silicon: previously built/installed/launch-and-close tested, ad-hoc unnotarized. These are controlled test candidates. Overall NOT_RELEASE_READY_FOR_PUBLIC_DISTRIBUTION because dependency security review, signing and remaining platform/format acceptance are unresolved. macOS Intel remains BLOCKED. Native source/build branch was pushed with explicit user authorization; no merge or public publication was performed.
