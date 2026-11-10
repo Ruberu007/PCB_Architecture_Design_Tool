@@ -14,10 +14,10 @@ pub async fn remove(path: impl AsRef<std::path::Path>) {
             Ok(()) => return,
             Err(error)
                 if attempt < 99
-                    && matches!(
+                    && (matches!(
                         error.kind(),
                         std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::WouldBlock
-                    ) =>
+                    ) || (cfg!(windows) && matches!(error.raw_os_error(), Some(32 | 33)))) =>
             {
                 tokio::time::sleep(std::time::Duration::from_millis(50)).await;
             }
