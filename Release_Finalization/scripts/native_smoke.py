@@ -50,8 +50,12 @@ def run(executable, output):
     env.pop('PCB_AI_API_KEY', None)
     env.pop('PCB_CONFIG', None)
     env.pop('PCB_DESKTOP_TEST_DATA', None)
-    # Isolate production data paths using standard OS variables, not a release bypass.
-    env['APPDATA'] = str(root / 'roaming')
+    # Linux uses isolated XDG paths. Windows uses its real known-folder API on a fresh CI user.
+    data_root = root
+    if sys.platform == 'win32':
+        assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Windows smoke must use a disposable GitHub runner'
+        data_root = Path(powershell("[Environment]::GetFolderPath('ApplicationData')")) / 'com.pcbarchitect.ai'
+        assert not data_root.exists(), 'Refusing to use an existing Windows application-data directory'
     env['XDG_DATA_HOME'] = str(root / 'data')
     env['XDG_CONFIG_HOME'] = str(root / 'config')
     results = []
@@ -83,13 +87,13 @@ def run(executable, output):
                     with socket.socket() as connection:
                         connection.settimeout(2)
                         assert connection.connect_ex(('127.0.0.1', port)) != 0, 'Backend remained listening after app exit'
-                    databases = list(root.rglob('projects.db'))
+                    databases = list(data_root.rglob('projects.db'))
                     assert len(databases) == 1, 'Isolated application database not found'
                     with sqlite3.connect(databases[0]) as database:
                         assert database.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
                         assert database.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0] > 0
                     if cycle:
-                        assert list(root.rglob('backups/projects-*.db')), 'Restart did not create pre-migration backup'
+                        assert list(data_root.rglob('backups/projects-*.db')), 'Restart did not create pre-migration backup'
                     results.append({'cycle': cycle + 1, 'visible_window': 'PASS', 'unauthenticated_api_denied': 'PASS', 'window_close_shutdown': 'PASS', 'database_integrity': 'PASS'})
                 finally:
                     if process.poll() is None:

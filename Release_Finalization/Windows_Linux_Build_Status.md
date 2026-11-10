@@ -9,7 +9,7 @@ The user authorized a build branch and GitHub Actions execution. The current mac
 - Windows Server 2022 x64 runner: EXE/NSIS and MSI; install the NSIS package into a disposable location, then launch the installed executable twice.
 - Ubuntu 22.04 x64 runner: AppImage, DEB and RPM; install the DEB and launch it under Xvfb and an isolated D-Bus session. Building on 22.04 avoids requiring a newer glibc than necessary; it does not guarantee all Linux distributions.
 - Both runners: frontend lint/tests, workspace Rust tests, production desktop build, package checksums, per-platform artifacts with 14-day retention.
-- Smoke checks: visible native window, 401 responses without desktop session credentials, closing the main window exits the backend, application DB integrity, restart and pre-migration backup. Standard OS data-directory variables isolate disposable CI data. No AI requests or real project data.
+- Smoke checks: visible native window, 401 responses without desktop session credentials, closing the main window exits the backend, application DB integrity, restart and pre-migration backup. Linux XDG variables isolate test data. Windows uses its actual OS known-folder path on a disposable CI user and refuses any existing application-data directory. No AI requests or real project data.
 
 These are automated lifecycle checks, not visual acceptance, real-provider tests, or a clean-machine compatibility certification. MSI installation and AppImage/RPM runtime acceptance remain separate checks even when all packages compile. Candidates are unsigned; SQLite advisory review from the existing release report remains a public release gate.
 
