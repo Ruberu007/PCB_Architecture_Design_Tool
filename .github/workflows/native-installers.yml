@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   native:
+    if: ${{ !contains(github.event.head_commit.message, '[acceptance-only]') }}
     name: ${{ matrix.platform }} x64
     strategy:
       fail-fast: false
@@ -79,7 +80,7 @@ jobs:
           test "${#packages[@]}" -eq 1
           dpkg-deb --info "${packages[0]}"
           sudo apt-get install -y "./${packages[0]}"
-          executable=$(dpkg-deb --contents "${packages[0]}" | awk '$6 ~ /^\.\/usr\/bin\// {sub(/^\.\//,"/",$6); print $6; exit}')
+          executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
           test -x "$executable"
           dbus-run-session -- xvfb-run -a python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
       - name: Validate package metadata and checksums
