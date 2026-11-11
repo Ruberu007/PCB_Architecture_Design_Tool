@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Save, PlugZap, RefreshCw, KeyRound, ShieldCheck } from 'lucide-react';
 import { ApiError } from '../api/client';
 import { aiApi } from '../api/ai';
-import type { UsageTelemetry } from '../types/ai';
+import type { UsageTelemetry, ProbeKind, ApiMode } from '../types/ai';
 import { useAi } from '../hooks/ai-context';
 import { useWorkspace } from '../hooks/workspace-context';
 import { runtime } from '../config';
@@ -160,8 +160,9 @@ export function AiSettingsPage() {
           </Button>
           <Panel title="Provider compatibility" className="mt-4">
             <p className="muted">
-              OpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints share the current
-              Chat Completions adapter.
+              OpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints can use the selected
+              Responses or Chat Completions protocol. Your API base path is preserved; the app never
+              inserts /v1 or provider-specific path segments.
             </p>
             <p className="muted">
               Anthropic, Google Gemini and custom native adapters are recognized but not
@@ -170,8 +171,9 @@ export function AiSettingsPage() {
           </Panel>
           <Panel title="Connection tests" className="mt-4" actions={<ShieldCheck size={17} />}>
             <p className="muted">
-              Testing sends a small completion to the saved model and may incur a provider charge.
-              Product requirements are not sent.
+              List models uses GET /models without generating text. Plain-text and structured tests
+              send only test prompts and may incur charges, including reasoning tokens. Product
+              requirements are not sent.
             </p>
             <p className="muted">
               Connection success does not verify engineering output. The top-bar indicator reflects
@@ -193,7 +195,14 @@ function ProviderForm({
   const ai = useAi();
   const { notify } = useWorkspace();
   const [config, setConfig] = useState<ProviderConfig>(
-    saved?.config || { provider: 'OPENAI_COMPATIBLE', base_url: '', model: '' },
+    saved?.config || {
+      provider: 'OPENAI_COMPATIBLE',
+      base_url: '',
+      model: '',
+      api_mode: 'RESPONSES',
+      request_timeout_seconds: 180,
+      test_max_output_tokens: 4096,
+    },
   );
   const [key, setKey] = useState('');
   const [error, setError] = useState('');
@@ -221,10 +230,10 @@ function ProviderForm({
       );
     }
   }
-  async function test() {
+  async function test(kind: ProbeKind = 'TEXT') {
     setError('');
     try {
-      notify(await ai.test());
+      notify(await ai.test(kind));
     } catch (cause) {
       setError(
         cause instanceof ApiError
@@ -243,7 +252,16 @@ function ProviderForm({
           <select
             value={config.provider}
             onChange={(e) => {
-              setConfig({ provider: e.target.value as ProviderKind, base_url: '', model: '' });
+              setConfig({
+                provider: e.target.value as ProviderKind,
+                base_url: '',
+                model: '',
+                api_mode: ['OPENROUTER', 'OLLAMA'].includes(e.target.value)
+                  ? 'CHAT_COMPLETIONS'
+                  : 'RESPONSES',
+                request_timeout_seconds: 180,
+                test_max_output_tokens: 4096,
+              });
               setKey('');
             }}
           >
@@ -275,6 +293,54 @@ function ProviderForm({
             onChange={(e) => setConfig({ ...config, model: e.target.value })}
             placeholder="Exact model identifier supplied by your provider"
           />
+        </label>
+        <label className="form-field">
+          API protocol
+          <select
+            value={config.api_mode || 'CHAT_COMPLETIONS'}
+            onChange={(e) => setConfig({ ...config, api_mode: e.target.value as ApiMode })}
+          >
+            <option value="RESPONSES">Responses — POST /responses</option>
+            <option value="CHAT_COMPLETIONS">Chat Completions — POST /chat/completions</option>
+          </select>
+          <small>
+            Select the protocol supported by your model and provider. GPT-5.5 Pro uses Responses.
+            Existing settings keep Chat Completions until changed. No automatic fallback requests.
+          </small>
+        </label>
+        <label className="form-field">
+          Request timeout (seconds)
+          <input
+            type="number"
+            min={5}
+            max={600}
+            required
+            value={config.request_timeout_seconds ?? 180}
+            onChange={(e) =>
+              setConfig({ ...config, request_timeout_seconds: Number(e.target.value) })
+            }
+          />
+          <small>
+            Reasoning models may take several minutes. A timeout does not prove that a model is
+            unavailable.
+          </small>
+        </label>
+        <label className="form-field">
+          Responses test output token limit
+          <input
+            type="number"
+            min={16}
+            max={32768}
+            required
+            value={config.test_max_output_tokens ?? 4096}
+            onChange={(e) =>
+              setConfig({ ...config, test_max_output_tokens: Number(e.target.value) })
+            }
+          />
+          <small>
+            Includes reasoning tokens. Applies to Responses probes; legacy chat probes send no
+            token-limit parameter. Generation tests may incur charges.
+          </small>
         </label>
         <label className="form-field">
           Structured extraction output
@@ -317,12 +383,92 @@ function ProviderForm({
             <Save size={15} />
             {ai.busy && ai.connection !== 'TESTING' ? 'Saving…' : 'Save configuration'}
           </Button>
+          <Button
+            onClick={() => void test('MODELS')}
+            disabled={!saved?.configured || changed || ai.busy}
+          >
+            List models (GET /models)
+          </Button>
           <Button onClick={() => void test()} disabled={!saved?.configured || changed || ai.busy}>
             <PlugZap size={15} />
             {ai.connection === 'TESTING' ? 'Testing…' : 'Test connection'}
           </Button>
+          <Button
+            onClick={() => void test('STRUCTURED')}
+            disabled={
+              !saved?.configured ||
+              changed ||
+              ai.busy ||
+              !ai.textTestPassed ||
+              config.structured_output === 'UNSUPPORTED'
+            }
+          >
+            Test structured JSON
+          </Button>
         </div>
+        <small>
+          Test plain text successfully before testing structured JSON. A model appearing in the
+          catalog does not prove it supports the selected generation endpoint.
+        </small>
       </fieldset>
+      {ai.diagnostics && (
+        <section
+          aria-label="Connection test diagnostics"
+          aria-live="polite"
+          className="engineering-note"
+          style={{ display: 'block', minWidth: 0 }}
+        >
+          <h3>Last test (saved configuration)</h3>
+          <p>{ai.diagnostics.message}</p>
+          <dl className="detail-dl">
+            <div>
+              <dt>Request method</dt>
+              <dd>{ai.diagnostics.method || 'NOT AVAILABLE'}</dd>
+            </div>
+            <div>
+              <dt>Exact request URL</dt>
+              <dd style={{ overflowWrap: 'anywhere' }}>
+                {ai.diagnostics.request_url || 'NOT AVAILABLE'}
+              </dd>
+            </div>
+            <div>
+              <dt>HTTP status</dt>
+              <dd>{ai.diagnostics.status_code ?? 'No HTTP response'}</dd>
+            </div>
+            {ai.diagnostics.model_available !== undefined &&
+              ai.diagnostics.model_available !== null && (
+                <div>
+                  <dt>Configured model listed</dt>
+                  <dd>{ai.diagnostics.model_available ? 'Yes' : 'No (this page)'}</dd>
+                </div>
+              )}
+          </dl>
+          {ai.diagnostics.response_body !== null && ai.diagnostics.response_body !== undefined && (
+            <>
+              <h4>HTTP response body (configured key redacted)</h4>
+              <pre
+                style={{
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'anywhere',
+                  maxHeight: '24rem',
+                  overflow: 'auto',
+                }}
+              >
+                {ai.diagnostics.response_body || '(empty body)'}
+              </pre>
+              {ai.diagnostics.body_truncated && <p>Response body truncated for display.</p>}
+            </>
+          )}
+          {!!ai.diagnostics.models?.length && (
+            <details>
+              <summary>Returned models (up to 512)</summary>
+              <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                {ai.diagnostics.models.join('\n')}
+              </pre>
+            </details>
+          )}
+        </section>
+      )}
       {changed && saved?.configured && (
         <small className="muted">
           Save changes before testing. Re-enter the key for any configuration update.

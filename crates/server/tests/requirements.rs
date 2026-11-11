@@ -66,6 +66,9 @@ async fn application() -> Router {
         model: "mock-model".into(),
         base_url: "http://127.0.0.1:1/v1".into(),
         structured_output: Default::default(),
+        api_mode: Default::default(),
+        request_timeout_seconds: 180,
+        test_max_output_tokens: 4096,
     };
     app(AppState::with_provider(store, config, provider(OUTPUT)))
 }
@@ -797,6 +800,9 @@ async fn analysis_cache_prevents_provider_calls_after_review_and_concurrent_retr
                 model: model.into(),
                 base_url: "http://127.0.0.1:1/v1".into(),
                 structured_output: Default::default(),
+                api_mode: Default::default(),
+                request_timeout_seconds: 180,
+                test_max_output_tokens: 4096,
             },
             Arc::new(CountingExtraction(calls.clone())),
         ))

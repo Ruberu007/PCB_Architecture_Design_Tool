@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run', required=True, type=int)
     parser.add_argument('--gh', default='gh')
+    parser.add_argument('--destination', default='PCB_Architect_AI_Release')
     args = parser.parse_args()
     gh = args.gh
     def query(*command):
@@ -25,7 +26,8 @@ def main():
     stage = Path(tempfile.mkdtemp(prefix='pcb-native-download-'))
     copied = []
     origins = []
-    release = ROOT / 'PCB_Architect_AI_Release'
+    release = (ROOT / args.destination).resolve()
+    assert release.is_relative_to(ROOT), 'Destination must remain inside this workspace'
     for platform, evidence_name, extensions in [('Windows', 'windows', {'.exe', '.msi'}), ('Linux', 'linux', {'.AppImage', '.deb', '.rpm'})]:
         folder = stage / platform
         receipt = download(gh, REPO, args.run, f'PCB-Architect-AI-{platform}-x64-{args.run}', folder)

@@ -39,3 +39,6 @@
 
 # Local Python bytecode from release tooling.
 /Release_Finalization/scripts/__pycache__/
+
+# Isolated provider-fix installers and local mock-browser evidence.
+/Provider_Integration_Fix_2026-11-11/

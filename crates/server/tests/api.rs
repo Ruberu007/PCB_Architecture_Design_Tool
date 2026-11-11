@@ -272,3 +272,45 @@ async fn removing_provider_clears_only_configuration_and_keeps_projects() {
         1
     );
 }
+
+#[tokio::test]
+async fn provider_probe_returns_exact_url_status_and_redacted_body_separately_from_catalog() {
+    use axum::{
+        Json,
+        routing::{get, post},
+    };
+    let upstream = Router::new()
+        .route("/gateway/v1/models", get(|| async { Json(json!({"data":[{"id":"gpt-5.5-pro"}]})) }))
+        .route("/gateway/v1/responses", post(|| async { (StatusCode::NOT_FOUND, r#"{"error":{"code":"model_not_found","message":"Use Responses. fixture\u002dprobe-key"}}"#) }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}/gateway/v1", listener.local_addr().unwrap());
+    let task = tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
+    let app = application().await;
+    let (status, _) = request(&app, "PUT", "/api/ai/config", json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":base,"model":"gpt-5.5-pro","api_mode":"RESPONSES"},"api_key":"fixture-probe-key"})).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, catalog) = request(&app, "POST", "/api/ai/test", json!({"kind":"MODELS"})).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(catalog["model_available"], true);
+    assert_eq!(catalog["request_url"], format!("{base}/models"));
+    let (status, test) = request(&app, "POST", "/api/ai/test", json!({"kind":"TEXT"})).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(test["connected"], false);
+    assert_eq!(test["status_code"], 404);
+    assert_eq!(test["request_url"], format!("{base}/responses"));
+    assert_eq!(test["method"], "POST");
+    assert!(
+        test["response_body"]
+            .as_str()
+            .unwrap()
+            .contains("Use Responses")
+    );
+    assert!(!test.to_string().contains("fixture-probe-key"));
+    assert!(test.to_string().contains("[REDACTED]"));
+    assert_eq!(
+        request(&app, "POST", "/api/ai/test", json!({"kind":"INVALID"}))
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    task.abort();
+}

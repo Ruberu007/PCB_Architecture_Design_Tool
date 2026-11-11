@@ -83,14 +83,17 @@ jobs:
           executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
           test -x "$executable"
           xvfb-run -a dbus-run-session -- python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
+      - name: Select built installer files
+        if: always()
+        run: python Release_Finalization/scripts/prepare_native_artifacts.py --bundle-root desktop/target/${{ matrix.target }}/release/bundle --platform ${{ matrix.platform }} --output native-packages
       - name: Validate package metadata and checksums
-        run: python Release_Finalization/scripts/release_integrity.py --native desktop/target/${{ matrix.target }}/release/bundle
+        run: python Release_Finalization/scripts/release_integrity.py --native native-packages
       - name: Upload actual installers
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: PCB-Architect-AI-${{ matrix.platform }}-x64-${{ github.run_id }}
-          path: desktop/target/${{ matrix.target }}/release/bundle/
+          path: native-packages/
           if-no-files-found: warn
           retention-days: 14
       - name: Upload smoke evidence even on failure

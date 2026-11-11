@@ -9,6 +9,9 @@ fn config(base_url: String) -> ProviderConfig {
         base_url,
         model: "test-model".into(),
         structured_output: Default::default(),
+        api_mode: Default::default(),
+        request_timeout_seconds: 180,
+        test_max_output_tokens: 4096,
     }
 }
 
@@ -28,12 +31,16 @@ async fn compatible_adapter_preserves_model_and_marks_response_unverified() {
                 assert_eq!(headers["authorization"], "Bearer test-secret-value");
                 assert_eq!(body["model"], "test-model");
                 assert_eq!(body["stream"], false);
-                assert!(
-                    body["messages"][0]["content"]
-                        .as_str()
-                        .unwrap()
-                        .contains("UNVERIFIED")
-                );
+                if body["messages"][1]["content"] == "Draft a response" {
+                    assert!(
+                        body["messages"][0]["content"]
+                            .as_str()
+                            .unwrap()
+                            .contains("UNVERIFIED")
+                    );
+                } else {
+                    assert!(body.get("response_format").is_none());
+                }
                 Json(json!({"choices":[{"message":{"content":"A suggestion test-secret-value"}}]}))
             },
         ),

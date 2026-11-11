@@ -444,7 +444,8 @@ async fn get_usage(State(state): State<AppState>) -> Json<Option<ai_providers::U
 
 async fn test_provider(
     State(state): State<AppState>,
-) -> Result<Json<ai_providers::ConnectionTest>, ApiError> {
+    body: axum::body::Bytes,
+) -> Result<Json<ai_providers::ProbeResult>, ApiError> {
     let _permit = state.probe_slots.try_acquire().map_err(|_| {
         ApiError(
             StatusCode::TOO_MANY_REQUESTS,
@@ -464,5 +465,17 @@ async fn test_provider(
             "Configure an AI provider first".into(),
         ))?;
     // No config lock is held across network I/O. Test is for this configuration snapshot.
-    Ok(Json(provider.test_connection().await?))
+    #[derive(Default, Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct ProbeRequest {
+        #[serde(default)]
+        kind: ai_providers::ProbeKind,
+    }
+    let input: ProbeRequest = if body.is_empty() {
+        ProbeRequest::default()
+    } else {
+        serde_json::from_slice(&body)
+            .map_err(|_| ApiError::bad_request("Invalid connection test options"))?
+    };
+    Ok(Json(provider.diagnose(input.kind).await?))
 }

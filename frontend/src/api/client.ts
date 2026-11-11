@@ -35,7 +35,8 @@ export async function apiRequest<T>(
         'X-PCB-Client': 'desktop-v1',
       },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: options.signal || AbortSignal.timeout(35_000),
+      // Provider calls can be configured for up to 600 seconds (reasoning models).
+      signal: options.signal || AbortSignal.timeout(605_000),
       cache: 'no-store',
     });
   } catch {

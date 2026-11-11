@@ -8,3 +8,11 @@ model = "replace-with-your-installed-model"
 
 # Preferred extraction mode; use JSON_OBJECT only when the endpoint lacks schema support.
 structured_output = "JSON_SCHEMA"
+
+# Select explicitly. Existing configs without this field keep CHAT_COMPLETIONS.
+api_mode = "CHAT_COMPLETIONS"
+# For OpenAI Responses (including gpt-5.5-pro), use your supplied API root
+# such as https://api.openai.com/v1 and api_mode = "RESPONSES".
+request_timeout_seconds = 180
+# Responses connection tests only; includes reasoning tokens. May incur charges.
+test_max_output_tokens = 4096

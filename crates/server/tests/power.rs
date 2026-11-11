@@ -320,6 +320,9 @@ async fn ai_proposals_are_atomic_unknown_unapproved_and_errors_redacted() {
             base_url: "http://127.0.0.1:1/v1".into(),
             model: "POWER-SYNTHETIC-MOCK".into(),
             structured_output: Default::default(),
+            api_mode: Default::default(),
+            request_timeout_seconds: 180,
+            test_max_output_tokens: 4096,
         },
         Arc::new(PowerAi(mode.clone())),
     ));

@@ -50,12 +50,14 @@ From `desktop/`, run the installed Tauri CLI (`node ../frontend/node_modules/@ta
 
 Choose the provider, full API base URL (including `/v1` if required), and exact model name. Nothing chooses a model or supplier for you.
 
-| Provider setting | Milestone 1 support |
+| Provider setting | Implemented support |
 | --- | --- |
-| `OPENAI`, `OPENROUTER`, `OLLAMA`, `OPENAI_COMPATIBLE` | Shared Chat Completions protocol adapter |
+| `OPENAI`, `OPENROUTER`, `OLLAMA`, `OPENAI_COMPATIBLE` | Configurable Responses or Chat Completions protocol adapter |
 | `ANTHROPIC`, `GOOGLE_GEMINI`, `CUSTOM` | Recognized, unavailable until a native adapter is added |
 
-Use a model/endpoint that supports non-streaming `POST <base_url>/chat/completions`. The connection probe requests up to eight tokens using `max_tokens`; models requiring different request fields need an adapter extension. No live paid provider was used in automated tests.
+Choose **Responses** (`POST <base_url>/responses`) or **Chat Completions** (`POST <base_url>/chat/completions`) explicitly. The supplied base path is preserved; the app never inserts `/v1`, silently switches models/providers, or automatically falls back. New UI settings default to Responses; existing saved configurations retain Chat Completions until edited. `gpt-5.5-pro` requires Responses. See [provider protocols and diagnostics](docs/provider-protocols.md).
+
+Use **List models** to call `GET <base_url>/models`, then **Test connection** for a plain-text generation test. A successful plain-text test unlocks the separate structured JSON test. Every diagnostic shows the exact request URL, method, upstream HTTP status and bounded failure body with the configured key redacted. Catalog visibility does not prove generation/endpoint support. Generation tests can incur charges, including reasoning tokens. Responses test budgets default to 4096 output/reasoning tokens; timeout defaults to 180 seconds and can be set to 5–600 seconds. Tests never send project text. No live paid provider was used in automated tests.
 
 **Standalone/browser-server UI settings are session-only.** Desktop UI settings and keys use the operating-system credential store with no plaintext fallback. A saved OS entry takes precedence; explicit PCB_CONFIG/PCB_AI_API_KEY startup configuration is preserved when no OS entry exists. Use Remove saved provider to remove stored credentials.
 

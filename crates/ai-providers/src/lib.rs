@@ -41,6 +41,69 @@ pub struct ProviderConfig {
     pub model: String,
     #[serde(default)]
     pub structured_output: StructuredOutputMode,
+    #[serde(default)]
+    pub api_mode: ApiMode,
+    #[serde(default = "default_timeout")]
+    pub request_timeout_seconds: u64,
+    #[serde(default = "default_probe_tokens")]
+    pub test_max_output_tokens: u32,
+}
+
+// Preserve the protocol of existing saved configurations. New UI configurations
+// explicitly select Responses; no host/model guessing or automatic paid fallback.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum ApiMode {
+    Responses,
+    #[default]
+    ChatCompletions,
+}
+fn default_timeout() -> u64 {
+    180
+}
+fn default_probe_tokens() -> u32 {
+    4096
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum ProbeKind {
+    Models,
+    #[default]
+    Text,
+    Structured,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ProbeResult {
+    pub connected: bool,
+    pub message: String,
+    pub kind: ProbeKind,
+    pub request_url: Option<String>,
+    pub method: Option<&'static str>,
+    pub status_code: Option<u16>,
+    pub response_body: Option<String>,
+    pub body_truncated: bool,
+    pub error_code: Option<String>,
+    pub model_available: Option<bool>,
+    pub models: Vec<String>,
+}
+impl ProbeResult {
+    fn legacy(kind: ProbeKind, test: ConnectionTest) -> Self {
+        Self {
+            connected: test.connected,
+            message: test.message.into(),
+            kind,
+            request_url: None,
+            method: None,
+            status_code: None,
+            response_body: None,
+            body_truncated: false,
+            error_code: None,
+            model_available: None,
+            models: vec![],
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
@@ -132,6 +195,12 @@ pub trait AiProvider: Send + Sync {
     }
     async fn complete(&self, prompt: &str) -> Result<AiResponse, ProviderError>;
     async fn test_connection(&self) -> Result<ConnectionTest, ProviderError>;
+    async fn diagnose(&self, kind: ProbeKind) -> Result<ProbeResult, ProviderError> {
+        if kind != ProbeKind::Text {
+            return Err(ProviderError::Unsupported);
+        }
+        Ok(ProbeResult::legacy(kind, self.test_connection().await?))
+    }
     async fn structured(
         &self,
         _request: StructuredRequest<'_>,
@@ -155,6 +224,9 @@ struct OpenAiCompatible {
     telemetry: Mutex<Option<UsageTelemetry>>,
     client: Client,
     endpoint: Url,
+    models_endpoint: Url,
+    api_mode: ApiMode,
+    probe_tokens: u32,
     model: String,
     key: ApiKey,
     structured_output: StructuredOutputMode,
@@ -167,7 +239,7 @@ impl OpenAiCompatible {
                 "Model name must contain 1–256 bytes",
             ));
         }
-        let mut url = Url::parse(&config.base_url).map_err(|_| {
+        let url = Url::parse(&config.base_url).map_err(|_| {
             ProviderError::InvalidConfig("Base URL must be an absolute HTTP(S) URL")
         })?;
         let local = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
@@ -195,18 +267,45 @@ impl OpenAiCompatible {
                 "This provider requires an API key",
             ));
         }
-        let path = format!("{}/chat/completions", url.path().trim_end_matches('/'));
-        url.set_path(&path);
+        if !(5..=600).contains(&config.request_timeout_seconds)
+            || !(16..=32768).contains(&config.test_max_output_tokens)
+        {
+            return Err(ProviderError::InvalidConfig(
+                "Timeout must be 5–600 seconds and test output limit 16–32768 tokens",
+            ));
+        }
+        if url.path().trim_end_matches('/').ends_with("/responses")
+            || url
+                .path()
+                .trim_end_matches('/')
+                .ends_with("/chat/completions")
+            || url.path().trim_end_matches('/').ends_with("/models")
+        {
+            return Err(ProviderError::InvalidConfig(
+                "Enter the API base URL, not a responses, chat/completions or models endpoint",
+            ));
+        }
+        let endpoint = resource_url(
+            &url,
+            match config.api_mode {
+                ApiMode::Responses => "responses",
+                ApiMode::ChatCompletions => "chat/completions",
+            },
+        )?;
+        let models_endpoint = resource_url(&url, "models")?;
         let client = Client::builder()
             .connect_timeout(Duration::from_secs(5))
-            .timeout(Duration::from_secs(30))
+            .timeout(Duration::from_secs(config.request_timeout_seconds))
             .redirect(reqwest::redirect::Policy::none())
             .build()
             .map_err(|_| ProviderError::Connection)?;
         Ok(Self {
             telemetry: Mutex::new(None),
             client,
-            endpoint: url,
+            endpoint,
+            models_endpoint,
+            api_mode: config.api_mode,
+            probe_tokens: config.test_max_output_tokens,
             model: config.model.trim().into(),
             key,
             structured_output: config.structured_output,
@@ -256,90 +355,20 @@ impl OpenAiCompatible {
         structured: Option<StructuredRequest<'_>>,
     ) -> Result<(String, Option<TokenUsage>), ProviderError> {
         let is_structured = structured.is_some();
-        let mut body = serde_json::json!({
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content": "You assist an electronics engineer. All output is UNVERIFIED. Never invent specifications, ratings, part numbers, datasheet values, references, URLs or availability. Mark unknowns NOT_AVAILABLE. Never make final engineering decisions."},
-                {"role": "user", "content": prompt}
-            ],
-            "stream": false
-        });
-        if let Some(request) = structured {
-            body["messages"][0]["content"] = format!(
-                "{}\nJSON schema:\n{}",
-                request.system_prompt, request.schema
-            )
-            .into();
-            body["response_format"] = match self.structured_output {
-                StructuredOutputMode::JsonSchema => {
-                    serde_json::json!({"type":"json_schema", "json_schema":{"name":"engineering_requirements_v1","strict":true,"schema":request.schema}})
-                }
-                StructuredOutputMode::JsonObject => serde_json::json!({"type":"json_object"}),
-                StructuredOutputMode::Unsupported => {
-                    return Err(ProviderError::StructuredUnsupported);
-                }
-            };
+        let body = self.body(prompt, probe, structured)?;
+        let response = self.send(self.endpoint.clone(), Some(body)).await?;
+        if let Some(error) = response.read_error {
+            return Err(error);
         }
-        if probe {
-            body["max_tokens"] = 8.into();
+        if !(200..300).contains(&response.status) {
+            return Err(http_error(response.status, &response.bytes));
         }
-        let mut request = self.client.post(self.endpoint.clone()).json(&body);
-        if !self.key.is_empty() {
-            let mut header = HeaderValue::from_str(&format!("Bearer {}", self.key.0.as_str()))
-                .map_err(|_| ProviderError::InvalidConfig("Invalid API key format"))?;
-            header.set_sensitive(true);
-            request = request.header(reqwest::header::AUTHORIZATION, header);
+        if response.truncated {
+            return Err(ProviderError::InvalidResponse);
         }
-        let mut response = request.send().await.map_err(network_error)?;
-        let status = response.status().as_u16();
-        if status == 401 || status == 403 {
-            return Err(ProviderError::Authentication);
-        }
-        if !(200..=299).contains(&status) {
-            // Read only a bounded error envelope; never return provider messages or URLs.
-            let mut bytes = Vec::new();
-            while let Some(chunk) = response.chunk().await.map_err(network_error)? {
-                if bytes.len() + chunk.len() > 16_384 {
-                    break;
-                }
-                bytes.extend_from_slice(&chunk);
-            }
-            let error: serde_json::Value = serde_json::from_slice(&bytes).unwrap_or_default();
-            let code = error.pointer("/error/code").and_then(|v| v.as_str());
-            let kind = error.pointer("/error/type").and_then(|v| v.as_str());
-            if code == Some("credit_balance_exhausted")
-                || code == Some("insufficient_quota")
-                || kind == Some("insufficient_quota")
-            {
-                return Err(ProviderError::InsufficientQuota);
-            }
-            if code == Some("model_not_found") || code == Some("unsupported_model") {
-                return Err(ProviderError::UnsupportedModel);
-            }
-            return Err(if status == 429 {
-                ProviderError::RateLimited
-            } else {
-                ProviderError::Http(status)
-            });
-        }
-        // Bound even chunked responses. Never forward upstream error bodies or reqwest URLs.
-        const LIMIT: usize = 1_048_576;
-        let mut bytes = Vec::new();
-        while let Some(chunk) = response.chunk().await.map_err(network_error)? {
-            if bytes.len() + chunk.len() > LIMIT {
-                return Err(ProviderError::InvalidResponse);
-            }
-            bytes.extend_from_slice(&chunk);
-        }
-        let value: Completion =
-            serde_json::from_slice(&bytes).map_err(|_| ProviderError::InvalidResponse)?;
-        let text = value
-            .choices
-            .into_iter()
-            .next()
-            .and_then(|v| v.message.content)
-            .filter(|v| !v.trim().is_empty())
-            .ok_or(ProviderError::InvalidResponse)?;
+        let value: serde_json::Value =
+            serde_json::from_slice(&response.bytes).map_err(|_| ProviderError::InvalidResponse)?;
+        let (text, usage) = self.decode(&value)?;
         if is_structured && !self.key.is_empty() {
             let decoded: serde_json::Value =
                 serde_json::from_str(&text).map_err(|_| ProviderError::InvalidResponse)?;
@@ -355,10 +384,12 @@ impl OpenAiCompatible {
             } else {
                 text.replace(self.key.0.as_str(), "[REDACTED]")
             },
-            value.usage,
+            usage,
         ))
     }
 }
+
+mod compatible_protocol;
 
 fn contains_secret(value: &serde_json::Value, key: &str) -> bool {
     match value {
@@ -377,21 +408,6 @@ fn network_error(error: reqwest::Error) -> ProviderError {
     } else {
         ProviderError::Connection
     }
-}
-
-#[derive(Deserialize)]
-struct Completion {
-    #[serde(default)]
-    usage: Option<TokenUsage>,
-    choices: Vec<Choice>,
-}
-#[derive(Deserialize)]
-struct Choice {
-    message: Message,
-}
-#[derive(Deserialize)]
-struct Message {
-    content: Option<String>,
 }
 
 #[async_trait]
@@ -415,6 +431,10 @@ impl AiProvider for OpenAiCompatible {
         })
     }
 
+    async fn diagnose(&self, kind: ProbeKind) -> Result<ProbeResult, ProviderError> {
+        self.probe(kind).await
+    }
+
     async fn test_connection(&self) -> Result<ConnectionTest, ProviderError> {
         self.request("Connection test only. Reply OK.", true, None)
             .await?;
@@ -422,5 +442,38 @@ impl AiProvider for OpenAiCompatible {
             connected: true,
             message: "The configured model accepted a test completion. This does not verify engineering information.",
         })
+    }
+}
+
+fn resource_url(base: &Url, resource: &str) -> Result<Url, ProviderError> {
+    let mut url = base.clone();
+    url.path_segments_mut()
+        .map_err(|_| ProviderError::InvalidConfig("Base URL must support path segments"))?
+        .pop_if_empty()
+        .extend(resource.split('/'));
+    Ok(url)
+}
+
+fn http_error(status: u16, bytes: &[u8]) -> ProviderError {
+    if matches!(status, 401 | 403) {
+        return ProviderError::Authentication;
+    }
+    let error: serde_json::Value = serde_json::from_slice(bytes).unwrap_or_default();
+    let code = error.pointer("/error/code").and_then(|v| v.as_str());
+    let kind = error.pointer("/error/type").and_then(|v| v.as_str());
+    if matches!(
+        code,
+        Some("credit_balance_exhausted" | "insufficient_quota")
+    ) || kind == Some("insufficient_quota")
+    {
+        return ProviderError::InsufficientQuota;
+    }
+    if matches!(code, Some("model_not_found" | "unsupported_model")) {
+        return ProviderError::UnsupportedModel;
+    }
+    if status == 429 {
+        ProviderError::RateLimited
+    } else {
+        ProviderError::Http(status)
     }
 }

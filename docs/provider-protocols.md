@@ -1,0 +1,68 @@
+# OpenAI-compatible protocols and connection diagnostics
+
+Updated 11 November 2026. Provider-neutral engineering consumers still use `AiProvider`; calculations, baselines, domain validation and UNVERIFIED results are unchanged.
+
+## Why a model list can succeed while generation returns 404
+
+The old adapter always used `POST <base>/chat/completions`, even for Responses-only models, and used a legacy `max_tokens:8` probe. It did not duplicate `/v1` for a correctly configured `https://api.openai.com/v1` base. It discarded upstream bodies, so the UI could not distinguish model access from endpoint incompatibility. A model listed by GET `/models` does not establish support for Chat Completions.
+
+OpenAI's model documentation lists `gpt-5.5-pro` for Responses API requests; some requests can take minutes. The integration now supports that endpoint explicitly. No live account request was made during this fix, so the exact private account's original error body is not asserted.
+
+## Configuration
+
+```json
+{
+  "provider": "OPENAI_COMPATIBLE",
+  "base_url": "https://api.openai.com/v1",
+  "model": "gpt-5.5-pro",
+  "api_mode": "RESPONSES",
+  "structured_output": "JSON_SCHEMA",
+  "request_timeout_seconds": 180,
+  "test_max_output_tokens": 4096
+}
+```
+
+Enter the key only in the password field or the existing backend secret mechanism. It is write-only and never belongs in source, URLs or logs. Re-enter it when saving a configuration change.
+
+`RESPONSES` appends `/responses`; `CHAT_COMPLETIONS` appends `/chat/completions`. GET model listing appends `/models` to the same supplied root. No version, vendor prefix, model choice, retry or fallback is inserted. Custom prefixes such as `/gateway/api/v2` and escaped path segments are retained. A trailing separator does not duplicate the endpoint. Supply an API root, not a full endpoint. Existing HTTPS/loopback rules and rejection of URL credentials/query/fragment remain.
+
+New UI configurations choose Responses. Existing saved configurations without `api_mode` retain Chat Completions for compatibility: explicitly select Responses for a Responses-only model, re-enter the key, and save. OpenRouter/Ollama can continue using their compatible Chat endpoint; no native `/api/chat` or provider-specific route is invented.
+
+Responses uses `input`/`instructions`; structured requests use `text.format` with the supplied schema. Chat uses `messages` and `response_format`. Decoding reads Responses `output[].content[].type=output_text`, skips reasoning/tool/refusal entries, and maps input/output token usage into existing telemetry. Empty, oversized, refused or incomplete output does not become an engineering PASS. Existing business-result credential-echo checks and downstream schema/domain validation remain.
+
+## Testing sequence
+
+1. Save configuration. Saving never sends an AI request.
+2. **List models**: GET `/models`; inspect the exact URL, HTTP status and whether the model appears in the returned page. A catalog check does not mark the model connected for generation. Display is capped at 512 IDs; absence in one page is not definitive unavailability.
+3. **Test connection**: plain text only, no schema. Inspect URL/method/status and the response body on failure.
+4. After a successful plain test, explicitly choose **Test structured JSON**. It sends a tiny closed schema with one boolean field, then checks the returned JSON. There is no automatic extra generation call.
+
+Generation tests may incur charges. Responses probes cap output/reasoning tokens (default 4096, range 16–32768); reasoning can consume the entire budget without visible text. An incomplete response shows HTTP 200 with `connected:false` and its body/reason. Review budget and cost before retrying. Legacy chat probes omit both competing token-limit parameters for compatibility. Timeouts are bounded (5–600 seconds); the frontend waits longer than the provider limit. No background polling/streaming is added.
+
+## Diagnostic API
+
+`POST /api/ai/test` takes, for example, `{"kind":"TEXT"}`; `kind` is one of `MODELS`, `TEXT`, or `STRUCTURED`. Omitted body/empty object defaults to TEXT. Upstream failures are diagnostic results, not a replacement for local authentication or engineering errors:
+
+```json
+{
+  "connected": false,
+  "kind": "TEXT",
+  "message": "Provider rejected the configured model. Check model availability and access.",
+  "method": "POST",
+  "request_url": "https://api.openai.com/v1/responses",
+  "status_code": 404,
+  "response_body": "{\"error\":{\"message\":\"Provider explanation; [REDACTED]\"}}",
+  "body_truncated": false,
+  "error_code": "PROVIDER_HTTP_ERROR",
+  "model_available": null,
+  "models": []
+}
+```
+
+The application API returns 200 for a completed diagnostic report; `status_code` is the **upstream** status. Network/configuration capability failures have null upstream status but retain the request URL. The saved key is redacted, including ASCII Unicode-escaped echoes; response content is displayed as text, never HTML. Bodies are bounded, not logged, not persisted in SQLite/telemetry and not attached to ordinary engineering errors. Redirect following remains disabled. Existing desktop bearer-session and Host/Origin/client-header checks apply.
+
+## References
+
+- https://developers.openai.com/api/docs/models/gpt-5.5-pro
+- https://developers.openai.com/api/reference/resources/responses/methods/create
+- https://developers.openai.com/api/reference/resources/models/methods/list
