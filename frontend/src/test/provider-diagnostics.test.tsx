@@ -139,4 +139,12 @@ describe('Provider diagnostics', () => {
     await waitFor(() => expect(screen.getByLabelText('API key')).toHaveValue(''));
     expect(api.test).not.toHaveBeenCalled();
   });
+  it('prevents blank saves from replacing the key on OpenAI-compatible OpenAI settings', async () => {
+    const user = userEvent.setup();
+    mount();
+    await user.click(await screen.findByRole('button', { name: 'Save configuration' }));
+    expect(await screen.findByText(/Re-enter the API key before saving/)).toBeVisible();
+    expect(api.save).not.toHaveBeenCalled();
+    expect(screen.getByText(/Stored key:/)).toHaveTextContent('set (never displayed)');
+  });
 });

@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { transferableAbortController } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { aiApi } from '../api/ai';
@@ -37,7 +37,9 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
         response.end(
           responseStatus === 200
             ? JSON.stringify({ choices: [{ message: { content: 'OK' } }] })
-            : JSON.stringify({ message: 'upstream body must not reach the UI' }),
+            : JSON.stringify({
+                error: { message: 'Fixture authentication rejected test-credential-ui-only' },
+              }),
         );
       });
     });
@@ -59,6 +61,7 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
       expect(screen.getByRole('button', { name: 'Save configuration' })).toBeEnabled(),
     );
     await user.selectOptions(screen.getByLabelText('Provider'), 'OPENAI_COMPATIBLE');
+    await user.selectOptions(screen.getByLabelText(/API protocol/), 'CHAT_COMPLETIONS');
     const baseUrl = screen.getByRole('textbox', { name: /API base URL/ });
     await user.clear(baseUrl);
     await user.type(baseUrl, providerUrl);
@@ -75,11 +78,15 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
     await user.click(screen.getByRole('button', { name: 'Test connection' }));
     expect(await screen.findByText('Connection test passed · this session')).toBeInTheDocument();
     expect(requests.at(-1)?.model).toBe('ui-test-model');
-    expect(requests.at(-1)?.messages.at(-1)?.content).toBe('Connection test only. Reply OK.');
+    expect(requests.at(-1)?.messages.at(-1)?.content).toBe('Reply OK.');
     responseStatus = 401;
     await user.click(screen.getByRole('button', { name: 'Test connection' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Provider rejected the API key');
-    expect(document.body.textContent).not.toContain('upstream body must not reach the UI');
+    const diagnostics = await screen.findByRole('region', { name: 'Connection test diagnostics' });
+    await waitFor(() => expect(diagnostics).toHaveTextContent('Provider rejected the API key'));
+    expect(within(diagnostics).getByText('401')).toBeVisible();
+    expect(diagnostics).toHaveTextContent(`${providerUrl}/chat/completions`);
+    expect(diagnostics).toHaveTextContent('Fixture authentication rejected [REDACTED]');
+    expect(document.body.textContent).not.toContain('test-credential-ui-only');
     expect(screen.queryByText('Connection test passed · this session')).not.toBeInTheDocument();
   });
   it('captures requirements through the real project endpoint without calling the provider', async () => {

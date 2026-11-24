@@ -1,0 +1,47 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/engineering-requirements
+			3 container REQ-038 · Target Normal Operation Battery Life
+				4 heading REQ-038 · Target Normal Operation Battery Life, Value: 2
+					5 text REQ-038 · Target Normal Operation Battery Life
+				6 text Original extraction provenance is preserved after engineer edits.
+				7 button Close details
+				8 text User stated
+				9 text Pending review
+				10 text Unverified
+				11 text The target battery life for normal operation shall be 5 h to 7 h, subject to power-budget verification.
+				12 description list
+					13 text Target
+					14 container
+						15 text 5 to 7 days
+					16 text Original source text
+					17 text Target 5–7 days of normal operation, subject to power-budget verification.
+					18 text Original extraction rationale
+					19 text Explicit target duration range, though usage profile is unspecified.
+					20 text Original extraction confidence
+					21 container
+						22 text HIGH  · not engineering correctness
+					23 text Analysis ID / content revision / record revision
+					24 container
+						25 text 1f335183-0926-442a-aa4b-f07c141d9260  /  1  / 1
+					26 text Assumptions
+					27 text None recorded
+					28 text Dependencies
+					29 text None recorded
+					30 text Created / updated
+					31 container
+						32 text 22 Nov 2026 at 17:08:10 UTC  / 22 Nov 2026 at 17:08:10 UTC
+	33 close button
+	34 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	35 minimize button
+	36 text PCB Architect AI
+37 menu bar
+	38 PCB Architect AI
+	39 File
+	40 Edit
+	41 View
+	42 Window
+	43 Help
+
+The focused UI element is 7 button Close details

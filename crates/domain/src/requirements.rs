@@ -252,6 +252,60 @@ pub struct RequirementExtractionResult {
     pub conflicts: Vec<DraftConflict>,
     pub summary: String,
 }
+impl DraftRequirement {
+    /// Validate one AI extraction record in its original dependency-index context.
+    pub fn validate_extracted(
+        &self,
+        source: &str,
+        index: usize,
+        count: usize,
+    ) -> Result<(), DomainError> {
+        self.content.validate()?;
+        if self.origin == RequirementOrigin::EngineerAdded {
+            return Err(DomainError("AI cannot declare engineer-added requirements"));
+        }
+        bounded(&self.rationale, 2000, true)?;
+        bounded(
+            &self.source_text,
+            4000,
+            self.origin == RequirementOrigin::UserStated,
+        )?;
+        if !self.source_text.is_empty() && !source.contains(&self.source_text) {
+            return Err(DomainError(
+                "Source text must be an exact excerpt of submitted input",
+            ));
+        }
+        crate::requirement_quantities::validate(self)?;
+        // A numeric inference must be submitted as a clarification/assumption,
+        // not silently promoted to a concrete product constraint.
+        if self.origin == RequirementOrigin::AiInferred
+            && (self.content.target.as_ref().is_some_and(|v| {
+                matches!(
+                    v,
+                    EngineeringValue::Number(_)
+                        | EngineeringValue::Range { .. }
+                        | EngineeringValue::Dimensions(_)
+                )
+            }) || self.content.minimum.is_some()
+                || self.content.maximum.is_some()
+                || self.content.tolerance.is_some())
+        {
+            return Err(DomainError(
+                "AI-inferred numeric constraints require explicit engineer input; report an assumption or missing information instead",
+            ));
+        }
+        if self.assumptions.len() > 20 || self.dependencies.len() > count {
+            return Err(DomainError("Too many assumptions or dependencies"));
+        }
+        for a in &self.assumptions {
+            bounded(a, 1000, true)?;
+        }
+        if self.dependencies.iter().any(|i| *i >= count || *i == index) {
+            return Err(DomainError("Invalid dependency index"));
+        }
+        Ok(())
+    }
+}
 impl RequirementExtractionResult {
     pub fn validate(&self, source: &str) -> Result<(), DomainError> {
         bounded(source, 30_000, true)?;
@@ -261,49 +315,7 @@ impl RequirementExtractionResult {
         }
         let count = self.requirements.len();
         for (index, r) in self.requirements.iter().enumerate() {
-            r.content.validate()?;
-            if r.origin == RequirementOrigin::EngineerAdded {
-                return Err(DomainError("AI cannot declare engineer-added requirements"));
-            }
-            bounded(&r.rationale, 2000, true)?;
-            bounded(
-                &r.source_text,
-                4000,
-                r.origin == RequirementOrigin::UserStated,
-            )?;
-            if !r.source_text.is_empty() && !source.contains(&r.source_text) {
-                return Err(DomainError(
-                    "Source text must be an exact excerpt of submitted input",
-                ));
-            }
-            crate::requirement_quantities::validate(r)?;
-            // A numeric inference must be submitted as a clarification/assumption,
-            // not silently promoted to a concrete product constraint.
-            if r.origin == RequirementOrigin::AiInferred
-                && (r.content.target.as_ref().is_some_and(|v| {
-                    matches!(
-                        v,
-                        EngineeringValue::Number(_)
-                            | EngineeringValue::Range { .. }
-                            | EngineeringValue::Dimensions(_)
-                    )
-                }) || r.content.minimum.is_some()
-                    || r.content.maximum.is_some()
-                    || r.content.tolerance.is_some())
-            {
-                return Err(DomainError(
-                    "AI-inferred numeric constraints require explicit engineer input; report an assumption or missing information instead",
-                ));
-            }
-            if r.assumptions.len() > 20 || r.dependencies.len() > count {
-                return Err(DomainError("Too many assumptions or dependencies"));
-            }
-            for a in &r.assumptions {
-                bounded(a, 1000, true)?;
-            }
-            if r.dependencies.iter().any(|i| *i >= count || *i == index) {
-                return Err(DomainError("Invalid dependency index"));
-            }
+            r.validate_extracted(source, index, count)?;
         }
         for group in [
             &self.missing_information,

@@ -210,6 +210,16 @@ function ProviderForm({
     !saved?.config || JSON.stringify(config) !== JSON.stringify(saved.config) || key !== '';
   async function save(event: FormEvent) {
     event.preventDefault();
+    let openAiHost = false;
+    try {
+      openAiHost = new URL(config.base_url).hostname === 'api.openai.com';
+    } catch {
+      // The backend validates malformed URLs.
+    }
+    if ((openAiHost || ['OPENAI', 'OPENROUTER'].includes(config.provider)) && !key.trim()) {
+      setError('Re-enter the API key before saving. A blank field replaces the saved key.');
+      return;
+    }
     const submittedKey = key;
     setKey('');
     setError('');
@@ -375,7 +385,8 @@ function ProviderForm({
           />
           <small id="credential-help">
             Stored key: {saved?.has_api_key ? 'set (never displayed)' : 'not set'}. Re-enter the key
-            when saving, or use Remove saved provider.
+            when saving. A blank field replaces the saved key; it does not keep it. Use Remove saved
+            provider to remove the configuration.
           </small>
         </div>
         <div className="form-actions">

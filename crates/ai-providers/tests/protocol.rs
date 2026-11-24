@@ -318,3 +318,98 @@ async fn nested_json_error_echoes_are_redacted_and_unicode_bodies_are_byte_bound
         task.abort();
     }
 }
+
+#[test]
+fn official_openai_host_requires_key_even_with_generic_provider() {
+    for key in ["", "   "] {
+        let result = build_provider(
+            &config("https://api.openai.com/v1".into(), ApiMode::Responses),
+            ApiKey::new(key.into()).unwrap(),
+        );
+        assert!(
+            matches!(result, Err(ai_providers::ProviderError::InvalidConfig(message)) if message.contains("re-enter"))
+        );
+    }
+    // Generic unauthenticated providers remain supported.
+    assert!(
+        build_provider(
+            &config("https://provider.test/v1".into(), ApiMode::Responses),
+            ApiKey::new(String::new()).unwrap(),
+        )
+        .is_ok()
+    );
+}
+
+#[tokio::test]
+async fn all_probes_send_saved_bearer_key_in_both_protocols() {
+    for mode in [ApiMode::Responses, ApiMode::ChatCompletions] {
+        let router = Router::new().fallback(any(move |request: Request| async move {
+            assert_eq!(request.headers()["authorization"], "Bearer fixture-key");
+            if request.method() == "GET" {
+                Json(json!({"data":[{"id":"gpt-5.5-pro"}]}))
+            } else {
+                let body: Value =
+                    serde_json::from_slice(&to_bytes(request.into_body(), 100_000).await.unwrap())
+                        .unwrap();
+                let structured =
+                    body.get("text").is_some() || body.get("response_format").is_some();
+                let text = if structured { r#"{"ok":true}"# } else { "OK" };
+                Json(match mode {
+                    ApiMode::Responses => response(text),
+                    ApiMode::ChatCompletions => json!({"choices":[{"message":{"content":text}}]}),
+                })
+            }
+        }));
+        let (base, task) = mock(router).await;
+        let mut cfg = config(base, mode);
+        cfg.structured_output = ai_providers::StructuredOutputMode::JsonSchema;
+        let provider = build_provider(&cfg, ApiKey::new("fixture-key".into()).unwrap()).unwrap();
+        for kind in [ProbeKind::Models, ProbeKind::Text, ProbeKind::Structured] {
+            assert!(provider.diagnose(kind).await.unwrap().connected);
+        }
+        task.abort();
+    }
+}
+
+#[tokio::test]
+async fn structured_failures_distinguish_incomplete_refusal_and_non_json_without_echoing_output() {
+    use ai_providers::ProviderError;
+    let schema = json!({"type":"object","properties":{"ok":{"type":"boolean"}},"required":["ok"],"additionalProperties":false});
+    for (body, expected) in [
+        (json!({"status":"incomplete","output":[]}), "incomplete"),
+        (
+            json!({"status":"completed","output":[{"type":"message","content":[{"type":"refusal","refusal":"private text"}]}]}),
+            "refusal",
+        ),
+        (response("private non-JSON output"), "json"),
+    ] {
+        let router = Router::new().route(
+            "/responses",
+            post(move || {
+                let body = body.clone();
+                async move { Json(body) }
+            }),
+        );
+        let (base, task) = mock(router).await;
+        let p = build_provider(
+            &config(base, ApiMode::Responses),
+            ApiKey::new("fixture-key".into()).unwrap(),
+        )
+        .unwrap();
+        let error = p
+            .structured(StructuredRequest {
+                system_prompt: "test",
+                prompt: "test",
+                schema: &schema,
+            })
+            .await
+            .unwrap_err();
+        assert!(match expected {
+            "incomplete" => matches!(error, ProviderError::IncompleteResponse),
+            "refusal" => matches!(error, ProviderError::RefusedResponse),
+            _ => matches!(error, ProviderError::InvalidStructuredJson),
+        });
+        assert!(!error.to_string().contains("private"));
+        task.abort();
+    }
+}

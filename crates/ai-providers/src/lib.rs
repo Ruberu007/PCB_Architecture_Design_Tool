@@ -161,6 +161,12 @@ pub enum ProviderError {
     Http(u16),
     #[error("Provider returned an invalid or oversized response")]
     InvalidResponse,
+    #[error("Provider output was not valid structured JSON")]
+    InvalidStructuredJson,
+    #[error("Provider response was incomplete or reached its output limit")]
+    IncompleteResponse,
+    #[error("Provider declined to generate the requested output")]
+    RefusedResponse,
 }
 
 #[derive(Debug, Serialize)]
@@ -258,13 +264,14 @@ impl OpenAiCompatible {
                 "Base URL cannot contain credentials, query parameters, or fragments",
             ));
         }
-        if matches!(
+        if (matches!(
             config.provider,
             ProviderKind::OpenAi | ProviderKind::OpenRouter
-        ) && key.is_empty()
+        ) || url.host_str() == Some("api.openai.com"))
+            && key.0.trim().is_empty()
         {
             return Err(ProviderError::InvalidConfig(
-                "This provider requires an API key",
+                "This provider requires an API key; re-enter the key when saving settings",
             ));
         }
         if !(5..=600).contains(&config.request_timeout_seconds)
@@ -369,11 +376,11 @@ impl OpenAiCompatible {
         let value: serde_json::Value =
             serde_json::from_slice(&response.bytes).map_err(|_| ProviderError::InvalidResponse)?;
         let (text, usage) = self.decode(&value)?;
-        if is_structured && !self.key.is_empty() {
+        if is_structured {
             let decoded: serde_json::Value =
-                serde_json::from_str(&text).map_err(|_| ProviderError::InvalidResponse)?;
+                serde_json::from_str(&text).map_err(|_| ProviderError::InvalidStructuredJson)?;
             // Check decoded strings/keys too: Unicode JSON escapes must not bypass credential protection.
-            if contains_secret(&decoded, self.key.0.as_str()) {
+            if !self.key.is_empty() && contains_secret(&decoded, self.key.0.as_str()) {
                 return Err(ProviderError::InvalidResponse);
             }
         }

@@ -1,0 +1,12 @@
+{
+  "owned_servers": {
+    "65967": "STOP_SIGNAL_SENT",
+    "65968": "STOP_SIGNAL_SENT",
+    "65992": "STOP_SIGNAL_SENT"
+  },
+  "owned_ports_closed": {
+    "5173": true,
+    "61647": true,
+    "61688": true
+  }
+}

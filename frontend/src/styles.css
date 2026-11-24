@@ -2492,6 +2492,9 @@ textarea {
     flex-wrap: wrap;
     gap: 10px;
   }
+  .panel-heading > div:first-child {
+    flex: 1 0 100%;
+  }
   .app-topbar > .button {
     flex-shrink: 0;
   }
@@ -2692,5 +2695,10 @@ td strong,
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.about-acknowledgements h3 { margin: 0; }
-.workspace-footer > .button { white-space: normal; text-align: left; }
+.about-acknowledgements h3 {
+  margin: 0;
+}
+.workspace-footer > .button {
+  white-space: normal;
+  text-align: left;
+}

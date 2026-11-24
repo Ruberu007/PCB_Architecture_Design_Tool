@@ -129,7 +129,18 @@ impl OpenAiCompatible {
                     .and_then(Value::as_str)
                     == Some("length")
                 {
-                    return Err(ProviderError::InvalidResponse);
+                    return Err(ProviderError::IncompleteResponse);
+                }
+                if value
+                    .pointer("/choices/0/message/refusal")
+                    .and_then(Value::as_str)
+                    .is_some_and(|s| !s.is_empty())
+                    || value
+                        .pointer("/choices/0/finish_reason")
+                        .and_then(Value::as_str)
+                        == Some("content_filter")
+                {
+                    return Err(ProviderError::RefusedResponse);
                 }
                 (
                     value
@@ -144,6 +155,9 @@ impl OpenAiCompatible {
                 )
             }
             ApiMode::Responses => {
+                if value.get("status").and_then(Value::as_str) == Some("incomplete") {
+                    return Err(ProviderError::IncompleteResponse);
+                }
                 if value
                     .get("status")
                     .and_then(Value::as_str)
@@ -163,6 +177,9 @@ impl OpenAiCompatible {
                     }
                     if let Some(content) = item.get("content").and_then(Value::as_array) {
                         for part in content {
+                            if part.get("type").and_then(Value::as_str) == Some("refusal") {
+                                return Err(ProviderError::RefusedResponse);
+                            }
                             if part.get("type").and_then(Value::as_str) == Some("output_text")
                                 && let Some(chunk) = part.get("text").and_then(Value::as_str)
                             {

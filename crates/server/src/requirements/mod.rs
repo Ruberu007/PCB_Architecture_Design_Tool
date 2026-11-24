@@ -12,7 +12,7 @@ use serde::Deserialize;
 use std::time::Instant;
 use uuid::Uuid;
 
-pub const PROMPT_VERSION: &str = "requirements-v2-qa3";
+pub const PROMPT_VERSION: &str = "requirements-v4-typed-contract";
 pub const SYSTEM_PROMPT: &str = include_str!("../prompts/requirements-v1.txt");
 pub const EXTRACTION_SCHEMA: &str =
     include_str!("../../../domain/schema/requirements-extraction-v1.json");
@@ -34,22 +34,46 @@ impl RequirementExtractionService {
             })
             .await
             .map_err(|error| match error {
-                ProviderError::InvalidResponse => invalid_output(),
+                ProviderError::InvalidResponse => invalid_output("Provider response was empty, malformed, oversized, or echoed a credential. Check the selected API protocol and structured-output support."),
+                ProviderError::InvalidStructuredJson => invalid_output("Provider output was not valid JSON. Select strict JSON schema if supported; JSON-object mode alone does not enforce the extraction schema."),
+                ProviderError::IncompleteResponse => invalid_output("Provider response was incomplete or reached its output limit. Try a smaller input or review the provider's generation limits."),
+                ProviderError::RefusedResponse => invalid_output("Provider declined to generate structured output. Review the input; no partial requirements were accepted."),
                 other => ApiError::from(other),
             })?;
-        let value: serde_json::Value =
-            serde_json::from_str(&response.text).map_err(|_| invalid_output())?;
-        if !schema::valid(&value, &schema) {
-            return Err(invalid_output());
+        let value: serde_json::Value = serde_json::from_str(&response.text).map_err(|_| {
+            invalid_output(
+                "Provider output was not valid JSON. Select strict JSON schema if supported.",
+            )
+        })?;
+        if let Some(failure) = schema::failure(&value, &schema) {
+            return Err(invalid_output(&failure));
         }
-        let result: RequirementExtractionResult =
-            serde_json::from_value(value).map_err(|_| invalid_output())?;
-        result.validate(text).map_err(|_| invalid_output())?;
+        let result: RequirementExtractionResult = serde_json::from_value(value).map_err(|_| {
+            invalid_output("JSON fields do not match the requirements extraction format.")
+        })?;
+        result.validate(text).map_err(|error| {
+            let record = result.requirements.iter().enumerate().find(|(index, r)| {
+                r.validate_extracted(text, *index, result.requirements.len())
+                    .is_err()
+            });
+            match record {
+                Some((index, _)) => {
+                    invalid_output(&format!("Requirement {}: {}", index + 1, error))
+                }
+                None => invalid_output(&error.to_string()),
+            }
+        })?;
         Ok(result)
     }
 }
-fn invalid_output() -> ApiError {
-    ApiError(StatusCode::BAD_GATEWAY,"INVALID_EXTRACTION","The provider returned invalid or empty structured requirements. Nothing was saved. Review the input and structured-output settings, then retry.".into())
+fn invalid_output(reason: &str) -> ApiError {
+    ApiError(
+        StatusCode::BAD_GATEWAY,
+        "INVALID_EXTRACTION",
+        format!(
+            "Structured requirement extraction was rejected. {reason} Nothing was saved. Review the input and structured-output settings before retrying."
+        ),
+    )
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -164,7 +188,7 @@ pub async fn analyze(
             Ok(Json(state.store.requirement_workspace(project).await?))
         }
         Err(error) => {
-            tracing::warn!(project_id=%project,error_code=error.1,duration_ms=start.elapsed().as_millis() as u64,"Requirement analysis failed");
+            tracing::warn!(project_id=%project,error_code=error.1,failure_reason=%error.2,duration_ms=start.elapsed().as_millis() as u64,"Requirement analysis failed");
             Err(error)
         }
     }

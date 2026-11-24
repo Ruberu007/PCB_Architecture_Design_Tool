@@ -1,0 +1,109 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/reference-architectures
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 container (expanded) Secondary Actions: Collapse
+						20 summary 02. Architecture Research, Value: on
+							21 text 02. Architecture Research
+						22 link Manufacturer References, Value: tauri://localhost#/reference-architectures
+						23 link Architecture Comparison, Value: tauri://localhost#/architecture-comparison
+					24 summary 03. System Design, Value: off
+						25 text 03. System Design
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 02. Architecture Research
+				43 text Manufacturer References
+				44 text 02. ARCHITECTURE RESEARCH
+				45 heading Reference architectures, Value: 1
+					46 text Reference architectures
+				47 text Manufacturer-first research with explicit source trust and evidence.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 heading Research workspace, Value: 2
+					54 text Research workspace
+				55 text Discover technical sources, review quoted evidence, and identify manufacturer reference architectures.
+				56 button Refresh research
+				57 text Research coverage is not engineering verification. Approved for comparison does not select an architecture. AI summaries require source review.
+				58 heading Research from the approved baseline, Value: 2
+					59 text Research from the approved baseline
+				60 text 0 approved requirements · MANUAL_URLS · AI configured separately in Settings.
+				61 text Automatic search needs PCB_SEARCH_API_KEY for Brave Search on the server. Public document URL import is available below.
+				62 text Approve requirements in Engineering Requirements before starting research.
+				63 button (disabled) Select all approved
+				64 button Clear selection
+				65 button (disabled) Start research (0)
+				66 text Up to 6 queries, 8 sources, 4 AI calls per session.
+				67 text Public source URLs, one per line
+				68 text entry area (settable) Public source URLs, one per line, Value: [text entry area], Placeholder: https://manufacturer.example/document.pdf, Secondary Actions: Show Writing Tools
+					69 text https://manufacturer.example/document.pdf
+				70 button (disabled) Import and research URLs
+				71 tab group (selectable) Research views
+					72 tab (selected) Sources 0
+					73 tab (selectable) Evidence 0
+					74 tab (selectable) Coverage
+					75 tab (selectable) Architectures 0
+					76 tab (selectable) History
+				77 text Filter research
+				78 text field (settable) Filter research, Placeholder: ID, claim, title or requirement
+				79 text Trust tier
+				80 pop up button (collapsed) Trust tier, Value: All tiers, Secondary Actions: Expand
+				81 text Review status
+				82 pop up button (collapsed) Review status, Value: All statuses, Secondary Actions: Expand
+				83 container Sources results
+					84 heading Source library, Value: 2
+						85 text Source library
+					86 text No sources yet. Start research or import a technical document URL.
+				87 container Related engineering workspaces
+					88 link Architecture Comparison, Value: tauri://localhost#/architecture-comparison
+					89 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					90 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				91 text Local engineering services
+				92 text AI suggestions require evidence and engineer review.
+				93 button About & Acknowledgements
+		94 scroll bar (settable, float) 0
+	95 close button
+	96 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	97 minimize button
+	98 text PCB Architect AI
+99 menu bar
+	100 PCB Architect AI
+	101 File
+	102 Edit
+	103 View
+	104 Window
+	105 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/reference-architectures

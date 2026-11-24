@@ -101,6 +101,24 @@ async fn configuration_is_write_only_and_failed_updates_are_atomic() {
 }
 
 #[tokio::test]
+async fn blank_key_cannot_replace_saved_generic_openai_credentials() {
+    let app = application().await;
+    let mut input = json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"https://api.openai.com/v1","model":"gpt-5.5-pro","api_mode":"RESPONSES"},"api_key":"fixture-key"});
+    let (status, saved) = request(&app, "PUT", "/api/ai/config", input.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    for blank in ["", "   "] {
+        input["api_key"] = blank.into();
+        let (status, error) = request(&app, "PUT", "/api/ai/config", input.clone()).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(error.to_string().contains("re-enter"));
+        assert_eq!(
+            request(&app, "GET", "/api/ai/config", Value::Null).await.1,
+            saved
+        );
+    }
+}
+
+#[tokio::test]
 async fn malformed_config_errors_do_not_echo_credentials() {
     let app = application().await;
     let (status, response) = request(&app, "PUT", "/api/ai/config", json!({

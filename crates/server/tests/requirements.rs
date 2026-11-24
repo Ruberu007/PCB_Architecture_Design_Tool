@@ -7,7 +7,7 @@ use ai_providers::{
 };
 use async_trait::async_trait;
 use axum::{
-    Router,
+    Json, Router,
     body::{Body, to_bytes},
     http::{Request, StatusCode},
 };
@@ -861,4 +861,248 @@ async fn analysis_cache_prevents_provider_calls_after_review_and_concurrent_retr
     assert_eq!(status, StatusCode::OK, "{out}");
     assert_eq!(calls.load(Ordering::SeqCst), 3);
     assert_eq!(out["requirements"].as_array().unwrap().len(), 9);
+}
+
+#[tokio::test]
+async fn natural_number_formats_are_accepted_without_relaxing_numeric_provenance() {
+    for (title, value, units, excerpt) in [
+        (
+            "Retained measurements",
+            1000.,
+            "measurements",
+            "Retain the most recent 1,000 measurements.",
+        ),
+        (
+            "Communication range",
+            10.,
+            "m",
+            "Support at least 10 metres of communication range indoors.",
+        ),
+        (
+            "Measurement count",
+            1.,
+            "measurement",
+            "Take one measurement every second.",
+        ),
+        (
+            "Sampling interval",
+            1.,
+            "s",
+            "Take one measurement every second.",
+        ),
+        (
+            "Humidity accuracy",
+            3.,
+            "% RH",
+            "Humidity accuracy shall be 3% RH.",
+        ),
+    ] {
+        let text = format!("{INPUT}\n{excerpt}");
+        let mut value_json: Value = serde_json::from_str(OUTPUT).unwrap();
+        value_json["requirements"][0]["source_text"] = excerpt.into();
+        value_json["requirements"][0]["content"] = json!({"category":"SENSOR","title":title,"description":title,"requirement_type":"NUMERIC","target":{"kind":"NUMBER","value":value},"unit":units,"minimum":null,"maximum":null,"tolerance":null,"priority":"UNRESOLVED"});
+        let result = RequirementExtractionService::extract(
+            provider(&value_json.to_string()).as_ref(),
+            &text,
+        )
+        .await;
+        assert!(result.is_ok(), "{title}: {result:?}");
+        value_json["requirements"][0]["content"]["target"]["value"] = (value + 0.123).into();
+        let error = RequirementExtractionService::extract(
+            provider(&value_json.to_string()).as_ref(),
+            &text,
+        )
+        .await
+        .unwrap_err();
+        assert_eq!(error.1, "INVALID_EXTRACTION");
+        assert!(error.2.contains("Requirement 1:"));
+        assert!(error.2.contains("exact source excerpt and unit"));
+    }
+}
+
+#[tokio::test]
+async fn rejection_diagnostics_use_safe_schema_paths_and_preserve_atomic_persistence() {
+    let mut value: Value = serde_json::from_str(OUTPUT).unwrap();
+    value["requirements"][0]["content"]
+        .as_object_mut()
+        .unwrap()
+        .remove("title");
+    let error = RequirementExtractionService::extract(provider(&value.to_string()).as_ref(), INPUT)
+        .await
+        .unwrap_err();
+    assert!(error.2.contains("extraction.requirements[0].content.title"));
+    assert!(error.2.contains("required field is missing"));
+    value["requirements"][0]["content"]["title"] =
+        "private-provider-text-not-for-diagnostics".into();
+    value["private-provider-key-not-for-diagnostics"] =
+        "private-provider-value-not-for-diagnostics".into();
+    let error = RequirementExtractionService::extract(provider(&value.to_string()).as_ref(), INPUT)
+        .await
+        .unwrap_err();
+    assert!(error.2.contains("unexpected fields"));
+    assert!(!error.2.contains("private-provider"));
+    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
+    let config = ProviderConfig {
+        provider: ProviderKind::OpenAiCompatible,
+        model: "mock".into(),
+        base_url: "http://127.0.0.1:1/v1".into(),
+        structured_output: Default::default(),
+        api_mode: Default::default(),
+        request_timeout_seconds: 180,
+        test_max_output_tokens: 4096,
+    };
+    let app = app(AppState::with_provider(
+        store,
+        config,
+        provider(&value.to_string()),
+    ));
+    let id = project(&app).await;
+    let path = format!("/api/projects/{id}/requirements");
+    let before = request(&app, "GET", &path, Value::Null).await.1;
+    let (status, failure) = request(
+        &app,
+        "POST",
+        &format!("{path}/analyze"),
+        json!({"text":INPUT}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_GATEWAY);
+    assert!(
+        failure["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("Nothing was saved")
+    );
+    assert_eq!(request(&app, "GET", &path, Value::Null).await.1, before);
+}
+
+#[tokio::test]
+async fn responses_adapter_and_extraction_service_accept_full_schema_and_classify_failures() {
+    use ai_providers::{ApiKey, ApiMode, StructuredOutputMode, build_provider};
+    use axum::{extract::State, routing::post};
+    use std::sync::Mutex;
+    let mut output: Value = serde_json::from_str(OUTPUT).unwrap();
+    let excerpt = "Retain the most recent 1,000 measurements.";
+    output["requirements"][0]["source_text"] = excerpt.into();
+    output["requirements"][0]["content"] = json!({"category":"STORAGE","title":"Retained measurements","description":"Retained measurements","requirement_type":"QUANTITY","target":{"kind":"NUMBER","value":1000},"unit":"measurements","minimum":null,"maximum":null,"tolerance":null,"priority":"UNRESOLVED"});
+    let envelope = |text: String| json!({"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":text}]}]});
+    let response = Arc::new(Mutex::new(envelope(output.to_string())));
+    let router = Router::new()
+        .route(
+            "/v1/responses",
+            post(
+                |State(response): State<Arc<Mutex<Value>>>,
+                 headers: axum::http::HeaderMap,
+                 Json(body): Json<Value>| async move {
+                    assert_eq!(headers["authorization"], "Bearer fixture-key");
+                    assert_eq!(body["text"]["format"]["strict"], true);
+                    assert_eq!(
+                        body["text"]["format"]["schema"],
+                        serde_json::from_str::<Value>(pcb_server::requirements::EXTRACTION_SCHEMA)
+                            .unwrap()
+                    );
+                    Json(response.lock().unwrap().clone())
+                },
+            ),
+        )
+        .with_state(response.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let task = tokio::spawn(async move { axum::serve(listener, router).await.unwrap() });
+    let config = ProviderConfig {
+        provider: ProviderKind::OpenAiCompatible,
+        base_url: format!("http://{address}/v1"),
+        model: "fixture-model".into(),
+        structured_output: StructuredOutputMode::JsonSchema,
+        api_mode: ApiMode::Responses,
+        request_timeout_seconds: 180,
+        test_max_output_tokens: 4096,
+    };
+    let provider = build_provider(&config, ApiKey::new("fixture-key".into()).unwrap()).unwrap();
+    let text = format!("{INPUT}\n{excerpt}");
+    assert_eq!(
+        RequirementExtractionService::extract(provider.as_ref(), &text)
+            .await
+            .unwrap()
+            .requirements
+            .len(),
+        9
+    );
+    for (body, expected) in [
+        (
+            envelope("private malformed result".into()),
+            "not valid JSON",
+        ),
+        (
+            json!({"status":"incomplete","output":[]}),
+            "response was incomplete",
+        ),
+        (
+            json!({"status":"completed","output":[{"type":"message","content":[{"type":"refusal","refusal":"private refusal"}]}]}),
+            "declined",
+        ),
+    ] {
+        *response.lock().unwrap() = body;
+        let error = RequirementExtractionService::extract(provider.as_ref(), &text)
+            .await
+            .unwrap_err();
+        assert_eq!(error.1, "INVALID_EXTRACTION");
+        assert!(error.2.contains(expected), "{}", error.2);
+        assert!(error.2.contains("Nothing was saved"));
+        assert!(!error.2.contains("private"));
+        assert!(!error.2.contains("fixture-key"));
+    }
+    task.abort();
+}
+
+#[tokio::test]
+async fn wristband_days_and_typed_contract_are_supported_without_accepting_mismatched_targets() {
+    let excerpt = "Target 5–7 days of normal operation, subject to power-budget verification.";
+    let text = format!("{INPUT}\n{excerpt}");
+    let mut output: Value = serde_json::from_str(OUTPUT).unwrap();
+    output["requirements"][0]["source_text"] = excerpt.into();
+    output["requirements"][0]["content"] = json!({"category":"BATTERY","title":"Normal operation runtime","description":"Normal operation runtime target","requirement_type":"RANGE","target":{"kind":"RANGE","value":{"minimum":5,"maximum":7}},"unit":"days","minimum":null,"maximum":null,"tolerance":null,"priority":"UNRESOLVED"});
+    assert!(
+        RequirementExtractionService::extract(provider(&output.to_string()).as_ref(), &text)
+            .await
+            .is_ok()
+    );
+    for kind in [
+        "NUMERIC",
+        "DURATION",
+        "QUANTITY",
+        "BOOLEAN",
+        "TEXT",
+        "INTERFACE",
+        "DIMENSION",
+        "ENUM",
+    ] {
+        output["requirements"][0]["content"]["requirement_type"] = kind.into();
+        let error =
+            RequirementExtractionService::extract(provider(&output.to_string()).as_ref(), &text)
+                .await
+                .unwrap_err();
+        assert_eq!(error.1, "INVALID_EXTRACTION");
+        assert!(
+            error
+                .2
+                .contains("extraction.requirements[0].content.target"),
+            "{}",
+            error.2
+        );
+    }
+    output["requirements"][0]["content"]["requirement_type"] = "RANGE".into();
+    output["requirements"][0]["content"]["maximum"] = 7.into();
+    let error =
+        RequirementExtractionService::extract(provider(&output.to_string()).as_ref(), &text)
+            .await
+            .unwrap_err();
+    assert!(error.2.contains(".content.maximum"));
+    output["requirements"][0]["content"]["maximum"] = Value::Null;
+    output["requirements"][0]["content"]["target"]["value"]["maximum"] = 8.into();
+    let error =
+        RequirementExtractionService::extract(provider(&output.to_string()).as_ref(), &text)
+            .await
+            .unwrap_err();
+    assert!(error.2.contains("Requirement 1:"));
 }

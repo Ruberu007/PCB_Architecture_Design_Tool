@@ -1,0 +1,313 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/requirements
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 container (expanded) Secondary Actions: Collapse
+						18 summary 01. Requirements, Value: on
+							19 text 01. Requirements
+						20 link Natural Language Input, Value: tauri://localhost#/requirements
+						21 link Structured Requirements, Value: tauri://localhost#/engineering-requirements
+					22 summary 02. Architecture Research, Value: off
+						23 text 02. Architecture Research
+					24 summary 03. System Design, Value: off
+						25 text 03. System Design
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 01. Requirements
+				43 text Natural Language Input
+				44 text 01. REQUIREMENTS
+				45 heading Product requirements, Value: 1
+					46 text Product requirements
+				47 text Capture product intent before making engineering decisions.
+				48 container
+					49 text The configured model accepted the test. Engineering information remains unverified.
+					50 button Dismiss notification
+				51 container Engineering context
+					52 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					53 link Project actions, Value: tauri://localhost#/project-settings
+				54 heading Product intent, Value: 2
+					55 text Product intent
+				56 text Functions, constraints, operating conditions, and unknowns.
+				57 text Unverified
+				58 container
+					59 text Project name
+					60 text field (disabled, settable) Project name, Value: Industrial Safety Wristband — Test, Placeholder: e.g. Wearable GPS Tracker
+					61 text Project description
+					62 text entry area (disabled, settable) Project description, Placeholder: Product purpose and context, Value: Test project for worker and traveler location tracking, terrestrial connectivity, and satellite emergency messaging. Engineering evaluation only.
+						63 text Test project for worker and traveler location tracking, terrestrial connectivity, and satellite emergency messaging. Engineering evaluation only.
+					64 text Natural-language requirements
+					65 text entry area (disabled, settable) Natural-language requirements Plain text · engineer-authored intent 5,705 / 30,000, Value: Design a compact, low-power, battery-operated industrial safety wristband capable of tracking workers/ travelers and transmitting emergency alerts through terrestrial and satellite communication networks.
+
+1. Location Tracking Requirements
+
+- GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+- Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+- Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+- Bluetooth Low Energy (BLE): Support indoor positioning using BLE beacons and gateways.
+- LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+- Automatically select the most suitable positioning method based on location, signal availability and power consumption.
+- Support configurable location tracking intervals.
+
+2. Cellular Communication Requirements
+
+- Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+- Transmit location coordinates and device status to a remote monitoring platform.
+- Support SIM/eSIM connectivity.
+- Support low-power operating modes, including PSM and eDRX where available.
+- Automatically reconnect after network loss.
+- Evaluate cellular module power consumption, network coverage and commercial availability.
+
+3. Satellite Communication Requirements
+
+- Mandatory: Support emergency SOS communication through a commercially available satellite communication network.
+- Evaluate 3GPP Release 17 NB-NTN and alternative satellite IoT technologies.
+- Investigate satellite-compatible communication modules, including Nordic nRF9151 and other suitable solutions.
+- Support emergency transmission when cellular networks are unavailable.
+- Transmit device ID, last known GNSS coordinates, location timestamp, battery status and emergency information.
+- Evaluate satellite coverage, antenna requirements, transmission power, network compatibility and subscription requirements.
+- Do not assume satellite communication is available indoors or underground.
+
+4. Emergency and Safety Requirements
+
+- Dedicated physical SOS emergency button.
+- Automatic fall detection using an accelerometer/IMU.
+- Optional worker inactivity detection.
+- Vibration motor and LED indicators for emergency confirmation.
+- Store location and emergency information during network outages.
+- Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+- Prioritize emergency communication over normal location reporting.
+
+5. Processing and Hardware Requirements
+
+- Use an ultra-low-power MCU suitable for wearable applications.
+- Evaluate Nordic nRF54L15, nRF9151 and other suitable commercial devices.
+- Support GNSS, cellular, satellite, BLE and optional additional communication modules.
+- Include watchdog, RTC, secure boot and firmware update capability.
+- Minimize PCB size, component count and power consumption.
+
+6. Battery and Power Requirements
+
+- Rechargeable single-cell Li-ion/LiPo battery.
+- Evaluate 500–1000 mAh battery capacities.
+- Target 5–7 days of normal operation, subject to power-budget verification.
+- Support deep sleep, periodic wake-up and automatic peripheral power control.
+- Include battery charging, protection, fuel gauge and temperature monitoring.
+- Reserve sufficient battery energy for emergency communication.
+- Evaluate peak current requirements for cellular and satellite transmissions.
+
+7. RF and Antenna Requirements
+
+- Use compact antennas suitable for wrist-worn devices.
+- Evaluate GNSS, cellular, NTN, BLE, Wi-Fi and optional LoRa/UWB antennas.
+- Consider human-body absorption, antenna detuning, RF interference and isolation.
+- Include impedance matching and RF testing provisions where required.
+- Prioritize manufacturer-supported antenna designs and reference layouts.
+
+8. Industrial and Mechanical Requirements
+
+- Compact wristband form factor.
+- Target IP67 water and dust resistance.
+- Industrial operating temperature target: -20°C to +60°C.
+- Resistance to vibration, sweat, moisture and mechanical impact.
+- Magnetic pogo-pin or equivalent compact charging interface.
+- Secure and durable wrist strap.
+
+9. Security Requirements
+
+- Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+
+10. Architecture and Component Selection
+
+Evaluate multiple hardware architectures:
+
+1. Integrated LTE-M/NB-IoT/NTN modem with BLE and GNSS.
+2. LTE Cat-1 bis modem + dedicated satellite modem + GNSS + BLE MCU.
+3. Low-power MCU + cellular + LoRa/LR-FHSS + satellite-compatible communication.
+4. Alternative manufacturer-supported architectures offering lower power, cost or PCB area.
+
+Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+
+Final Objective: Identify the most practical, commercially manufacturable, low-power PCB architecture for an industrial wearable wristband supporting multi-technology location tracking, reliable terrestrial communication and satellite-based emergency messaging.
+
+Recommend only real manufacturer components with verifiable datasheets and reference designs. Clearly identify unsupported requirements, technical limitations and missing hardware blocks., Placeholder: Design a low-power wearable panic button supporting LTE Cat-1 bis, GNSS, BLE, USB-C charging and a rechargeable Li-Po battery…
+						66 text Design a compact, low-power, battery-operated industrial safety wristband capable of tracking workers/ travelers and transmitting emergency alerts through terrestrial and satellite communication networks.
+
+1. Location Tracking Requirements
+
+- GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+- Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+- Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+- B
+					67 text Plain text · engineer-authored intent 5,705 / 30,000
+					68 button (disabled) Save as new project
+					69 button (disabled) Analyzing…
+					70 button (disabled) Clear
+				71 text Analyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; edit project identity in Project Settings.
+				72 text Analyzing product requirements with the configured provider…
+				73 text Analysis creates unapproved, unverified drafts for this saved project. Review results below before continuing.
+				74 heading Analysis readiness, Value: 2
+					75 text Analysis readiness
+				76 text Review product intent before requesting extraction.
+				77 description list
+					78 text Provider
+					79 text OpenAI-compatible
+					80 text Model
+					81 text gpt-5.4
+					82 text Connection
+					83 text Connected
+					84 text Input length
+					85 container
+						86 text 5,705  / 30,000 characters
+				87 text Include functions, constraints, operating conditions, and known uncertainties. Extraction remains unverified until reviewed.
+				88 link Configure provider, Value: tauri://localhost#/ai-settings
+				89 text  ·
+				90 link Open structured requirements, Value: tauri://localhost#/engineering-requirements
+				91 text  ·
+				92 link Edit project identity, Value: tauri://localhost#/project-settings
+				93 heading Requirement history, Value: 2
+					94 text Requirement history
+				95 text Versions captured during this session
+				96 text No versions captured this session.
+				97 text The current saved text is loaded. Persistent version metadata is not provided by the API.
+				98 heading Writing useful requirements, Value: 2
+					99 text Writing useful requirements
+				100 content list
+					101 container State required functions and interfaces.
+						102 list marker •
+						103 text State required functions and interfaces.
+					104 container Include known electrical and environmental limits.
+						105 list marker •
+						106 text Include known electrical and environmental limits.
+					107 container Separate mandatory constraints from preferences.
+						108 list marker •
+						109 text Separate mandatory constraints from preferences.
+					110 container Call out unknown values and uncertainties.
+						111 list marker •
+						112 text Call out unknown values and uncertainties.
+					113 container Keep source documents for evidence review.
+						114 list marker •
+						115 text Keep source documents for evidence review.
+				116 container Extraction review
+					117 text ENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.
+					118 text Analyzing requirements…
+					119 text Project requirements
+					120 text 0
+					121 text Engineer approved
+					122 text 0
+					123 text Awaiting decision
+					124 text 0
+					125 text Engineering verified
+					126 text 0
+					127 heading Extracted requirements · engineer review, Value: 2
+						128 text Extracted requirements · engineer review
+					129 text Edit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.
+					130 button (disabled) Add requirement
+					131 container
+						132 checkbox Approved baseline only, Value: 0
+						133 text Approved baseline only
+					134 button (disabled) Reload
+					135 text 0 approved · persisted in this project
+					136 text field (settable) Search project requirements…
+					137 pop up button (collapsed) Filter by Category, Value: All category, Secondary Actions: Expand
+					138 pop up button (collapsed) Filter by Priority, Value: All priority, Secondary Actions: Expand
+					139 pop up button (collapsed) Filter by Origin, Value: All origin, Secondary Actions: Expand
+					140 pop up button (collapsed) Filter by Review, Value: All review, Secondary Actions: Expand
+					141 text 0 results
+					142 container
+						143 text Sort requirements
+						144 pop up button (collapsed) Sort requirements, Value: Requirement ID, Secondary Actions: Expand
+					145 table Persisted project engineering requirements
+						146 text Persisted project engineering requirements
+						147 row (selectable) ID
+CATEGORY
+REQUIREMENT
+TARGET / TYPE
+UNIT
+PRIORITY
+ORIGIN / CONFIDENCE
+HUMAN REVIEW
+VERIFICATION
+ACTIONS
+						148 row (selectable)
+							149 cell (selectable) Columns: 0-9, Value: No requirements yet. Analyze product intent or add a requirement manually.
+					150 heading Missing engineering information, Value: 2
+						151 text Missing engineering information
+					152 text AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+					153 text No items reported.
+					154 heading Ambiguities, Value: 2
+						155 text Ambiguities
+					156 text AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+					157 text No items reported.
+					158 heading AI assumptions, Value: 2
+						159 text AI assumptions
+					160 text AI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.
+					161 text No items reported.
+					162 heading Requirement conflicts, Value: 2
+						163 text Requirement conflicts
+					164 text Rule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.
+					165 text No obvious conflicts reported. This does not establish engineering feasibility.
+				166 container Related engineering workspaces
+					167 link Structured Requirements, Value: tauri://localhost#/engineering-requirements
+					168 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					169 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				170 container
+					171 text Local engineering services AI suggestions require evidence and engineer review.
+					172 button About & Acknowledgements
+		173 scroll bar (settable, float) 0.3384387
+	174 close button
+	175 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	176 minimize button
+	177 text PCB Architect AI
+178 menu bar
+	179 PCB Architect AI
+	180 File
+	181 Edit
+	182 View
+	183 Window
+	184 Help
+
+The focused UI element is 39 container

@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod provider_restore;
+
 use fs2::FileExt;
 use pcb_server::{AppState, CredentialPersistence, app, store::ProjectStore};
 use std::{
@@ -19,16 +21,6 @@ fn service() -> &'static str {
         "com.pcbarchitect.ai"
     }
 }
-#[derive(serde::Serialize, serde::Deserialize)]
-struct SavedProvider {
-    config: ai_providers::ProviderConfig,
-    api_key: String,
-}
-impl Drop for SavedProvider {
-    fn drop(&mut self) {
-        zeroize::Zeroize::zeroize(&mut self.api_key);
-    }
-}
 struct Credentials;
 impl CredentialPersistence for Credentials {
     fn clear(&self) -> Result<(), &'static str> {
@@ -44,7 +36,7 @@ impl CredentialPersistence for Credentials {
         let entry = keyring::Entry::new(service(), "provider")
             .map_err(|_| "Credential store unavailable")?;
         let value = zeroize::Zeroizing::new(
-            serde_json::to_string(&SavedProvider {
+            serde_json::to_string(&provider_restore::SavedProvider {
                 config: config.clone(),
                 api_key: key.into(),
             })
@@ -88,11 +80,11 @@ async fn startup(
     match keyring::Entry::new(service(), "provider").and_then(|entry| entry.get_password()) {
         Ok(value) => {
             let value = zeroize::Zeroizing::new(value);
-            let mut saved: SavedProvider = serde_json::from_str(&value)?;
-            let key = std::mem::take(&mut saved.api_key);
-            state.configure(saved.config.clone(), key).await.map_err(
-                |_| "Saved provider settings are invalid; restore access to the credential store",
-            )?;
+            if !provider_restore::restore(&state, &value).await {
+                tracing::warn!(
+                    "Saved AI settings could not be restored; manual engineering remains available; re-enter provider settings and key"
+                );
+            }
         }
         Err(keyring::Error::NoEntry) => {
             // Preserve explicit development/operator startup configuration when no OS entry exists.

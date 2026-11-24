@@ -66,3 +66,19 @@ The application API returns 200 for a completed diagnostic report; `status_code`
 - https://developers.openai.com/api/docs/models/gpt-5.5-pro
 - https://developers.openai.com/api/reference/resources/responses/methods/create
 - https://developers.openai.com/api/reference/resources/models/methods/list
+
+## Missing authentication after saving settings
+
+An upstream 401 body saying "Missing bearer or basic authentication in header" indicates missing authentication, rather than proving that a supplied key was rejected. Previously, an empty key could be saved with OPENAI_COMPATIBLE even when targeting api.openai.com; explicit saves replace credentials and do not retain a previous key. The adapter intentionally omits Authorization for keyless compatible servers.
+
+The official api.openai.com host now requires a nonblank key regardless of provider label. Rejected updates leave saved credentials intact. The form blocks blank saves for this host and explains replacement behavior. Other generic compatible servers may still be keyless. Regression tests assert Bearer headers on model, plain-text and structured probes for both protocols.
+
+For an already installed build, re-enter the key in the password field, save, confirm "Stored key: set", then list models and test plain text. No credential is returned in diagnostics. If the same error persists despite a saved key, investigate any proxy that could strip Authorization; do not publish keys or raw authenticated headers.
+
+Desktop restoration also treats invalid or obsolete saved AI settings as recoverable. It leaves OS credentials untouched, logs a generic repair message without saved values, and opens the app with AI unconfigured so projects and Settings remain accessible. Valid credentials still restore normally.
+
+## Requirements extraction rejection diagnostics
+
+Requirements extraction reports safe failure stages: incomplete/refused provider output, invalid JSON, schema field paths, or a specific numbered requirement that failed domain/provenance validation. Paths contain only checked-in schema names and indices, never provider-controlled field names or values. Rejected batches remain atomic: no analysis or requirements are persisted. Logs contain the same safe reason, not the generated response or key.
+
+The source-quantity guard understands well-formed English thousands groups (1,000), common metric spelling aliases, percent RH, and explicit written counts/intervals such as one measurement and every second. Stored source excerpts remain verbatim. Values and unit dimensions must still match the source; inferred quantities, wrong values and unrelated physical counts remain rejected. Prompt version requirements-v3-source-formats documents exact range/dimension target encoding and changes the extraction cache key.
