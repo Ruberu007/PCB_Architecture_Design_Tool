@@ -14,7 +14,10 @@ async fn dm(f: &Fixture, path: &str, input: Value, revision: Option<i64>) -> (St
     call(f,"POST",path,json!({"actor":"Synthetic architecture engineer","expected_fingerprint":w["fingerprint"],"expected_revision":revision,"input":input})).await
 }
 async fn ready_diagrams() -> Fixture {
-    let f = traceability_ready().await;
+    ready_diagrams_at("sqlite::memory:").await
+}
+async fn ready_diagrams_at(url: &str) -> Fixture {
+    let f = traceability_ready_at(url).await;
     let w = tw(&f).await;
     for issue in w["assessment"]["issues"].as_array().unwrap() {
         let(s,v)=tm(&f,"issues/review",json!({"issue_id":issue["id"],"status":"ACCEPTED_RISK","rationale":"Synthetic architecture fixture; incomplete evidence remains explicit","known_risk":"No production or electrical validation","corrective_action":"Validate before schematic development"}),None).await;
@@ -300,7 +303,10 @@ async fn serve_diagram_fixture() {
     if std::env::var("PCB_DIAGRAM_FIXTURE").is_err() {
         return;
     }
-    let f = ready_diagrams().await;
+    // A file, because an in-memory database is lost when a browser cancels a request and the
+    // only connection closes.
+    let file = std::env::temp_dir().join(format!("pcb-m12-fixture-{}.db", uuid::Uuid::new_v4()));
+    let f = ready_diagrams_at(&format!("sqlite://{}?mode=rwc", file.display())).await;
     println!(
         "MILESTONE 12 SYNTHETIC PROJECT {} API http://127.0.0.1:3142",
         f.p
