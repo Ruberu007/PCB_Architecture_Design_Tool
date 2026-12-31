@@ -982,6 +982,11 @@ impl FunctionalDecompositionService {
         model: Option<String>,
     ) -> Result<String, ApiError> {
         let s = FunctionalBlockService::current(w)?;
+        if result.blocks.is_empty() && !w.blocks.is_empty() {
+            return Err(ApiError::bad_request(
+                "Nothing new was found. Your blocks already cover the approved requirements",
+            ));
+        }
         if result.blocks.len() > 48
             || result.dependencies.len() > 96
             || result.interfaces.len() > 96

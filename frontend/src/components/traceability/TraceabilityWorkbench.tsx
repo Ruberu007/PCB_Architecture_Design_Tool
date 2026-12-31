@@ -1,3 +1,5 @@
+import { StepHint } from '../engineering/StepHint';
+import { traceabilityHint } from '../../progress/step-hints';
 import { useEngineerName } from '../../hooks/useEngineerName';
 import { plain, readable, when } from '../../utils/format';
 import { useState } from 'react';
@@ -197,6 +199,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
     rows = filtered.slice(currentPage * 20, currentPage * 20 + 20);
   return (
     <>
+      <StepHint path="/traceability">{traceabilityHint(w)}</StepHint>
       <Panel
         title="Engineering Traceability"
         description="Traceability links preserve engineering associations. Coverage and approval do not establish electrical correctness, physical validation or production readiness."

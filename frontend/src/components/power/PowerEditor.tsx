@@ -1,6 +1,32 @@
 import { plain, readable } from '../../utils/format';
 import type { Json, Schema, PowerWorkspace } from '../../types/power';
 const human = readable;
+/** "input_node_id" becomes "Input node". The full path stays as the accessible name. */
+const titleOf = (key: string) => {
+  const text = human(key.replace(/_ids?$/, ''));
+  return /^\d+$/.test(text)
+    ? `Item ${Number(text) + 1}`
+    : text.charAt(0).toUpperCase() + text.slice(1);
+};
+const lowToHigh = ['minimum', 'nominal', 'typical', 'maximum', 'peak'];
+/** Name first, then what it is, its connections, its values, and notes last. */
+function rank(key: string, schema: Schema) {
+  if (key === 'name') return 0;
+  if (/type$/.test(key)) return 1;
+  if (key === 'description') return 2;
+  if (/_id$/.test(key)) return 3;
+  if (lowToHigh.includes(key)) return 10 + lowToHigh.indexOf(key);
+  if (key === 'assumptions') return 41;
+  if (key === 'evidence_ids') return 40;
+  if (schema.type === 'array') return 30;
+  if (/voltage$/.test(key)) return 19;
+  return schema.type === 'object' ? 20 : 5;
+}
+const ordered = (schema: Schema) =>
+  Object.entries(schema.properties || {}).sort(([a, x], [b, y]) => rank(a, x) - rank(b, y));
+const isQuantity = (schema: Schema) =>
+  !!(schema.properties?.value && schema.properties.unit && schema.properties.origin);
+const NO_VALUE = 'UNKNOWN; engineer input required';
 function defaultValue(s: Schema, key = ''): Json {
   if (s.anyOf) {
     if (s.anyOf.some((x) => x.type === 'null')) return null;
@@ -37,13 +63,14 @@ export function PowerEditor({
 }) {
   const key = path.split('.').at(-1) || '';
   const label = human(path) || 'Power input';
+  const title = titleOf(key);
   if (schema.anyOf) {
     const nullable = schema.anyOf.some((x) => x.type === 'null');
     const actual = schema.anyOf.find((x) => x.type !== 'null')!;
     if (nullable && actual.type === 'number')
       return (
         <label>
-          {label}
+          {title}
           <input
             aria-label={label}
             type="number"
@@ -64,12 +91,51 @@ export function PowerEditor({
       />
     );
   }
+  if (schema.type === 'object' && isQuantity(schema)) {
+    const v = (value || {}) as Record<string, Json>;
+    const { value: amount, unit, ...source } = schema.properties!;
+    const field = (k: string, s: Schema) => (
+      <PowerEditor
+        key={k}
+        schema={s}
+        value={v[k] ?? defaultValue(s)}
+        onChange={(x) => onChange({ ...v, [k]: x })}
+        path={path ? `${path}.${k}` : k}
+        workspace={w}
+      />
+    );
+    return (
+      <div className="quantity" role="group" aria-label={title}>
+        <strong>{title}</strong>
+        <div className="quantity-row">
+          <PowerEditor
+            schema={amount}
+            value={v.value ?? defaultValue(amount)}
+            onChange={(x) => {
+              // The stored note must agree with the value: a typed number is no longer unknown.
+              const note = String(v.rationale ?? '');
+              const rationale =
+                x === null ? NO_VALUE : note.startsWith('UNKNOWN') ? 'Entered by engineer' : note;
+              onChange({ ...v, value: x, rationale });
+            }}
+            path={path ? `${path}.value` : 'value'}
+            workspace={w}
+          />
+          {field('unit', unit)}
+        </div>
+        <details>
+          <summary>Where does this value come from?</summary>
+          {ordered({ ...schema, properties: source }).map(([k, s]) => field(k, s))}
+        </details>
+      </div>
+    );
+  }
   if (schema.type === 'object') {
     const v = (value || {}) as Record<string, Json>;
     return (
       <fieldset className="power-fieldset">
-        <legend>{label}</legend>
-        {Object.entries(schema.properties || {}).map(([k, s]) => (
+        {path && <legend>{title}</legend>}
+        {ordered(schema).map(([k, s]) => (
           <PowerEditor
             key={k}
             schema={s}
@@ -100,10 +166,11 @@ export function PowerEditor({
                   (!kinds[key] || kinds[key].includes(r.entity.kind)),
               )
               .map((r) => ({ id: r.id, name: String(r.entity.input.name) }));
+      if (key === 'evidence_ids' && !choices.length && !v.length) return null;
       if (key.endsWith('_ids'))
         return (
           <fieldset className="power-fieldset">
-            <legend>{label}</legend>
+            <legend>{title}</legend>
             {choices.map((c) => (
               <label key={c.id}>
                 <input
@@ -120,8 +187,9 @@ export function PowerEditor({
         );
       return (
         <label>
-          {label}
+          {title} (one per line)
           <textarea
+            aria-label={label}
             value={v.join('\n')}
             onChange={(e) => onChange(e.target.value.split('\n').filter(Boolean))}
           />
@@ -130,7 +198,7 @@ export function PowerEditor({
     }
     return (
       <fieldset className="power-fieldset">
-        <legend>{label}</legend>
+        <legend>{title}</legend>
         {v.map((x, i) => (
           <div key={i}>
             <PowerEditor
@@ -141,12 +209,12 @@ export function PowerEditor({
               workspace={w}
             />
             <button type="button" onClick={() => onChange(v.filter((_, j) => j !== i))}>
-              Remove {human(key)} {i + 1}
+              Remove {title.toLowerCase()} {i + 1}
             </button>
           </div>
         ))}
         <button type="button" onClick={() => onChange([...v, defaultValue(schema.items!)])}>
-          Add {human(key)}
+          Add {title.toLowerCase()}
         </button>
       </fieldset>
     );
@@ -154,11 +222,11 @@ export function PowerEditor({
   if (schema.enum)
     return (
       <label>
-        {label}
+        {title}
         <select aria-label={label} value={String(value)} onChange={(e) => onChange(e.target.value)}>
           {schema.enum.map((x) => (
             <option value={x} key={x}>
-              {plain(x)}
+              {/^[A-Z]{4,}$/.test(x) ? x.charAt(0) + x.slice(1).toLowerCase() : plain(x)}
             </option>
           ))}
         </select>
@@ -169,10 +237,11 @@ export function PowerEditor({
       <label>
         <input
           type="checkbox"
+          aria-label={label}
           checked={Boolean(value)}
           onChange={(e) => onChange(e.target.checked)}
         />
-        {label}
+        {title}
       </label>
     );
   if (key.endsWith('_id')) {
@@ -200,7 +269,7 @@ export function PowerEditor({
             .map((r) => ({ id: r.id, name: String(r.entity.input.name) }));
     return (
       <label>
-        {label}
+        {title}
         <select
           aria-label={label}
           value={String(value || '')}
@@ -218,7 +287,7 @@ export function PowerEditor({
   }
   return (
     <label>
-      {label}
+      {title}
       <input
         aria-label={label}
         type={schema.type === 'number' ? 'number' : 'text'}

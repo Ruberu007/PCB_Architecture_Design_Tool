@@ -1,3 +1,6 @@
+import { approveEach } from '../../utils/requirement-review';
+import { StepHint } from '../engineering/StepHint';
+import { powerHint } from '../../progress/step-hints';
 import { plain, readable, when, soften } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -39,6 +42,14 @@ const q = (v: Json | undefined): string => {
   }
   return String(v);
 };
+/** The known values of one input, for a quick check before approval. */
+const inputSummary = (record: PowerRecord) =>
+  Object.entries(record.entity.input)
+    .filter(([key]) => !['name', 'assumptions', 'evidence_ids'].includes(key))
+    .map(([key, value]) => [key, q(value)])
+    .filter(([, text]) => text && text !== 'Unknown' && text !== 'None declared')
+    .map(([key, text]) => `${readable(key)}: ${text}`)
+    .join(' · ') || 'No values entered';
 function BudgetTable({ nodes }: { nodes: NodeBudget[] }) {
   return (
     <div className="table-scroll">
@@ -114,11 +125,29 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
     setRationale('');
     setEditing({ kind, input: structuredClone(record?.entity.input || w.templates[kind]), record });
   };
+  const waiting = w.records.filter((r) => ['DRAFT', 'PENDING_REVIEW'].includes(r.status));
+  const [group, setGroup] = useState(false);
+  const [outcome, setOutcome] = useState('');
+  const approveWaiting = () =>
+    session.run(async () => {
+      const result = await approveEach(waiting, (r) =>
+        powerApi.mutate(projectId, `power-records/${r.id}/review`, {
+          status: 'APPROVED',
+          expected_revision: r.revision,
+          rationale,
+        }),
+      );
+      setOutcome(
+        `${result.approved} of ${waiting.length} inputs approved.${result.problem ? ` ${result.problem}` : ''}`,
+      );
+      setGroup(false);
+    });
   const record = w.records.find((r) => r.id === selected);
   const budget = calc?.scenarios.find((s) => s.id === scenario) || calc?.scenarios[0];
   if (session.loading) return <p role="status">Loading power architecture…</p>;
   return (
     <>
+      <StepHint path="/power-architecture">{powerHint(w)}</StepHint>
       {session.error && (
         <div role="alert" className="engineering-note">
           {session.error}
@@ -287,6 +316,22 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
             </Button>
           ))}
         </div>
+        {waiting.length > 0 && (
+          <div className="toolbar">
+            <Button
+              disabled={!canEdit}
+              onClick={() => {
+                setRationale('');
+                setOutcome('');
+                setGroup(true);
+              }}
+            >
+              Approve waiting inputs ({waiting.length})
+            </Button>
+            <small>The calculation uses only approved inputs.</small>
+          </div>
+        )}
+        {outcome && <p role="status">{outcome}</p>}
         <h3>{labels[tab]}</h3>
         <Button disabled={!canEdit} onClick={() => open(tab)}>
           Add {tab.toLowerCase()}
@@ -532,6 +577,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         ))}
       </Panel>
       <DetailPanel
+        error={session.error}
         open={!!editing}
         onOpenChange={(v) => {
           if (!v) setEditing(null);
@@ -571,8 +617,9 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
               workspace={w}
             />
             <label>
-              Edit rationale
+              Reason for this entry or change
               <input
+                aria-label="Edit rationale"
                 required
                 value={rationale}
                 maxLength={2000}
@@ -586,6 +633,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={!!record}
         onOpenChange={(v) => {
           if (!v) setSelected(null);
@@ -655,6 +703,50 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        modal
+        error={session.error}
+        open={group}
+        onOpenChange={(open) => {
+          if (!open && !session.busy) setGroup(false);
+        }}
+        title={`Approve ${waiting.length} power inputs?`}
+        description="Check every value. Approving means you accept these inputs for planning. It does not verify them."
+        footer={
+          <>
+            <Button disabled={session.busy} onClick={() => setGroup(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              disabled={!canEdit || !rationale.trim() || !waiting.length}
+              onClick={() => void approveWaiting()}
+            >
+              Approve {waiting.length}
+            </Button>
+          </>
+        }
+      >
+        <ul className="approve-list">
+          {waiting.map((r) => (
+            <li key={r.id}>
+              <strong>
+                {r.id} · {String(r.entity.input.name)}
+              </strong>
+              <small>{inputSummary(r)}</small>
+            </li>
+          ))}
+        </ul>
+        <label className="form-field">
+          Reason
+          <input
+            value={rationale}
+            maxLength={2000}
+            onChange={(e) => setRationale(e.target.value)}
+          />
+        </label>
+      </DetailPanel>
+      <DetailPanel
+        error={session.error}
         open={confirmation}
         onOpenChange={setConfirmation}
         title="Approve power architecture baseline"

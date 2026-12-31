@@ -212,6 +212,9 @@ describe('Live Milestone 2 requirements', () => {
     await user.click(screen.getByRole('button', { name: 'Save requirement draft' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(screen.getByText('Modified by engineer', { selector: 'span' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Approve REQ-001' })).toBeEnabled(),
+    );
     await user.click(screen.getByRole('button', { name: 'Approve REQ-001' }));
     const row = screen.getByText('REQ-001').closest('tr')!;
     expect(await within(row).findByText('Approved')).toBeInTheDocument();

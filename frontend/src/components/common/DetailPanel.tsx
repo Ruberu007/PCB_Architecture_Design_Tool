@@ -11,6 +11,7 @@ export function DetailPanel({
   children,
   footer,
   modal = false,
+  error,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -19,6 +20,8 @@ export function DetailPanel({
   children: ReactNode;
   footer?: ReactNode;
   modal?: boolean;
+  /** Shown inside the dialog, because the page behind it is covered. */
+  error?: string;
 }) {
   const previousFocus = useRef<HTMLElement | null>(null);
   return (
@@ -49,7 +52,14 @@ export function DetailPanel({
               </Button>
             </Dialog.Close>
           </div>
-          <div className="detail-body">{children}</div>
+          <div className="detail-body">
+            {error && (
+              <p role="alert" className="error-banner">
+                {error}
+              </p>
+            )}
+            {children}
+          </div>
           {footer && <div className="detail-footer">{footer}</div>}
         </Dialog.Content>
       </Dialog.Portal>

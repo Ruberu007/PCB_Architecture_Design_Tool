@@ -13,11 +13,41 @@ const labelOf = (path: string) => navigation.find((item) => item.path === path)?
  * every rule, and existing records are always shown.
  */
 export function StageGate({ path, children }: { path: string; children: ReactNode }) {
-  const { statuses, next } = useStageProgress();
   const [showAnyway, setShowAnyway] = useState(false);
+  const { statuses } = useStageProgress();
+  const locked = statuses.find((s) => s.path === path)?.state === 'locked' && !showAnyway;
+  // The page keeps its place in the tree, so a status change never resets an open form.
+  return (
+    <>
+      <StageMessage path={path} locked={locked} onShow={() => setShowAnyway(true)} />
+      {!locked && children}
+    </>
+  );
+}
+
+function StageMessage({
+  path,
+  locked,
+  onShow,
+}: {
+  path: string;
+  locked: boolean;
+  onShow: () => void;
+}) {
+  const { statuses, next } = useStageProgress();
   const status = statuses.find((s) => s.path === path);
+  if (status?.state === 'done') {
+    const later = statuses.slice(statuses.indexOf(status) + 1);
+    if (!later.some((s) => s.hasRecords)) return null;
+    return (
+      <p className="engineering-note">
+        <strong>This stage is finished and later stages use it.</strong> If you change something
+        here, later stages may need a new review. Nothing is deleted.
+      </p>
+    );
+  }
   const blocker = status?.blockedBy && guideFor(status.blockedBy);
-  if (!blocker) return children;
+  if (!blocker) return null;
   const goTo = next && next.path !== path ? next : blocker;
   const link = (
     <Button asChild variant="primary">
@@ -29,19 +59,16 @@ export function StageGate({ path, children }: { path: string; children: ReactNod
   );
   if (status.state === 'outdated')
     return (
-      <>
-        <section className="stage-warning" aria-label="Stage status">
-          <AlertTriangle size={20} aria-hidden="true" />
-          <div>
-            <strong>An earlier stage changed, so this work needs a new review.</strong>
-            <p>Your records are safe and shown below. First: {lower(blocker.finish)}.</p>
-          </div>
-          {link}
-        </section>
-        {children}
-      </>
+      <section className="stage-warning" aria-label="Stage status">
+        <AlertTriangle size={20} aria-hidden="true" />
+        <div>
+          <strong>An earlier stage changed, so this work needs a new review.</strong>
+          <p>Your records are safe and shown below. First: {lower(blocker.finish)}.</p>
+        </div>
+        {link}
+      </section>
     );
-  if (showAnyway) return children;
+  if (!locked) return null;
   return (
     <section className="stage-locked" aria-label="Stage status">
       <span className="stage-locked-icon">
@@ -58,7 +85,7 @@ export function StageGate({ path, children }: { path: string; children: ReactNod
       )}
       <div className="form-actions">
         {link}
-        <Button variant="ghost" onClick={() => setShowAnyway(true)}>
+        <Button variant="ghost" onClick={onShow}>
           Look at this page anyway
         </Button>
       </div>

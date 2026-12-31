@@ -1,3 +1,5 @@
+import { StepHint } from '../engineering/StepHint';
+import { functionalHint } from '../../progress/step-hints';
 import { plain, readable, when } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -195,6 +197,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           Add functional block
         </Button>
       </div>
+      <StepHint path="/functional-blocks">{functionalHint(w)}</StepHint>
       <p className="engineering-note">
         A functional block is not a physical part. AI suggestions are not approved, and an assigned
         requirement is not verified yet. Interfaces on this page are not electrically verified

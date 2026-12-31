@@ -49,7 +49,7 @@ impl RequirementExtractionService {
     }
 }
 fn invalid_output() -> ApiError {
-    ApiError(StatusCode::BAD_GATEWAY,"INVALID_EXTRACTION","The provider returned invalid or empty structured requirements. Nothing was saved. Review the input and structured-output settings, then retry.".into())
+    ApiError(StatusCode::BAD_GATEWAY,"INVALID_EXTRACTION","The AI answer did not pass the checks. For example, it was not complete, or it quoted words that are not in your text. Nothing was saved. Try again or use another model.".into())
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

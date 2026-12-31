@@ -167,6 +167,16 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
   const error = session.error || researchError || baseline.error;
   const dialog = !!(editor || detail || cell || riskTarget || selectTarget);
   const currentSelection = w.selections.find((s) => s.status === 'CURRENT');
+  const usable = w.architectures.filter((a) => a.status !== 'REJECTED').length;
+  const hint = currentSelection
+    ? ''
+    : usable < 2
+      ? `Step 1 of 4: create at least two candidates. You have ${usable}.`
+      : !cmp
+        ? 'Step 2 of 4: tick 2 to 4 candidates, then select “Create comparison session”.'
+        : run?.status !== 'CURRENT'
+          ? 'Step 3 of 4: open “Decision matrix”, then select “Evaluate comparison”.'
+          : 'Step 4 of 4: in “Decision matrix”, select one architecture and write the reason.';
   const lookup = (id: string) => w.architectures.find((a) => a.id === id);
   const assess = (id: string) => assessments.find((a) => a.architecture_id === id);
   const mutate = async (fn: () => Promise<unknown>, close?: () => void) => {
@@ -225,6 +235,11 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
         system. “Unknown” does not mean “passed”. A high score never overrides a failed mandatory
         requirement. System integration is still not verified.
       </p>
+      {hint && !session.loading && (
+        <p className="step-hint" role="status">
+          {hint}
+        </p>
+      )}
       {error && !dialog && (
         <div role="alert" className="research-error">
           {error}

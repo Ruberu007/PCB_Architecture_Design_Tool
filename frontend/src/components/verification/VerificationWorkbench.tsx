@@ -1,3 +1,5 @@
+import { StepHint } from '../engineering/StepHint';
+import { verificationHint } from '../../progress/step-hints';
 import { useEngineerName } from '../../hooks/useEngineerName';
 import { plain, when } from '../../utils/format';
 import { useState } from 'react';
@@ -207,6 +209,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
   const frozen = w.baselines.find((b) => b.version === baselineVersion);
   return (
     <>
+      <StepHint path="/verification">{verificationHint(w)}</StepHint>
       <Panel
         title="Requirement verification"
         description={w.prerequisite_message}
@@ -669,6 +672,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         ))}
       </Panel>
       <DetailPanel
+        error={session.error}
         open={!!form}
         onOpenChange={(open) => {
           if (!open) setForm(null);
@@ -692,6 +696,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         modal
         open={!!review}
         onOpenChange={(open) => {
@@ -731,7 +736,6 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             })();
           }}
         >
-          {session.error && <p role="alert">{session.error}</p>}
           {review?.evidence && (
             <label>
               Evidence review status
@@ -800,6 +804,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         </form>
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         modal
         open={approving}
         onOpenChange={setApproving}
@@ -856,6 +861,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         </form>
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={!!archived || !!frozen}
         onOpenChange={(open) => {
           if (!open) {

@@ -1,3 +1,5 @@
+import { StepHint } from '../engineering/StepHint';
+import { selectionHint } from '../../progress/step-hints';
 import { plain, readable, when, soften } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -108,6 +110,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
   const selected = w.selections.find((s) => s.id === details);
   return (
     <>
+      <StepHint path="/component-selection">{selectionHint(w)}</StepHint>
       {session.error && (
         <div role="alert" className="engineering-note">
           {session.error}
@@ -584,6 +587,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         ))}
       </Panel>
       <DetailPanel
+        error={session.error}
         open={!!selected}
         onOpenChange={(open) => {
           if (!open) setDetails(null);
@@ -650,6 +654,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         modal
         open={!!form}
         onOpenChange={(open) => {
@@ -700,6 +705,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         modal
         open={approving}
         onOpenChange={setApproving}

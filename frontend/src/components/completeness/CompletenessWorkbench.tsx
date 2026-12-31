@@ -1,3 +1,5 @@
+import { StepHint } from '../engineering/StepHint';
+import { completenessHint } from '../../progress/step-hints';
 import { useEngineerName } from '../../hooks/useEngineerName';
 import { plain, readable, when } from '../../utils/format';
 import { useState } from 'react';
@@ -92,6 +94,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
   );
   return (
     <div className="verification-workbench">
+      <StepHint path="/verification?view=completeness">{completenessHint(w)}</StepHint>
       <Panel
         title="Hardware Completeness"
         description="Architecture assessment using available evidence. Approval records review of the assessment; it does not establish production readiness."

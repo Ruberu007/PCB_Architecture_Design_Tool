@@ -1,3 +1,5 @@
+import { StepHint } from '../engineering/StepHint';
+import { componentsHint } from '../../progress/step-hints';
 import { plain, readable, when } from '../../utils/format';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -65,6 +67,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
   if (session.loading) return <p role="status">Loading component research…</p>;
   return (
     <>
+      <StepHint path="/components">{componentsHint(w)}</StepHint>
       {session.error && (
         <div role="alert" className="engineering-note">
           {session.error}
@@ -561,6 +564,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         ))}
       </Panel>
       <DetailPanel
+        error={session.error}
         open={!!part}
         onOpenChange={(v) => {
           if (!v) setSelected(null);
@@ -744,6 +748,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={!!parameter}
         onOpenChange={(v) => {
           if (!v) setParameter(null);
@@ -772,6 +777,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         )}
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={dialog === 'import'}
         onOpenChange={(v) => {
           if (!v) setDialog(null);
@@ -831,6 +837,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         </form>
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={dialog === 'criteria'}
         onOpenChange={(v) => {
           if (!v) setDialog(null);
@@ -1001,6 +1008,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         </form>
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={dialog === 'ranking'}
         onOpenChange={(v) => {
           if (!v) setDialog(null);
@@ -1065,6 +1073,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         </form>
       </DetailPanel>
       <DetailPanel
+        error={session.error}
         open={dialog === 'baseline'}
         onOpenChange={(v) => {
           if (!v) setDialog(null);

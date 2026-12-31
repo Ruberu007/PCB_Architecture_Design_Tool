@@ -65,7 +65,9 @@ export const pageHelp: Record<string, PageHelp> = {
   },
   '/power-architecture': {
     steps: [
-      'Add power sources, voltage rails, conversion stages and loads.',
+      'Add power sources, voltage rails, conversion stages, loads, modes and current profiles.',
+      'Add a source selection to say which source is used. Then add a scenario and tick the active stages and paths.',
+      'Approve your inputs. The calculation uses only approved inputs.',
       'Calculate the power budget and validate it.',
       'Review the warnings, then approve the power architecture.',
     ],
@@ -73,6 +75,11 @@ export const pageHelp: Record<string, PageHelp> = {
       ['Rail', 'A supply voltage on the board, for example 3.3 V.'],
       ['Conversion stage', 'A regulator or converter that makes one voltage from another.'],
       ['Load', 'Anything that uses current from a rail.'],
+      ['Scenario', 'What runs at the same time, and for how much of the time.'],
+      [
+        'Quiescent current',
+        'The current a converter uses for itself. If it is empty, the power result stays unknown.',
+      ],
       ['Margin', 'The extra capacity left above what the design needs.'],
     ],
   },

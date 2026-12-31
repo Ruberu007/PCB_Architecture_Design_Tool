@@ -1,7 +1,11 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { App } from '../App';
+import { StageGate } from '../components/engineering/StageGate';
+import { ProgressContext } from '../progress/progress-context';
+import type { StageState, StageStatus } from '../progress/stages';
 vi.mock('../config', () => ({ runtime: { demoMode: false, apiBaseUrl: 'https://backend.test' } }));
 
 interface Call {
@@ -133,6 +137,27 @@ describe('guided workflow for a first-time engineer', () => {
     await waitFor(() =>
       expect(within(menu).getAllByText('Status not available').length).toBeGreaterThan(0),
     );
+  });
+  it('keeps an open form when the stage status changes behind it', async () => {
+    const status = (state: StageState): StageStatus[] => [
+      { path: '/x', state, hasRecords: true },
+      { path: '/y', state: 'open', hasRecords: true },
+    ];
+    const view = (state: StageState) => (
+      <MemoryRouter>
+        <ProgressContext.Provider value={{ statuses: status(state), next: null, loading: false }}>
+          <StageGate path="/x">
+            <input aria-label="Draft" />
+          </StageGate>
+        </ProgressContext.Provider>
+      </MemoryRouter>
+    );
+    const user = userEvent.setup();
+    const { rerender } = render(view('current'));
+    await user.type(screen.getByLabelText('Draft'), 'unsaved');
+    rerender(view('done'));
+    expect(screen.getByText(/later stages use it/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Draft')).toHaveValue('unsaved');
   });
   it('connects a provider with the address filled in and keeps the key for a model change', async () => {
     const { calls, setTest } = backend(true);

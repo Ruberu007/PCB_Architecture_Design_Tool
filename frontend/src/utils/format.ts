@@ -58,6 +58,7 @@ const single = new Set([
   'RAIL',
   'STAGE',
   'LOAD',
+  'SUCCEEDED',
   'UNKNOWN',
   'STALE',
   'APPROVED',

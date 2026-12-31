@@ -3040,3 +3040,40 @@ td strong,
 .help-words dd {
   margin: 2px 0 0;
 }
+.step-hint {
+  padding: 12px 16px;
+  border-left: 4px solid #28689b;
+  border-radius: 6px;
+  background: #eef6fd;
+  font-weight: 600;
+}
+.quantity {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid #e3e9f0;
+}
+.quantity-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(90px, 1fr);
+  gap: 10px;
+}
+.quantity summary {
+  font-size: 13px;
+  color: #235e99;
+}
+.quantity details[open] {
+  display: grid;
+  gap: 8px;
+}
+.power-form label:has(> input[type='checkbox']),
+.graph-toolbar label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-content caption:not(.sr-only) {
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--text-muted);
+}
