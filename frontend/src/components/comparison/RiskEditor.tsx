@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import { Button } from '../common/Button';
 import type { RiskInput } from '../../types/comparison';
@@ -50,7 +51,9 @@ export function RiskEditor({
             'RELIABILITY',
             'OTHER',
           ].map((v) => (
-            <option key={v}>{v}</option>
+            <option value={v} key={v}>
+              {plain(v)}
+            </option>
           ))}
         </select>
       </label>

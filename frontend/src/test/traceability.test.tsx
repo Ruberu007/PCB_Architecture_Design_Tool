@@ -206,7 +206,7 @@ describe('live engineering traceability', () => {
     await user.click(screen.getByRole('button', { name: 'Matrix' }));
     await user.click(screen.getByRole('button', { name: 'REQ-001 · ADC resolution' }));
     await user.click(screen.getByRole('button', { name: 'View Forward Traceability' }));
-    expect(await screen.findByText('REQ-001 → BLOCK-001 → SEL-001 · CURRENT')).toBeInTheDocument();
+    expect(await screen.findByText('REQ-001 → BLOCK-001 → SEL-001 · Current')).toBeInTheDocument();
     expect(
       request.mock.calls.some(([u]) =>
         String(u).includes('/forward/REQUIREMENT/REQ-001?depth=6&limit=100'),
@@ -220,7 +220,7 @@ describe('live engineering traceability', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Graph' }));
     await user.click(screen.getByText('Accessible graph artifact and relationship list'));
-    await user.click(screen.getByRole('button', { name: 'TRACE-1 · ALLOCATED TO' }));
+    await user.click(screen.getByRole('button', { name: 'TRACE-1 · Allocated to' }));
     expect(screen.getByText('Relationship Details: TRACE-1')).toBeInTheDocument();
     expect(screen.getByText('Synthetic authoritative association')).toBeInTheDocument();
   });

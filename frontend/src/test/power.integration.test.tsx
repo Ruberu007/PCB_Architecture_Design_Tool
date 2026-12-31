@@ -57,7 +57,7 @@ describe.skipIf(!base)('Power UI against disposable real Rust API', () => {
     rendered.unmount();
     rendered = render(view());
     await screen.findByText(new RegExp(baseline.id));
-    expect(screen.getByText(new RegExp(baseline.id))).toHaveTextContent('CURRENT');
+    expect(screen.getByText(new RegExp(baseline.id))).toHaveTextContent('Current');
     await user.click(screen.getByRole('button', { name: 'Load current profiles' }));
     const row = screen.getByRole('button', { name: /PROFILE-001 ·/ }).closest('tr')!;
     await user.click(within(row).getByRole('button', { name: 'Edit' }));
@@ -69,7 +69,7 @@ describe.skipIf(!base)('Power UI against disposable real Rust API', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Save power input' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     await waitFor(() =>
-      expect(screen.getByText(new RegExp(baseline.id))).toHaveTextContent('STALE'),
+      expect(screen.getByText(new RegExp(baseline.id))).toHaveTextContent('Stale'),
     );
     rendered.unmount();
   }, 30000);

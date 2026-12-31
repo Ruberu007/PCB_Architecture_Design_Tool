@@ -1,5 +1,6 @@
+import { plain, readable } from '../../utils/format';
 import type { Json, Schema, PowerWorkspace } from '../../types/power';
-const human = (s: string) => s.replaceAll('_', ' ');
+const human = readable;
 function defaultValue(s: Schema, key = ''): Json {
   if (s.anyOf) {
     if (s.anyOf.some((x) => x.type === 'null')) return null;
@@ -156,7 +157,9 @@ export function PowerEditor({
         {label}
         <select aria-label={label} value={String(value)} onChange={(e) => onChange(e.target.value)}>
           {schema.enum.map((x) => (
-            <option key={x}>{x}</option>
+            <option value={x} key={x}>
+              {plain(x)}
+            </option>
           ))}
         </select>
       </label>

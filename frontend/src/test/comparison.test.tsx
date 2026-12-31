@@ -273,7 +273,7 @@ describe('Live architecture comparison', () => {
     const b = backend();
     await open();
     expect(screen.queryByText('DEMO DATA')).not.toBeInTheDocument();
-    expect(screen.getAllByText(/INSUFFICIENT EVIDENCE/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Insufficient evidence/).length).toBeGreaterThan(0);
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Create architecture manually' }));
     const d = screen.getByRole('dialog');
@@ -297,7 +297,7 @@ describe('Live architecture comparison', () => {
     await open();
     const user = userEvent.setup();
     await user.click(screen.getByRole('tab', { name: 'Coverage' }));
-    await user.click(screen.getAllByRole('button', { name: 'UNKNOWN · Missing capability' })[0]);
+    await user.click(screen.getAllByRole('button', { name: 'Unknown · Missing capability' })[0]);
     expect(
       within(screen.getByRole('dialog')).getByText('No current approved GNSS evidence is linked'),
     ).toBeInTheDocument();
@@ -331,7 +331,7 @@ describe('Live architecture comparison', () => {
     await userEvent.setup().click(screen.getByRole('tab', { name: 'Risks' }));
     expect(screen.getByText('Unknown startup power budget')).toBeInTheDocument();
     expect(screen.getByText(/AI ESTIMATE \/ NOT REVIEWED/)).toBeInTheDocument();
-    expect(screen.getByText('PENDING REVIEW')).toBeInTheDocument();
+    expect(screen.getByText('Pending review')).toBeInTheDocument();
   });
   it('requires an explicit local selection rationale and acknowledgment and persists the human decision', async () => {
     const b = backend();
@@ -357,7 +357,7 @@ describe('Live architecture comparison', () => {
       within(d).getByRole('checkbox', { name: /explicitly acknowledge mandatory failures/ }),
     );
     await user.click(within(d).getByRole('button', { name: 'Confirm selection' }));
-    await screen.findByText('LOCAL_ENGINEER · today · CMP-001 / EVAL-001');
+    await screen.findByText('Local engineer · today · CMP-001 / EVAL-001');
     expect(screen.getAllByText('SELECTED BY ENGINEER').length).toBeGreaterThan(0);
     expect(b.data.workspace.selections).toHaveLength(1);
   });

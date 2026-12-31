@@ -310,8 +310,8 @@ describe('Live functional architecture', () => {
     await user.click(screen.getByRole('tab', { name: 'Requirement allocation' }));
     expect(
       screen.getByRole('table', { name: 'Approved requirement allocation matrix' }),
-    ).toHaveTextContent('NEEDS REVIEW');
-    await user.click(screen.getByRole('button', { name: 'ALLOC-001 · PENDING REVIEW' }));
+    ).toHaveTextContent('Needs review');
+    await user.click(screen.getByRole('button', { name: 'ALLOC-001 · Pending review' }));
     expect(
       within(screen.getByRole('dialog')).getByText(/Positioning responsibility/),
     ).toBeInTheDocument();
@@ -377,8 +377,8 @@ describe('Live functional architecture', () => {
     await user.click(
       within(d).getByRole('button', { name: 'Confirm functional baseline approval' }),
     );
-    expect(await screen.findByText('FBASE-001 · CURRENT')).toBeInTheDocument();
-    expect(screen.getAllByText(/LOCAL_ENGINEER/).length).toBeGreaterThan(0);
+    expect(await screen.findByText('FBASE-001 · Current')).toBeInTheDocument();
+    expect(screen.getAllByText(/Local engineer/).length).toBeGreaterThan(0);
   });
   it('blocks generation without a current selected architecture', async () => {
     const w = fixtures();

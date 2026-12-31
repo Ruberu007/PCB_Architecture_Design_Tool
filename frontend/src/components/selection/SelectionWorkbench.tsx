@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelectionWorkspace } from '../../hooks/useSelectionWorkspace';
@@ -64,7 +65,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                     typeof v === 'string' &&
                     !['rationale', 'description', 'technical_justification'].includes(k),
                 )
-                .map(([k, v]) => `${k.replaceAll('_', ' ')}: ${v}`)
+                .map(([k, v]) => `${readable(k)}: ${v}`)
                 .join(' · ')}
             </p>
             <p>
@@ -78,7 +79,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               <p>Evidence: {r.input.evidence_ids.join(', ') || 'None — unresolved'}</p>
             )}
             <small>
-              {r.actor} · {r.updated_at} ·{' '}
+              {plain(r.actor)} · {r.updated_at} ·{' '}
               {r.upstream_stamp === w.upstream_stamp ||
               r.upstream_stamp === w.technical_stamp ||
               w.selections.some(
@@ -121,8 +122,8 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         </p>
       )}
       <div className="engineering-note">
-        AI RECOMMENDED ≠ ENGINEER SELECTED · SELECTED ≠ ELECTRICALLY VERIFIED · APPROVED BASELINE ≠
-        PRODUCTION-READY BOM
+        An AI recommendation is not your selection. A selected part is not electrically verified
+        yet. An approved selection is not a production-ready BOM.
       </div>
       <Panel
         title="Component selection"
@@ -151,7 +152,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
           {w.candidate_baseline_id || 'UNKNOWN'}
         </p>
         <p>
-          Status: {w.baselines.at(-1)?.approval_status || 'DRAFT'} · Current validation:{' '}
+          Status: {plain(w.baselines.at(-1)?.approval_status || 'DRAFT')} · Current validation:{' '}
           {currentValidation?.id || 'Required'}
         </p>
       </Panel>
@@ -205,13 +206,13 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                     <th>
                       {b.id} · {b.name}
                     </th>
-                    <td>{row?.status || 'NOT_IMPLEMENTED'}</td>
+                    <td>{plain(row?.status || 'NOT_IMPLEMENTED')}</td>
                     <td>
                       {row?.selection_ids.map((id) => {
                         const s = w.selections.find((s) => s.id === id);
                         return (
                           <p key={id}>
-                            {id} · {s ? name(s) : 'UNKNOWN'} · quantity {s?.input.quantity}
+                            {id} · {plain(s ? name(s) : 'UNKNOWN')} · quantity {s?.input.quantity}
                           </p>
                         );
                       })}
@@ -232,7 +233,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
       {comparing && (
         <Panel
           title="Component candidate comparison"
-          description="Milestone 7 source records and independent compatibility results. Unknown availability and cost remain unknown."
+          description="Records from the candidate parts stage and independent compatibility results. Unknown availability and cost remain unknown."
         >
           <Link to="/components">Open full evidence-backed candidate comparison</Link>
           <div className="graph-toolbar">
@@ -293,12 +294,14 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                                         .map((e) => (
                                           <div key={e.id}>
                                             <strong>
-                                              {e.functional_block_id} · {e.status} · {e.suitability}
+                                              {e.functional_block_id} · {plain(e.status)} ·{' '}
+                                              {e.suitability}
                                             </strong>
                                             {e.results.map((r) => (
                                               <p key={r.id}>
-                                                {r.parameter}: {r.status} · {r.explanation} ·
-                                                Evidence {r.evidence_ids.join(', ') || 'None'}
+                                                {plain(r.parameter)}: {plain(r.status)} ·{' '}
+                                                {r.explanation} · Evidence{' '}
+                                                {r.evidence_ids.join(', ') || 'None'}
                                               </p>
                                             ))}
                                           </div>
@@ -346,7 +349,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                       {name(s)}
                     </th>
                     <td>
-                      {s.input.quantity} · {s.input.role}
+                      {s.input.quantity} · {plain(s.input.role)}
                       <p>
                         {s.input.reference_designators.join(', ') ||
                           'Reference designators unassigned'}
@@ -357,7 +360,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                         .filter((a) => !a.deleted && a.input.selection_id === s.id)
                         .map((a) => (
                           <p key={a.id}>
-                            {a.input.block_id} · {a.input.status}
+                            {a.input.block_id} · {plain(a.input.status)}
                           </p>
                         ))}
                     </td>
@@ -366,19 +369,21 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                         .filter((e) => e.component_id === s.input.component_id)
                         .map((e) => (
                           <p key={e.id}>
-                            {e.functional_block_id}: {e.status} · {e.suitability}
+                            {e.functional_block_id}: {plain(e.status)} · {e.suitability}
                           </p>
                         ))}
                       Power:{' '}
-                      {w.validation.power_impacts.find((p) => p.selection_id === s.id)?.status ||
-                        'NOT_VERIFIED'}
+                      {plain(
+                        w.validation.power_impacts.find((p) => p.selection_id === s.id)?.status ||
+                          'NOT_VERIFIED',
+                      )}
                     </td>
                     <td>
-                      {s.input.status}
-                      {s.upstream_stamp !== w.upstream_stamp && <p>REQUIRES_REVALIDATION</p>}
+                      {plain(s.input.status)}
+                      {s.upstream_stamp !== w.upstream_stamp && <p>Needs validation again</p>}
                       <p>{s.input.rationale}</p>
                       <small>
-                        {s.actor} · rev {s.revision}
+                        {plain(s.actor)} · rev {s.revision}
                       </small>
                     </td>
                     <td>
@@ -420,7 +425,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         {w.validation.integration.map((d) => (
           <article className="research-card" key={d.key}>
             <strong>
-              {d.selection_id} · {d.dependency_type} · {d.status}
+              {d.selection_id} · {plain(d.dependency_type)} · {plain(d.status)}
             </strong>
             <p>{d.description}</p>
             <p>
@@ -438,7 +443,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         {w.validation.power_impacts.map((p) => (
           <article className="research-card" key={p.selection_id}>
             <strong>
-              {p.selection_id} · {p.status}
+              {p.selection_id} · {plain(p.status)}
             </strong>
             <p>
               Power {p.power_baseline_id || 'UNKNOWN'} · Rails {p.rail_ids.join(', ') || 'UNKNOWN'}{' '}
@@ -461,7 +466,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         {w.validation.issues.map((i) => (
           <article className="research-card" key={i.key}>
             <strong>
-              {i.severity} · {i.issue_type} · {i.status}
+              {plain(i.severity)} · {plain(i.issue_type)} · {plain(i.status)}
             </strong>
             <p>{i.description}</p>
             <small>
@@ -494,13 +499,13 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         {w.ai_reviews.map((r) => (
           <article className="research-card" key={r.id}>
             <strong>
-              {r.id} · {r.input.selection_id} · {r.status}
+              {r.id} · {r.input.selection_id} · {plain(r.status)}
             </strong>
             {Object.entries(r.input)
               .filter(([key]) => key !== 'selection_id')
               .map(([key, value]) => (
                 <p key={key}>
-                  {key.replaceAll('_', ' ')}: {Array.isArray(value) ? value.join('; ') : value}
+                  {readable(key)}: {Array.isArray(value) ? value.join('; ') : value}
                 </p>
               ))}
           </article>
@@ -513,7 +518,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         {w.baselines.map((b, index) => (
           <details key={`${b.id}:${b.version}`}>
             <summary>
-              {b.id} · Revision {b.version} · {b.approval_status}
+              {b.id} · Revision {b.version} · {plain(b.approval_status)}
             </summary>
             <p>
               {b.rationale} · {b.approved_by} · {b.approved_at}
@@ -527,7 +532,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                 {s.id} ·{' '}
                 {b.components.find((c) => c.id === s.input.component_id)
                   ?.manufacturer_part_number || s.input.component_id}{' '}
-                · quantity {s.input.quantity} · {s.input.role}
+                · quantity {s.input.quantity} · {plain(s.input.role)}
               </p>
             ))}
             <p>
@@ -573,7 +578,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
             </strong>
             <p>{a.rationale}</p>
             <small>
-              {a.actor} · {a.created_at}
+              {plain(a.actor)} · {a.created_at}
             </small>
           </article>
         ))}
@@ -592,7 +597,8 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               {part(selected.input.component_id)?.manufacturer} · {name(selected)}
             </h3>
             <p>
-              Quantity {selected.input.quantity} · {selected.input.role} · {selected.input.status}
+              Quantity {selected.input.quantity} · {plain(selected.input.role)} ·{' '}
+              {plain(selected.input.status)}
             </p>
             <p>{selected.input.rationale}</p>
             {w.instances
@@ -615,7 +621,8 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               .map((p) => (
                 <article key={p.id}>
                   <strong>
-                    {p.parameter}: {parameterText(p.value)} {p.unit} · {p.review_status}
+                    {plain(p.parameter)}: {parameterText(p.value)} {p.unit} ·{' '}
+                    {plain(p.review_status)}
                   </strong>
                   <blockquote>{p.excerpt}</blockquote>
                   <p>
@@ -636,7 +643,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               .filter((d) => d.input.selection_id === selected.id)
               .map((d) => (
                 <p key={d.id}>
-                  {d.id} · {d.input.decision_type}: {d.input.rationale} · {d.actor}
+                  {d.id} · {plain(d.input.decision_type)}: {d.input.rationale} · {plain(d.actor)}
                 </p>
               ))}
           </>

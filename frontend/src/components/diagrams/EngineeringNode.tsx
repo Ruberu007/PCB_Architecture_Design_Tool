@@ -1,3 +1,4 @@
+import { readable } from '../../utils/format';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
 import { Boxes, Cpu, BatteryCharging, Cable, Radio } from 'lucide-react';
 import type { SystemNode } from '../../types/domain';
@@ -20,7 +21,7 @@ export function EngineeringNode({ data, selected }: NodeProps<EngineeringFlowNod
       <Handle type="target" position={Position.Top} />
       <div className="node-kind">
         <Icon size={14} />
-        <span>{node.kind.replaceAll('_', ' ')}</span>
+        <span>{readable(node.kind)}</span>
       </div>
       <strong>{node.label}</strong>
       <div className="node-footer">

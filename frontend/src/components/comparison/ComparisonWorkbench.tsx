@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useEffect, useState } from 'react';
 import { useComparisonWorkspace } from '../../hooks/useComparisonWorkspace';
 import { useRequirementWorkspace } from '../../hooks/useRequirementWorkspace';
@@ -23,7 +24,7 @@ import { DetailPanel } from '../common/DetailPanel';
 import { ArchitectureEditor } from './ArchitectureEditor';
 import { CriteriaEditor } from './CriteriaEditor';
 import { RiskEditor } from './RiskEditor';
-const label = (s: string) => s.replaceAll('_', ' ');
+const label = readable;
 function Badge({ value }: { value: string }) {
   return (
     <span
@@ -220,9 +221,9 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
         </Button>
       </div>
       <p className="engineering-note">
-        AI recommended ≠ engineer selected. Reference architecture ≠ complete system. UNKNOWN ≠
-        PASS. High score never overrides mandatory failure. All system integration remains NOT
-        VERIFIED.
+        An AI recommendation is not your selection. A reference architecture is not a complete
+        system. “Unknown” does not mean “passed”. A high score never overrides a failed mandatory
+        requirement. System integration is still not verified.
       </p>
       {error && !dialog && (
         <div role="alert" className="research-error">
@@ -239,7 +240,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
           </strong>
           <p>{currentSelection.rationale}</p>
           <p>
-            {currentSelection.actor} · {currentSelection.selected_at} · version{' '}
+            {plain(currentSelection.actor)} · {currentSelection.selected_at} · version{' '}
             {currentSelection.architecture_revision} · UNVERIFIED
           </p>
         </Panel>
@@ -328,8 +329,8 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                   {new Set(a.capabilities.flatMap((c) => c.evidence_ids)).size}
                 </p>
                 <p>
-                  Mandatory eligibility: {result ? label(result.eligibility) : 'UNKNOWN'} ·
-                  Preliminary feasibility: {result ? label(result.feasibility) : 'UNKNOWN'}
+                  Mandatory eligibility: {plain(result ? label(result.eligibility) : 'UNKNOWN')} ·
+                  Preliminary feasibility: {plain(result ? label(result.feasibility) : 'UNKNOWN')}
                 </p>
                 <p>
                   {result?.risk_ids.length || 0} open risks · {result?.unresolved.length || 0}{' '}
@@ -436,7 +437,9 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
             Coverage filter
             <select value={filter} onChange={(e) => setFilter(e.target.value)}>
               {['ALL', 'MANDATORY', 'NOT_SUPPORTED', 'UNKNOWN', 'CONFLICTING'].map((v) => (
-                <option key={v}>{v}</option>
+                <option value={v} key={v}>
+                  {plain(v)}
+                </option>
               ))}
             </select>
           </label>
@@ -469,7 +472,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                       <th>
                         {r.id} · {r.content.title}
                         <br />
-                        {r.content.priority}
+                        {plain(r.content.priority)}
                       </th>
                       {activeResults.map((a) => {
                         const c = a.coverage.find((c) => c.requirement_id === r.id);
@@ -531,7 +534,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                         return (
                           <td key={a.architecture_id}>
                             {score?.normalized == null ? 'UNKNOWN' : score.normalized.toFixed(2)}
-                            <small>{score?.method}</small>
+                            <small>{plain(score?.method)}</small>
                             <small>{score?.rationale}</small>
                           </td>
                         );
@@ -579,7 +582,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               {cmp.evaluations.map((previous) => (
                 <details key={previous.id}>
                   <summary>
-                    {previous.id} · {previous.evaluated_at} · {previous.status}
+                    {previous.id} · {previous.evaluated_at} · {plain(previous.status)}
                   </summary>
                   <pre className="comparison-audit">{JSON.stringify(previous, null, 2)}</pre>
                 </details>
@@ -639,7 +642,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                 .filter((r) => r.architecture_id === id)
                 .map((r) => (
                   <p key={r.criterion_id}>
-                    {r.criterion_id}: {r.value ?? 'UNKNOWN'} · {r.rationale} · {r.actor} ·{' '}
+                    {r.criterion_id}: {r.value ?? 'UNKNOWN'} · {r.rationale} · {plain(r.actor)} ·{' '}
                     {r.timestamp}
                   </p>
                 ))}
@@ -698,7 +701,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
           {w.risks.map((r) => (
             <article key={r.id} className="research-card">
               <h3>
-                {r.id} · {r.architecture_id} · {r.category}
+                {r.id} · {r.architecture_id} · {plain(r.category)}
               </h3>
               <p>{r.description}</p>
               <Badge value={r.severity} />
@@ -752,7 +755,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
             Request AI recommendation
           </Button>
           {!cmp?.recommendations.length && (
-            <p>No recommendation generated. INSUFFICIENT EVIDENCE is a valid outcome.</p>
+            <p>No recommendation generated. “Insufficient evidence” is a valid result.</p>
           )}
           {cmp?.recommendations.map((r) => (
             <article key={r.id} className="research-card">
@@ -811,7 +814,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               <Badge value={s.status === 'CURRENT' ? 'SELECTED_BY_ENGINEER' : s.status} />
               <p>{s.rationale}</p>
               <p>
-                {s.actor} · {s.selected_at} · {s.comparison_id} / {s.evaluation_id}
+                {plain(s.actor)} · {s.selected_at} · {s.comparison_id} / {s.evaluation_id}
               </p>
               <p>Explicit acknowledgment: {s.acknowledged ? 'Yes' : 'Not required'}</p>
               <p>Known risks: {s.known_risks.join('; ') || 'None recorded'}</p>
@@ -869,14 +872,14 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
         {detail && (
           <>
             <p>
-              {detail.id} · {detail.origin} · NOT VERIFIED
+              {detail.id} · {plain(detail.origin)} · NOT VERIFIED
             </p>
             <p>{detail.description}</p>
             <p>References: {detail.reference_ids.join(', ')}</p>
             {detail.capabilities.map((c) => (
               <article key={c.id} className="research-card">
                 <h3>
-                  {c.id} · {c.kind} · {c.name}
+                  {c.id} · {plain(c.kind)} · {c.name}
                 </h3>
                 <p>{c.description}</p>
                 <p>{c.requirement_ids.join(', ')}</p>
@@ -886,7 +889,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
             {detail.assumptions.map((s) => (
               <article key={s.id}>
                 <p>
-                  {s.id}: {s.text} · NOT VERIFIED · {s.status}
+                  {s.id}: {s.text} · NOT VERIFIED · {plain(s.status)}
                 </p>
                 {['ACCEPTED_FOR_PLANNING', 'REJECTED', 'INVESTIGATE'].map((status) => (
                   <Button
@@ -1017,7 +1020,9 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               Mandatory failures, unresolved conflicts, unknowns and open risks remain applicable
               regardless of weighted score.
             </p>
-            <p>{activeResults.find((r) => r.architecture_id === selectTarget.id)?.eligibility}</p>
+            <p>
+              {plain(activeResults.find((r) => r.architecture_id === selectTarget.id)?.eligibility)}
+            </p>
             {activeResults
               .find((r) => r.architecture_id === selectTarget.id)
               ?.unresolved.map((v, i) => (

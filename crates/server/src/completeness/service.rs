@@ -267,7 +267,7 @@ pub async fn workspace(s: &AppState, p: Uuid) -> Result<Workspace, ApiError> {
     Ok(Workspace {
         rules:pcb_domain::completeness::rules(),
         prerequisite_met:i.ready,
-        prerequisite_message:"Requires current approved M2–M8 inputs and an approved M9 verification report; exceptions remain visible".into(),
+        prerequisite_message:"First approve all earlier stages, including the verification report. Exceptions stay visible.".into(),
         fingerprint:i.fingerprint,
         review_stamp:stamp(&mut *s.store.pool.acquire().await?,p).await?,
         findings:latest.map(|r|r.analysis.findings.clone()).unwrap_or_default(),
@@ -407,7 +407,7 @@ pub async fn dependency(
         || !valid_manufacturer(&i.v, &i.research, s, &input)
     {
         return Err(bad(
-            "Dependency requires reviewed current exact-part manufacturer evidence; select existing M3/M7 evidence",
+            "Select reviewed, current manufacturer evidence for this exact part",
         ));
     }
     if input.target_function_id.as_ref().is_some_and(|id| {

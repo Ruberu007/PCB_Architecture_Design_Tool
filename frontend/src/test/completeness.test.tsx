@@ -133,7 +133,7 @@ describe('hardware completeness', () => {
     await user.click(screen.getByRole('button', { name: 'Function Coverage' }));
     expect(screen.getByText('Supply needs review')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Power' }));
-    expect(screen.getByText('Approved M6 records')).toBeInTheDocument();
+    expect(screen.getByText('Approved power records')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'History' }));
     expect(screen.getAllByText(/HCRUN-001 · COMPLETED/)[0]).toBeInTheDocument();
   });
@@ -161,7 +161,7 @@ describe('hardware completeness', () => {
       expected_fingerprint: 'current',
       input: { decision: 'NEEDS_MORE_EVIDENCE', accept_risk: false },
     });
-    expect(screen.getAllByText('NOT VERIFIED').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Not verified').length).toBeGreaterThan(0);
   });
   it('creates resolution proposals without claiming verified resolution and gates approval', async () => {
     const request = backend();
@@ -212,5 +212,5 @@ it('separates unallocated model functions from confirmed missing hardware', asyn
   expect(
     screen.getByText(/A zero missing count does not establish hardware completeness/),
   ).toBeInTheDocument();
-  expect(screen.getAllByText('NOT VERIFIED').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Not verified').length).toBeGreaterThan(0);
 });

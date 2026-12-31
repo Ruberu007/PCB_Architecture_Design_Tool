@@ -92,6 +92,11 @@ export function plain(value: unknown) {
     .join(' ');
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
+/** Like `plain`, and also separates the words of field names such as warning_margin. */
+export const readable = (value: string) => {
+  const text = plain(value);
+  return text === value ? value.replaceAll('_', ' ') : text;
+};
 export const humanize = (value: string) =>
   value
     .replaceAll('_', ' ')

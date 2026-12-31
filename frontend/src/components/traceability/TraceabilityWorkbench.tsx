@@ -1,3 +1,5 @@
+import { useEngineerName } from '../../hooks/useEngineerName';
+import { plain, readable } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { traceabilityApi } from '../../api/traceability';
@@ -7,7 +9,7 @@ import { Panel, Metric } from '../common/Panel';
 import { StatusBadge } from '../common/StatusBadge';
 import { TraceGraph } from './TraceGraph';
 import { RelationshipForm } from './RelationshipForm';
-const words = (s: string) => s.replaceAll('_', ' ');
+const words = readable;
 const changes = [
   'REQUIREMENT_CHANGE',
   'ARCHITECTURE_CHANGE',
@@ -23,7 +25,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
   const h = useTraceabilityWorkspace(projectId),
     w = h.data;
   const [view, setView] = useState('Overview'),
-    [actor, setActor] = useState(''),
+    [actor, setActor] = useEngineerName(),
     [focus, setFocus] = useState(''),
     [selectedReq, setSelectedReq] = useState(''),
     [selectedEdge, setSelectedEdge] = useState('');
@@ -154,7 +156,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
       return (
         <div className="engineering-note" key={id}>
           <strong>
-            {id} · {e?.lifecycle_status || 'Broken reference'}
+            {id} · {plain(e?.lifecycle_status || 'Broken reference')}
           </strong>
           <p>{String(e?.data.evidence_text || 'Evidence artifact not present in this graph')}</p>
           {e && (
@@ -311,7 +313,9 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   'REVIEW_REQUIRED',
                   'STALE',
                 ].map((s) => (
-                  <option key={s}>{s}</option>
+                  <option value={s} key={s}>
+                    {plain(s)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -326,7 +330,9 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
               >
                 <option value="">All</option>
                 {['PASS', 'FAIL', 'WARNING', 'NOT_VERIFIED', 'STALE'].map((s) => (
-                  <option key={s}>{s}</option>
+                  <option value={s} key={s}>
+                    {plain(s)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -462,7 +468,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           <p>Functional Blocks: {label('FUNCTIONAL_BLOCK', row.functional_block_ids)}</p>
           <p>Selected Components: {label('COMPONENT_SELECTION', row.component_selection_ids)}</p>
           <p>
-            Traceability: {row.traceability_status}. Missing relationships:{' '}
+            Traceability: {plain(row.traceability_status)}. Missing relationships:{' '}
             {row.missing_relationships.join(', ') || 'None'}
           </p>
           <p>
@@ -515,8 +521,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             </select>
           </label>
           <p>
-            {focusNode?.artifact_type} · {focusNode?.artifact_id} @{focusNode?.artifact_version} ·{' '}
-            {focusNode?.lifecycle_status}
+            {plain(focusNode?.artifact_type)} · {focusNode?.artifact_id} @
+            {focusNode?.artifact_version} · {plain(focusNode?.lifecycle_status)}
           </p>
           <div className="toolbar">
             <button disabled={h.busy || !focusNode} onClick={() => runTraversal('forward')}>
@@ -591,7 +597,9 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                 >
                   <option value="">All</option>
                   {(options as string[]).map((v) => (
-                    <option key={v}>{v}</option>
+                    <option value={v} key={v}>
+                      {plain(v)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -614,7 +622,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             <>
               <h3>Relationship Details: {edge.id}</h3>
               <p>
-                {edge.relationship_type} · {edge.review_status} · {edge.origin}
+                {plain(edge.relationship_type)} · {plain(edge.review_status)} · {plain(edge.origin)}
               </p>
               <p>{edge.rationale}</p>
               <p>
@@ -643,7 +651,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                 <details key={`${i}:${p.edge_sequence.join('|')}`}>
                   <summary>
                     {p.node_sequence.map((id) => byId(id)?.artifact_id || id).join(' → ')} ·{' '}
-                    {p.status}
+                    {plain(p.status)}
                   </summary>
                   <p>Edges: {p.edge_sequence.join(' → ')}</p>
                   <p>Provenance: {p.provenance.join(', ')}</p>
@@ -701,7 +709,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                       <p>{j.decision_ids.join(', ')}</p>
                     </td>
                     <td>
-                      {j.status}
+                      {plain(j.status)}
                       <p>{j.rationale}</p>
                     </td>
                   </tr>
@@ -726,7 +734,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             .map((n) => (
               <details key={n.id}>
                 <summary>
-                  {n.artifact_id} · {n.title} · {n.lifecycle_status}
+                  {n.artifact_id} · {n.title} · {plain(n.lifecycle_status)}
                 </summary>
                 {n.artifact_type === 'ENGINEERING_EVIDENCE' && evidence([n.artifact_id])}
                 <p>
@@ -765,7 +773,9 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             Change type
             <select value={change} onChange={(e) => setChange(e.target.value)}>
               {changes.map((c) => (
-                <option key={c}>{c}</option>
+                <option value={c} key={c}>
+                  {plain(c)}
+                </option>
               ))}
             </select>
           </label>
@@ -797,7 +807,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             .map((i) => (
               <details key={i.id} open>
                 <summary>
-                  {i.id} · {i.status} · {i.input.proposed_change_description}
+                  {i.id} · {plain(i.status)} · {i.input.proposed_change_description}
                 </summary>
                 <p>
                   Source: {i.input.source_node_id}@{i.input.source_version} · Rules:{' '}
@@ -818,8 +828,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                 {i.affected_artifacts.map((a) => (
                   <details key={a.node_id}>
                     <summary>
-                      {a.impact_type} · {byId(a.node_id)?.title || a.node_id} · {a.severity} ·{' '}
-                      {a.confidence}
+                      {plain(a.impact_type)} · {byId(a.node_id)?.title || a.node_id} ·{' '}
+                      {plain(a.severity)} · {a.confidence}
                     </summary>
                     <p>{a.reason}</p>
                     <p>Recheck: {a.recommended_recheck}</p>
@@ -829,7 +839,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                     {a.additional_paths?.map((p, index) => (
                       <p key={index}>
                         Alternative impact path: {p.node_sequence.join(' → ')} ·{' '}
-                        {p.edge_sequence.join(', ')} · {p.status}
+                        {p.edge_sequence.join(', ')} · {plain(p.status)}
                       </p>
                     ))}
                   </details>
@@ -844,7 +854,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   .filter((r) => r.impact_id === i.id)
                   .map((r) => (
                     <p key={r.id}>
-                      {r.actor} · {r.rationale} · {r.created_at}
+                      {plain(r.actor)} · {r.rationale} · {r.created_at}
                     </p>
                   ))}
               </details>
@@ -880,10 +890,10 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           {a.issues.map((i) => (
             <div className="engineering-note" key={i.id}>
               <h3>
-                {i.id} · {i.issue_type}
+                {i.id} · {plain(i.issue_type)}
               </h3>
               <p>
-                {i.severity} · {i.status}
+                {plain(i.severity)} · {plain(i.status)}
               </p>
               <p>{i.description}</p>
               <p>Affected artifacts: {i.affected_artifact_ids.join(', ')}</p>
@@ -952,10 +962,11 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             return (
               <div key={r.id} className="engineering-note">
                 <h3>
-                  {r.id} · Revision {r.revision} · {r.origin} · {e?.review_status}
+                  {r.id} · Revision {r.revision} · {plain(r.origin)} · {plain(e?.review_status)}
                 </h3>
                 <p>
-                  {r.input.source_node_id} → {r.input.relationship_type} → {r.input.target_node_id}
+                  {r.input.source_node_id} → {plain(r.input.relationship_type)} →{' '}
+                  {r.input.target_node_id}
                 </p>
                 <p>{r.input.rationale}</p>
                 {[
@@ -977,7 +988,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   .filter((e) => e.edge_id === r.id)
                   .map((e) => (
                     <p key={e.id}>
-                      {e.input.status} · {e.input.rationale} · {e.actor} · {e.created_at}
+                      {plain(e.input.status)} · {e.input.rationale} · {plain(e.actor)} ·{' '}
+                      {e.created_at}
                     </p>
                   ))}
               </div>
@@ -986,7 +998,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           <h3>Approve Traceability Assessment</h3>
           <p>
             Unresolved traceability issues: {c.open_issues}. Broken links: {c.broken_links}. Stale
-            links: {c.stale_links}. Source-baseline compatibility: {g.status}.
+            links: {c.stale_links}. Source-baseline compatibility: {plain(g.status)}.
           </p>
           <label>
             <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} />I
@@ -1016,10 +1028,10 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           {w.baselines.map((b) => (
             <details key={b.version}>
               <summary>
-                {b.id}@{b.version} · {b.approval_status} · {b.approved_at}
+                {b.id}@{b.version} · {plain(b.approval_status)} · {b.approved_at}
               </summary>
               <p>
-                {b.actor} · {b.rationale}
+                {plain(b.actor)} · {b.rationale}
               </p>
               <p>
                 Frozen coverage: {b.assessment.coverage.traceable}/
@@ -1039,7 +1051,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           <h3>Issue review history</h3>
           {w.issue_reviews.map((r) => (
             <p key={r.id}>
-              {r.input.issue_id} · {r.input.status} · {r.input.rationale} · {r.actor}
+              {r.input.issue_id} · {plain(r.input.status)} · {r.input.rationale} · {plain(r.actor)}
             </p>
           ))}
         </Panel>
@@ -1065,7 +1077,9 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
             <select value={report} onChange={(e) => setReport(e.target.value)}>
               {['matrix', 'components', 'verification', 'completeness', 'impact', 'coverage'].map(
                 (r) => (
-                  <option key={r}>{r}</option>
+                  <option value={r} key={r}>
+                    {plain(r)}
+                  </option>
                 ),
               )}
             </select>

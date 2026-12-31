@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useComponentsWorkspace } from '../../hooks/useComponentsWorkspace';
@@ -107,8 +108,8 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         />
       </div>
       <div className="engineering-note">
-        AI RECOMMENDED ≠ ENGINEER SELECTED · UNKNOWN ≠ PASS · ABSOLUTE MAXIMUM ≠ RECOMMENDED
-        OPERATING CONDITION
+        An AI recommendation is not your selection. “Unknown” does not mean “passed”. An absolute
+        maximum rating is not a recommended operating value.
       </div>
       <Panel
         children={null}
@@ -158,7 +159,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 {b.id} · {b.name}
               </button>
               <p>
-                {b.category} · {b.integration} · {b.necessity}
+                {plain(b.category)} · {plain(b.integration)} · {plain(b.necessity)}
               </p>
               <Button
                 disabled={!editable}
@@ -188,7 +189,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
               .filter((r) => selectedBlock.requirement_ids.includes(r.id))
               .map((r) => (
                 <li key={r.id}>
-                  {r.id} · {r.content.title} · {r.content.priority}
+                  {r.id} · {r.content.title} · {plain(r.content.priority)}
                 </li>
               ))}
           </ul>
@@ -212,8 +213,8 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 <ul>
                   {plan.constraints.map((c) => (
                     <li key={c.id}>
-                      {c.parameter} · {c.operation} · {parameterText(c.required)} {c.unit} ·{' '}
-                      {c.mandatory ? 'MANDATORY' : 'PREFERRED'} · {c.origin}
+                      {plain(c.parameter)} · {c.operation} · {parameterText(c.required)} {c.unit} ·{' '}
+                      {plain(c.mandatory ? 'MANDATORY' : 'PREFERRED')} · {plain(c.origin)}
                       <p>{c.rationale}</p>
                     </li>
                   ))}
@@ -239,7 +240,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           .map((s) => (
             <article className="research-card" key={s.id}>
               <strong>
-                {s.id} · {s.status} · {s.search_provider}
+                {s.id} · {plain(s.status)} · {plain(s.search_provider)}
               </strong>
               <p>
                 {s.sources_discovered} discovered sources · {s.candidates_found} candidates ·{' '}
@@ -276,14 +277,15 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 </p>
                 <p>{c.description}</p>
                 <p>
-                  Identity: {c.identity_status} · Review: {candidate.status}
+                  Identity: {plain(c.identity_status)} · Review: {plain(candidate.status)}
                 </p>
                 <p>
-                  Suitability: {e?.suitability || 'NOT_EVALUATED'} · {e?.status || 'NOT_VERIFIED'}
+                  Suitability: {e?.suitability || 'NOT_EVALUATED'} ·{' '}
+                  {plain(e?.status || 'NOT_VERIFIED')}
                 </p>
                 <p>
-                  Category: {c.category} · Declared package: {c.package || 'UNKNOWN'} · Lifecycle:{' '}
-                  {c.lifecycle}
+                  Category: {plain(c.category)} · Declared package: {c.package || 'UNKNOWN'} ·
+                  Lifecycle: {plain(c.lifecycle)}
                 </p>
                 <p>
                   Evidence: {w.parameters.filter((p) => p.component_id === c.id).length} parameters
@@ -361,7 +363,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
               <details key={c.id} open={compare.includes(c.component_id)}>
                 <summary>
                   {c.component_id} · {e?.suitability || 'NOT_EVALUATED'} ·{' '}
-                  {e?.status || 'NOT_VERIFIED'}
+                  {plain(e?.status || 'NOT_VERIFIED')}
                 </summary>
                 {e && (
                   <>
@@ -385,14 +387,15 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                           {e.results.map((r) => (
                             <tr key={r.id}>
                               <td>
-                                {r.parameter} · {r.mandatory ? 'MANDATORY' : 'PREFERRED'}
+                                {plain(r.parameter)} ·{' '}
+                                {plain(r.mandatory ? 'MANDATORY' : 'PREFERRED')}
                               </td>
                               <td>
                                 {r.requirement_ids.join(', ')} · {parameterText(r.required)}{' '}
                                 {r.unit}
                               </td>
                               <td>{parameterText(r.component_value)}</td>
-                              <td>{e.status === 'STALE' ? 'STALE' : r.status}</td>
+                              <td>{plain(e.status === 'STALE' ? 'STALE' : r.status)}</td>
                               <td>
                                 {r.explanation}
                                 <p>{r.evidence_ids.join(', ')}</p>
@@ -470,9 +473,10 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         </div>
         {ranking.map((r) => (
           <p key={r.component_id}>
-            {r.component_id}: {rankingFingerprint === w.fingerprint ? r.suitability : 'STALE'} ·
-            Score {rankingFingerprint === w.fingerprint ? (r.score ?? 'UNKNOWN') : 'STALE'} ·
-            Evidence completeness {r.completeness_percent}% · Rank {r.rank ?? 'NOT_RANKED'}
+            {r.component_id}:{' '}
+            {plain(rankingFingerprint === w.fingerprint ? r.suitability : 'STALE')} · Score{' '}
+            {rankingFingerprint === w.fingerprint ? (r.score ?? 'UNKNOWN') : 'STALE'} · Evidence
+            completeness {r.completeness_percent}% · Rank {r.rank ?? 'NOT_RANKED'}
           </p>
         ))}
       </Panel>
@@ -498,7 +502,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           .map((r) => (
             <article className="research-card" key={r.id}>
               <strong>
-                {r.id} · AI RECOMMENDATION · {r.status}
+                {r.id} · AI RECOMMENDATION · {plain(r.status)}
               </strong>
               <p>
                 Recommended:{' '}
@@ -507,7 +511,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
               <p>{r.rationale}</p>
               {(['strengths', 'weaknesses', 'risks', 'missing_information'] as const).map((k) => (
                 <div key={k}>
-                  <h4>{k.replaceAll('_', ' ')}</h4>
+                  <h4>{readable(k)}</h4>
                   <ul>
                     {r[k].map((v, i) => (
                       <li key={i}>{v}</li>
@@ -535,7 +539,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           .map((b) => (
             <details key={b.id}>
               <summary>
-                {b.id} · {b.status} · {b.created_at}
+                {b.id} · {plain(b.status)} · {b.created_at}
               </summary>
               <p>{b.rationale}</p>
               <p>{b.candidates.length} reviewed/rejected/investigation candidates</p>
@@ -547,7 +551,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         {w.proposed_power_updates.map((p) => (
           <details key={p.id}>
             <summary>
-              {p.id} · Proposed power evidence update · {p.status}
+              {p.id} · Proposed power evidence update · {plain(p.status)}
             </summary>
             <p>
               {p.component_id} · {p.parameter_id} · {p.evidence_id} · {p.power_baseline_id}
@@ -567,7 +571,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
         {part && (
           <>
             <p>
-              {part.manufacturer} · {part.identity_status} · {part.lifecycle}
+              {part.manufacturer} · {plain(part.identity_status)} · {plain(part.lifecycle)}
             </p>
             {w.sources
               .filter((s) => part.source_ids.includes(s.id))
@@ -632,12 +636,13 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     .map((p) => (
                       <tr key={p.id}>
                         <td>
-                          {p.id} · {p.parameter}
+                          {p.id} · {plain(p.parameter)}
                         </td>
                         <td>{parameterText(p.value)}</td>
                         <td>{p.unit}</td>
                         <td>
-                          {p.conditions.basis} · {p.conditions.operating_mode || 'Mode UNKNOWN'} ·{' '}
+                          {p.conditions.basis} ·{' '}
+                          {plain(p.conditions.operating_mode || 'Mode UNKNOWN')} ·{' '}
                           {p.conditions.supply_domain || 'Domain UNKNOWN'} · {p.conditions.sampling}
                           <p>{p.conditions.notes}</p>
                         </td>
@@ -648,12 +653,12 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                             </summary>
                             <blockquote>{p.excerpt}</blockquote>
                             <p>
-                              {p.source_authority} · {p.extraction_method}
+                              {p.source_authority} · {plain(p.extraction_method)}
                             </p>
                           </details>
                         </td>
                         <td>
-                          {p.review_status} · revision {p.revision}
+                          {plain(p.review_status)} · revision {p.revision}
                           <Button
                             disabled={!editable}
                             onClick={() => {
@@ -677,9 +682,9 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                             <label>
                               Parameter review
                               <select name="status">
-                                <option>REVIEWED</option>
-                                <option>NEEDS_INVESTIGATION</option>
-                                <option>REJECTED</option>
+                                <option value="REVIEWED">Reviewed</option>
+                                <option value="NEEDS_INVESTIGATION">Needs investigation</option>
+                                <option value="REJECTED">Rejected</option>
                               </select>
                             </label>
                             <label>
@@ -716,14 +721,14 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 >
                   <h3>Candidate review · {c.id}</h3>
                   <p>
-                    Current {c.status} · {c.rationale}
+                    Current {plain(c.status)} · {c.rationale}
                   </p>
                   <label>
                     Decision
                     <select name="status">
-                      <option>REVIEWED</option>
-                      <option>NEEDS_INVESTIGATION</option>
-                      <option>REJECTED</option>
+                      <option value="REVIEWED">Reviewed</option>
+                      <option value="NEEDS_INVESTIGATION">Needs investigation</option>
+                      <option value="REJECTED">Rejected</option>
                     </select>
                   </label>
                   <label>
@@ -907,7 +912,9 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     'EQUALS',
                     'DIMENSIONS_FIT',
                   ].map((v) => (
-                    <option key={v}>{v}</option>
+                    <option value={v} key={v}>
+                      {plain(v)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -926,7 +933,9 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                   }
                 >
                   {units.map((u) => (
-                    <option key={u}>{u}</option>
+                    <option value={u} key={u}>
+                      {plain(u)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -1061,7 +1070,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           if (!v) setDialog(null);
         }}
         title="Record reviewed candidate list"
-        description="Preserve evidence, evaluations and unresolved questions for Milestone 8. No final component selection occurs."
+        description="Preserve evidence, evaluations and unresolved questions for part selection. No final component selection occurs."
         modal
       >
         <form

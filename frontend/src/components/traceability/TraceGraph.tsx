@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import {
   ReactFlow,
   Background,
@@ -18,9 +19,9 @@ function Artifact({ data }: NodeProps<ArtifactNode>) {
   return (
     <div className="engineering-node">
       <Handle type="target" position={Position.Top} />
-      <span className="node-kind">{data.kind.replaceAll('_', ' ')}</span>
+      <span className="node-kind">{readable(data.kind)}</span>
       <strong>{data.label}</strong>
-      <small>{data.status}</small>
+      <small>{plain(data.status)}</small>
       <Handle type="source" position={Position.Bottom} />
     </div>
   );
@@ -105,7 +106,7 @@ export function TraceGraph({
       id: e.id,
       source: e.source_node_id,
       target: e.target_node_id,
-      label: e.relationship_type.replaceAll('_', ' '),
+      label: readable(e.relationship_type),
       type: 'smoothstep',
       style: {
         stroke: e.review_status === 'STALE' ? '#b7791f' : '#547a96',

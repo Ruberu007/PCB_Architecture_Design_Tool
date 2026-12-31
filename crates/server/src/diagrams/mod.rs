@@ -226,7 +226,7 @@ async fn workspace(
             .last()
             .is_some_and(|b| !matches!(b.approval_status.as_str(), "STALE" | "SUPERSEDED"));
     Ok(Json(
-        json!({"project_id":p,"project_name":w.project_name,"fingerprint":w.fingerprint,"prerequisite_met":ready,"message":"Current mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.","diagrams":current.values().collect::<Vec<_>>(),"reviews":all::<Value>(&s.store,p,"diagram_review_records").await?,"final_baselines":baseline_values(&s,p,&w.fingerprint).await?,"packages":all::<Value>(&s.store,p,"engineering_design_packages").await?,"coverage":w.assessment.coverage,"issues":w.assessment.issues}),
+        json!({"project_id":p,"project_name":w.project_name,"fingerprint":w.fingerprint,"prerequisite_met":ready,"message":"To approve diagrams, first finish and approve all earlier stages. Partial diagrams stay in review.","diagrams":current.values().collect::<Vec<_>>(),"reviews":all::<Value>(&s.store,p,"diagram_review_records").await?,"final_baselines":baseline_values(&s,p,&w.fingerprint).await?,"packages":all::<Value>(&s.store,p,"engineering_design_packages").await?,"coverage":w.assessment.coverage,"issues":w.assessment.issues}),
     ))
 }
 async fn generate(
@@ -374,7 +374,7 @@ async fn review_impl(
             || v.status != "VALID"
         {
             return Err(bad(
-                "Approval requires current M2–M11 baselines, valid references, and boundary acknowledgment",
+                "To approve, first finish all earlier stages, fix invalid references and tick the acknowledgment",
             ));
         }
         let prior = all::<Value>(&s.store, p, "diagram_review_records").await?;
@@ -510,7 +510,7 @@ async fn finalize(
             .last()
             .is_none_or(|b| matches!(b.approval_status.as_str(), "STALE" | "SUPERSEDED"))
     {
-        return Err(bad("Current M2–M11 baselines required"));
+        return Err(bad("First finish and approve all earlier stages"));
     }
     if r.decision == "APPROVE"
         && reviews.iter().any(|r| {

@@ -1,3 +1,6 @@
+import { StatusBadge } from '../common/StatusBadge';
+import { useEngineerName } from '../../hooks/useEngineerName';
+import { plain } from '../../utils/format';
 import { DiagramInspector } from './DiagramInspector';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -34,9 +37,9 @@ function Artifact({ data, selected }: NodeProps<PresentationNode>) {
     >
       <NodeResizer isVisible={selected} minWidth={180} minHeight={80} />
       <Handle type="target" position={Position.Left} />
-      <small>{data.kind}</small>
+      <small>{plain(data.kind)}</small>
       <strong>{data.label}</strong>
-      <small>{data.status}</small>
+      <small>{plain(data.status)}</small>
       <Handle type="source" position={Position.Right} />
     </div>
   );
@@ -60,7 +63,7 @@ function nodeOverlay(n: Diagram['nodes'][number], overlay: string): string {
   if (overlay === 'Power')
     return n.node_type.startsWith('POWER_')
       ? 'Recorded power attributes — inspect values and provenance'
-      : 'Supply mapping NOT VERIFIED — inspect M6 allocation';
+      : 'Supply mapping is not verified. Check the power architecture.';
   return n.artifact.lifecycle_status;
 }
 function Canvas({
@@ -275,6 +278,36 @@ function Canvas({
     </>
   );
 }
+/** The five required types with their best current status. Selecting one opens it below. */
+function DiagramChecklist({
+  diagrams,
+  selected,
+  onSelect,
+}: {
+  diagrams: Diagram[];
+  selected: string;
+  onSelect: (type: string) => void;
+}) {
+  const rank = ['APPROVED', 'UNDER_REVIEW', 'DRAFT', 'STALE'];
+  return (
+    <ul className="diagram-checklist" aria-label="Required diagrams">
+      {diagramTypes.map((type) => {
+        const states = diagrams
+          .filter((d) => d.diagram_type === type)
+          .map((d) => d.lifecycle_status);
+        const best = rank.find((state) => states.includes(state)) || states[0] || 'NOT_STARTED';
+        return (
+          <li key={type}>
+            <button aria-pressed={selected === type} onClick={() => onSelect(type)}>
+              <span>{plain(type)}</span>
+              <StatusBadge status={best} />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 export default function SystemDiagramWorkbench({
   projectId,
   packageOnly = false,
@@ -285,7 +318,7 @@ export default function SystemDiagramWorkbench({
   const w = useDiagramWorkspace(projectId);
   const [type, setType] = useState<string>('SYSTEM_OVERVIEW');
   const [detail, setDetail] = useState<DiagramDetail | null>(null);
-  const [actor, setActor] = useState('');
+  const [actor, setActor] = useEngineerName();
   const [rationale, setRationale] = useState('');
   const [ack, setAck] = useState(false);
   const [decision, setDecision] = useState('ACCEPT_WITH_EXCEPTIONS');
@@ -341,31 +374,59 @@ export default function SystemDiagramWorkbench({
     setLayout(null);
     setSelected('');
   }
+  const approvedFinal = w.data?.final_baselines.some((b) =>
+    ['APPROVED', 'APPROVED_WITH_EXCEPTIONS'].includes(String(b.approval_status)),
+  );
   const reviewInput = { decision, rationale, acknowledge_boundaries: ack };
   if (!w.data)
     return (
       <section>
-        <h1>System Diagram</h1>
-        {w.error ? <p role="alert">{w.error}</p> : <p>Loading source baselines…</p>}
+        {w.error ? <p role="alert">{w.error}</p> : <p role="status">Loading…</p>}
         <button onClick={w.refresh}>Retry</button>
       </section>
     );
   return (
     <section className="diagram-workbench">
-      <h2>{packageOnly ? 'Engineering handoff workspace' : 'System diagram workspace'}</h2>
-      <p>
-        {w.data.project_name} ·{' '}
-        {w.data.prerequisite_met ? 'CURRENT SOURCE BASELINES' : 'REVIEW REQUIRED'}
-      </p>
       <p className="engineering-note">
-        Architecture approval is not production readiness. Functional connections are not verified
-        electrical nets. UNKNOWN ≠ PASS.
+        Approving the architecture does not mean it is ready for production. Lines show functions,
+        not verified electrical nets. “Unknown” does not mean “passed”.
       </p>
-      <p>{w.data.message}</p>
+      {!w.data.prerequisite_met && (
+        <p className="engineering-note">
+          You can create draft diagrams now. To approve them, first finish and approve all earlier
+          stages.
+        </p>
+      )}
       <label>
-        Engineer label
-        <input value={actor} onChange={(e) => setActor(e.target.value)} />
+        Your name
+        <input value={actor} maxLength={120} onChange={(e) => setActor(e.target.value)} />
+        <small>
+          {actor.trim()
+            ? 'Saved with each decision.'
+            : 'Enter your name first. It is saved with each decision.'}
+        </small>
       </label>
+      {(error || w.error) && (
+        <p role="alert" className="error-banner">
+          {error || w.error}
+        </p>
+      )}
+      {message && !error && (
+        <p role="status" className="notice-banner">
+          {message}
+        </p>
+      )}
+      {!packageOnly && (
+        <DiagramChecklist
+          diagrams={w.data.diagrams}
+          selected={type}
+          onSelect={(next) => {
+            setType(next);
+            setDetail(null);
+            setLayout(null);
+          }}
+        />
+      )}
       {!packageOnly && (
         <>
           <div className="toolbar">
@@ -380,7 +441,9 @@ export default function SystemDiagramWorkbench({
                 }}
               >
                 {diagramTypes.map((t) => (
-                  <option key={t}>{t}</option>
+                  <option value={t} key={t}>
+                    {plain(t)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -404,15 +467,13 @@ export default function SystemDiagramWorkbench({
               </button>
             )}
           </div>
-          {(error || w.error) && <p role="alert">{error || w.error}</p>}
-          {message && <p role="status">{message}</p>}
           {d && (
             <>
               <h2>
-                {d.name} · revision {d.revision}
+                {plain(d.name)} · revision {d.revision}
               </h2>
               <p>
-                {detail.validation.status} · {d.lifecycle_status}
+                {plain(detail.validation.status)} · {plain(d.lifecycle_status)}
               </p>
               {detail.validation.issues.map((i) => (
                 <p key={i}>{i}</p>
@@ -428,7 +489,9 @@ export default function SystemDiagramWorkbench({
                     'Power',
                     'Lifecycle',
                   ].map((s) => (
-                    <option key={s}>{s}</option>
+                    <option value={s} key={s}>
+                      {plain(s)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -442,7 +505,7 @@ export default function SystemDiagramWorkbench({
                         aria-pressed={selected === node.id}
                         onClick={() => setSelected(node.id)}
                       >
-                        <span className="mono">{node.node_type}</span>
+                        <span className="mono">{plain(node.node_type)}</span>
                         <strong>{node.artifact.title}</strong>
                       </button>
                     ))
@@ -486,7 +549,7 @@ export default function SystemDiagramWorkbench({
                       }, 'Automatic layout saved as new revision.')
                     }
                   >
-                    Auto Layout {mode}
+                    Arrange: {plain(mode).toLowerCase()}
                   </button>
                 ))}
                 <button
@@ -521,9 +584,8 @@ export default function SystemDiagramWorkbench({
                 </button>
               </div>
               <p>
-                Legend: FUNCTIONAL_BLOCK · SELECTED_COMPONENT · POWER_SOURCE · POWER_RAIL ·
-                INTERFACE. Dashed links are allocation/presentation associations. Status labels
-                preserve underlying results.
+                Dashed lines show which part belongs to which block. They are not electrical
+                connections.
               </p>
               <h3>Inspect artifact or relationship</h3>
               <select
@@ -621,7 +683,9 @@ export default function SystemDiagramWorkbench({
                 Decision
                 <select value={decision} onChange={(e) => setDecision(e.target.value)}>
                   {['APPROVE', 'ACCEPT_WITH_EXCEPTIONS', 'REQUEST_CHANGES', 'REJECT'].map((v) => (
-                    <option key={v}>{v}</option>
+                    <option value={v} key={v}>
+                      {plain(v)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -682,86 +746,104 @@ export default function SystemDiagramWorkbench({
           )}
         </>
       )}
-      <button onClick={w.refresh}>Refresh architecture and package status</button>
-      <h2>Final Architecture Package</h2>
+      {!packageOnly && (
+        <p>
+          When all five types are approved, continue with the{' '}
+          <Link to="/final-engineering-package">final package</Link>.
+        </p>
+      )}
       {packageOnly && (
         <>
+          <h2>1. Approve the final architecture</h2>
+          <p>
+            All five <Link to="/system-diagram">system diagrams</Link> must be approved. Open issues
+            and check results stay visible in the package.
+          </p>
           <label className="form-field">
-            Engineering rationale
+            Decision
+            <select value={decision} onChange={(e) => setDecision(e.target.value)}>
+              <option value="ACCEPT_WITH_EXCEPTIONS">Accept with the recorded exceptions</option>
+              <option value="APPROVE">Approve without exceptions</option>
+            </select>
+          </label>
+          <label className="form-field">
+            Reason for your decision
             <textarea value={rationale} onChange={(e) => setRationale(e.target.value)} />
+            <small>Write at least 8 characters.</small>
           </label>
           <label>
             <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} /> I
-            acknowledge architecture approval is not manufacturing readiness.
+            understand that this approval does not mean the design is ready for manufacturing.
           </label>
-          <p>
-            Complete diagram reviews in <Link to="/system-diagram">System Diagrams</Link> before
-            final approval.
-          </p>
-        </>
-      )}
-      <p>
-        Five current approved diagram types are required. All unresolved issues and source outcomes
-        remain in the frozen package.
-      </p>
-      <button
-        disabled={busy || !actor || !ack}
-        onClick={() =>
-          void run(
-            () => diagramApi.mutate(projectId, 'architecture/finalize', body(reviewInput)),
-            'Final architecture baseline frozen.',
-          )
-        }
-      >
-        Approve Final Architecture Baseline
-      </button>
-      <button
-        disabled={busy || !actor}
-        onClick={() =>
-          void run(
-            () => diagramApi.mutate(projectId, 'engineering-package/generate', body({})),
-            'Engineering package queued; status updates automatically.',
-          )
-        }
-      >
-        Generate Engineering Package
-      </button>
-      <pre style={{ maxHeight: 260, overflow: 'auto' }}>
-        {JSON.stringify(
-          w.data.final_baselines.map((b) => ({
-            id: b.id,
-            version: b.version,
-            status: b.approval_status,
-            handoff: b.handoff_readiness,
-          })),
-          null,
-          2,
-        )}
-      </pre>
-      {w.data.packages.map((p) => (
-        <div key={p.id}>
-          Package {p.package_version}: {p.generation_status}{' '}
-          {['pdf', 'zip', 'json'].map((f) => (
+          <div>
             <button
-              disabled={busy || p.generation_status !== 'COMPLETED'}
-              key={f}
+              className="button button-primary"
+              disabled={busy || !actor.trim() || !ack || rationale.trim().length < 8}
               onClick={() =>
                 void run(
-                  () =>
-                    diagramApi.download(
-                      projectId,
-                      `engineering-package/${p.id}/download?format=${f}`,
-                      `architecture-package.${f}`,
-                    ),
-                  `${f} downloaded.`,
+                  () => diagramApi.mutate(projectId, 'architecture/finalize', body(reviewInput)),
+                  'Final architecture approved.',
                 )
               }
             >
-              Export {f.toUpperCase()}
+              Approve final architecture
             </button>
+          </div>
+          {w.data.final_baselines.length > 0 && (
+            <ul className="connection-list">
+              {w.data.final_baselines.map((b) => (
+                <li key={String(b.id)}>
+                  Version {String(b.version)} · {plain(String(b.approval_status))}
+                </li>
+              ))}
+            </ul>
+          )}
+          <h2>2. Create the package</h2>
+          <p>The package contains the report, all diagrams and the project data.</p>
+          <div>
+            <button
+              className="button button-primary"
+              disabled={busy || !actor.trim() || !approvedFinal}
+              title={approvedFinal ? undefined : 'Approve the final architecture first'}
+              onClick={() =>
+                void run(
+                  () => diagramApi.mutate(projectId, 'engineering-package/generate', body({})),
+                  'The package is being created. This page updates by itself.',
+                )
+              }
+            >
+              Create package
+            </button>
+            {!approvedFinal && <small>Finish step 1 first.</small>}
+          </div>
+          {w.data.packages.length > 0 && <h2>3. Download</h2>}
+          {[...w.data.packages].reverse().map((p) => (
+            <div key={p.id} className="toolbar">
+              <strong>Package {p.package_version}</strong>
+              <span>{plain(p.generation_status)}</span>
+              {['pdf', 'zip', 'json'].map((f) => (
+                <button
+                  disabled={busy || p.generation_status !== 'COMPLETED'}
+                  key={f}
+                  onClick={() =>
+                    void run(
+                      () =>
+                        diagramApi.download(
+                          projectId,
+                          `engineering-package/${p.id}/download?format=${f}`,
+                          `architecture-package-v${p.package_version}.${f}`,
+                        ),
+                      `${f.toUpperCase()} downloaded.`,
+                    )
+                  }
+                >
+                  Download {f.toUpperCase()}
+                </button>
+              ))}
+            </div>
           ))}
-        </div>
-      ))}
+        </>
+      )}
       <details>
         <summary>Review history</summary>
         <pre>{JSON.stringify(w.data.reviews, null, 2)}</pre>

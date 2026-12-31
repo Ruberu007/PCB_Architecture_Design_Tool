@@ -126,7 +126,7 @@ describe('Live diagram workspace', () => {
   it('captures and saves layout as a presentation mutation', async () => {
     mount();
     const u = userEvent.setup();
-    await u.type(await screen.findByLabelText('Engineer label'), 'Engineer A');
+    await u.type(await screen.findByLabelText(/Your name/), 'Engineer A');
     await u.click(screen.getByText('Open current revision 1'));
     await u.click(await screen.findByText('Capture layout'));
     await u.click(screen.getByRole('button', { name: 'Save Layout' }));
@@ -147,7 +147,7 @@ describe('Live diagram workspace', () => {
     mount();
     const u = userEvent.setup();
     expect(await screen.findByText('Regenerate Diagram')).toBeDisabled();
-    await u.type(screen.getByLabelText('Engineer label'), 'Engineer A');
+    await u.type(screen.getByLabelText(/Your name/), 'Engineer A');
     await u.selectOptions(screen.getByLabelText('Diagram type'), 'POWER_DISTRIBUTION');
     api.mutate.mockRejectedValueOnce(new Error('Source baselines changed'));
     await u.click(screen.getByText('Generate Diagram'));

@@ -1,3 +1,5 @@
+import { useEngineerName } from '../../hooks/useEngineerName';
+import { plain, readable } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { completenessApi } from '../../api/completeness';
@@ -5,7 +7,7 @@ import { useCompletenessWorkspace } from '../../hooks/useCompletenessWorkspace';
 import { Metric, Panel } from '../common/Panel';
 import { StatusBadge } from '../common/StatusBadge';
 import { DependencyForm } from './DependencyForm';
-const words = (x: string) => x.replaceAll('_', ' ');
+const words = readable;
 const split = (x: string) =>
   x
     .split('\n')
@@ -14,7 +16,7 @@ const split = (x: string) =>
 export function CompletenessWorkbench({ projectId }: { projectId: string }) {
   const h = useCompletenessWorkspace(projectId),
     w = h.data;
-  const [actor, setActor] = useState(''),
+  const [actor, setActor] = useEngineerName(),
     [selected, setSelected] = useState(''),
     [view, setView] = useState('Findings');
   const [filters, setFilters] = useState<Record<string, string>>({}),
@@ -66,7 +68,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           return (
             <div className="engineering-note" key={id}>
               <strong>
-                {id} · {e?.review_status || 'Frozen reference'}
+                {id} · {plain(e?.review_status || 'Frozen reference')}
               </strong>
               <p>{e?.evidence_text || 'Inspect the frozen run input for archived evidence.'}</p>
               {e && (
@@ -79,7 +81,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {s.title}
                   </a>{' '}
-                  · revision {s.document_revision || 'unspecified'} · {s.status}
+                  · revision {s.document_revision || 'unspecified'} · {plain(s.status)}
                 </p>
               )}
             </div>
@@ -225,7 +227,9 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
                   <option value="">All</option>
                   {[...new Set(w.findings.map((f) => f[key as keyof typeof f] as string))].map(
                     (v) => (
-                      <option key={v}>{v}</option>
+                      <option value={v} key={v}>
+                        {plain(v)}
+                      </option>
                     ),
                   )}
                 </select>
@@ -270,13 +274,13 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
                           {f.id}
                         </button>
                       </td>
-                      <td>{f.category}</td>
+                      <td>{plain(f.category)}</td>
                       <td>
                         {f.title}
-                        <small>{f.state}</small>
+                        <small>{plain(f.state)}</small>
                       </td>
                       <td>{part(f.selection_ids)}</td>
-                      <td>{f.severity}</td>
+                      <td>{plain(f.severity)}</td>
                       <td>{words(f.determination)}</td>
                       <td>{f.evidence_ids.join(', ') || 'None'}</td>
                       <td>{words(f.review_status)}</td>
@@ -300,8 +304,8 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           <h3>{finding.title}</h3>
           <p>{finding.description}</p>
           <p>
-            Rule: {finding.rule_id} · Applicability: {finding.applicability} · Origin:{' '}
-            {finding.origin} · Confidence: {finding.confidence}
+            Rule: {finding.rule_id} · Applicability: {plain(finding.applicability)} · Origin:{' '}
+            {plain(finding.origin)} · Confidence: {finding.confidence}
           </p>
           <p>
             Requirements: {finding.requirement_ids.join(', ') || '—'} · Blocks:{' '}
@@ -315,8 +319,10 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           <p>Verification references: {finding.verification_ids.join(', ') || '—'}</p>
           <p>
             Existing implementation:{' '}
-            {w.functions.find((f) => f.id === finding.function_id)?.implementation_status ||
-              'See M9 result'}
+            {plain(
+              w.functions.find((f) => f.id === finding.function_id)?.implementation_status ||
+                'See the verification result',
+            )}
           </p>
           <h3>Recommended investigation</h3>
           <p>{finding.investigation}</p>
@@ -420,7 +426,9 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
                 'ACCEPT_RISK',
                 'NO_ACTION_REQUIRED',
               ].map((a) => (
-                <option key={a}>{a}</option>
+                <option value={a} key={a}>
+                  {plain(a)}
+                </option>
               ))}
             </select>
           </label>
@@ -462,7 +470,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
             .map((r) => (
               <div className="engineering-note" key={r.id}>
                 <strong>
-                  {r.id} · {r.status}
+                  {r.id} · {plain(r.status)}
                 </strong>
                 <p>
                   {r.input.required_function}: {r.input.proposed_action}
@@ -480,8 +488,8 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
             .filter((r) => r.finding_id === finding.id)
             .map((r) => (
               <p key={r.id}>
-                {r.id} · {r.input.decision} · {r.input.rationale} · {r.actor} · {r.created_at} ·{' '}
-                {r.run_id}
+                {r.id} · {r.input.decision} · {r.input.rationale} · {plain(r.actor)} ·{' '}
+                {r.created_at} · {r.run_id}
                 {r.input.accept_risk &&
                   ` · Accepted risk: ${r.input.known_risk}; corrective action: ${r.input.corrective_action}`}
               </p>
@@ -499,10 +507,10 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
         <Panel title={view}>
           {view === 'Power' && (
             <>
-              <h3>Approved M6 records</h3>
+              <h3>Approved power records</h3>
               {w.power_records.map((r) => (
                 <p key={r.id}>
-                  {r.id} · {r.entity.kind} · {r.entity.input.name} · {r.status}
+                  {r.id} · {plain(r.entity.kind)} · {r.entity.input.name} · {plain(r.status)}
                 </p>
               ))}
               <Link to="/power-architecture">Inspect power budget and source paths</Link>
@@ -559,11 +567,11 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
                       <td>
                         {f.name}
                         <p>
-                          {f.id} · {f.origin}
+                          {f.id} · {plain(f.origin)}
                         </p>
                       </td>
                       <td>
-                        {f.obligation_type}
+                        {plain(f.obligation_type)}
                         <p>
                           {f.requirement_ids.join(', ')} {f.block_ids.join(', ')}
                         </p>
@@ -573,7 +581,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
                         <p>{words(f.implementation_type)}</p>
                       </td>
                       <td>
-                        {f.applicability}
+                        {plain(f.applicability)}
                         <p>{words(f.implementation_status)}</p>
                       </td>
                       <td>
@@ -600,7 +608,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           {w.ai_suggestions.map((a) => (
             <div key={a.id}>
               <strong>
-                {a.id} · {a.status} · {a.input.suggested_function}
+                {a.id} · {plain(a.status)} · {a.input.suggested_function}
               </strong>
               <p>{a.input.rationale}</p>
               <p>{a.input.recommended_investigation}</p>
@@ -615,7 +623,8 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
             <summary>Deterministic rule catalog</summary>
             {w.rules?.map((r) => (
               <p key={r.id}>
-                {r.id} · {r.description} · {r.applicability} · {r.evidence_requirements.join('; ')}
+                {r.id} · {r.description} · {plain(r.applicability)} ·{' '}
+                {r.evidence_requirements.join('; ')}
               </p>
             ))}
           </details>
@@ -626,10 +635,10 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           {w.runs.map((r) => (
             <details key={r.id}>
               <summary>
-                {r.id} · {r.status} · {r.completed_at} · {r.rule_set_version}
+                {r.id} · {plain(r.status)} · {r.completed_at} · {r.rule_set_version}
               </summary>
               <p>
-                M9: {r.verification_baseline_id}@{r.verification_baseline_version}
+                Verification: {r.verification_baseline_id}@{r.verification_baseline_version}
               </p>
               <p>Unchanged function inputs: {r.reused_function_ids.join(', ') || 'None'}</p>
               <pre>{JSON.stringify(r.baseline_refs, null, 2)}</pre>
@@ -641,7 +650,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           ))}
           {w.baselines.map((b) => (
             <p key={b.version}>
-              {b.id}@{b.version} · {b.approval_status} · {b.actor} · {b.rationale}
+              {b.id}@{b.version} · {plain(b.approval_status)} · {plain(b.actor)} · {b.rationale}
             </p>
           ))}
         </Panel>
@@ -649,7 +658,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
       {view === 'Approval' && (
         <Panel title="Approve Completeness Assessment">
           <p>
-            Status: {m.status} · Confirmed missing: {m.confirmed_missing} · Likely missing:{' '}
+            Status: {plain(m.status)} · Confirmed missing: {m.confirmed_missing} · Likely missing:{' '}
             {m.likely_missing} · Unverified: {m.unverified_dependencies} · Critical open:{' '}
             {m.open_critical}
           </p>
@@ -681,7 +690,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           </button>
           {w.baselines.map((b) => (
             <p key={b.version}>
-              {b.id}@{b.version} · {b.approval_status}
+              {b.id}@{b.version} · {plain(b.approval_status)}
             </p>
           ))}
         </Panel>

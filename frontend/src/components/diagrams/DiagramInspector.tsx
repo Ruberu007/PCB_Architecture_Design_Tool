@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import type { DiagramDetail } from '../../types/diagrams';
 import type { TraceNode } from '../../types/traceability';
 function fields(n?: TraceNode) {
@@ -120,8 +121,8 @@ export function DiagramInspector({
                 <td>
                   {r.requirement_id} {r.requirement_title}
                 </td>
-                <td>{r.priority}</td>
-                <td>{r.traceability_status}</td>
+                <td>{plain(r.priority)}</td>
+                <td>{plain(r.traceability_status)}</td>
                 <td>
                   {r.verification_outcomes.map(([id, status]) => `${id}: ${status}`).join(', ') ||
                     'NOT VERIFIED'}
@@ -166,7 +167,7 @@ export function DiagramInspector({
         findings.map((f) => (
           <details key={f.id}>
             <summary>
-              {f.artifact_id}: {f.title} · {f.lifecycle_status}
+              {f.artifact_id}: {f.title} · {plain(f.lifecycle_status)}
             </summary>
             <pre>{JSON.stringify(f.data, null, 2)}</pre>
           </details>

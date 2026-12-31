@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePowerWorkspace } from '../../hooks/usePowerWorkspace';
@@ -33,7 +34,7 @@ const q = (v: Json | undefined): string => {
   if (typeof v === 'object') {
     if ('value' in v) return display(v.value as number | null, String(v.unit));
     return Object.entries(v)
-      .map(([k, x]) => `${k.replaceAll('_', ' ')}: ${q(x)}`)
+      .map(([k, x]) => `${readable(k)}: ${q(x)}`)
       .join(' · ');
   }
   return String(v);
@@ -78,10 +79,10 @@ function BudgetTable({ nodes }: { nodes: NodeBudget[] }) {
               <td>{display(n.loss.typical)}</td>
               <td>{display(n.margin_w)}</td>
               <td>{display(n.power_margin_percent)}</td>
-              <td>{n.power_margin_status}</td>
+              <td>{plain(n.power_margin_status)}</td>
               <td>{display(n.margin_a)}</td>
               <td>{display(n.margin_percent)}</td>
-              <td>{n.margin_status}</td>
+              <td>{plain(n.margin_status)}</td>
             </tr>
           ))}
         </tbody>
@@ -155,8 +156,9 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         />
       </div>
       <div className="engineering-note">
-        AI suggestion ≠ verified electrical value. Calculated estimate ≠ measured result. Average
-        current ≠ peak current. Approved architecture ≠ verified hardware.
+        AI suggestions are not verified electrical values. Calculated estimates are not
+        measurements. Average current is not peak current. An approved plan is not verified
+        hardware.
       </div>
       <Panel
         title="Power architecture overview"
@@ -273,7 +275,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
           <select value={tab} onChange={(e) => setTab(e.target.value)}>
             {Object.entries(labels).map(([key, label]) => (
               <option key={key} value={key}>
-                {label}
+                {plain(label)}
               </option>
             ))}
           </select>
@@ -320,15 +322,15 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
                         .filter(([k]) => k !== 'name')
                         .map(([k, v]) => (
                           <div key={k}>
-                            <strong>{k.replaceAll('_', ' ')}: </strong>
+                            <strong>{readable(k)}: </strong>
                             {q(v)}
                           </div>
                         ))}
                     </td>
                     <td>
-                      {r.origin} · revision {r.revision}
+                      {plain(r.origin)} · revision {r.revision}
                     </td>
-                    <td>{r.status}</td>
+                    <td>{plain(r.status)}</td>
                     <td>
                       <Button disabled={!canEdit} onClick={() => open(tab, r)}>
                         Edit
@@ -362,8 +364,8 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         description="Typical, maximum and peak estimates are separate. Stale calculations retain their original frozen inputs."
       >
         <p>
-          {calc?.id || 'No calculation'} · {calc?.status || 'NOT_VERIFIED'} ·{' '}
-          {calc?.feasibility || 'Insufficient data'}
+          {calc?.id || 'No calculation'} · {plain(calc?.status || 'NOT_VERIFIED')} ·{' '}
+          {plain(calc?.feasibility || 'Insufficient data')}
         </p>
         {calc && (
           <>
@@ -400,14 +402,14 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
           calc.runtimes.map((r) => (
             <article className="research-card" key={r.battery_id}>
               <h3>
-                {r.battery_id} · {r.status}
+                {r.battery_id} · {plain(r.status)}
               </h3>
               <dl>
                 {Object.entries(r)
                   .filter(([k]) => !['assumptions', 'battery_id'].includes(k))
                   .map(([k, v]) => (
                     <div key={k}>
-                      <dt>{k.replaceAll('_', ' ')}</dt>
+                      <dt>{readable(k)}</dt>
                       <dd>{typeof v === 'number' || v === null ? display(v) : String(v)}</dd>
                     </div>
                   ))}
@@ -424,8 +426,8 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         {calc?.traces.map((t) => (
           <details key={t.id}>
             <summary>
-              {t.id} · {t.entity_id} · {t.calculation_type} · {display(t.result, t.unit)} ·{' '}
-              {t.status}
+              {t.id} · {t.entity_id} · {plain(t.calculation_type)} · {display(t.result, t.unit)} ·{' '}
+              {plain(t.status)}
             </summary>
             <p>{t.formula}</p>
             <dl>
@@ -462,7 +464,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         {calc?.issues.map((i) => (
           <article className="research-card" key={i.id}>
             <strong>
-              {i.severity} · {i.category} · {i.status}
+              {plain(i.severity)} · {plain(i.category)} · {plain(i.status)}
             </strong>
             <p>{i.description}</p>
             <p>
@@ -481,9 +483,9 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
               <label>
                 Issue decision
                 <select name="status">
-                  <option>UNDER_REVIEW</option>
-                  <option>ACCEPTED_RISK</option>
-                  <option>NOT_APPLICABLE</option>
+                  <option value="UNDER_REVIEW">Under review</option>
+                  <option value="ACCEPTED_RISK">Accepted risk</option>
+                  <option value="NOT_APPLICABLE">Not applicable</option>
                 </select>
               </label>
               <label>
@@ -519,12 +521,12 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         {w.baselines.map((b) => (
           <details key={b.id}>
             <summary>
-              {b.id} · {b.status} · {b.approved_at}
+              {b.id} · {plain(b.status)} · {b.approved_at}
             </summary>
             <p>{b.rationale}</p>
             <p>
               {b.records.length} frozen records · Calculation {b.calculation.id} ·{' '}
-              {b.calculation.feasibility}
+              {plain(b.calculation.feasibility)}
             </p>
           </details>
         ))}
@@ -594,7 +596,8 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         {record && (
           <>
             <p>
-              {record.entity.kind} · {record.status} · {record.origin} · revision {record.revision}
+              {plain(record.entity.kind)} · {plain(record.status)} · {plain(record.origin)} ·
+              revision {record.revision}
             </p>
             <InputDetails record={record} workspace={w} />
             <details>
@@ -645,7 +648,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
                   })
                 }
               >
-                {status.replaceAll('_', ' ')}
+                {readable(status)}
               </Button>
             ))}
           </>
@@ -706,7 +709,7 @@ function InputDetails({
       <dl>
         {Object.entries(record.entity.input).map(([k, v]) => (
           <div key={k}>
-            <dt>{k.replaceAll('_', ' ')}</dt>
+            <dt>{readable(k)}</dt>
             <dd>{q(v)}</dd>
           </div>
         ))}

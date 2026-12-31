@@ -1,3 +1,5 @@
+import { useEngineerName } from '../../hooks/useEngineerName';
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useVerificationWorkspace } from '../../hooks/useVerificationWorkspace';
@@ -12,7 +14,7 @@ import { VerificationForm, type EditForm } from './VerificationForms';
 export function VerificationWorkbench({ projectId }: { projectId: string }) {
   const session = useVerificationWorkspace(projectId);
   const w = session.data;
-  const [actor, setActor] = useState('');
+  const [actor, setActor] = useEngineerName();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('');
   const [selected, setSelected] = useState('');
@@ -83,13 +85,14 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         return (
           <details key={id} className="verification-details">
             <summary>
-              {id} · {parameter?.parameter ?? manual?.input.parameter ?? 'Evidence reference'}
+              {id} ·{' '}
+              {plain(parameter?.parameter ?? manual?.input.parameter ?? 'Evidence reference')}
             </summary>
             {evidence ? (
               <>
                 <p>{evidence.evidence_text}</p>
                 <p>
-                  Review: {evidence.review_status} · {evidence.extraction_method}
+                  Review: {plain(evidence.review_status)} · {plain(evidence.extraction_method)}
                 </p>
                 <p>
                   Location:{' '}
@@ -120,8 +123,8 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             )}
             {manual && (
               <p>
-                {manual.attachment_status} · {manual.input.report_reference} · {manual.input.date} ·{' '}
-                {manual.input.engineer}
+                {plain(manual.attachment_status)} · {manual.input.report_reference} ·{' '}
+                {manual.input.date} · {manual.input.engineer}
               </p>
             )}
             {parameter && <p>Conditions: {JSON.stringify(parameter.conditions)}</p>}
@@ -140,12 +143,12 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
       </div>
       <p>{r.summary}</p>
       <p>
-        {r.method} · {r.scope} · {r.id}
+        {plain(r.method)} · {plain(r.scope)} · {r.id}
       </p>
       {r.checks.map((check) => (
         <details className="verification-details" key={check.id} open>
           <summary>
-            {check.spec.key} · {check.spec.parameter} · {check.status}
+            {check.spec.key} · {plain(check.spec.parameter)} · {plain(check.status)}
           </summary>
           <p>
             Required: {parameterText(check.spec.expected)} {check.spec.unit} ·{' '}
@@ -266,7 +269,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         </div>
         {active && (
           <p role="status">
-            {active.id}: {active.status}{' '}
+            {active.id}: {plain(active.status)}{' '}
             <Button
               onClick={() =>
                 void session.run(() =>
@@ -333,7 +336,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             <select value={filter} onChange={(e) => setFilter(e.target.value)}>
               {['', 'PASS', 'FAIL', 'WARNING', 'NOT_VERIFIED', 'NOT_RUN', 'STALE'].map((v) => (
                 <option key={v} value={v}>
-                  {v || 'All results'}
+                  {plain(v || 'All results')}
                 </option>
               ))}
             </select>
@@ -391,12 +394,12 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                         .join(', ') || 'Unmapped'}
                     </td>
                     <td>
-                      {p?.input.method ?? 'No plan'}
-                      <small>{p?.input.status}</small>
+                      {plain(p?.input.method ?? 'No plan')}
+                      <small>{plain(p?.input.status)}</small>
                     </td>
-                    <td>{v ? <StatusBadge status={v.outcome} /> : 'NOT RUN'}</td>
-                    <td>{v?.execution_state ?? 'NOT_RUN'}</td>
-                    <td>{v?.reviewed_status ?? 'Pending'}</td>
+                    <td>{v ? <StatusBadge status={v.outcome} /> : 'Not run yet'}</td>
+                    <td>{plain(v?.execution_state ?? 'NOT_RUN')}</td>
+                    <td>{plain(v?.reviewed_status ?? 'Pending')}</td>
                   </tr>
                 );
               })}
@@ -453,13 +456,13 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
           {plan && (
             <details>
               <summary>
-                Plan {plan.id} · {plan.input.status}
+                Plan {plan.id} · {plain(plan.input.status)}
               </summary>
               <p>{plan.input.acceptance_criteria}</p>
               <p>{plan.input.required_inputs.join(' · ')}</p>
               {plan.input.required_evidence.map((e, i) => (
                 <p key={i}>
-                  {e.evidence_type} · {e.required_scope} · {e.rationale}
+                  {plain(e.evidence_type)} · {e.required_scope} · {e.rationale}
                 </p>
               ))}
             </details>
@@ -468,7 +471,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             .filter((l) => l.input.requirement_id === requirement.id)
             .map((l) => (
               <p key={l.id}>
-                {l.id} · {l.input.implementation_id} · {l.input.relationship} · {l.origin} ·{' '}
+                {l.id} · {l.input.implementation_id} · {l.input.relationship} · {plain(l.origin)} ·{' '}
                 {l.input.rationale}{' '}
                 {!l.id.startsWith('DERIVED:') && (
                   <Button disabled={!editable} onClick={() => setForm({ kind: 'link', record: l })}>
@@ -527,7 +530,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             .map((a) => (
               <details key={a.id}>
                 <summary>
-                  {a.id} · {a.status}
+                  {a.id} · {plain(a.status)}
                 </summary>
                 <p>{a.input.explanation}</p>
                 {[
@@ -547,7 +550,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
               <p key={r.id}>
                 {r.id} · {r.input.action} · {r.input.rationale} · risk:{' '}
                 {r.input.known_risk || 'Not recorded'} · correction:{' '}
-                {r.input.corrective_action || 'Not recorded'} · {r.actor}
+                {r.input.corrective_action || 'Not recorded'} · {plain(r.actor)}
               </p>
             ))}
         </Panel>
@@ -563,7 +566,8 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
               {e.id} · {e.input.description}
             </h3>
             <p>
-              {e.review_status} · {e.input.method} · {e.input.scope} · {e.attachment_status}
+              {plain(e.review_status)} · {plain(e.input.method)} · {plain(e.input.scope)} ·{' '}
+              {plain(e.attachment_status)}
             </p>
             <p>
               {parameterText(e.input.value)} {e.input.unit} · {e.input.report_reference} ·{' '}
@@ -593,7 +597,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
           <article className="research-card" key={i.id}>
             <StatusBadge status={i.severity} />
             <strong>
-              {i.requirement_id} · {i.issue_type}
+              {i.requirement_id} · {plain(i.issue_type)}
             </strong>
             <p>{i.description}</p>
             <p>
@@ -606,7 +610,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                 .join(', ') || 'See requirement mappings'}
             </p>
             <p>
-              {i.status} · {i.origin} · {i.id}
+              {plain(i.status)} · {plain(i.origin)} · {i.id}
             </p>
             <p>
               Next action: inspect the linked check, resolve failed constraints or supply missing
@@ -639,7 +643,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                 setPreviousRun(r.id);
               }}
             >
-              {r.id} · {r.status}
+              {r.id} · {plain(r.status)}
             </Button>{' '}
             · {r.started_at} · engine {r.engine_version} · {r.error_summary}
           </p>
@@ -652,14 +656,14 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                 setBaselineVersion(b.version);
               }}
             >
-              {b.id}@{b.version} · {b.approval_status}
+              {b.id}@{b.version} · {plain(b.approval_status)}
             </Button>{' '}
-            · {b.run_id} · {b.actor} · {b.rationale}
+            · {b.run_id} · {plain(b.actor)} · {b.rationale}
           </p>
         ))}
         {audit.map((a) => (
           <p key={a.id}>
-            {a.id} · {a.entity_id} · {a.action} · {a.actor} · {a.rationale} · {a.created_at}
+            {a.id} · {a.entity_id} · {a.action} · {plain(a.actor)} · {a.rationale} · {a.created_at}
           </p>
         ))}
       </Panel>
@@ -736,7 +740,9 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
               >
                 {['REVIEWED', 'REJECTED', 'NEEDS_REVERIFICATION', 'PENDING_REVIEW'].map(
                   (status) => (
-                    <option key={status}>{status}</option>
+                    <option value={status} key={status}>
+                      {plain(status)}
+                    </option>
                   ),
                 )}
               </select>
@@ -755,7 +761,9 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                   'EXCEPTION',
                   'UNDER_REVIEW',
                 ].map((v) => (
-                  <option key={v}>{v}</option>
+                  <option value={v} key={v}>
+                    {plain(v)}
+                  </option>
                 ))}
               </select>
             </label>

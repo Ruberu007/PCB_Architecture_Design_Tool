@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useSelectionWorkspace } from '../../hooks/useSelectionWorkspace';
 export function SelectionSummary({ projectId }: { projectId: string }) {
   const s = useSelectionWorkspace(projectId);
@@ -7,8 +8,9 @@ export function SelectionSummary({ projectId }: { projectId: string }) {
   return (
     <>
       <p>
-        {w.baselines.at(-1)?.approval_status || 'DRAFT'} · {w.validation.summary.component_types}{' '}
-        component types · {w.validation.summary.physical_components} physical components
+        {plain(w.baselines.at(-1)?.approval_status || 'DRAFT')} ·{' '}
+        {w.validation.summary.component_types} component types ·{' '}
+        {w.validation.summary.physical_components} physical components
       </p>
       <p>
         {w.validation.summary.implemented}/{w.validation.summary.functional_blocks} blocks

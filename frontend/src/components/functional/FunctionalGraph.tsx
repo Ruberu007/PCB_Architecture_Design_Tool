@@ -1,3 +1,4 @@
+import { readable } from '../../utils/format';
 import { useState } from 'react';
 import {
   ReactFlow,
@@ -23,12 +24,12 @@ function FunctionalNode({ id, data }: NodeProps<BlockNode>) {
     <div className={`engineering-node functional-node group-${data.group.toLowerCase()}`}>
       <Handle type="target" position={Position.Top} />
       <span className="node-kind">
-        {data.group} · {data.category.replaceAll('_', ' ')}
+        {data.group} · {readable(data.category)}
       </span>
       <strong>{data.label}</strong>
       <span className="mono">{id}</span>
       <small>
-        {data.status.replaceAll('_', ' ')} · {data.necessity.replaceAll('_', ' ')}
+        {readable(data.status)} · {readable(data.necessity)}
       </small>
       <Handle type="source" position={Position.Bottom} />
     </div>
@@ -95,7 +96,7 @@ export function FunctionalGraph({
         id: `dependency:${d.id}`,
         source: d.source_block_id,
         target: d.target_block_id,
-        label: d.dependency_type.replaceAll('_', ' '),
+        label: readable(d.dependency_type),
         type: 'smoothstep',
         style: { stroke: '#8592a3', strokeDasharray: '5 5' },
         markerEnd: { type: MarkerType.ArrowClosed },

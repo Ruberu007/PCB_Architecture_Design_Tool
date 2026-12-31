@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import type { ParameterValue } from '../../types/components';
 export function ParameterValueEditor({
   value,
@@ -45,7 +46,9 @@ export function ParameterValueEditor({
             'CURVE',
             'TABLE',
           ].map((k) => (
-            <option key={k}>{k}</option>
+            <option value={k} key={k}>
+              {plain(k)}
+            </option>
           ))}
         </select>
       </label>

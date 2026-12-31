@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import { Button } from '../common/Button';
 import {
@@ -89,7 +90,9 @@ export function ArchitectureEditor({
             'MANUFACTURER_REFERENCE',
             'COMPOSITE_REFERENCE',
           ].map((v) => (
-            <option key={v}>{v}</option>
+            <option value={v} key={v}>
+              {plain(v)}
+            </option>
           ))}
         </select>
       </label>
@@ -142,7 +145,9 @@ export function ArchitectureEditor({
               onChange={(e) => cap(i, { kind: e.target.value as CapabilityInput['kind'] })}
             >
               {capabilityKinds.map((k) => (
-                <option key={k}>{k}</option>
+                <option value={k} key={k}>
+                  {plain(k)}
+                </option>
               ))}
             </select>
           </label>

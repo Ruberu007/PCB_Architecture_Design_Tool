@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import type { TraceWorkspace, TraceLinkInput } from '../../types/traceability';
 export function RelationshipForm({
@@ -36,7 +37,7 @@ export function RelationshipForm({
       }}
     >
       <h3>Create proposed relationship</h3>
-      <p>New links require human review. Authoritative M2–M10 relationships are read-only here.</p>
+      <p>New links require human review. Links created by the earlier stages are read-only here.</p>
       {[
         ['Source artifact', source, setSource],
         ['Target artifact', target, setTarget],
@@ -62,7 +63,9 @@ export function RelationshipForm({
         Relationship type
         <select value={relation} onChange={(e) => setRelation(e.target.value)}>
           {w.relationship_types.map((r) => (
-            <option key={r}>{r}</option>
+            <option value={r} key={r}>
+              {plain(r)}
+            </option>
           ))}
         </select>
       </label>

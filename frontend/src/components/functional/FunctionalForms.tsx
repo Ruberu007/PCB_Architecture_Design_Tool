@@ -1,3 +1,4 @@
+import { readable } from '../../utils/format';
 import { useState } from 'react';
 import { Button } from '../common/Button';
 import {
@@ -13,7 +14,7 @@ import {
   type InterfaceInput,
   type FunctionalWorkspace,
 } from '../../types/functional';
-const words = (s: string) => s.replaceAll('_', ' ');
+const words = readable;
 export function Choice<T extends string>({
   label,
   value,
@@ -287,8 +288,8 @@ export function BlockForm({
           onChange={(limitations) => set({ ...input, limitations })}
         />
         <p>
-          Functional block ≠ physical component. Saving resets review to draft and retains original
-          provenance. Approving a block also reviews its listed requirement allocations.
+          A functional block is not a physical part. Saving resets review to draft and retains
+          original provenance. Approving a block also reviews its listed requirement allocations.
         </p>
         <Button type="submit" disabled={!input.roles.length || busy} variant="primary">
           Save functional block

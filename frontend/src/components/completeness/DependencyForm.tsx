@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import type { CompletenessWorkspace, ManufacturerDependencyInput } from '../../types/completeness';
 export function DependencyForm({
@@ -36,7 +37,9 @@ export function DependencyForm({
       {label}
       <select value={String(v[key] || '')} onChange={(e) => set(key, e.target.value)}>
         {options.map((s) => (
-          <option key={s}>{s}</option>
+          <option value={s} key={s}>
+            {plain(s)}
+          </option>
         ))}
       </select>
     </label>

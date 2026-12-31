@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../common/Button';
 import { ConditionsEditor } from '../components/ParameterForm';
@@ -25,7 +26,9 @@ const field = (name: string, child: ReactNode) => (
 const choice = (value: string, change: (v: string) => void, values: readonly string[]) => (
   <select value={value} onChange={(e) => change(e.target.value)}>
     {values.map((v) => (
-      <option key={v}>{v}</option>
+      <option value={v} key={v}>
+        {plain(v)}
+      </option>
     ))}
   </select>
 );
@@ -153,7 +156,7 @@ export function VerificationForm({
                 return (
                   <fieldset className="power-fieldset" key={c.key}>
                     <legend>
-                      {c.key} · {c.check_type}
+                      {c.key} · {plain(c.check_type)}
                     </legend>
                     {field(
                       'Parameter key',
@@ -378,7 +381,7 @@ export function VerificationForm({
               />
               {(['date', 'engineer', 'subject_baseline', 'report_reference'] as const).map((key) =>
                 field(
-                  key.replaceAll('_', ' '),
+                  readable(key),
                   <input
                     key={key}
                     required
@@ -518,7 +521,7 @@ export function VerificationForm({
           );
         })()}
       <Button type="submit" variant="primary" disabled={busy}>
-        Save {form.kind}
+        Save {plain(form.kind)}
       </Button>
     </form>
   );

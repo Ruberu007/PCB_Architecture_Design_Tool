@@ -103,7 +103,7 @@ describe.skipIf(!base || !project)('Traceability React workspace against actual 
       'Replace the selected synthetic device; dry-run only',
     );
     await user.click(screen.getByRole('button', { name: 'Run Change Impact Analysis' }));
-    await screen.findByText(/IMPACT-001 · DRY_RUN_REVIEW_REQUIRED/);
+    await screen.findByText(/IMPACT-001 · Dry run review required/);
     let w = await workspace();
     expect(w.impacts[0].affected_requirements).toContain('REQ-001');
     expect(w.assessment.matrix[0].verification_outcomes).toEqual(

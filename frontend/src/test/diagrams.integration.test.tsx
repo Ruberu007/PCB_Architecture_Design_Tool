@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import SystemDiagramWorkbench from '../components/diagrams/SystemDiagramWorkbench';
+import { plain } from '../utils/format';
 import { diagramTypes, type DiagramWorkspace } from '../types/diagrams';
 vi.mock('../config', () => ({
   runtime: { demoMode: false, apiBaseUrl: process.env.PCB_DIAGRAM_TEST_API_BASE_URL || '' },
@@ -25,15 +26,15 @@ describe.skipIf(!base || !project)('Milestone 12 actual React/Rust workflow', ()
     const before = await workspace();
     expect(before.prerequisite_met).toBe(true);
     expect(before.diagrams).toHaveLength(0);
-    const view = () => (
+    const view = (packageOnly = false) => (
       <MemoryRouter>
-        <SystemDiagramWorkbench projectId={project!} />
+        <SystemDiagramWorkbench projectId={project!} packageOnly={packageOnly} />
       </MemoryRouter>
     );
     let rendered = render(view());
     const u = userEvent.setup();
     await u.type(
-      await screen.findByLabelText('Engineer label'),
+      await screen.findByLabelText(/Your name/),
       'Synthetic diagram integration engineer',
     );
     for (const type of diagramTypes) {
@@ -42,7 +43,7 @@ describe.skipIf(!base || !project)('Milestone 12 actual React/Rust workflow', ()
         expect(screen.getByRole('button', { name: 'Generate Diagram' })).toBeEnabled(),
       );
       await u.click(screen.getByRole('button', { name: 'Generate Diagram' }));
-      await screen.findByRole('heading', { name: `${type} · revision 1` });
+      await screen.findByRole('heading', { name: `${plain(type)} · revision 1` });
       await u.click(screen.getByRole('button', { name: 'Validate Diagram' }));
       await waitFor(() =>
         expect(screen.getByRole('button', { name: 'Validate Diagram' })).toBeEnabled(),
@@ -62,17 +63,23 @@ describe.skipIf(!base || !project)('Milestone 12 actual React/Rust workflow', ()
       await u.click(screen.getByRole('button', { name: 'Approve Diagram Baseline' }));
       await screen.findByText('Diagram baseline approval recorded.');
     }
-    await waitFor(() =>
-      expect(
-        screen.getByRole('button', { name: 'Approve Final Architecture Baseline' }),
-      ).toBeEnabled(),
+    rendered.unmount();
+    rendered = render(view(true));
+    // The engineer name is remembered. A reason and the acknowledgment are still required.
+    expect(await screen.findByLabelText(/Your name/)).toHaveValue(
+      'Synthetic diagram integration engineer',
     );
-    await u.click(screen.getByRole('button', { name: 'Approve Final Architecture Baseline' }));
-    await screen.findByText('Final architecture baseline frozen.');
+    const approve = screen.getByRole('button', { name: 'Approve final architecture' });
+    expect(approve).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Create package' })).toBeDisabled();
+    await u.type(screen.getByLabelText(/Reason for your decision/), 'Synthetic final approval');
+    await u.click(screen.getByLabelText(/does not mean the design is ready for manufacturing/));
+    await u.click(approve);
+    await screen.findByText('Final architecture approved.');
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Generate Engineering Package' })).toBeEnabled(),
+      expect(screen.getByRole('button', { name: 'Create package' })).toBeEnabled(),
     );
-    await u.click(screen.getByRole('button', { name: 'Generate Engineering Package' }));
+    await u.click(screen.getByRole('button', { name: 'Create package' }));
     await waitFor(async () =>
       expect((await workspace()).packages.at(-1)?.generation_status).toBe('COMPLETED'),
     );
@@ -94,9 +101,9 @@ describe.skipIf(!base || !project)('Milestone 12 actual React/Rust workflow', ()
       expect(String.fromCharCode(...data.slice(0, prefix.length))).toBe(prefix);
     }
     rendered.unmount();
-    rendered = render(view());
-    await screen.findByText(/Final Architecture Package/);
-    await waitFor(() => expect(screen.getByText(/APPROVED_WITH_EXCEPTIONS/)).toBeInTheDocument());
+    rendered = render(view(true));
+    expect(await screen.findByText(/Approved with exceptions/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Download PDF' })).toBeEnabled();
     rendered.unmount();
   }, 120000);
 });

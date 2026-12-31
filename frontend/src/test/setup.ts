@@ -3,6 +3,7 @@ import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
+  localStorage.clear();
   window.location.hash = '';
 });
 // Browser layout observers are provided by the real browser; jsdom needs these shims.

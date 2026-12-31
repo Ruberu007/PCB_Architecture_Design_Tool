@@ -94,7 +94,7 @@ describe.skipIf(!base || !project)('Verification UI against actual Rust API', ()
     expect(current.baselines[0].run.results[0].outcome).toBe('NOT_VERIFIED');
     rendered.unmount();
     rendered = render(view());
-    await screen.findByText(/VBASE.*APPROVED_WITH_EXCEPTIONS/);
+    await screen.findByText(/VBASE.*Approved with exceptions/);
     await user.type(screen.getByLabelText('Engineer name'), 'Synthetic integration reviewer');
     await user.click(screen.getByRole('button', { name: 'Add assumption' }));
     dialog = screen.getByRole('dialog');

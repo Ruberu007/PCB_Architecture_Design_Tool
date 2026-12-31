@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import { Button } from '../common/Button';
 import type { Criterion, ComparisonSession } from '../../types/comparison';
@@ -88,7 +89,9 @@ export function CriteriaEditor({
                   'SUPPLY_CHAIN',
                   'ENGINEERING_RISK',
                 ].map((v) => (
-                  <option key={v}>{v}</option>
+                  <option value={v} key={v}>
+                    {plain(v)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -96,7 +99,9 @@ export function CriteriaEditor({
               Direction
               <select value={c.direction} onChange={(e) => change(i, 'direction', e.target.value)}>
                 {['HIGHER_IS_BETTER', 'LOWER_IS_BETTER', 'TARGET_MATCH', 'QUALITATIVE'].map((v) => (
-                  <option key={v}>{v}</option>
+                  <option value={v} key={v}>
+                    {plain(v)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -107,7 +112,9 @@ export function CriteriaEditor({
                 onChange={(e) => change(i, 'evaluation_method', e.target.value)}
               >
                 {['DETERMINISTIC', 'EVIDENCE_BASED', 'ENGINEER_RATED', 'AI_ASSISTED'].map((v) => (
-                  <option key={v}>{v}</option>
+                  <option value={v} key={v}>
+                    {plain(v)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -118,7 +125,9 @@ export function CriteriaEditor({
                 onChange={(e) => change(i, 'normalization', e.target.value)}
               >
                 {['MIN_MAX', 'THRESHOLD_BASED', 'TARGET_BASED', 'ENGINEER_RATED'].map((v) => (
-                  <option key={v}>{v}</option>
+                  <option value={v} key={v}>
+                    {plain(v)}
+                  </option>
                 ))}
               </select>
             </label>

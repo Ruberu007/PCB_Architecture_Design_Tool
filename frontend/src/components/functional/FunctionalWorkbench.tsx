@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { functionalApi } from '../../api/functional';
@@ -29,7 +30,7 @@ import {
   type FunctionalWorkspace,
   type Review,
 } from '../../types/functional';
-const words = (s: string) => s.replaceAll('_', ' ');
+const words = readable;
 const tabs = [
   'Overview',
   'Diagram',
@@ -68,7 +69,7 @@ function Evidence({ ids, w }: { ids: string[]; w: FunctionalWorkspace }) {
               <>
                 <blockquote>{e.evidence_text}</blockquote>
                 <p>
-                  {e.support_level} · {e.review_status} · {JSON.stringify(e.locator)}
+                  {e.support_level} · {plain(e.review_status)} · {JSON.stringify(e.locator)}
                 </p>
               </>
             )}
@@ -195,8 +196,8 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
         </Button>
       </div>
       <p className="engineering-note">
-        FUNCTIONAL BLOCK ≠ PHYSICAL COMPONENT. AI SUGGESTED ≠ ENGINEER APPROVED. REQUIREMENT
-        ALLOCATED ≠ REQUIREMENT VERIFIED. Functional interfaces are not electrically verified
+        A functional block is not a physical part. AI suggestions are not approved, and an assigned
+        requirement is not verified yet. Interfaces on this page are not electrically verified
         connections.
       </p>
       {s.error && <p role="alert">{s.error}</p>}
@@ -222,12 +223,12 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           <p>
             {w.selection.architecture_id} · {w.selection.baseline.name} · selection {w.selection.id}{' '}
             · revision {w.selection.architecture_revision} ·{' '}
-            {w.selection_current ? 'CURRENT' : 'STALE / REVIEW REQUIRED'}
+            {plain(w.selection_current ? 'CURRENT' : 'STALE / REVIEW REQUIRED')}
           </p>
           <p>
             Functional architecture:{' '}
             {current
-              ? 'ENGINEER APPROVED · NOT ELECTRICALLY VERIFIED'
+              ? 'ENGINEER APPROVED · not electrically verified'
               : w.baselines.some((b) => b.status === 'STALE_REVIEW_REQUIRED')
                 ? 'STALE / REVIEW REQUIRED'
                 : 'DRAFT / HUMAN REVIEW REQUIRED'}
@@ -515,7 +516,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
         >
           <div className="table-scroll">
             <table>
-              <caption>Stored functional interfaces · NOT ELECTRICALLY VERIFIED</caption>
+              <caption>Stored functional interfaces · not electrically verified</caption>
               <thead>
                 <tr>
                   {[
@@ -538,8 +539,8 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
                     <td>{i.id}</td>
                     <td>{i.source_block_id}</td>
                     <td>{i.target_block_id}</td>
-                    <td>{i.interface_type}</td>
-                    <td>{i.direction}</td>
+                    <td>{plain(i.interface_type)}</td>
+                    <td>{plain(i.direction)}</td>
                     <td>
                       {i.parameters.length
                         ? i.parameters
@@ -590,7 +591,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           }
         >
           <p>
-            Requirement allocated ≠ requirement verified. Approving a block also reviews its listed
+            An assigned requirement is not verified yet. Approving a block also reviews its listed
             allocations; partial allocations remain partial.
           </p>
           <div className="table-scroll">
@@ -702,7 +703,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
             .map((i) => (
               <article className="research-card" key={i.id}>
                 <h3>
-                  {i.severity} · {words(i.category)}
+                  {plain(i.severity)} · {words(i.category)}
                 </h3>
                 <p>{i.description}</p>
                 <p>
@@ -772,7 +773,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
             <details key={v.id}>
               <summary>
                 {v.id} · {v.created_at} ·{' '}
-                {v.fingerprint === w.fingerprint ? 'CURRENT' : 'STALE / REVIEW REQUIRED'} ·{' '}
+                {plain(v.fingerprint === w.fingerprint ? 'CURRENT' : 'STALE / REVIEW REQUIRED')} ·{' '}
                 {v.issues.length} issues
               </summary>
               <pre className="comparison-audit">{JSON.stringify(v, null, 2)}</pre>
@@ -789,7 +790,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
                 {b.id} · {words(b.status)}
               </h3>
               <p>
-                {b.architecture_id} · selection {b.selection_id} · {b.actor} · {b.created_at}
+                {b.architecture_id} · selection {b.selection_id} · {plain(b.actor)} · {b.created_at}
               </p>
               <p>{b.rationale}</p>
               <p>
@@ -797,7 +798,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
                 {b.interfaces.length} approved interfaces · {b.allocations.length} approved
                 allocations · acknowledgment {b.acknowledged ? 'YES' : 'NO'}
               </p>
-              <p>APPROVED FUNCTIONAL ARCHITECTURE ≠ VERIFIED SCHEMATIC</p>
+              <p>Approving these blocks does not verify a schematic.</p>
               <details>
                 <summary>Frozen baseline, unresolved issues and provenance</summary>
                 <pre className="comparison-audit">{JSON.stringify(b, null, 2)}</pre>
@@ -982,7 +983,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
               .filter((i) => i.block_ids.includes(selectedBlock.id))
               .map((i) => (
                 <p key={i.id}>
-                  {i.severity} · {i.description}
+                  {plain(i.severity)} · {i.description}
                 </p>
               ))}
             <details>
@@ -1032,7 +1033,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
               {selectedInterface.source_block_id} → {selectedInterface.target_block_id}
             </h3>
             <p>
-              {selectedInterface.interface_type} · {selectedInterface.direction} ·{' '}
+              {plain(selectedInterface.interface_type)} · {plain(selectedInterface.direction)} ·{' '}
               {words(selectedInterface.origin)} · {words(selectedInterface.status)}
             </p>
             <p>{selectedInterface.description}</p>
@@ -1060,7 +1061,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
             <p>{w.blocks.find((b) => b.id === selectedAllocation.block_id)?.name}</p>
             <p>
               {selectedAllocation.reason} ·{' '}
-              {selectedAllocation.partial ? 'PARTIAL' : 'Full functional allocation'} ·{' '}
+              {plain(selectedAllocation.partial ? 'PARTIAL' : 'Full functional allocation')} ·{' '}
               {words(selectedAllocation.status)}
             </p>
             <Evidence ids={selectedAllocation.evidence_ids} w={w} />

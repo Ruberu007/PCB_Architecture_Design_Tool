@@ -34,7 +34,7 @@ describe.skipIf(!base)('Component UI against disposable real Rust API', () => {
       const user = userEvent.setup();
       await user.click(await screen.findByRole('button', { name: new RegExp(`${block} ·`) }));
       expect((await screen.findAllByText(new RegExp(mpn))).length).toBeGreaterThan(0);
-      expect(screen.getAllByText(/INSUFFICIENT_EVIDENCE/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Insufficient evidence/).length).toBeGreaterThan(0);
       await user.click(screen.getByRole('button', { name: 'Datasheet / Evidence / Review' }));
       const dialog = screen.getByRole('dialog');
       await user.selectOptions(within(dialog).getByLabelText('Decision'), 'NEEDS_INVESTIGATION');

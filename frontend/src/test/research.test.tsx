@@ -266,7 +266,7 @@ describe('Live research workspace', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('tab', { name: 'Coverage' }));
     expect(screen.getByRole('columnheader', { name: 'Conflicts' })).toBeInTheDocument();
-    expect(screen.getByText('EVIDENCE FOUND')).toBeInTheDocument();
+    expect(screen.getByText('Evidence found')).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: /Architectures/ }));
     await user.click(screen.getByRole('button', { name: /ARCH-001 ·/ }));
     expect(

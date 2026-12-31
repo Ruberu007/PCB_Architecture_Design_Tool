@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import type { FormEvent } from 'react';
 import { Button } from '../common/Button';
 import type { Kind, SelectionEntity, SelectionWorkspace } from '../../types/selection';
@@ -52,7 +53,9 @@ export function SelectionForm({
       {label}
       <select name={name} defaultValue={value(name, fallback || values[0])}>
         {values.map((id) => (
-          <option key={id}>{id}</option>
+          <option value={id} key={id}>
+            {plain(id)}
+          </option>
         ))}
       </select>
     </label>

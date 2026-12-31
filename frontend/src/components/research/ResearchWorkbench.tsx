@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { comparisonApi } from '../../api/comparison';
 import { useWorkspace } from '../../hooks/workspace-context';
 import { useEffect, useState } from 'react';
@@ -17,7 +18,7 @@ import {
 } from '../../types/research';
 type Selection = { kind: 'source' | 'evidence' | 'architecture'; id: string } | null;
 function Label({ value }: { value: string }) {
-  return <span className="research-label">{value.replaceAll('_', ' ')}</span>;
+  return <span className="research-label">{readable(value)}</span>;
 }
 function SourceAnchor({
   source,
@@ -29,7 +30,7 @@ function SourceAnchor({
   const href = sourceHref(source.canonical_url, page);
   return href ? (
     <a href={href} target="_blank" rel="noreferrer noopener">
-      {source.id} · {source.domain} ↗
+      {source.id} · {plain(source.domain)} ↗
     </a>
   ) : (
     <span>{source.id} · Source URL unavailable</span>
@@ -135,7 +136,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
       <Panel title="Research from the approved baseline">
         <p>
           {approved.length} approved requirements ·{' '}
-          {session.config?.search_provider || 'Loading search configuration'} · AI configured
+          {plain(session.config?.search_provider || 'Loading search configuration')} · AI configured
           separately in Settings.
         </p>
         {session.config?.configuration_error && (
@@ -252,7 +253,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
             <option value="">All tiers</option>
             {Object.entries(tierLabels).map(([value, label]) => (
               <option key={value} value={value}>
-                {label}
+                {plain(label)}
               </option>
             ))}
           </select>
@@ -274,7 +275,9 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
               'ENGINEER_REJECTED',
               'NEEDS_CLARIFICATION',
             ].map((s) => (
-              <option key={s}>{s}</option>
+              <option value={s} key={s}>
+                {plain(s)}
+              </option>
             ))}
           </select>
         </label>
@@ -303,7 +306,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                   </div>
                   <p>
                     {tierLabels[s.trust_tier]} · {s.publisher || 'Publisher unknown'} ·{' '}
-                    {s.source_type.replaceAll('_', ' ')}
+                    {readable(s.source_type)}
                   </p>
                   <SourceAnchor source={s} />
                   <p>{s.requirement_ids.join(', ')}</p>
@@ -318,7 +321,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
             {data.extraction_reports.map((r, i) => (
               <details key={`${r.source_id}-${i}`}>
                 <summary>
-                  {r.source_id} · {r.status} · Extraction notes, unsupported requirements and
+                  {r.source_id} · {plain(r.status)} · Extraction notes, unsupported requirements and
                   conflicts
                 </summary>
                 <p>
@@ -373,7 +376,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                       <>
                         <SourceAnchor source={s} page={e.locator} />
                         <p>
-                          {tierLabels[s.trust_tier]} · Source {s.status.replaceAll('_', ' ')}
+                          {tierLabels[s.trust_tier]} · Source {readable(s.status)}
                         </p>
                       </>
                     )}
@@ -467,7 +470,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                     value={a.status === 'ENGINEER_APPROVED' ? 'APPROVED FOR COMPARISON' : a.status}
                   />
                   <p>
-                    {a.manufacturer} · {a.architecture_type.replaceAll('_', ' ')}
+                    {a.manufacturer} · {readable(a.architecture_type)}
                   </p>
                   <p>{a.description}</p>
                   <p>Blocks: {a.functional_blocks.join(', ') || 'Not extracted'}</p>
@@ -487,11 +490,11 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
             {[...data.sessions].reverse().map((s) => (
               <article className="research-card" key={s.id}>
                 <h3>
-                  {s.id} · {s.status.replaceAll('_', ' ')}
+                  {s.id} · {readable(s.status)}
                 </h3>
                 <p>
-                  {s.started_at} · {s.search_provider} · AI: {s.provider || 'not configured'} /{' '}
-                  {s.model || '—'}
+                  {s.started_at} · {plain(s.search_provider)} · AI: {s.provider || 'not configured'}{' '}
+                  / {s.model || '—'}
                 </p>
                 <p>
                   {s.query_count} queries · {s.sources_discovered} discovered · {s.sources_accepted}{' '}
@@ -502,7 +505,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                 {s.queries.map((q) => (
                   <details key={q.id}>
                     <summary>
-                      {q.id} · {q.topic} · {q.status} · {q.result_count} results
+                      {q.id} · {q.topic} · {plain(q.status)} · {q.result_count} results
                     </summary>
                     <p>{q.query}</p>
                     <p>Preferred domains: {q.preferred_domains.join(', ')}</p>
@@ -593,7 +596,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
               · Unit: {evidence.unit || 'Unknown'}
             </p>
             <p>
-              Extraction: {evidence.extraction_method} · {evidence.confidence} confidence
+              Extraction: {plain(evidence.extraction_method)} · {evidence.confidence} confidence
             </p>
             <p>Source SHA-256: {evidence.source_hash}</p>
             {data.sources
@@ -602,7 +605,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                 <div key={s.id}>
                   <SourceAnchor source={s} page={evidence.locator} />
                   <p>
-                    {tierLabels[s.trust_tier]} · {s.status}
+                    {tierLabels[s.trust_tier]} · {plain(s.status)}
                   </p>
                   <Button onClick={() => setDetail({ kind: 'source', id: s.id })}>
                     Review source {s.id}
@@ -660,7 +663,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
           <>
             <p>{architecture.description}</p>
             <p>
-              {architecture.manufacturer} · {architecture.architecture_type}
+              {architecture.manufacturer} · {plain(architecture.architecture_type)}
             </p>
             <Label
               value={
@@ -713,7 +716,7 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                     ? linked
                         .map(
                           (e) =>
-                            `${e.id}: ${e.support_level.replaceAll('_', ' ')} (${e.review_status.replaceAll('_', ' ')})`,
+                            `${e.id}: ${readable(e.support_level)} (${readable(e.review_status)})`,
                         )
                         .join('; ')
                     : 'No current evidence linked to this candidate'}

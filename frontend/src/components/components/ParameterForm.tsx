@@ -1,3 +1,4 @@
+import { plain, readable } from '../../utils/format';
 import { useEffect, useState } from 'react';
 import { componentsApi } from '../../api/components';
 import type {
@@ -30,7 +31,9 @@ export function ConditionsEditor({
             'TYPICAL_CHARACTERISTIC',
             'GUARANTEED_LIMIT',
           ].map((v) => (
-            <option key={v}>{v}</option>
+            <option value={v} key={v}>
+              {plain(v)}
+            </option>
           ))}
         </select>
       </label>
@@ -55,13 +58,15 @@ export function ConditionsEditor({
           onChange={(e) => onChange({ ...value, sampling: e.target.value })}
         >
           {['UNSPECIFIED', 'PER_CHANNEL', 'AGGREGATE', 'SIMULTANEOUS', 'MULTIPLEXED'].map((v) => (
-            <option key={v}>{v}</option>
+            <option value={v} key={v}>
+              {plain(v)}
+            </option>
           ))}
         </select>
       </label>
       {(['temperature', 'supply_voltage'] as const).map((k) => (
         <label key={k}>
-          {k.replaceAll('_', ' ')} condition (minimum,maximum; blank UNKNOWN)
+          {readable(k)} condition (minimum,maximum; blank UNKNOWN)
           <input
             defaultValue={value[k]?.join(',') || ''}
             onChange={(e) => {
@@ -224,7 +229,9 @@ export function ParameterForm({
         Unit
         <select value={input.unit} onChange={(e) => setInput({ ...input, unit: e.target.value })}>
           {units.map((u) => (
-            <option key={u}>{u}</option>
+            <option value={u} key={u}>
+              {plain(u)}
+            </option>
           ))}
         </select>
       </label>
