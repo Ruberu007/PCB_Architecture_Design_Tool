@@ -133,17 +133,21 @@ fn validates_endpoint_and_provider_without_network() {
     ] {
         assert!(build_provider(&config(url.into()), ApiKey::new(String::new()).unwrap()).is_err());
     }
-    for provider in [
-        ProviderKind::Anthropic,
-        ProviderKind::GoogleGemini,
-        ProviderKind::Custom,
-    ] {
+    let mut value = config("https://example.com/v1".into());
+    value.provider = ProviderKind::Custom;
+    assert!(matches!(
+        build_provider(&value, ApiKey::new(String::new()).unwrap()),
+        Err(ProviderError::Unsupported)
+    ));
+    for provider in [ProviderKind::Anthropic, ProviderKind::GoogleGemini] {
         let mut value = config("https://example.com/v1".into());
         value.provider = provider;
+        assert!(provider.supported());
         assert!(matches!(
             build_provider(&value, ApiKey::new(String::new()).unwrap()),
-            Err(ProviderError::Unsupported)
+            Err(ProviderError::InvalidConfig(_))
         ));
+        assert!(build_provider(&value, ApiKey::new("key".into()).unwrap()).is_ok());
     }
     assert!(ApiKey::new("key\nheader".into()).is_err());
     let mut value = config("https://example.com/v1".into());
@@ -298,4 +302,220 @@ async fn token_telemetry_preserves_unknowns_and_never_content_or_credentials() {
         assert!(!text.contains("upstream-secret"));
         task.abort();
     }
+}
+
+type Bodies = std::sync::Arc<std::sync::Mutex<Vec<Value>>>;
+
+/// Records each request body and answers with `reply(body)`.
+async fn recording(
+    reply: fn(&Value) -> (u16, Value),
+) -> (String, Bodies, tokio::task::JoinHandle<()>) {
+    let bodies: Bodies = Default::default();
+    let seen = bodies.clone();
+    let router = Router::new().route(
+        "/v1/chat/completions",
+        post(move |Json(body): Json<Value>| {
+            let seen = seen.clone();
+            async move {
+                let (status, value) = reply(&body);
+                seen.lock().unwrap().push(body);
+                (StatusCode::from_u16(status).unwrap(), Json(value))
+            }
+        }),
+    );
+    let (base, task) = mock(router).await;
+    (base, bodies, task)
+}
+
+fn ok_reply(_: &Value) -> (u16, Value) {
+    (200, json!({"choices":[{"message":{"content":"OK"}}]}))
+}
+
+fn provider_of(kind: ProviderKind, base: &str) -> std::sync::Arc<dyn ai_providers::AiProvider> {
+    let mut value = config(base.into());
+    value.provider = kind;
+    build_provider(&value, ApiKey::new("test-key".into()).unwrap()).unwrap()
+}
+
+#[tokio::test]
+async fn connection_probe_uses_the_token_field_each_provider_accepts() {
+    for (kind, used, unused) in [
+        (ProviderKind::OpenAi, "max_completion_tokens", "max_tokens"),
+        (
+            ProviderKind::Anthropic,
+            "max_tokens",
+            "max_completion_tokens",
+        ),
+        (
+            ProviderKind::GoogleGemini,
+            "max_tokens",
+            "max_completion_tokens",
+        ),
+        (
+            ProviderKind::OpenAiCompatible,
+            "max_tokens",
+            "max_completion_tokens",
+        ),
+    ] {
+        let (base, bodies, task) = recording(ok_reply).await;
+        assert!(
+            provider_of(kind, &base)
+                .test_connection()
+                .await
+                .unwrap()
+                .connected
+        );
+        let bodies = bodies.lock().unwrap();
+        assert_eq!(bodies.len(), 1);
+        assert!(bodies[0][used].as_u64().unwrap() > 0, "{kind:?}");
+        assert!(bodies[0].get(unused).is_none(), "{kind:?}");
+        task.abort();
+    }
+}
+
+#[tokio::test]
+async fn connection_probe_retries_once_when_only_the_token_field_is_refused() {
+    let (base, bodies, task) = recording(|body| {
+        if body.get("max_tokens").is_some() {
+            (400, json!({"error":{"code":"unsupported_parameter","param":"max_tokens","message":"private"}}))
+        } else {
+            ok_reply(body)
+        }
+    })
+    .await;
+    let provider = provider_of(ProviderKind::OpenAiCompatible, &base);
+    assert!(provider.test_connection().await.unwrap().connected);
+    assert_eq!(bodies.lock().unwrap().len(), 2);
+    task.abort();
+
+    let (base, bodies, task) = recording(|_| (400, json!({"error":{"code":"other"}}))).await;
+    let provider = provider_of(ProviderKind::OpenAiCompatible, &base);
+    assert!(provider.test_connection().await.is_err());
+    assert_eq!(
+        bodies.lock().unwrap().len(),
+        1,
+        "other errors never repeat a request"
+    );
+    task.abort();
+}
+
+#[tokio::test]
+async fn reasoning_model_that_spends_the_probe_limit_is_connected_but_not_a_valid_answer() {
+    let (base, _, task) = recording(|_| {
+        (
+            200,
+            json!({"choices":[{"finish_reason":"length","message":{"content":""}}]}),
+        )
+    })
+    .await;
+    let provider = provider_of(ProviderKind::OpenAi, &base);
+    assert!(provider.test_connection().await.unwrap().connected);
+    assert!(matches!(
+        provider.complete("test").await,
+        Err(ProviderError::InvalidResponse)
+    ));
+    task.abort();
+}
+
+#[tokio::test]
+async fn common_setup_mistakes_get_specific_errors_without_upstream_text() {
+    for (status, body, expected) in [
+        (
+            404,
+            json!({"error":{"type":"not_found_error","message":"SECRET"}}),
+            "base URL and the model name",
+        ),
+        // Gemini reports an invalid key as HTTP 400, sometimes inside an array.
+        (
+            400,
+            json!([{"error":{"code":400,"status":"INVALID_ARGUMENT","message":"API key not valid. SECRET"}}]),
+            "API key",
+        ),
+        (
+            400,
+            json!({"error":{"details":[{"reason":"API_KEY_INVALID"}],"message":"SECRET"}}),
+            "API key",
+        ),
+    ] {
+        let router = Router::new().route(
+            "/v1/chat/completions",
+            post(move || {
+                let body = body.clone();
+                async move { (StatusCode::from_u16(status).unwrap(), Json(body)) }
+            }),
+        );
+        let (base, task) = mock(router).await;
+        let error = provider_of(ProviderKind::GoogleGemini, &base)
+            .test_connection()
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains(expected), "{error}");
+        assert!(!error.contains("SECRET"));
+        task.abort();
+    }
+}
+
+#[tokio::test]
+async fn structured_requests_explain_a_refused_format_and_accept_fenced_json() {
+    use ai_providers::StructuredRequest;
+    let schema = json!({"type":"object","properties":{"a":{"type":"string","maxLength":9}},"required":["a"],"additionalProperties":false});
+    let request = || StructuredRequest {
+        system_prompt: "test",
+        prompt: "test",
+        schema: &schema,
+    };
+    for status in [400, 422] {
+        let router = Router::new().route(
+            "/v1/chat/completions",
+            post(move || async move { (StatusCode::from_u16(status).unwrap(), "SECRET") }),
+        );
+        let (base, task) = mock(router).await;
+        let error = provider_of(ProviderKind::OpenAiCompatible, &base)
+            .structured(request())
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("output mode"), "{error}");
+        assert!(!error.contains("SECRET"));
+        task.abort();
+    }
+    let (base, bodies, task) = recording(|_| {
+        (
+            200,
+            json!({"choices":[{"message":{"content":"```json\n{\"a\":\"b\"}\n```"}}]}),
+        )
+    })
+    .await;
+    let reply = provider_of(ProviderKind::OpenAiCompatible, &base)
+        .structured(request())
+        .await
+        .unwrap();
+    assert_eq!(reply.text, r#"{"a":"b"}"#);
+    provider_of(ProviderKind::Anthropic, &base)
+        .structured(request())
+        .await
+        .unwrap();
+    let bodies = bodies.lock().unwrap();
+    let sent =
+        |i: usize| bodies[i]["response_format"]["json_schema"]["schema"]["properties"]["a"].clone();
+    assert_eq!(sent(0)["maxLength"], 9);
+    assert!(sent(1).get("maxLength").is_none());
+    assert!(
+        bodies
+            .iter()
+            .all(|b| b.get("max_tokens").is_none() && b.get("max_completion_tokens").is_none())
+    );
+    task.abort();
+}
+
+#[tokio::test]
+async fn a_pasted_full_endpoint_address_is_accepted() {
+    let (base, bodies, task) = recording(ok_reply).await;
+    for suffix in ["/chat/completions", "/chat/completions/", "/"] {
+        let provider = provider_of(ProviderKind::OpenAiCompatible, &format!("{base}{suffix}"));
+        assert!(provider.test_connection().await.unwrap().connected);
+    }
+    assert_eq!(bodies.lock().unwrap().len(), 3);
+    task.abort();
 }

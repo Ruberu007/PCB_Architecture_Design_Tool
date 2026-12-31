@@ -42,7 +42,7 @@ pub const ALLOWED_ORIGINS: [&str; 4] = [
 struct ActiveProvider {
     config: ProviderConfig,
     provider: Arc<dyn AiProvider>,
-    has_api_key: bool,
+    key: Option<ApiKey>,
 }
 
 #[derive(Clone)]
@@ -78,18 +78,38 @@ impl AppState {
         *state.ai.try_write().expect("new state is unlocked") = Some(ActiveProvider {
             config,
             provider,
-            has_api_key: false,
+            key: None,
         });
         state
     }
 
     pub async fn configure(&self, config: ProviderConfig, api_key: String) -> Result<(), ApiError> {
-        let has_api_key = !api_key.is_empty();
-        let provider = build_provider(&config, ApiKey::new(api_key)?)?;
+        self.activate(config, ApiKey::new(api_key)?).await
+    }
+
+    /// Reuses the stored key, but never sends it to another provider or address.
+    async fn configure_with_saved_key(&self, config: ProviderConfig) -> Result<(), ApiError> {
+        let saved = self
+            .ai
+            .read()
+            .await
+            .as_ref()
+            .filter(|v| {
+                v.config.provider == config.provider && v.config.base_url == config.base_url
+            })
+            .and_then(|v| v.key.clone());
+        let key = saved.ok_or_else(|| {
+            ApiError::bad_request("Enter the API key again for this provider and address")
+        })?;
+        self.activate(config, key).await
+    }
+
+    async fn activate(&self, config: ProviderConfig, key: ApiKey) -> Result<(), ApiError> {
+        let provider = build_provider(&config, key.clone())?;
         *self.ai.write().await = Some(ActiveProvider {
             config,
             provider,
-            has_api_key,
+            key: (!key.is_empty()).then_some(key),
         });
         Ok(())
     }
@@ -273,6 +293,9 @@ async fn get_project(
 struct UpdateProject {
     name: String,
     description: String,
+    /// Left out by identity-only edits. Saving text never changes reviewed requirements.
+    #[serde(default)]
+    natural_language_requirements: Option<String>,
     expected_revision: i64,
 }
 
@@ -291,7 +314,9 @@ async fn update_project(
     let validated = Project::new(CreateProject {
         name: input.name,
         description: input.description,
-        natural_language_requirements: current.natural_language_requirements.clone(),
+        natural_language_requirements: input
+            .natural_language_requirements
+            .unwrap_or(current.natural_language_requirements),
     })
     .map_err(|e| ApiError::bad_request(e.to_string()))?;
     if !state
@@ -300,6 +325,7 @@ async fn update_project(
             id,
             &validated.name,
             &validated.description,
+            &validated.natural_language_requirements,
             input.expected_revision,
         )
         .await?
@@ -307,7 +333,7 @@ async fn update_project(
         return Err(ApiError(
             StatusCode::CONFLICT,
             "PROJECT_REVISION_CONFLICT",
-            "Project changed. Reload before saving identity.".into(),
+            "Project changed. Reload it before saving.".into(),
         ));
     }
     Ok(Json(state.store.get(id).await?.ok_or(ApiError(
@@ -356,7 +382,7 @@ async fn get_config(State(state): State<AppState>) -> Json<ConfigView> {
     Json(ConfigView {
         configured: ai.is_some(),
         config: ai.as_ref().map(|v| v.config.clone()),
-        has_api_key: ai.as_ref().is_some_and(|v| v.has_api_key),
+        has_api_key: ai.as_ref().is_some_and(|v| v.key.is_some()),
         persistence: "session; restart restores PCB_CONFIG and PCB_AI_API_KEY",
     })
 }
@@ -367,6 +393,8 @@ async fn get_config(State(state): State<AppState>) -> Json<ConfigView> {
 struct ConfigUpdate {
     config: ProviderConfig,
     api_key: String,
+    #[serde(default)]
+    keep_api_key: bool,
 }
 
 async fn set_config(
@@ -374,8 +402,12 @@ async fn set_config(
     body: Result<Json<ConfigUpdate>, JsonRejection>,
 ) -> Result<Json<ConfigView>, ApiError> {
     let input = parse_body(body)?;
-    // Replace credentials explicitly, never carry a key over to a new provider/host.
-    state.configure(input.config, input.api_key).await?;
+    // A blank key clears the stored one unless the user asked to keep it.
+    if input.keep_api_key && input.api_key.is_empty() {
+        state.configure_with_saved_key(input.config).await?;
+    } else {
+        state.configure(input.config, input.api_key).await?;
+    }
     Ok(get_config(State(state)).await)
 }
 

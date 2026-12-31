@@ -171,7 +171,8 @@ impl DocumentParser for TechnicalDocumentParser {
                 .and_then(|o| o.as_reference())
                 .and_then(|id| pdf.get_dictionary(id))
             {
-                for (key, slot) in [(b"Title".as_slice(), &mut result.title)] {
+                {
+                    let (key, slot) = (b"Title".as_slice(), &mut result.title);
                     if let Ok(bytes) = info.get(key).and_then(|v| v.as_str()) {
                         let text = String::from_utf8_lossy(bytes)
                             .trim()

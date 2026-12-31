@@ -80,7 +80,7 @@ async fn configuration_is_write_only_and_failed_updates_are_atomic() {
     let (_, stored) = request(&app, "GET", "/api/ai/config", Value::Null).await;
     assert_eq!(stored, response);
     let mut invalid = input.clone();
-    invalid["config"]["provider"] = "ANTHROPIC".into();
+    invalid["config"]["provider"] = "CUSTOM".into();
     assert_eq!(
         request(&app, "PUT", "/api/ai/config", invalid).await.0,
         StatusCode::BAD_REQUEST
@@ -226,5 +226,96 @@ async fn project_identity_edit_preserves_artifacts_and_rejects_stale_writes() {
     assert_eq!(
         request(&app, "GET", "/api/ai/usage", Value::Null).await.1,
         Value::Null
+    );
+}
+
+#[tokio::test]
+async fn saved_key_is_kept_only_on_request_for_the_same_provider_and_address() {
+    let app = application().await;
+    let body = |provider: &str, url: &str, model: &str, key: &str, keep: bool| json!({"config":{"provider":provider,"base_url":url,"model":model},"api_key":key,"keep_api_key":keep});
+    let local = "http://127.0.0.1:11434/v1";
+    let put = |value: Value| request(&app, "PUT", "/api/ai/config", value);
+    // Nothing is stored yet, so there is no key to keep.
+    assert_eq!(
+        put(body("OPENAI_COMPATIBLE", local, "a", "", true)).await.0,
+        StatusCode::BAD_REQUEST
+    );
+    put(body("OPENAI_COMPATIBLE", local, "a", "private-key", false)).await;
+    let (status, view) = put(body("OPENAI_COMPATIBLE", local, "b", "", true)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(view["has_api_key"], true);
+    assert_eq!(view["config"]["model"], "b");
+    assert!(!view.to_string().contains("private-key"));
+    for changed in [
+        body("OPENAI_COMPATIBLE", "http://127.0.0.1:9/v1", "b", "", true),
+        body("OLLAMA", local, "b", "", true),
+    ] {
+        let (status, error) = put(changed).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(
+            error["error"]["message"]
+                .as_str()
+                .unwrap()
+                .contains("API key again")
+        );
+    }
+    let (_, view) = request(&app, "GET", "/api/ai/config", Value::Null).await;
+    assert_eq!(view["config"]["model"], "b");
+    let (_, view) = put(body("OPENAI_COMPATIBLE", local, "b", "", false)).await;
+    assert_eq!(view["has_api_key"], false);
+}
+
+#[tokio::test]
+async fn project_text_is_saved_in_place_without_touching_requirements() {
+    let app = application().await;
+    let (_, project) = request(
+        &app,
+        "POST",
+        "/api/projects",
+        json!({"name":"P","description":"","natural_language_requirements":"First text"}),
+    )
+    .await;
+    let path = format!("/api/projects/{}", project["id"].as_str().unwrap());
+    let before = request(&app, "GET", &format!("{path}/requirements"), Value::Null)
+        .await
+        .1;
+    let edit = json!({"name":"P","description":"","natural_language_requirements":" Second text ","expected_revision":0});
+    let (status, updated) = request(&app, "PATCH", &path, edit.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(updated["id"], project["id"]);
+    assert_eq!(updated["natural_language_requirements"], "Second text");
+    assert_eq!(updated["identity_revision"], 1);
+    // A second tab with the old revision cannot overwrite the newer text.
+    assert_eq!(
+        request(&app, "PATCH", &path, edit).await.0,
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        request(&app, "PATCH", &path, json!({"name":"P","description":"","natural_language_requirements":"  ","expected_revision":1})).await.0,
+        StatusCode::BAD_REQUEST
+    );
+    // Leaving the text out keeps it.
+    let (_, renamed) = request(
+        &app,
+        "PATCH",
+        &path,
+        json!({"name":"Q","description":"","expected_revision":1}),
+    )
+    .await;
+    assert_eq!(renamed["natural_language_requirements"], "Second text");
+    assert_eq!(
+        request(&app, "GET", "/api/projects", Value::Null)
+            .await
+            .1
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(
+        request(&app, "GET", &format!("{path}/requirements"), Value::Null)
+            .await
+            .1,
+        before
     );
 }

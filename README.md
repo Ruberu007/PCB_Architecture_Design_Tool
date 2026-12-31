@@ -48,12 +48,12 @@ Choose the provider, full API base URL (including `/v1` if required), and exact 
 
 | Provider setting | Milestone 1 support |
 | --- | --- |
-| `OPENAI`, `OPENROUTER`, `OLLAMA`, `OPENAI_COMPATIBLE` | Shared Chat Completions protocol adapter |
-| `ANTHROPIC`, `GOOGLE_GEMINI`, `CUSTOM` | Recognized, unavailable until a native adapter is added |
+| `OPENAI`, `ANTHROPIC`, `GOOGLE_GEMINI`, `OPENROUTER`, `OLLAMA`, `OPENAI_COMPATIBLE` | Shared Chat Completions protocol adapter. Anthropic and Gemini use their official OpenAI-compatible addresses. |
+| `CUSTOM` | Recognized, unavailable until a native adapter is added |
 
-Use a model/endpoint that supports non-streaming `POST <base_url>/chat/completions`. The connection probe requests up to eight tokens using `max_tokens`; models requiring different request fields need an adapter extension. No live paid provider was used in automated tests.
+Use a model/endpoint that supports non-streaming `POST <base_url>/chat/completions`. The connection probe asks for one word and stops at 1,024 tokens. It sends `max_completion_tokens` to OpenAI and `max_tokens` to other providers, and retries once without a limit if the endpoint refuses that field. Structured analysis waits up to 150 seconds. No live paid provider was used in automated tests.
 
-**UI settings are session-only.** Saving replaces the entire configuration, including the key. Re-enter the key when saving; an empty key explicitly clears it. The frontend clears the password field after submission and never writes it to browser storage. The backend never serializes the credential, stores it in SQLite, or returns it in errors. `GET /api/ai/config` exposes only `has_api_key`. Keys remain in backend process memory while in use; zeroization is best effort and is not a guarantee against memory inspection or copies made by HTTP libraries.
+**UI settings are session-only.** Saving replaces the entire configuration. The UI keeps the stored key when only the model or output mode changes (`keep_api_key`); a different provider or address always needs the key again. Through the API, an empty key without `keep_api_key` clears it. The frontend clears the password field after submission and never writes it to browser storage. The backend never serializes the credential, stores it in SQLite, or returns it in errors. `GET /api/ai/config` exposes only `has_api_key`. Keys remain in backend process memory while in use; zeroization is best effort and is not a guarantee against memory inspection or copies made by HTTP libraries.
 
 For repeatable startup, copy `config/example.toml` to ignored `config/local.toml`, edit the non-secret fields, and supply the key through the process environment:
 
@@ -85,7 +85,7 @@ Backend `.env` files are not automatically loaded. Vite loads public frontend mo
 
 Requirement analysis sends the submitted product text to your configured provider, can incur charges, and saves only unapproved, unverified drafts. The engineer must review each requirement. **ENGINEER APPROVED ≠ ENGINEERING VERIFIED.**
 
-Structured extraction defaults to strict JSON schema. If your compatible endpoint supports only JSON object mode, select that explicitly in AI Settings. Backend schema and semantic validation apply in both modes; unsupported/invalid output is not saved. No native Anthropic/Gemini adapter was added.
+Structured extraction defaults to strict JSON schema. If your compatible endpoint supports only JSON object mode, select that explicitly in AI Settings. Backend schema and semantic validation apply in both modes; unsupported/invalid output is not saved. Anthropic accepts only strict JSON schema.
 
 The connection test makes a real, small completion request to the saved model and can incur charges. It sends only a connection probe, not project requirements. Success means the selected model responded; it does not verify model quality or engineering facts.
 

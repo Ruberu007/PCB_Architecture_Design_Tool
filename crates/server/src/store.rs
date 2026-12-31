@@ -49,10 +49,11 @@ impl ProjectStore {
         id: Uuid,
         name: &str,
         description: &str,
+        requirements: &str,
         revision: i64,
     ) -> Result<bool, sqlx::Error> {
-        Ok(sqlx::query("UPDATE projects SET name=?, description=?, identity_revision=identity_revision+1, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND identity_revision=?")
-            .bind(name).bind(description).bind(id.to_string()).bind(revision).execute(&self.pool).await?.rows_affected() == 1)
+        Ok(sqlx::query("UPDATE projects SET name=?, description=?, natural_language_requirements=?, identity_revision=identity_revision+1, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND identity_revision=?")
+            .bind(name).bind(description).bind(requirements).bind(id.to_string()).bind(revision).execute(&self.pool).await?.rows_affected() == 1)
     }
 
     pub async fn list(&self) -> Result<Vec<Project>, sqlx::Error> {

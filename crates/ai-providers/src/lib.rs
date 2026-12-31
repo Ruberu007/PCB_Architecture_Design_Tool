@@ -26,9 +26,13 @@ pub enum ProviderKind {
 
 impl ProviderKind {
     pub fn supported(self) -> bool {
+        !matches!(self, Self::Custom)
+    }
+
+    fn requires_key(self) -> bool {
         matches!(
             self,
-            Self::OpenAi | Self::OpenRouter | Self::Ollama | Self::OpenAiCompatible
+            Self::OpenAi | Self::OpenRouter | Self::Anthropic | Self::GoogleGemini
         )
     }
 }
@@ -51,6 +55,12 @@ pub enum StructuredOutputMode {
     JsonObject,
     Unsupported,
 }
+/// Longest wait for one structured answer. Reasoning models often need more than 30 seconds.
+pub const STRUCTURED_TIMEOUT: Duration = Duration::from_secs(150);
+const PROBE_TIMEOUT: Duration = Duration::from_secs(30);
+/// Enough for a reasoning model to answer "OK"; the probe never needs more.
+const PROBE_TOKENS: u32 = 1024;
+
 pub struct StructuredRequest<'a> {
     pub system_prompt: &'a str,
     pub prompt: &'a str,
@@ -58,6 +68,7 @@ pub struct StructuredRequest<'a> {
 }
 
 // Deliberately neither Serialize nor Debug: never put credentials into a response or log.
+#[derive(Clone)]
 pub struct ApiKey(Zeroizing<String>);
 
 impl ApiKey {
@@ -69,7 +80,7 @@ impl ApiKey {
         Ok(Self(value))
     }
 
-    fn is_empty(&self) -> bool {
+    pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 }
@@ -92,6 +103,14 @@ pub enum ProviderError {
     InsufficientQuota,
     #[error("Provider rejected the configured model. Check model availability and access.")]
     UnsupportedModel,
+    #[error(
+        "The provider could not find this address or model. Check the base URL and the model name."
+    )]
+    NotFound,
+    #[error(
+        "The provider did not accept the structured output request. In AI Settings, choose another output mode or a model that supports JSON schema."
+    )]
+    FormatRejected,
     #[error("Provider rate limit reached")]
     RateLimited,
     #[error("Provider returned an unsuccessful HTTP status ({0})")]
@@ -155,6 +174,7 @@ struct OpenAiCompatible {
     telemetry: Mutex<Option<UsageTelemetry>>,
     client: Client,
     endpoint: Url,
+    kind: ProviderKind,
     model: String,
     key: ApiKey,
     structured_output: StructuredOutputMode,
@@ -186,20 +206,19 @@ impl OpenAiCompatible {
                 "Base URL cannot contain credentials, query parameters, or fragments",
             ));
         }
-        if matches!(
-            config.provider,
-            ProviderKind::OpenAi | ProviderKind::OpenRouter
-        ) && key.is_empty()
-        {
+        if config.provider.requires_key() && key.is_empty() {
             return Err(ProviderError::InvalidConfig(
                 "This provider requires an API key",
             ));
         }
-        let path = format!("{}/chat/completions", url.path().trim_end_matches('/'));
+        // Provider pages often show the full endpoint, so accept it as well as the API root.
+        let root = url.path().trim_end_matches('/');
+        let root = root.strip_suffix("/chat/completions").unwrap_or(root);
+        let path = format!("{root}/chat/completions");
         url.set_path(&path);
         let client = Client::builder()
             .connect_timeout(Duration::from_secs(5))
-            .timeout(Duration::from_secs(30))
+            .timeout(STRUCTURED_TIMEOUT)
             .redirect(reqwest::redirect::Policy::none())
             .build()
             .map_err(|_| ProviderError::Connection)?;
@@ -207,6 +226,7 @@ impl OpenAiCompatible {
             telemetry: Mutex::new(None),
             client,
             endpoint: url,
+            kind: config.provider,
             model: config.model.trim().into(),
             key,
             structured_output: config.structured_output,
@@ -230,7 +250,19 @@ impl OpenAiCompatible {
                 usage: None,
             });
         }
-        let result = self.inner_request(prompt, probe, structured).await;
+        let limit = probe.then_some(if self.kind == ProviderKind::OpenAi {
+            "max_completion_tokens"
+        } else {
+            "max_tokens"
+        });
+        let mut result = self.inner_request(prompt, probe, limit, structured).await;
+        if matches!(result, Err(Failure::TokenField)) {
+            result = self.inner_request(prompt, probe, None, None).await;
+        }
+        let result = result.map_err(|failure| match failure {
+            Failure::Provider(error) => error,
+            Failure::TokenField => ProviderError::Http(400),
+        });
         if let Ok(mut state) = self.telemetry.lock() {
             *state = Some(UsageTelemetry {
                 model: if self.key.is_empty() {
@@ -253,8 +285,9 @@ impl OpenAiCompatible {
         &self,
         prompt: &str,
         probe: bool,
+        token_field: Option<&'static str>,
         structured: Option<StructuredRequest<'_>>,
-    ) -> Result<(String, Option<TokenUsage>), ProviderError> {
+    ) -> Result<(String, Option<TokenUsage>), Failure> {
         let is_structured = structured.is_some();
         let mut body = serde_json::json!({
             "model": self.model,
@@ -272,18 +305,25 @@ impl OpenAiCompatible {
             .into();
             body["response_format"] = match self.structured_output {
                 StructuredOutputMode::JsonSchema => {
-                    serde_json::json!({"type":"json_schema", "json_schema":{"name":"engineering_requirements_v1","strict":true,"schema":request.schema}})
+                    let mut schema = request.schema.clone();
+                    if self.kind == ProviderKind::Anthropic {
+                        drop_size_limits(&mut schema);
+                    }
+                    serde_json::json!({"type":"json_schema", "json_schema":{"name":"engineering_requirements_v1","strict":true,"schema":schema}})
                 }
                 StructuredOutputMode::JsonObject => serde_json::json!({"type":"json_object"}),
                 StructuredOutputMode::Unsupported => {
-                    return Err(ProviderError::StructuredUnsupported);
+                    return Err(ProviderError::StructuredUnsupported.into());
                 }
             };
         }
-        if probe {
-            body["max_tokens"] = 8.into();
+        if let Some(field) = token_field {
+            body[field] = PROBE_TOKENS.into();
         }
         let mut request = self.client.post(self.endpoint.clone()).json(&body);
+        if probe {
+            request = request.timeout(PROBE_TIMEOUT);
+        }
         if !self.key.is_empty() {
             let mut header = HeaderValue::from_str(&format!("Bearer {}", self.key.0.as_str()))
                 .map_err(|_| ProviderError::InvalidConfig("Invalid API key format"))?;
@@ -293,7 +333,7 @@ impl OpenAiCompatible {
         let mut response = request.send().await.map_err(network_error)?;
         let status = response.status().as_u16();
         if status == 401 || status == 403 {
-            return Err(ProviderError::Authentication);
+            return Err(ProviderError::Authentication.into());
         }
         if !(200..=299).contains(&status) {
             // Read only a bounded error envelope; never return provider messages or URLs.
@@ -305,47 +345,66 @@ impl OpenAiCompatible {
                 bytes.extend_from_slice(&chunk);
             }
             let error: serde_json::Value = serde_json::from_slice(&bytes).unwrap_or_default();
+            // Gemini can wrap its error object in an array.
+            let error = error.get(0).cloned().unwrap_or(error);
             let code = error.pointer("/error/code").and_then(|v| v.as_str());
             let kind = error.pointer("/error/type").and_then(|v| v.as_str());
             if code == Some("credit_balance_exhausted")
                 || code == Some("insufficient_quota")
                 || kind == Some("insufficient_quota")
             {
-                return Err(ProviderError::InsufficientQuota);
+                return Err(ProviderError::InsufficientQuota.into());
             }
             if code == Some("model_not_found") || code == Some("unsupported_model") {
-                return Err(ProviderError::UnsupportedModel);
+                return Err(ProviderError::UnsupportedModel.into());
             }
-            return Err(if status == 429 {
-                ProviderError::RateLimited
-            } else {
-                ProviderError::Http(status)
-            });
+            if status == 400 && invalid_key(&error) {
+                return Err(ProviderError::Authentication.into());
+            }
+            if status == 400
+                && let Some(field) = token_field
+                && error.pointer("/error/param").and_then(|v| v.as_str()) == Some(field)
+            {
+                return Err(Failure::TokenField);
+            }
+            return Err(match status {
+                429 => ProviderError::RateLimited,
+                404 => ProviderError::NotFound,
+                400 | 422 if is_structured => ProviderError::FormatRejected,
+                _ => ProviderError::Http(status),
+            }
+            .into());
         }
         // Bound even chunked responses. Never forward upstream error bodies or reqwest URLs.
         const LIMIT: usize = 1_048_576;
         let mut bytes = Vec::new();
         while let Some(chunk) = response.chunk().await.map_err(network_error)? {
             if bytes.len() + chunk.len() > LIMIT {
-                return Err(ProviderError::InvalidResponse);
+                return Err(ProviderError::InvalidResponse.into());
             }
             bytes.extend_from_slice(&chunk);
         }
         let value: Completion =
             serde_json::from_slice(&bytes).map_err(|_| ProviderError::InvalidResponse)?;
-        let text = value
+        let choice = value
             .choices
             .into_iter()
             .next()
-            .and_then(|v| v.message.content)
-            .filter(|v| !v.trim().is_empty())
             .ok_or(ProviderError::InvalidResponse)?;
+        let stopped_at_limit = choice.finish_reason.as_deref() == Some("length");
+        let text = match choice.message.content.filter(|v| !v.trim().is_empty()) {
+            Some(text) if is_structured => unfence(&text).to_owned(),
+            Some(text) => text,
+            // A reasoning model can spend the whole probe limit on thinking. It still answered.
+            None if probe && stopped_at_limit => String::new(),
+            None => return Err(ProviderError::InvalidResponse.into()),
+        };
         if is_structured && !self.key.is_empty() {
             let decoded: serde_json::Value =
                 serde_json::from_str(&text).map_err(|_| ProviderError::InvalidResponse)?;
             // Check decoded strings/keys too: Unicode JSON escapes must not bypass credential protection.
             if contains_secret(&decoded, self.key.0.as_str()) {
-                return Err(ProviderError::InvalidResponse);
+                return Err(ProviderError::InvalidResponse.into());
             }
         }
         // A provider must not be able to echo the configured credential to the frontend.
@@ -358,6 +417,65 @@ impl OpenAiCompatible {
             value.usage,
         ))
     }
+}
+
+/// `TokenField` stays inside this adapter: the provider refused only the probe's token limit.
+enum Failure {
+    Provider(ProviderError),
+    TokenField,
+}
+impl From<ProviderError> for Failure {
+    fn from(error: ProviderError) -> Self {
+        Self::Provider(error)
+    }
+}
+
+/// Gemini answers an invalid key with HTTP 400 instead of 401.
+fn invalid_key(error: &serde_json::Value) -> bool {
+    let reason = error
+        .pointer("/error/details")
+        .and_then(|v| v.as_array())
+        .is_some_and(|details| details.iter().any(|d| d["reason"] == "API_KEY_INVALID"));
+    reason
+        || error
+            .pointer("/error/message")
+            .and_then(|v| v.as_str())
+            .is_some_and(|v| v.starts_with("API key not valid"))
+}
+
+/// Claude's strict mode refuses size limits. The backend still validates every answer
+/// against the full schema, and the prompt still contains it.
+fn drop_size_limits(schema: &mut serde_json::Value) {
+    match schema {
+        serde_json::Value::Object(map) => {
+            if map.contains_key("type") || map.contains_key("enum") {
+                for key in [
+                    "minLength",
+                    "maxLength",
+                    "minimum",
+                    "maximum",
+                    "minItems",
+                    "maxItems",
+                ] {
+                    if !map.get(key).is_some_and(|v| v.is_object()) {
+                        map.remove(key);
+                    }
+                }
+            }
+            map.values_mut().for_each(drop_size_limits);
+        }
+        serde_json::Value::Array(values) => values.iter_mut().for_each(drop_size_limits),
+        _ => {}
+    }
+}
+
+/// Some models put JSON inside a Markdown code block.
+fn unfence(text: &str) -> &str {
+    let text = text.trim();
+    text.strip_prefix("```json")
+        .or_else(|| text.strip_prefix("```"))
+        .and_then(|v| v.strip_suffix("```"))
+        .map_or(text, str::trim)
 }
 
 fn contains_secret(value: &serde_json::Value, key: &str) -> bool {
@@ -387,6 +505,8 @@ struct Completion {
 }
 #[derive(Deserialize)]
 struct Choice {
+    #[serde(default)]
+    finish_reason: Option<String>,
     message: Message,
 }
 #[derive(Deserialize)]

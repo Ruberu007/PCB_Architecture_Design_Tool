@@ -68,6 +68,8 @@ impl From<ProviderError> for ApiError {
             ProviderError::UnsupportedModel => {
                 (StatusCode::BAD_GATEWAY, "PROVIDER_UNSUPPORTED_MODEL")
             }
+            ProviderError::NotFound => (StatusCode::BAD_GATEWAY, "PROVIDER_NOT_FOUND"),
+            ProviderError::FormatRejected => (StatusCode::BAD_GATEWAY, "PROVIDER_FORMAT_REJECTED"),
             ProviderError::Connection => (StatusCode::BAD_GATEWAY, "PROVIDER_CONNECTION"),
             ProviderError::Timeout => (StatusCode::GATEWAY_TIMEOUT, "PROVIDER_TIMEOUT"),
             ProviderError::RateLimited => {
