@@ -3,13 +3,12 @@ import {
   ChevronRight,
   CircuitBoard,
   Settings2,
-  FolderPlus,
+  ArrowLeft,
+  ArrowRight,
   Menu,
   X,
-  HardDrive,
   FlaskConical,
   RefreshCw,
-  ShieldCheck,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { navigation, workflowGroups } from '../../routes/navigation';
@@ -19,12 +18,27 @@ import { runtime } from '../../config';
 import { DEMO_PROJECT_ID } from '../../data/demo/workspace';
 import { providerNames } from '../../types/ai';
 import { StatusBadge } from '../common/StatusBadge';
+import { StageGate } from '../engineering/StageGate';
+import { StageMark } from '../engineering/StageMark';
+import { useStageProgress } from '../../progress/progress-context';
+import { stageGuides, type StageState } from '../../progress/stages';
 import { Button } from '../common/Button';
 
+/** One mark for a menu group: what still needs work wins over what is finished. */
+function groupState(states: StageState[]): StageState | undefined {
+  const order: StageState[] = ['current', 'outdated', 'unknown', 'open'];
+  const found = order.find((state) => states.includes(state));
+  if (found) return found;
+  const required = states.filter((state) => state !== 'optional');
+  return required.find((state) => state === 'locked') || required[0];
+}
+
 export function AppShell() {
+  const progress = useStageProgress();
+  const stateOf = (path: string) => progress.statuses.find((s) => s.path === path)?.state;
   const workspace = useWorkspace();
   const ai = useAi();
-  const { pathname, search } = useLocation();
+  const { search, pathname } = useLocation();
   const currentPath = pathname + search;
   const currentGroup = workflowGroups.find((g) => g.paths.includes(currentPath));
   const active = navigation.find((item) => item.path === currentPath) || navigation[0];
@@ -48,6 +62,13 @@ export function AppShell() {
   }, [sidebarOpen]);
   const [collapsed, setCollapsed] = useState(false);
   const selectedId = workspace.project?.id || 'new';
+  const stageIndex = stageGuides.findIndex((guide) => guide.path === currentPath);
+  const previous = stageGuides[stageIndex - 1];
+  const following = stageIndex >= 0 ? stageGuides[stageIndex + 1] : undefined;
+  const labelOf = (path: string) => navigation.find((item) => item.path === path)?.label;
+  const nextGroup = workflowGroups.find(
+    (g) => progress.next && g.paths.includes(progress.next.path),
+  );
   return (
     <div className={`app-shell ${collapsed ? 'shell-collapsed' : ''}`}>
       <a
@@ -58,7 +79,7 @@ export function AppShell() {
           document.getElementById('workspace-main')?.focus();
         }}
       >
-        Skip to engineering workspace
+        Skip to the page content
       </a>
       <header className="app-topbar">
         <div className="app-brand">
@@ -79,19 +100,19 @@ export function AppShell() {
           {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
         </Button>
         <div className="project-switcher">
-          <label htmlFor="project-switch">PROJECT</label>
+          <label htmlFor="project-switch">Project</label>
           <select
             id="project-switch"
             value={selectedId}
             onChange={(e) => workspace.selectProject(e.target.value)}
           >
-            {!runtime.demoMode && <option value="new">New project / draft</option>}
+            {!runtime.demoMode && <option value="new">New project…</option>}
             {workspace.projects.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
               </option>
             ))}
-            <option value={DEMO_PROJECT_ID}>DEMO · Wearable GPS Tracker</option>
+            <option value={DEMO_PROJECT_ID}>Demo: Wearable GPS Tracker</option>
           </select>
         </div>
         <Link className="ai-indicator" to="/ai-settings">
@@ -103,17 +124,21 @@ export function AppShell() {
               {ai.config?.config
                 ? `${providerNames[ai.config.config.provider]} / ${ai.config.config.model}`
                 : runtime.demoMode
-                  ? 'AI · preview mode'
-                  : 'AI · not configured'}
+                  ? 'AI is off in the preview'
+                  : 'AI is not connected'}
             </strong>
             <small>
               {runtime.demoMode
-                ? 'No backend connection'
+                ? 'Demo only'
                 : ai.connection === 'CONNECTED'
-                  ? 'Connection test passed · this session'
+                  ? 'Connected'
                   : ai.connection === 'TESTING'
-                    ? 'Testing connection…'
-                    : 'Disconnected / not tested'}
+                    ? 'Testing…'
+                    : ai.connection === 'CONFIGURATION_ERROR'
+                      ? 'Connection problem'
+                      : ai.config?.config
+                        ? 'Saved, not tested yet'
+                        : 'Optional. Select to connect'}
             </small>
           </div>
         </Link>
@@ -157,96 +182,74 @@ export function AppShell() {
         <button className="drawer-close" onClick={() => setSidebarOpen(false)}>
           Close navigation
         </button>
+        <nav aria-label="Engineering navigation">
+          {workflowGroups.map((group) => {
+            const items = group.paths
+              .map((path) => navigation.find((item) => item.path === path))
+              .filter((item) => item !== undefined);
+            const link = (item: (typeof items)[number], label: string, single = false) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                title={label}
+                aria-current={currentPath === item.path ? 'page' : undefined}
+                className={`nav-item ${single ? 'nav-single' : ''} ${currentPath === item.path ? 'nav-active' : ''}`}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <item.icon size={16} aria-hidden="true" />
+                <span className="nav-label">{label}</span>
+                <StageMark state={stateOf(item.path)} />
+              </Link>
+            );
+            if (items.length === 1) return link(items[0], group.label, true);
+            const states = group.paths.map(stateOf).filter((state) => state !== undefined);
+            return (
+              <details
+                className="nav-group"
+                key={group.label}
+                open={collapsed || group === currentGroup || group === nextGroup || undefined}
+              >
+                <summary className="nav-group-label" title={group.label}>
+                  <span className="nav-label">
+                    {collapsed ? group.label.split('.')[0] : group.label}
+                  </span>
+                  <StageMark state={groupState(states)} />
+                </summary>
+                {items.map((item) => link(item, item.label))}
+              </details>
+            );
+          })}
+        </nav>
         <button
           className="sidebar-collapse"
           onClick={() => setCollapsed(!collapsed)}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed}
         >
-          {collapsed ? '→' : '← Collapse navigation'}
+          {collapsed ? '→' : '← Make menu smaller'}
         </button>
-        <div className="sidebar-project">
-          <span className="sidebar-overline">ENGINEERING WORKSPACE</span>
-          <strong>{workspace.project?.name || 'Untitled project'}</strong>
-          <span>
-            {workspace.isDemo
-              ? 'Demo session · synthetic data'
-              : 'Local project · engineer review required'}
-          </span>
-        </div>
-        <nav aria-label="Engineering navigation">
-          {workflowGroups.map((group) => (
-            <details
-              className="nav-group"
-              key={group.label}
-              open={collapsed || group === currentGroup || undefined}
-            >
-              <summary className="nav-group-label" title={group.label}>
-                {collapsed ? group.label.split('.')[0] : group.label}
-              </summary>
-              {group.paths
-                .map((path) => navigation.find((item) => item.path === path))
-                .filter((item) => item !== undefined)
-                .map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    title={item.label}
-                    aria-current={currentPath === item.path ? 'page' : undefined}
-                    className={`nav-item ${currentPath === item.path ? 'nav-active' : ''}`}
-                    onClick={() => setSidebarOpen(false)}
-                  >
-                    <item.icon size={16} aria-hidden="true" />
-                    <span className="nav-label">{item.label}</span>
-                  </Link>
-                ))}
-            </details>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div>
-            <HardDrive size={15} />
-            <span>{runtime.demoMode ? 'Frontend preview' : 'Local engineering workspace'}</span>
-          </div>
-          <small>Evidence-backed engineering</small>
-          <div className="sidebar-principle">
-            <ShieldCheck size={15} />
-            <span>Engineer-controlled decisions</span>
-          </div>
-        </div>
       </aside>
       <main className="app-main" id="workspace-main" tabIndex={-1}>
-        <div className="workspace-breadcrumb">
-          <Link to="/">Project</Link>
-          <ChevronRight size={12} />
-          <span>{workspace.project?.name || 'New project'}</span>
-          <ChevronRight size={12} />
-          <span>{currentGroup?.label}</span>
-          <ChevronRight size={12} />
-          <strong>{active.label}</strong>
-        </div>
+        {pathname !== '/' && (
+          <nav className="workspace-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">{workspace.project?.name || 'New project'}</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span>{currentGroup?.label}</span>
+            {currentGroup && currentGroup.paths.length > 1 && (
+              <>
+                <ChevronRight size={14} aria-hidden="true" />
+                <strong>{active.label}</strong>
+              </>
+            )}
+          </nav>
+        )}
         <div className="page-heading">
           <div>
-            <div className="page-eyebrow">
-              {active.number
-                ? currentGroup?.label.toUpperCase() || `ENGINEERING STAGE ${active.number}`
-                : active.group === 'system'
-                  ? 'WORKSPACE CONFIGURATION'
-                  : 'PROJECT OVERVIEW'}
-            </div>
             <h1>{active.title}</h1>
             <p>{active.description}</p>
           </div>
           <div className="page-actions">
             {workspace.isDemo && <StatusBadge status="DEMO_DATA" label="Demo workspace" />}
-            {pathname === '/' && (
-              <Button asChild variant="primary">
-                <Link to="/requirements">
-                  <FolderPlus size={15} />
-                  {workspace.project ? 'Review requirements' : 'Create project'}
-                </Link>
-              </Button>
-            )}
           </div>
         </div>
         {workspace.error && (
@@ -258,7 +261,7 @@ export function AppShell() {
               disabled={workspace.loading}
             >
               <RefreshCw size={13} />
-              Retry backend
+              Try again
             </Button>
             <Button size="small" onClick={() => workspace.selectProject(DEMO_PROJECT_ID)}>
               <FlaskConical size={13} />
@@ -279,38 +282,40 @@ export function AppShell() {
             </Button>
           </div>
         )}
-        <div className="stage-context" aria-label="Engineering context">
-          <span>
-            Project verification:{' '}
-            <StatusBadge status={workspace.project?.verification_state || 'NOT_AVAILABLE'} />
-          </span>
-          <span>Baseline approval: inspect the recorded stage review.</span>
-          <Link to="/project-settings">Project actions</Link>
-        </div>
         <div className="page-content" key={selectedId}>
-          <Outlet />
+          <StageGate key={currentPath} path={currentPath}>
+            <Outlet />
+          </StageGate>
         </div>
-        <nav className="workflow-links" aria-label="Related engineering workspaces">
-          {(currentGroup?.paths || [])
-            .filter((path) => path !== currentPath)
-            .map((path) => (
-              <Link key={path} to={path}>
-                {navigation.find((item) => item.path === path)?.label}
-              </Link>
-            ))}
-          {pathname !== '/traceability' && (
-            <Link to="/traceability">Inspect traceability relationships</Link>
-          )}
-          {pathname !== '/system-diagram' && (
-            <Link to="/system-diagram">Inspect system diagrams</Link>
-          )}
-        </nav>
+        {stageIndex >= 0 && (
+          <nav className="stage-steps" aria-label="Stages">
+            {previous ? (
+              <Button asChild variant="ghost">
+                <Link to={previous.path}>
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  Back: {labelOf(previous.path)}
+                </Link>
+              </Button>
+            ) : (
+              <span />
+            )}
+            {following && (
+              <Button asChild variant={stateOf(currentPath) === 'done' ? 'primary' : 'secondary'}>
+                <Link to={following.path}>
+                  Next: {labelOf(following.path)}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </Button>
+            )}
+          </nav>
+        )}
         <footer className="workspace-footer">
           <span>
-            <span className="connection-dot" />
-            {runtime.demoMode ? 'Preview · no backend requests' : 'Local engineering services'}
+            {runtime.demoMode
+              ? 'Preview only. Nothing is saved.'
+              : 'Your projects are stored on this computer.'}
           </span>
-          <span>AI suggestions require evidence and engineer review.</span>
+          <span>AI suggestions are drafts. An engineer must review them.</span>
         </footer>
       </main>
     </div>

@@ -365,7 +365,7 @@ describe('Live architecture comparison', () => {
     const b = backend();
     await open();
     const user = userEvent.setup();
-    await user.selectOptions(screen.getByRole('combobox', { name: 'PROJECT' }), 'b');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Project' }), 'b');
     expect(await screen.findByText('No system architecture candidates yet.')).toBeInTheDocument();
     expect(screen.queryByText('SYSARCH-001 · Architecture SYSARCH-001')).not.toBeInTheDocument();
     b.fail(true);

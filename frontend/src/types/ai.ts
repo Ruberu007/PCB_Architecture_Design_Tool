@@ -36,6 +36,53 @@ export const providerNames: Record<ProviderKind, string> = {
   OPENAI_COMPATIBLE: 'OpenAI-compatible',
   CUSTOM: 'Custom adapter',
 };
+export interface ProviderPreset {
+  /** Filled in for the user. Empty when only the user knows it. */
+  baseUrl: string;
+  modelExample: string;
+  needsKey: boolean;
+  keyPage?: string;
+  hint?: string;
+}
+export const providerPresets: Record<ProviderKind, ProviderPreset> = {
+  OPENAI: {
+    baseUrl: 'https://api.openai.com/v1',
+    modelExample: 'gpt-6.2-astra',
+    needsKey: true,
+    keyPage: 'https://platform.openai.com/api-keys',
+  },
+  ANTHROPIC: {
+    baseUrl: 'https://api.anthropic.com/v1',
+    modelExample: 'claude-opus-5-6',
+    needsKey: true,
+    keyPage: 'https://platform.claude.com/settings/keys',
+  },
+  GOOGLE_GEMINI: {
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    modelExample: 'gemini-3.8-flash',
+    needsKey: true,
+    keyPage: 'https://aistudio.google.com/apikey',
+  },
+  OPENROUTER: {
+    baseUrl: 'https://openrouter.ai/api/v1',
+    modelExample: 'provider/model-name',
+    needsKey: true,
+    keyPage: 'https://openrouter.ai/keys',
+  },
+  OLLAMA: {
+    baseUrl: 'http://127.0.0.1:11434/v1',
+    modelExample: 'a name from “ollama list”',
+    needsKey: false,
+    hint: 'Ollama runs on your computer. Start it before you test the connection. No key is needed.',
+  },
+  OPENAI_COMPATIBLE: {
+    baseUrl: '',
+    modelExample: 'the exact name from your provider',
+    needsKey: false,
+    hint: 'Use this for any other service with an OpenAI-compatible address.',
+  },
+  CUSTOM: { baseUrl: '', modelExample: '', needsKey: false },
+};
 
 export interface UsageTelemetry {
   model: string;

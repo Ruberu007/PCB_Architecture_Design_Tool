@@ -2,6 +2,8 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { requirementsApi } from '../../api/requirements';
 import type { RequirementSession } from '../../hooks/useRequirementWorkspace';
 import { formatRequirementTarget, type ProjectRequirement } from '../../types/requirements';
+import { canApprove } from '../../utils/requirement-review';
+import { plain } from '../../utils/format';
 import { DataTable } from '../common/DataTable';
 import { StatusBadge } from '../common/StatusBadge';
 import { Button } from '../common/Button';
@@ -12,6 +14,8 @@ export function RequirementTable({
   onDetail,
   onEdit,
   onDelete,
+  selected,
+  onSelect,
 }: {
   rows: ProjectRequirement[];
   session: RequirementSession;
@@ -19,6 +23,8 @@ export function RequirementTable({
   onDetail: (r: ProjectRequirement) => void;
   onEdit: (r: ProjectRequirement) => void;
   onDelete: (r: ProjectRequirement) => void;
+  selected: Set<string>;
+  onSelect: (id: string, on: boolean) => void;
 }) {
   return (
     <DataTable
@@ -26,12 +32,25 @@ export function RequirementTable({
       caption="Persisted project engineering requirements"
       emptyMessage={
         baselineOnly
-          ? 'No engineer-approved requirements yet. Turn off the baseline filter to review drafts.'
-          : 'No requirements yet. Analyze product intent or add a requirement manually.'
+          ? 'No approved requirements yet. Turn off “Approved only” to review the drafts.'
+          : 'No requirements yet. Let AI analyze your product description, or select “Add requirement”.'
       }
       columns={[
+        {
+          key: 'select',
+          title: 'Select',
+          render: (r) => (
+            <input
+              type="checkbox"
+              aria-label={`Select ${r.id}`}
+              checked={selected.has(r.id) && canApprove(r)}
+              disabled={session.busy || !canApprove(r)}
+              title={canApprove(r) ? undefined : 'Already approved, or the priority is not set'}
+              onChange={(e) => onSelect(r.id, e.target.checked)}
+            />
+          ),
+        },
         { key: 'id', title: 'ID', render: (r) => <span className="mono">{r.id}</span> },
-        { key: 'category', title: 'Category', render: (r) => r.content.category },
         {
           key: 'requirement',
           title: 'Requirement',
@@ -42,6 +61,7 @@ export function RequirementTable({
                 {r.content.title}
               </button>
               <small>{r.content.description}</small>
+              <small>{plain(r.content.category)}</small>
               {r.content_revision > 1 && (
                 <small>Engineer-edited · content revision {r.content_revision}</small>
               )}
@@ -50,18 +70,17 @@ export function RequirementTable({
         },
         {
           key: 'target',
-          title: 'Target / Type',
+          title: 'Target',
           render: (r) => (
             <>
-              {formatRequirementTarget(r.content)}
+              {formatRequirementTarget(r.content)} {r.content.unit}
               <small>
-                {r.content.requirement_type}
+                {plain(r.content.requirement_type)}
                 {r.content.tolerance !== null ? ` · ± ${r.content.tolerance}` : ''}
               </small>
             </>
           ),
         },
-        { key: 'unit', title: 'Unit', render: (r) => r.content.unit || '—' },
         {
           key: 'priority',
           title: 'Priority',
@@ -69,19 +88,21 @@ export function RequirementTable({
         },
         {
           key: 'origin',
-          title: 'Origin / Confidence',
+          title: 'Added by',
           render: (r) => (
             <>
               <StatusBadge status={r.origin} />
               <small>
-                {r.confidence ? `${r.confidence} original extraction confidence` : 'Manual entry'}
+                {r.confidence
+                  ? `AI confidence: ${plain(r.confidence).toLowerCase()}`
+                  : 'Added by hand'}
               </small>
             </>
           ),
         },
         {
           key: 'review',
-          title: 'Human review',
+          title: 'Your decision',
           render: (r) => <StatusBadge status={r.review_status} />,
         },
         {
@@ -96,15 +117,12 @@ export function RequirementTable({
             <div className="badge-stack">
               <Button
                 size="small"
-                disabled={
-                  session.busy ||
-                  r.review_status === 'APPROVED' ||
-                  r.content.priority === 'UNRESOLVED'
-                }
+                aria-label={`Approve ${r.id}`}
+                disabled={session.busy || !canApprove(r)}
                 title={
                   r.content.priority === 'UNRESOLVED'
                     ? 'Set priority before approval'
-                    : 'Record engineer approval only'
+                    : 'Approve this requirement'
                 }
                 onClick={() =>
                   void session.run('Approving requirement', (id) =>
@@ -112,10 +130,11 @@ export function RequirementTable({
                   )
                 }
               >
-                Approve {r.id}
+                Approve
               </Button>
               <Button
                 size="small"
+                aria-label={`Reject ${r.id}`}
                 disabled={session.busy || r.review_status === 'REJECTED'}
                 onClick={() =>
                   void session.run('Rejecting requirement', (id) =>
@@ -123,7 +142,7 @@ export function RequirementTable({
                   )
                 }
               >
-                Reject {r.id}
+                Reject
               </Button>
               <Button
                 size="small"

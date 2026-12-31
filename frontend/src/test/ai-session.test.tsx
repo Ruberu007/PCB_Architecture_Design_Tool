@@ -49,8 +49,8 @@ describe('AI session operations', () => {
       refresh = state.refresh();
     });
     await waitFor(() => expect(state.loading).toBe(true));
-    await expect(state.save(config.config!, 'test-only')).rejects.toThrow('already running');
-    await expect(state.test()).rejects.toThrow('already running');
+    await expect(state.save(config.config!, 'test-only')).rejects.toThrow('still running');
+    await expect(state.test()).rejects.toThrow('still running');
     await state.refresh();
     expect(api.configuration).toHaveBeenCalledTimes(2);
     expect(api.save).not.toHaveBeenCalled();

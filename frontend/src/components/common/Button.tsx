@@ -11,7 +11,7 @@ const variants = cva('button', {
       ghost: 'button-ghost',
       danger: 'button-danger',
     },
-    size: { default: '', small: 'button-small', icon: 'button-icon' },
+    size: { default: '', small: 'button-small', large: 'button-large', icon: 'button-icon' },
   },
   defaultVariants: { variant: 'secondary', size: 'default' },
 });

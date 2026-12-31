@@ -76,6 +76,7 @@ describe('Production/demo boundary', () => {
     render(<App />);
     await screen.findByRole('option', { name: 'Real project' });
     expect(screen.queryByText('DEMO DATA')).not.toBeInTheDocument();
+    await userEvent.click(await screen.findByRole('button', { name: 'Show detailed numbers' }));
     const panel = screen
       .getByRole('heading', { name: 'Requirements', level: 2 })
       .closest('section')!;
@@ -87,14 +88,18 @@ describe('Production/demo boundary', () => {
     const user = userEvent.setup();
     await user.click(
       within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByText(
-        '04. Component Engineering',
+        '4. Components',
       ),
     );
     await user.click(
       within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByRole('link', {
-        name: /Component Recommendations/,
+        name: /Candidate parts/,
       }),
     );
+    expect(
+      await screen.findByRole('heading', { name: 'This stage is not open yet' }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Look at this page anyway' }));
     expect(await screen.findByRole('heading', { name: 'Functional blocks' })).toBeInTheDocument();
     expect(screen.queryByText('Processing candidate A')).not.toBeInTheDocument();
     expect(
@@ -124,12 +129,13 @@ describe('Production/demo boundary', () => {
     render(<App />);
     const user = userEvent.setup();
     await screen.findByDisplayValue('model-a');
-    expect(screen.queryByText('Connection test passed · this session')).not.toBeInTheDocument();
+    expect(screen.queryByText('Connected')).not.toBeInTheDocument();
+    expect(screen.getByText('Saved, not tested yet')).toBeInTheDocument();
     const key = screen.getByLabelText('API key');
     expect(key).toHaveAttribute('type', 'password');
     expect(key).toHaveValue('');
     await user.type(key, 'test-credential-only');
-    await user.click(screen.getByRole('button', { name: 'Save configuration' }));
+    await user.click(screen.getByRole('button', { name: 'Save and test connection' }));
     await waitFor(() => expect(screen.getByLabelText('API key')).toHaveValue(''));
     expect(document.body.textContent).not.toContain('test-credential-only');
     const update = request.mock.calls.find(([, options]) => options?.method === 'PUT');

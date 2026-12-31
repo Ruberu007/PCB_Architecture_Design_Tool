@@ -82,8 +82,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         }
       : emptyDraft);
 
+  const draftChanged =
+    !project ||
+    draft.name !== project.name ||
+    draft.description !== project.description ||
+    draft.natural_language_requirements !== project.natural_language_requirements;
+  const forgetDraft = (id: string) =>
+    setDrafts((values) => Object.fromEntries(Object.entries(values).filter(([key]) => key !== id)));
+
   async function createProject(input: CreateProject) {
     const created = await projectsApi.create(input);
+    forgetDraft(selectedId);
     const lineageId = selectedId === 'new' ? created.id : lineages[selectedId] || selectedId;
     setLineages((values) => ({ ...values, [created.id]: lineageId }));
     setProjects((values) => [created, ...values].slice(0, 100));
@@ -144,24 +153,32 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           notify('');
         },
         refreshProjects,
-        updateProject: async (name, description) => {
-          if (!project || isDemo)
-            throw new Error('Select a saved local project to update its identity.');
+        updateProject: async (name, description, requirements) => {
+          if (!project || isDemo) throw new Error('Open a saved project first.');
           const updated = await projectsApi.update(project.id, {
             name,
             description,
+            ...(requirements === undefined ? {} : { natural_language_requirements: requirements }),
             expected_revision: project.identity_revision ?? 0,
           });
           setProjects((current) => current.map((p) => (p.id === updated.id ? updated : p)));
-          setDrafts((current) => ({
-            ...current,
-            [updated.id]: {
-              ...(current[updated.id] || draft),
-              name: updated.name,
-              description: updated.description,
-            },
-          }));
+          if (requirements === undefined)
+            // Keep unsaved text in the editor when only the name or description was saved.
+            setDrafts((current) =>
+              current[updated.id]
+                ? {
+                    ...current,
+                    [updated.id]: {
+                      ...current[updated.id],
+                      name: updated.name,
+                      description: updated.description,
+                    },
+                  }
+                : current,
+            );
+          else forgetDraft(updated.id);
         },
+        draftChanged,
         createProject,
         draft,
         updateDraft: (value) => setDrafts((values) => ({ ...values, [selectedId]: value })),

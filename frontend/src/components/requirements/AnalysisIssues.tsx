@@ -13,8 +13,8 @@ export function AnalysisIssues({ session }: { session: RequirementSession }) {
   const [answer, setAnswer] = useState('');
   const [assumption, setAssumption] = useState<RequirementIssue | null>(null);
   const groups = [
-    ['Missing engineering information', session.data.missing_information],
-    ['Ambiguities', session.data.ambiguities],
+    ['Missing information', session.data.missing_information],
+    ['Unclear points', session.data.ambiguities],
     ['AI assumptions', session.data.assumptions],
   ] as const;
   async function saveAnswer(analyze: boolean) {
@@ -38,114 +38,118 @@ export function AnalysisIssues({ session }: { session: RequirementSession }) {
       }
     }
   }
+  const nothing = !session.data.conflicts.length && groups.every(([, items]) => !items.length);
+  if (nothing)
+    return (
+      <p className="muted">
+        No open questions or conflicts were found. The AI lists missing information here after an
+        analysis.
+      </p>
+    );
   return (
     <>
-      {groups.map(([title, items]) => (
-        <Panel
-          key={title}
-          title={title}
-          description={
-            title === 'AI assumptions'
-              ? 'AI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.'
-              : 'AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.'
-          }
-        >
-          {!items.length ? (
-            <p className="muted">No items reported.</p>
-          ) : (
-            <div className="missing-list">
-              {items.map((issue) => (
-                <article key={issue.id} className="missing-item">
-                  <div className="inline-badges">
-                    <StatusBadge status={issue.importance} />
-                    <StatusBadge status={issue.status} />
-                    <span className="mono">{issue.category}</span>
-                  </div>
-                  <h3>{issue.question}</h3>
-                  <p>{issue.reason}</p>
-                  {issue.source_text && (
-                    <blockquote className="requirement-source">{issue.source_text}</blockquote>
-                  )}
-                  {issue.answer && (
-                    <p>
-                      <strong>Engineer answer:</strong> {issue.answer}
-                    </p>
-                  )}
-                  <div className="card-actions">
-                    {issue.kind === 'ASSUMPTION' ? (
-                      <>
-                        <Button
-                          size="small"
-                          disabled={session.busy || issue.status !== 'OPEN'}
-                          onClick={() => setAssumption(issue)}
-                        >
-                          Accept as requirement / Edit
-                        </Button>
-                        <Button
-                          size="small"
-                          disabled={session.busy || issue.status !== 'OPEN'}
-                          onClick={() =>
-                            void session.run('Rejecting assumption', (id) =>
-                              requirementsApi.issue(id, issue.id, 'REJECTED'),
-                            )
-                          }
-                        >
-                          Reject assumption
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        <Button
-                          size="small"
-                          disabled={session.busy || issue.status === 'ACCEPTED'}
-                          onClick={() => {
-                            setAnswering(issue);
-                            setAnswer(issue.answer || '');
-                          }}
-                        >
-                          Answer
-                        </Button>
-                        <Button
-                          size="small"
-                          disabled={session.busy || issue.status === 'DISMISSED'}
-                          onClick={() =>
-                            void session.run('Dismissing item', (id) =>
-                              requirementsApi.issue(id, issue.id, 'DISMISSED'),
-                            )
-                          }
-                        >
-                          Dismiss
-                        </Button>
-                        <Button
-                          size="small"
-                          disabled={session.busy || issue.status === 'NOT_APPLICABLE'}
-                          onClick={() =>
-                            void session.run('Updating item', (id) =>
-                              requirementsApi.issue(id, issue.id, 'NOT_APPLICABLE'),
-                            )
-                          }
-                        >
-                          Mark not applicable
-                        </Button>
-                      </>
+      {groups
+        .filter(([, items]) => items.length)
+        .map(([title, items]) => (
+          <Panel
+            key={title}
+            title={title}
+            description={
+              title === 'AI assumptions'
+                ? 'The AI assumed these points. Accept one to create a draft requirement, or reject it.'
+                : 'Answer these questions to make the requirements complete. Answers are saved.'
+            }
+          >
+            {
+              <div className="missing-list">
+                {items.map((issue) => (
+                  <article key={issue.id} className="missing-item">
+                    <div className="inline-badges">
+                      <StatusBadge status={issue.importance} />
+                      <StatusBadge status={issue.status} />
+                      <span className="mono">{issue.category}</span>
+                    </div>
+                    <h3>{issue.question}</h3>
+                    <p>{issue.reason}</p>
+                    {issue.source_text && (
+                      <blockquote className="requirement-source">{issue.source_text}</blockquote>
                     )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </Panel>
-      ))}
-      <Panel
-        title="Requirement conflicts"
-        description="Rule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen."
-      >
-        {!session.data.conflicts.length ? (
-          <p className="muted">
-            No obvious conflicts reported. This does not establish engineering feasibility.
-          </p>
-        ) : (
-          session.data.conflicts.map((conflict) => (
+                    {issue.answer && (
+                      <p>
+                        <strong>Engineer answer:</strong> {issue.answer}
+                      </p>
+                    )}
+                    <div className="card-actions">
+                      {issue.kind === 'ASSUMPTION' ? (
+                        <>
+                          <Button
+                            size="small"
+                            disabled={session.busy || issue.status !== 'OPEN'}
+                            onClick={() => setAssumption(issue)}
+                          >
+                            Accept as requirement / Edit
+                          </Button>
+                          <Button
+                            size="small"
+                            disabled={session.busy || issue.status !== 'OPEN'}
+                            onClick={() =>
+                              void session.run('Rejecting assumption', (id) =>
+                                requirementsApi.issue(id, issue.id, 'REJECTED'),
+                              )
+                            }
+                          >
+                            Reject assumption
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button
+                            size="small"
+                            disabled={session.busy || issue.status === 'ACCEPTED'}
+                            onClick={() => {
+                              setAnswering(issue);
+                              setAnswer(issue.answer || '');
+                            }}
+                          >
+                            Answer
+                          </Button>
+                          <Button
+                            size="small"
+                            disabled={session.busy || issue.status === 'DISMISSED'}
+                            onClick={() =>
+                              void session.run('Dismissing item', (id) =>
+                                requirementsApi.issue(id, issue.id, 'DISMISSED'),
+                              )
+                            }
+                          >
+                            Dismiss
+                          </Button>
+                          <Button
+                            size="small"
+                            disabled={session.busy || issue.status === 'NOT_APPLICABLE'}
+                            onClick={() =>
+                              void session.run('Updating item', (id) =>
+                                requirementsApi.issue(id, issue.id, 'NOT_APPLICABLE'),
+                              )
+                            }
+                          >
+                            Mark not applicable
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            }
+          </Panel>
+        ))}
+      {session.data.conflicts.length > 0 && (
+        <Panel
+          title="Requirement conflicts"
+          description="These requirements do not agree. Edit or reject one of them."
+        >
+          {session.data.conflicts.map((conflict) => (
             <article key={conflict.id} className="missing-item">
               <div className="inline-badges">
                 <StatusBadge status="CONFLICTING" />
@@ -154,9 +158,9 @@ export function AnalysisIssues({ session }: { session: RequirementSession }) {
               <h3>{conflict.requirement_ids.join(' ↔ ')}</h3>
               <p>{conflict.reason}</p>
             </article>
-          ))
-        )}
-      </Panel>
+          ))}
+        </Panel>
+      )}
       {answering && (
         <DetailPanel
           modal

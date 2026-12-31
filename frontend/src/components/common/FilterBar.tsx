@@ -1,5 +1,6 @@
 import { Search, SlidersHorizontal } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { plain } from '../../utils/format';
 export function FilterBar({
   search,
   onSearch,
@@ -50,7 +51,7 @@ export function FilterSelect({
       <option value="">All {label.toLowerCase()}</option>
       {options.map((option) => (
         <option key={option} value={option}>
-          {option.replaceAll('_', ' ')}
+          {plain(option)}
         </option>
       ))}
     </select>

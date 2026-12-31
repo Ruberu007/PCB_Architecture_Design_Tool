@@ -23,7 +23,10 @@ export interface WorkspaceState {
   error: string;
   selectProject: (id: string) => void;
   refreshProjects: () => Promise<void>;
-  updateProject: (name: string, description: string) => Promise<void>;
+  /** Saves into the selected project. Leave `requirements` out to keep the stored text. */
+  updateProject: (name: string, description: string, requirements?: string) => Promise<void>;
+  /** True when the editor differs from the saved project. */
+  draftChanged: boolean;
   createProject: (input: CreateProject) => Promise<Project>;
   draft: CreateProject;
   updateDraft: (draft: CreateProject) => void;

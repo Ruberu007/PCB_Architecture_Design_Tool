@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { plain } from '../../utils/format';
 export function Panel({
   title,
   description,
@@ -41,7 +42,7 @@ export function Metric({
   return (
     <div className={`metric ${tone}`}>
       <div className="metric-label">{label}</div>
-      <div className="metric-value">{value}</div>
+      <div className="metric-value">{plain(value)}</div>
       {detail && <div className="metric-detail">{detail}</div>}
     </div>
   );

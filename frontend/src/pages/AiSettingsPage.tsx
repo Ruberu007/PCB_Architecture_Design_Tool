@@ -1,161 +1,135 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Save, PlugZap, RefreshCw, KeyRound, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, PlugZap, RefreshCw } from 'lucide-react';
 import { ApiError } from '../api/client';
 import { aiApi } from '../api/ai';
-import type { UsageTelemetry } from '../types/ai';
 import { useAi } from '../hooks/ai-context';
-import { useWorkspace } from '../hooks/workspace-context';
 import { runtime } from '../config';
 import {
   providerNames,
+  providerPresets,
   type ConfigView,
   type ProviderConfig,
   type ProviderInfo,
   type ProviderKind,
+  type UsageTelemetry,
 } from '../types/ai';
+import { aiErrorHelp } from '../utils/ai-errors';
+import { plain } from '../utils/format';
 import { Panel } from '../components/common/Panel';
 import { Button } from '../components/common/Button';
-import { StatusBadge } from '../components/common/StatusBadge';
-const architectureProviders: ProviderInfo[] = Object.keys(providerNames).map((provider) => ({
+
+const previewProviders: ProviderInfo[] = Object.keys(providerNames).map((provider) => ({
   provider: provider as ProviderKind,
-  available: ['OPENAI', 'OPENROUTER', 'OLLAMA', 'OPENAI_COMPATIBLE'].includes(provider),
+  available: provider !== 'CUSTOM',
 }));
+
 export function AiSettingsPage() {
   const ai = useAi();
+  return (
+    <div className="settings-layout">
+      <Panel
+        title="Connect your AI model"
+        description="Choose a provider, paste your API key and enter the model name."
+      >
+        {runtime.demoMode && (
+          <div className="demo-banner">
+            <strong>PREVIEW</strong>
+            <span>AI does not work in the preview. Run the full app to connect a model.</span>
+          </div>
+        )}
+        {ai.error && (
+          <div className="error-banner" role="alert">
+            <span>{ai.error}</span>
+            <Button size="small" onClick={() => void ai.refresh()}>
+              <RefreshCw size={14} />
+              Try again
+            </Button>
+          </div>
+        )}
+        {ai.loading ? (
+          <p role="status" className="muted">
+            Loading your AI settings…
+          </p>
+        ) : (
+          <ProviderForm
+            saved={ai.config}
+            providers={runtime.demoMode ? previewProviders : ai.providers}
+          />
+        )}
+      </Panel>
+      <div>
+        <Panel title="Your key and your data">
+          <ul className="guidance-list">
+            <li>The key is kept only while the app is running. After a restart, enter it again.</li>
+            <li>The key is never shown again, saved to disk or written to logs.</li>
+            <li>AI requests send your project text to the provider you choose.</li>
+            <li>Your provider may charge you for requests, including the test.</li>
+          </ul>
+        </Panel>
+        <LastRequest />
+      </div>
+    </div>
+  );
+}
+
+function LastRequest() {
+  const ai = useAi();
   const [usage, setUsage] = useState<UsageTelemetry | null>(null);
-  const [usageError, setUsageError] = useState('');
-  const refreshUsage = () => {
-    if (!runtime.demoMode)
-      void aiApi
-        .usage()
-        .then(setUsage)
-        .catch((e: unknown) =>
-          setUsageError(e instanceof Error ? e.message : 'Telemetry unavailable'),
-        );
-  };
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (runtime.demoMode) return;
     let active = true;
     void aiApi
       .usage()
       .then((value) => {
-        if (active) setUsage(value);
+        if (!active) return;
+        setUsage(value);
+        setFailed(false);
       })
       .catch(() => {
-        if (active) setUsageError('Telemetry unavailable');
+        if (active) setFailed(true);
       });
     return () => {
       active = false;
     };
   }, [ai.busy]);
+  const rows: [string, string | number][] = usage
+    ? [
+        ['Model', usage.model],
+        ['Result', plain(usage.request_status)],
+        ['Tokens sent', usage.usage?.prompt_tokens ?? 'Not reported'],
+        ['Tokens received', usage.usage?.completion_tokens ?? 'Not reported'],
+        ['Tokens in total', usage.usage?.total_tokens ?? 'Not reported'],
+      ]
+    : [];
   return (
-    <>
-      <div className="settings-layout">
-        <Panel
-          title="Provider configuration"
-          description="Reuse the existing backend provider abstraction. Credentials are write-only."
-          actions={<StatusBadge status={ai.connection} />}
-        >
-          {runtime.demoMode && (
-            <div className="demo-banner">
-              <strong>FRONTEND PREVIEW</strong>
-              <span>
-                AI configuration and testing are disabled. No fake connection result is returned.
-              </span>
+    <Panel title="Last AI request" className="mt-4">
+      {failed ? (
+        <p role="alert">The last request could not be read.</p>
+      ) : usage ? (
+        <dl className="detail-dl">
+          {rows.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
             </div>
-          )}
-          {ai.error && (
-            <div className="error-banner" role="alert">
-              <span>{ai.error}</span>
-              <Button size="small" onClick={() => void ai.refresh()}>
-                <RefreshCw size={13} />
-                Retry
-              </Button>
-            </div>
-          )}
-          {ai.loading ? (
-            <p role="status" className="muted">
-              Loading saved provider settings…
-            </p>
-          ) : (
-            <ProviderForm
-              key={JSON.stringify(ai.config?.config || null)}
-              saved={ai.config}
-              providers={runtime.demoMode ? architectureProviders : ai.providers}
-            />
-          )}
-        </Panel>
-        <div>
-          <Panel
-            title="Latest provider request"
-            actions={
-              <Button onClick={refreshUsage} disabled={runtime.demoMode}>
-                Refresh usage
-              </Button>
-            }
-          >
-            {usageError && <p role="alert">{usageError}</p>}
-            <dl className="detail-dl">
-              <div>
-                <dt>Model</dt>
-                <dd className="mono">{usage?.model || 'NOT_AVAILABLE'}</dd>
-              </div>
-              <div>
-                <dt>Request status</dt>
-                <dd>{usage?.request_status || 'NOT_AVAILABLE'}</dd>
-              </div>
-              <div>
-                <dt>Input tokens</dt>
-                <dd>{usage?.usage?.prompt_tokens ?? 'NOT_AVAILABLE'}</dd>
-              </div>
-              <div>
-                <dt>Output tokens</dt>
-                <dd>{usage?.usage?.completion_tokens ?? 'NOT_AVAILABLE'}</dd>
-              </div>
-              <div>
-                <dt>Total tokens</dt>
-                <dd>{usage?.usage?.total_tokens ?? 'NOT_AVAILABLE'}</dd>
-              </div>
-            </dl>
-            <p className="muted">
-              Latest request in this provider session; concurrent requests may finish out of order.
-              Token counts are provider-reported. Cost and billing charges are not calculated.
-            </p>
-          </Panel>
-          <Panel title="Credential handling" actions={<KeyRound size={17} />}>
-            <ul className="guidance-list">
-              <li>API keys are password-masked and write-only.</li>
-              <li>Keys are not returned by the backend.</li>
-              <li>No key is stored in browser storage.</li>
-              <li>Re-enter the key whenever saving. A blank value clears it.</li>
-              <li>Provider settings remain in backend memory for this session.</li>
-            </ul>
-          </Panel>
-          <Panel title="Provider compatibility" className="mt-4">
-            <p className="muted">
-              OpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints share the current
-              Chat Completions adapter.
-            </p>
-            <p className="muted">
-              Anthropic, Google Gemini and custom native adapters are recognized but not
-              implemented. Their options are unavailable.
-            </p>
-          </Panel>
-          <Panel title="Connection tests" className="mt-4" actions={<ShieldCheck size={17} />}>
-            <p className="muted">
-              Testing sends a small completion to the saved model and may incur a provider charge.
-              Product requirements are not sent.
-            </p>
-            <p className="muted">
-              Connection success does not verify engineering output. The top-bar indicator reflects
-              only a successful test in this session.
-            </p>
-          </Panel>
-        </div>
-      </div>
-    </>
+          ))}
+        </dl>
+      ) : (
+        <p className="muted">No AI request has been sent since the app started.</p>
+      )}
+    </Panel>
   );
 }
+
+const firstConfig = (kind: ProviderKind): ProviderConfig => ({
+  provider: kind,
+  base_url: providerPresets[kind].baseUrl,
+  model: '',
+  structured_output: 'JSON_SCHEMA',
+});
+
 function ProviderForm({
   saved,
   providers,
@@ -164,77 +138,93 @@ function ProviderForm({
   providers: ProviderInfo[];
 }) {
   const ai = useAi();
-  const { notify } = useWorkspace();
   const [config, setConfig] = useState<ProviderConfig>(
-    saved?.config || { provider: 'OPENAI_COMPATIBLE', base_url: '', model: '' },
+    saved?.config ? { structured_output: 'JSON_SCHEMA', ...saved.config } : firstConfig('OPENAI'),
   );
   const [key, setKey] = useState('');
-  const [error, setError] = useState('');
+  const [problem, setProblem] = useState<{ message: string; help: string } | null>(null);
+  const preset = providerPresets[config.provider];
+  const sameAddress =
+    saved?.config?.provider === config.provider && saved.config.base_url === config.base_url;
+  const keepsKey = !!saved?.has_api_key && sameAddress;
   const changed =
-    !saved?.config || JSON.stringify(config) !== JSON.stringify(saved.config) || key !== '';
-  async function save(event: FormEvent) {
+    !sameAddress ||
+    saved?.config?.model !== config.model ||
+    (saved?.config?.structured_output || 'JSON_SCHEMA') !== config.structured_output ||
+    key !== '';
+  const connected = ai.connection === 'CONNECTED' && !changed;
+
+  async function connect(event: FormEvent) {
     event.preventDefault();
-    const submittedKey = key;
-    setKey('');
-    setError('');
+    setProblem(null);
+    const submittedKey = key.trim();
     try {
-      await ai.save(config, submittedKey);
-      notify('AI settings saved for this backend session. Test the connection next.');
+      if (changed) {
+        await ai.save(config, submittedKey, keepsKey && !submittedKey);
+        // Cleared only after the backend has it, so a typing mistake elsewhere does not lose it.
+        setKey('');
+      }
+      await ai.test();
     } catch (cause) {
-      setError(
-        cause instanceof ApiError
-          ? `${cause.message} (${cause.code})`
-          : cause instanceof Error
-            ? cause.message
-            : 'Configuration error.',
-      );
+      setProblem({
+        message: cause instanceof Error ? cause.message : 'The connection did not work.',
+        help: aiErrorHelp(cause instanceof ApiError ? cause.code : ''),
+      });
     }
   }
-  async function test() {
-    setError('');
-    try {
-      notify(await ai.test());
-    } catch (cause) {
-      setError(
-        cause instanceof ApiError
-          ? `${cause.message} (${cause.code})`
-          : cause instanceof Error
-            ? cause.message
-            : 'Connection test failed.',
-      );
-    }
-  }
+  const testing = ai.connection === 'TESTING';
   return (
-    <form onSubmit={save} className="form-grid">
+    <form onSubmit={(event) => void connect(event)} className="form-grid">
       <fieldset disabled={runtime.demoMode || ai.busy || !providers.length} className="form-grid">
         <label className="form-field">
-          Provider
+          AI provider
           <select
             value={config.provider}
             onChange={(e) => {
-              setConfig({ provider: e.target.value as ProviderKind, base_url: '', model: '' });
+              setConfig(firstConfig(e.target.value as ProviderKind));
               setKey('');
+              setProblem(null);
             }}
           >
-            {providers.map((p) => (
-              <option key={p.provider} value={p.provider} disabled={!p.available}>
-                {providerNames[p.provider]}
-                {!p.available ? ' — adapter planned' : ''}
-              </option>
-            ))}
+            {providers
+              .filter((p) => p.available)
+              .map((p) => (
+                <option key={p.provider} value={p.provider}>
+                  {providerNames[p.provider]}
+                </option>
+              ))}
           </select>
+          {preset.hint && <small>{preset.hint}</small>}
         </label>
-        <label className="form-field">
-          API base URL
+        <div className="form-field">
+          <label htmlFor="provider-api-key">
+            API key{preset.needsKey || keepsKey ? '' : ' (only if your provider needs one)'}
+          </label>
           <input
-            required
-            type="url"
-            value={config.base_url}
-            onChange={(e) => setConfig({ ...config, base_url: e.target.value })}
-            placeholder="Full HTTPS API root, including /v1 if required"
+            id="provider-api-key"
+            type="password"
+            autoComplete="off"
+            maxLength={4096}
+            required={preset.needsKey && !keepsKey}
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+            placeholder={keepsKey ? 'Your key is set. Leave empty to keep it.' : ''}
+            aria-describedby="credential-help"
           />
-          <small>Remote providers require HTTPS. Local providers can use loopback HTTP.</small>
-        </label>
+          <small id="credential-help">
+            {preset.keyPage ? (
+              <>
+                Get a key from{' '}
+                <a className="text-link" href={preset.keyPage} target="_blank" rel="noreferrer">
+                  {new URL(preset.keyPage).host}
+                </a>
+                .
+              </>
+            ) : (
+              'The key is hidden while you type.'
+            )}
+          </small>
+        </div>
         <label className="form-field">
           Model name
           <input
@@ -242,72 +232,83 @@ function ProviderForm({
             maxLength={256}
             value={config.model}
             onChange={(e) => setConfig({ ...config, model: e.target.value })}
-            placeholder="Exact model identifier supplied by your provider"
+            placeholder={`Example: ${preset.modelExample}`}
+            aria-describedby="model-help"
           />
+          <small id="model-help">Copy the exact name from your provider’s model page.</small>
         </label>
-        <label className="form-field">
-          Structured extraction output
-          <select
-            value={config.structured_output || 'JSON_SCHEMA'}
-            onChange={(e) =>
-              setConfig({
-                ...config,
-                structured_output: e.target.value as ProviderConfig['structured_output'],
-              })
-            }
-          >
-            <option value="JSON_SCHEMA">Strict JSON schema (preferred)</option>
-            <option value="JSON_OBJECT">JSON object (for providers without schema support)</option>
-            <option value="UNSUPPORTED">Unavailable</option>
-          </select>
-          <small>
-            Use the strongest mode supported by your endpoint. Both modes are validated by the
-            backend; unsupported responses fail without saving.
-          </small>
-        </label>
-        <div className="form-field">
-          <label htmlFor="provider-api-key">API key</label>
-          <input
-            id="provider-api-key"
-            type="password"
-            autoComplete="off"
-            maxLength={4096}
-            value={key}
-            onChange={(e) => setKey(e.target.value)}
-            aria-describedby="credential-help"
-          />
-          <small id="credential-help">
-            Stored key: {saved?.has_api_key ? 'set (never displayed)' : 'not set'}. Saving with a
-            blank key clears it.
-          </small>
-        </div>
+        <details open={!preset.baseUrl || undefined}>
+          <summary>Advanced settings</summary>
+          <div className="form-grid mt-4">
+            <label className="form-field">
+              API address (base URL)
+              <input
+                required
+                type="url"
+                value={config.base_url}
+                onChange={(e) => setConfig({ ...config, base_url: e.target.value })}
+                placeholder="https://your-provider.example/v1"
+              />
+              <small>
+                Usually you do not need to change this. Use https, except for a model on this
+                computer.
+              </small>
+            </label>
+            <label className="form-field">
+              Output mode
+              <select
+                value={config.structured_output}
+                onChange={(e) =>
+                  setConfig({
+                    ...config,
+                    structured_output: e.target.value as ProviderConfig['structured_output'],
+                  })
+                }
+              >
+                <option value="JSON_SCHEMA">Strict JSON schema (recommended)</option>
+                {config.provider !== 'ANTHROPIC' && (
+                  <option value="JSON_OBJECT">
+                    JSON object (for models without schema support)
+                  </option>
+                )}
+              </select>
+              <small>Change this only if the test works but the analysis does not.</small>
+            </label>
+          </div>
+        </details>
         <div className="form-actions">
           <Button type="submit" variant="primary">
-            <Save size={15} />
-            {ai.busy && ai.connection !== 'TESTING' ? 'Saving…' : 'Save configuration'}
-          </Button>
-          <Button onClick={() => void test()} disabled={!saved?.configured || changed || ai.busy}>
-            <PlugZap size={15} />
-            {ai.connection === 'TESTING' ? 'Testing…' : 'Test connection'}
+            <PlugZap size={16} />
+            {testing
+              ? 'Testing… this can take 30 seconds'
+              : ai.busy
+                ? 'Saving…'
+                : changed
+                  ? 'Save and test connection'
+                  : 'Test connection'}
           </Button>
         </div>
       </fieldset>
-      {changed && saved?.configured && (
-        <small className="muted">
-          Save changes before testing. Re-enter the key for any configuration update.
-        </small>
+      {problem && (
+        <div role="alert" className="error-banner">
+          <span>
+            <strong>{problem.message}</strong>
+            {problem.help && <br />}
+            {problem.help}
+          </span>
+        </div>
       )}
-      {error && (
-        <p role="alert" className="form-error">
-          {error}
-        </p>
+      {connected && !problem && (
+        <div role="status" className="success-banner">
+          <CheckCircle2 size={20} aria-hidden="true" />
+          <span>
+            <strong>Connected.</strong> {saved?.config?.model} answered the test.
+          </span>
+          <Button asChild size="small">
+            <Link to="/requirements">Go to the product description</Link>
+          </Button>
+        </div>
       )}
-      <div className="engineering-note">
-        <KeyRound size={15} />
-        <span>
-          {saved?.persistence || 'Settings are restored from backend configuration at restart.'}
-        </span>
-      </div>
     </form>
   );
 }

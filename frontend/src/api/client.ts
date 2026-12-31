@@ -11,6 +11,12 @@ export class ApiError extends Error {
   }
 }
 
+/** Sent after a successful change, so progress shown elsewhere can reload. */
+export const SAVED_EVENT = 'pcb:saved';
+const READ_TIMEOUT = 35_000;
+/** Longer than the backend's 150 s limit for one AI answer. */
+const CHANGE_TIMEOUT = 170_000;
+
 /** Production transport only. Demo fixtures never intercept or synthesize an API success. */
 export async function apiRequest<T>(
   path: string,
@@ -24,13 +30,15 @@ export async function apiRequest<T>(
       'API_NOT_CONFIGURED',
       0,
     );
+  const method = options.method || 'GET';
   let response: Response;
   try {
     response = await fetch(`${runtime.apiBaseUrl}/api${path}`, {
-      method: options.method || 'GET',
+      method,
       headers: { 'Content-Type': 'application/json', 'X-PCB-Client': 'desktop-v1' },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: options.signal || AbortSignal.timeout(35_000),
+      signal:
+        options.signal || AbortSignal.timeout(method === 'GET' ? READ_TIMEOUT : CHANGE_TIMEOUT),
       cache: 'no-store',
     });
   } catch {
@@ -64,5 +72,7 @@ export async function apiRequest<T>(
       response.status,
     );
   }
+  if (method !== 'GET' && path.startsWith('/projects'))
+    window.dispatchEvent(new Event(SAVED_EVENT));
   return result as T;
 }

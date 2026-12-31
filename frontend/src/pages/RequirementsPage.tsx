@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useAi } from '../hooks/ai-context';
-import { providerNames } from '../types/ai';
 import { useState, type FormEvent } from 'react';
-import { Save, Sparkles, Eraser, History, FileText } from 'lucide-react';
+import { Copy, Save, Sparkles, Eraser, History } from 'lucide-react';
 import { useWorkspace } from '../hooks/workspace-context';
 import { Panel } from '../components/common/Panel';
 import { Button } from '../components/common/Button';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { DemoBanner } from '../components/engineering/DemoBoundary';
 import { DetailPanel } from '../components/common/DetailPanel';
-import { runtime } from '../config';
 import { useRequirementWorkspace } from '../hooks/useRequirementWorkspace';
 import { requirementsApi } from '../api/requirements';
 import { RequirementWorkbench } from '../components/requirements/RequirementWorkbench';
@@ -25,32 +23,55 @@ export function RequirementsPage() {
   const [analysisState, setAnalysisState] = useState<'IDLE' | 'ANALYZING' | 'SUCCESS' | 'ERROR'>(
     'IDLE',
   );
-  async function save(event: FormEvent) {
-    event.preventDefault();
-    setError('');
-    if (!draft.name.trim() || !draft.natural_language_requirements.trim()) {
-      setError('Project name and product requirements are required.');
-      return;
-    }
-    if (isDemo) {
-      workspace.saveDemoDraft();
-      return;
-    }
+  const saved = !isDemo && !!workspace.project;
+  const aiReady = !!ai.config?.config;
+  const missing = () =>
+    !draft.name.trim() || !draft.natural_language_requirements.trim()
+      ? 'Enter a project name and describe the product first.'
+      : '';
+  async function store(action: () => Promise<unknown>, message: string) {
+    const problem = missing();
+    setError(problem);
+    if (problem) return false;
     setBusy(true);
     try {
-      await workspace.createProject(draft);
-      workspace.notify('Requirements captured as a new saved project. They remain unverified.');
+      await action();
+      if (message) workspace.notify(message);
+      return true;
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not capture this draft.');
+      setError(cause instanceof Error ? cause.message : 'The project could not be saved.');
+      return false;
     } finally {
       setBusy(false);
     }
   }
+  const saveChanges = (message: string) =>
+    store(
+      () =>
+        workspace.updateProject(draft.name, draft.description, draft.natural_language_requirements),
+      message,
+    );
+  function save(event: FormEvent) {
+    event.preventDefault();
+    if (isDemo) {
+      setError(missing());
+      if (!missing()) workspace.saveDemoDraft();
+    } else if (saved) void saveChanges('Changes saved.');
+    else
+      void store(
+        () => workspace.createProject(draft),
+        'Project created. Next, turn your text into a requirement list.',
+      );
+  }
+  const copy = () =>
+    store(
+      () =>
+        workspace.createProject({ ...draft, name: `${draft.name.trim()} (copy)`.slice(0, 120) }),
+      'Copy created and opened. It has the same description and no requirements yet.',
+    );
   async function analyze() {
-    if (!draft.natural_language_requirements.trim()) {
-      setError('Enter natural-language requirements before analysis.');
-      return;
-    }
+    // The analyzed text and the saved project text must stay the same.
+    if (workspace.draftChanged && !(await saveChanges(''))) return;
     setError('');
     setAnalysisState('ANALYZING');
     const success = await session.run('Analyzing requirements', (id) =>
@@ -61,12 +82,13 @@ export function RequirementsPage() {
   const history = workspace.versions.filter((v) => v.isDemo === isDemo);
   return (
     <>
-      {isDemo && <DemoBanner>Saving demo requirements records a session version only.</DemoBanner>}
+      {isDemo && (
+        <DemoBanner>This is a demo. Changes are kept only until you reload the page.</DemoBanner>
+      )}
       <div className="requirements-layout">
         <Panel
-          title="Product intent"
-          description="Functions, constraints, operating conditions, and unknowns."
-          actions={<StatusBadge status="UNVERIFIED" />}
+          title="What are you building?"
+          description="Use your own words. Short sentences are fine."
         >
           <form onSubmit={save}>
             <fieldset disabled={busy || session.busy} className="form-grid">
@@ -81,20 +103,20 @@ export function RequirementsPage() {
                 />
               </label>
               <label className="form-field">
-                Project description
+                Short description (optional)
                 <textarea
                   rows={2}
                   maxLength={4000}
                   value={draft.description}
                   onChange={(e) => updateDraft({ ...draft, description: e.target.value })}
-                  placeholder="Product purpose and context"
+                  placeholder="One or two sentences about the product"
                 />
               </label>
               <label className="form-field requirements-editor">
-                Natural-language requirements
+                What must the product do?
                 <textarea
                   required
-                  rows={15}
+                  rows={12}
                   maxLength={30000}
                   value={draft.natural_language_requirements}
                   onChange={(e) =>
@@ -103,47 +125,56 @@ export function RequirementsPage() {
                   placeholder="Design a low-power wearable panic button supporting LTE Cat-1 bis, GNSS, BLE, USB-C charging and a rechargeable Li-Po battery…"
                 />
                 <span className="editor-footer">
-                  <span>Plain text · engineer-authored intent</span>
+                  <span>
+                    {saved && workspace.draftChanged ? 'You have unsaved changes' : 'Plain text'}
+                  </span>
                   <span>
                     {draft.natural_language_requirements.length.toLocaleString()} / 30,000
                   </span>
                 </span>
               </label>
               <div className="form-actions">
-                <Button variant="primary" type="submit" disabled={busy}>
-                  <Save size={15} />
-                  {busy
-                    ? 'Saving…'
-                    : workspace.project && !isDemo
-                      ? 'Save as new project'
-                      : 'Save draft'}
-                </Button>
-                <span
-                  title={
-                    isDemo || runtime.demoMode
-                      ? 'Analysis needs a live saved project and configured provider'
-                      : 'Analyze with the configured provider; results remain unapproved drafts'
-                  }
-                >
+                {saved && !workspace.draftChanged ? (
                   <Button
-                    disabled={
-                      isDemo ||
-                      runtime.demoMode ||
-                      !workspace.project ||
-                      session.loading ||
-                      session.busy
-                    }
+                    variant="primary"
+                    disabled={!aiReady || session.loading || session.busy}
                     onClick={() => void analyze()}
                   >
-                    <Sparkles size={15} />
+                    <Sparkles size={16} />
                     {session.pending === 'Analyzing requirements'
                       ? 'Analyzing…'
                       : 'Analyze requirements'}
                   </Button>
-                </span>
+                ) : (
+                  <Button variant="primary" type="submit" disabled={busy}>
+                    <Save size={16} />
+                    {busy
+                      ? 'Saving…'
+                      : saved
+                        ? 'Save changes'
+                        : isDemo
+                          ? 'Save draft'
+                          : 'Create project'}
+                  </Button>
+                )}
+                {saved && workspace.draftChanged && (
+                  <Button
+                    disabled={!aiReady || session.loading || session.busy}
+                    onClick={() => void analyze()}
+                  >
+                    <Sparkles size={16} />
+                    Save and analyze
+                  </Button>
+                )}
+                {saved && (
+                  <Button variant="ghost" onClick={() => void copy()}>
+                    <Copy size={16} />
+                    Make a copy
+                  </Button>
+                )}
                 <Button variant="ghost" onClick={() => setClearOpen(true)}>
-                  <Eraser size={15} />
-                  Clear
+                  <Eraser size={16} />
+                  Clear text
                 </Button>
               </div>
             </fieldset>
@@ -153,23 +184,20 @@ export function RequirementsPage() {
               {error}
             </p>
           )}
-          <div className="engineering-note">
-            <FileText size={15} />
-            <span>
-              {isDemo
-                ? 'Changes stay in this demo session.'
-                : 'Analyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; edit project identity in Project Settings.'}
-            </span>
-          </div>
-          {!isDemo && (
-            <p role="status" className="muted">
+          {saved && !aiReady && !ai.loading && (
+            <div className="engineering-note">
+              <strong>AI is not connected.</strong> <Link to="/ai-settings">Connect AI</Link> to
+              turn this text into requirements, or add them yourself in the{' '}
+              <Link to="/engineering-requirements">requirement list</Link>.
+            </div>
+          )}
+          {analysisState !== 'IDLE' && (
+            <p role="status">
               {analysisState === 'SUCCESS'
-                ? 'Analysis complete. Unapproved, unverified drafts are saved for review below.'
+                ? 'Done. Review the draft requirements below.'
                 : analysisState === 'ERROR'
-                  ? 'Analysis could not be completed in this view. Review the error and reload requirements before retrying.'
-                  : analysisState === 'ANALYZING'
-                    ? 'Analyzing product requirements with the configured provider…'
-                    : 'Analysis idle. Select a saved project and configure an AI provider to begin.'}
+                  ? 'The analysis did not finish. Read the message below, then try again.'
+                  : 'The AI is reading your text. This can take up to two minutes.'}
             </p>
           )}
           {analysisState === 'SUCCESS' && (
@@ -179,112 +207,66 @@ export function RequirementsPage() {
                 document.getElementById('extraction-review')?.scrollIntoView({ block: 'start' })
               }
             >
-              Review extraction
+              Review draft requirements
             </Button>
           )}
-          <small className="muted">
-            Analysis creates unapproved, unverified drafts for this saved project. Review results
-            below before continuing.
-          </small>
         </Panel>
         <div>
-          <Panel
-            title="Analysis readiness"
-            description="Review product intent before requesting extraction."
-          >
-            <dl className="detail-dl">
-              <div>
-                <dt>Provider</dt>
-                <dd>
-                  {ai.config?.config ? providerNames[ai.config.config.provider] : 'NOT_CONFIGURED'}
-                </dd>
-              </div>
-              <div>
-                <dt>Model</dt>
-                <dd className="mono">{ai.config?.config?.model || 'NOT_AVAILABLE'}</dd>
-              </div>
-              <div>
-                <dt>Connection</dt>
-                <dd>
-                  <StatusBadge status={ai.connection} />
-                </dd>
-              </div>
-              <div>
-                <dt>Input length</dt>
-                <dd>
-                  {draft.natural_language_requirements.length.toLocaleString()} / 30,000 characters
-                </dd>
-              </div>
-            </dl>
-            <p>
-              Include functions, constraints, operating conditions, and known uncertainties.
-              Extraction remains unverified until reviewed.
-            </p>
-            <Link to="/ai-settings">Configure provider</Link> ·{' '}
-            <Link to="/engineering-requirements">Open structured requirements</Link> ·{' '}
-            <Link to="/project-settings">Edit project identity</Link>
-          </Panel>
-          <Panel
-            title="Requirement history"
-            description="Versions captured during this session"
-            actions={<History size={16} />}
-          >
-            <div className="version-list">
-              {history.map((version, index) => (
-                <details key={version.id} className="version-item">
-                  <summary>
-                    <History size={14} />
-                    <div>
-                      <strong>{version.name || 'Untitled draft'}</strong>
-                      <small>{formatTime(version.savedAt)}</small>
-                    </div>
-                    <span className="mono">v{history.length - index}</span>
-                  </summary>
-                  <div className="version-content">
-                    <StatusBadge status={version.isDemo ? 'DEMO_DATA' : 'UNVERIFIED'} />
-                    <p>{version.requirements}</p>
-                    <Button
-                      size="small"
-                      onClick={() => {
-                        updateDraft({
-                          ...draft,
-                          name: version.name,
-                          description: version.description,
-                          natural_language_requirements: version.requirements,
-                        });
-                        workspace.notify(
-                          'Version copied into the editor. Save to capture a new record.',
-                        );
-                      }}
-                    >
-                      Load into editor
-                    </Button>
-                  </div>
-                </details>
-              ))}
-              {!history.length && (
-                <div className="empty-small">
-                  <History size={22} />
-                  <p>No versions captured this session.</p>
-                  {workspace.project && (
-                    <small>
-                      The current saved text is loaded. Persistent version metadata is not provided
-                      by the API.
-                    </small>
-                  )}
-                </div>
-              )}
-            </div>
-          </Panel>
-          <Panel title="Writing useful requirements" className="mt-4">
+          <Panel title="Tips for a good description">
             <ul className="guidance-list">
-              <li>State required functions and interfaces.</li>
-              <li>Include known electrical and environmental limits.</li>
-              <li>Separate mandatory constraints from preferences.</li>
-              <li>Call out unknown values and uncertainties.</li>
-              <li>Keep source documents for evidence review.</li>
+              <li>List the main functions, for example GPS, Bluetooth or a sensor.</li>
+              <li>Add limits you know: battery life, size, temperature, voltage.</li>
+              <li>Say what is a must and what is only nice to have.</li>
+              <li>Write “not decided yet” for unknown values. Do not guess.</li>
             </ul>
+            {!isDemo && (
+              <p className="mt-4">
+                <strong>AI model:</strong> {ai.config?.config?.model || 'not connected'}
+                {' · '}
+                <Link to="/ai-settings">{aiReady ? 'Change' : 'Connect AI'}</Link>
+              </p>
+            )}
           </Panel>
+          {history.length > 0 && (
+            <Panel
+              title="Earlier versions"
+              description="Kept until you reload the page"
+              actions={<History size={16} />}
+            >
+              <div className="version-list">
+                {history.map((version, index) => (
+                  <details key={version.id} className="version-item">
+                    <summary>
+                      <History size={14} />
+                      <div>
+                        <strong>{version.name || 'Untitled draft'}</strong>
+                        <small>{formatTime(version.savedAt)}</small>
+                      </div>
+                      <span className="mono">v{history.length - index}</span>
+                    </summary>
+                    <div className="version-content">
+                      <StatusBadge status={version.isDemo ? 'DEMO_DATA' : 'UNVERIFIED'} />
+                      <p>{version.requirements}</p>
+                      <Button
+                        size="small"
+                        onClick={() => {
+                          updateDraft({
+                            ...draft,
+                            name: version.name,
+                            description: version.description,
+                            natural_language_requirements: version.requirements,
+                          });
+                          workspace.notify('Earlier text copied into the editor. Save to keep it.');
+                        }}
+                      >
+                        Load into editor
+                      </Button>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </Panel>
+          )}
         </div>
       </div>
       {!isDemo && workspace.project && (
@@ -299,8 +281,8 @@ export function RequirementsPage() {
         modal
         open={clearOpen}
         onOpenChange={setClearOpen}
-        title="Clear the requirements editor?"
-        description="Only the current session draft is cleared; previously captured records remain saved."
+        title="Clear the text?"
+        description="Your saved project does not change until you save."
         footer={
           <>
             <Button onClick={() => setClearOpen(false)}>Cancel</Button>
@@ -311,12 +293,12 @@ export function RequirementsPage() {
                 setClearOpen(false);
               }}
             >
-              Clear editor
+              Clear text
             </Button>
           </>
         }
       >
-        <p>Unsaved text will be removed from the editor.</p>
+        <p>Unsaved text in the editor will be removed.</p>
       </DetailPanel>
     </>
   );

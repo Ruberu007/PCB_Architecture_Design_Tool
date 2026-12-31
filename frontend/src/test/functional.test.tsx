@@ -400,7 +400,7 @@ describe('Live functional architecture', () => {
     const { fetch } = backend(fixtures());
     await open();
     const user = userEvent.setup();
-    await user.selectOptions(screen.getByLabelText('PROJECT'), 'b');
+    await user.selectOptions(screen.getByLabelText('Project'), 'b');
     expect(
       await screen.findByRole('heading', { name: 'No system architecture has been selected.' }),
     ).toBeInTheDocument();

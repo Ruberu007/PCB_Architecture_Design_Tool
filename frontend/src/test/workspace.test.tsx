@@ -14,7 +14,7 @@ describe('Engineering demo workspace', () => {
     window.location.hash = '#/requirements';
     render(<App />);
     const user = userEvent.setup();
-    const description = screen.getByLabelText('Project description');
+    const description = screen.getByLabelText('Short description (optional)');
     await user.clear(description);
     await user.type(description, 'Saved product context');
     await user.click(screen.getByRole('button', { name: 'Save draft' }));
@@ -38,14 +38,14 @@ describe('Engineering demo workspace', () => {
     render(<App />);
     const user = userEvent.setup();
     const nav = screen.getByRole('navigation', { name: 'Engineering navigation' });
-    await user.click(within(nav).getByText('01. Requirements'));
+    await user.click(within(nav).getByText('1. Requirements'));
     await user.click(
       within(nav).getByRole('link', {
-        name: /Structured Requirements/,
+        name: /Requirement list/,
       }),
     );
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Engineering requirements' }),
+      await screen.findByRole('heading', { level: 1, name: 'Requirement list' }),
     ).toBeInTheDocument();
     expect(window.location.hash).toBe('#/engineering-requirements');
   });
@@ -94,10 +94,9 @@ describe('Engineering demo workspace', () => {
   it('disables AI network actions and never exposes a fake connected state in preview', async () => {
     window.location.hash = '#/ai-settings';
     render(<App />);
-    expect(await screen.findByRole('button', { name: 'Save configuration' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Test connection' })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: 'Save and test connection' })).toBeDisabled();
     expect(fetch).not.toHaveBeenCalled();
-    expect(screen.queryByText('Connection test passed · this session')).not.toBeInTheDocument();
+    expect(screen.queryByText('Connected')).not.toBeInTheDocument();
   });
   it('does not represent demo candidate or evidence specifications as verified', () => {
     expect(

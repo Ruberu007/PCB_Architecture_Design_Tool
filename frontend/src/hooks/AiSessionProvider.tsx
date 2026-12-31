@@ -52,14 +52,14 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  async function save(input: ProviderConfig, key: string) {
+  async function save(input: ProviderConfig, key: string, keepKey = false) {
     if (loading || operation.current)
-      throw new Error('An AI configuration operation is already running.');
+      throw new Error('Please wait. Another AI action is still running.');
     operation.current = true;
     setBusy(true);
     setError('');
     try {
-      setConfig(await aiApi.save(input, key));
+      setConfig(await aiApi.save(input, key, keepKey));
       setConnection('DISCONNECTED');
     } catch (cause) {
       setConnection('CONFIGURATION_ERROR');
@@ -70,7 +70,8 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
     }
   }
   async function test() {
-    if (loading || operation.current) throw new Error('A connection operation is already running.');
+    if (loading || operation.current)
+      throw new Error('Please wait. Another AI action is still running.');
     operation.current = true;
     setBusy(true);
     setError('');

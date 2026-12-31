@@ -8,7 +8,7 @@ export interface AiState {
   loading: boolean;
   busy: boolean;
   refresh: () => Promise<void>;
-  save: (config: ProviderConfig, key: string) => Promise<void>;
+  save: (config: ProviderConfig, key: string, keepKey?: boolean) => Promise<void>;
   test: () => Promise<string>;
 }
 export const AiContext = createContext<AiState | null>(null);

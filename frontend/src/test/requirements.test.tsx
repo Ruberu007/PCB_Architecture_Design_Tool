@@ -176,7 +176,7 @@ describe('Live Milestone 2 requirements', () => {
     expect(screen.getByText('What operating temperature range is required?')).toBeInTheDocument();
     expect(screen.getByText('What quantitative power limit is required?')).toBeInTheDocument();
     expect(screen.getAllByText('User stated').length).toBeGreaterThan(0);
-    expect(screen.getByText('AI inferred')).toBeInTheDocument();
+    expect(screen.getByText('AI inferred', { selector: 'span' })).toBeInTheDocument();
     expect(screen.queryByText('DEMO DATA')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'LTE connectivity technology' }));
     const detail = screen.getByRole('dialog');
@@ -211,22 +211,24 @@ describe('Live Milestone 2 requirements', () => {
     await user.type(description, 'Engineer revised cellular intent');
     await user.click(screen.getByRole('button', { name: 'Save requirement draft' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(screen.getByText('Modified by engineer')).toBeInTheDocument();
+    expect(screen.getByText('Modified by engineer', { selector: 'span' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Approve REQ-001' }));
     const row = screen.getByText('REQ-001').closest('tr')!;
     expect(await within(row).findByText('Approved')).toBeInTheDocument();
     expect(within(row).getByText('Unverified')).toBeInTheDocument();
     await user.click(
       within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByText(
-        '01. Requirements',
+        '1. Requirements',
       ),
     );
     await user.click(
       within(screen.getByRole('navigation', { name: 'Engineering navigation' })).getByRole('link', {
-        name: /Structured Requirements/,
+        name: /Requirement list/,
       }),
     );
     expect(screen.getByText('Engineer revised cellular intent')).toBeInTheDocument();
+    expect(screen.getByText('REQ-002')).toBeInTheDocument();
+    await user.click(screen.getByLabelText('Approved only'));
     expect(screen.queryByText('REQ-002')).not.toBeInTheDocument();
     const edit = mock.request.mock.calls.find(([, options]) => options?.method === 'PATCH');
     expect(JSON.parse(edit![1]!.body as string)).toMatchObject({ expected_revision: 1 });
@@ -263,12 +265,40 @@ describe('Live Milestone 2 requirements', () => {
     await user.selectOptions(screen.getByLabelText('Priority'), 'HIGH');
     await user.click(screen.getByRole('button', { name: 'Save requirement draft' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    await user.click(screen.getByLabelText('Approved baseline only'));
-    expect(await screen.findByText('Engineer added')).toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText('PROJECT'), 'b');
+    expect(await screen.findByText('Engineer added', { selector: 'span' })).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Project'), 'b');
     await waitFor(() => expect(screen.queryByText('Service indicator')).not.toBeInTheDocument());
-    await user.selectOptions(screen.getByLabelText('PROJECT'), 'a');
-    await user.click(screen.getByLabelText('Approved baseline only'));
+    await user.selectOptions(screen.getByLabelText('Project'), 'a');
     expect(await screen.findByText('Service indicator')).toBeInTheDocument();
+  });
+  it('approves selected requirements one by one and reports a refusal without losing approvals', async () => {
+    const mock = await open('/engineering-requirements', fixtures());
+    const user = userEvent.setup();
+    const original = mock.request.getMockImplementation()!;
+    mock.request.mockImplementation(async (url, options) =>
+      url.endsWith('/REQ-002/review')
+        ? response({ error: { code: 'REVISION', message: 'Requirement changed.' } }, 409)
+        : original(url, options),
+    );
+    expect(screen.getByRole('checkbox', { name: 'Select REQ-009' })).toBeDisabled();
+    for (const id of ['REQ-001', 'REQ-002', 'REQ-003'])
+      await user.click(screen.getByRole('checkbox', { name: `Select ${id}` }));
+    await user.click(screen.getByRole('button', { name: 'Approve selected (3)' }));
+    const reviews = () =>
+      mock.request.mock.calls.filter(([url]) => String(url).endsWith('/review'));
+    expect(reviews()).toHaveLength(0);
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Approve 3' }));
+    expect(await screen.findByText(/1 of 3 requirements approved/)).toHaveTextContent(
+      'REQ-002 was not approved: Requirement changed.',
+    );
+    expect(reviews()).toHaveLength(2);
+    expect(JSON.parse(reviews()[0][1]!.body as string)).toEqual({
+      status: 'APPROVED',
+      expected_revision: 1,
+    });
+    const row = (id: string) => within(screen.getByText(id).closest('tr')!);
+    expect(row('REQ-001').getByText('Approved')).toBeInTheDocument();
+    expect(row('REQ-002').getByText('Pending review')).toBeInTheDocument();
+    expect(row('REQ-003').getByText('Pending review')).toBeInTheDocument();
   });
 });

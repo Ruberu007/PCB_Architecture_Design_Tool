@@ -55,49 +55,38 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
     window.location.hash = '#/ai-settings';
     render(<App />);
     const user = userEvent.setup();
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Save configuration' })).toBeEnabled(),
-    );
-    await user.selectOptions(screen.getByLabelText('Provider'), 'OPENAI_COMPATIBLE');
-    const baseUrl = screen.getByRole('textbox', { name: /API base URL/ });
+    await user.selectOptions(await screen.findByLabelText('AI provider'), 'OPENAI_COMPATIBLE');
+    const baseUrl = screen.getByRole('textbox', { name: /API address/ });
     await user.clear(baseUrl);
     await user.type(baseUrl, providerUrl);
-    const model = screen.getByLabelText('Model name');
-    await user.clear(model);
-    await user.type(model, 'ui-test-model');
-    await user.type(screen.getByLabelText('API key'), 'test-credential-ui-only');
-    await user.click(screen.getByRole('button', { name: 'Save configuration' }));
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Test connection' })).toBeEnabled(),
-    );
-    expect(screen.getByLabelText('API key')).toHaveValue('');
+    await user.type(screen.getByLabelText(/Model name/), 'ui-test-model');
+    await user.type(screen.getByLabelText(/^API key/), 'test-credential-ui-only');
+    await user.click(screen.getByRole('button', { name: 'Save and test connection' }));
+    expect(await screen.findByText(/ui-test-model answered the test/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^API key/)).toHaveValue('');
     expect(JSON.stringify(await aiApi.configuration())).not.toContain('test-credential-ui-only');
-    await user.click(screen.getByRole('button', { name: 'Test connection' }));
-    expect(await screen.findByText('Connection test passed · this session')).toBeInTheDocument();
     expect(requests.at(-1)?.model).toBe('ui-test-model');
     expect(requests.at(-1)?.messages.at(-1)?.content).toBe('Connection test only. Reply OK.');
     responseStatus = 401;
     await user.click(screen.getByRole('button', { name: 'Test connection' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Provider rejected the API key');
     expect(document.body.textContent).not.toContain('upstream body must not reach the UI');
-    expect(screen.queryByText('Connection test passed · this session')).not.toBeInTheDocument();
+    expect(screen.queryByText(/answered the test/)).not.toBeInTheDocument();
   });
   it('captures requirements through the real project endpoint without calling the provider', async () => {
     window.location.hash = '#/requirements';
     render(<App />);
     const user = userEvent.setup();
-    await waitFor(() => expect(screen.getByLabelText('PROJECT')).toBeInTheDocument());
-    await user.selectOptions(screen.getByLabelText('PROJECT'), 'new');
+    await waitFor(() => expect(screen.getByLabelText('Project')).toBeInTheDocument());
+    await user.selectOptions(screen.getByLabelText('Project'), 'new');
     await user.type(screen.getByLabelText('Project name'), 'Frontend integration capture');
     await user.type(
-      screen.getByLabelText(/Natural-language requirements/),
+      screen.getByLabelText(/What must the product do/),
       'A user-authored requirement for UI integration testing.',
     );
     const probeCount = requests.length;
-    await user.click(screen.getByRole('button', { name: 'Save draft' }));
-    await screen.findByText(
-      'Requirements captured as a new saved project. They remain unverified.',
-    );
+    await user.click(screen.getByRole('button', { name: 'Create project' }));
+    await screen.findByText(/Project created/);
     const projects = await projectsApi.list();
     expect(
       projects.find((project) => project.name === 'Frontend integration capture')

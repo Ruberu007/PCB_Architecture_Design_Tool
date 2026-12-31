@@ -13,7 +13,9 @@ import { FilterBar, FilterSelect } from '../common/FilterBar';
 import { RequirementTable } from './RequirementTable';
 import { RequirementDetails } from './RequirementDetails';
 import { DetailPanel } from '../common/DetailPanel';
-import { newRequirement } from '../../types/requirements';
+import { formatRequirementTarget, newRequirement } from '../../types/requirements';
+import { approveEach, canApprove } from '../../utils/requirement-review';
+import { plain } from '../../utils/format';
 import { RequirementForm } from './RequirementForm';
 import { AnalysisIssues } from './AnalysisIssues';
 export function RequirementWorkbench({
@@ -32,7 +34,10 @@ export function RequirementWorkbench({
   const [priority, setPriority] = useState('');
   const [origin, setOrigin] = useState('');
   const [review, setReview] = useState('');
-  const [baselineOnly, setBaselineOnly] = useState(register);
+  const [baselineOnly, setBaselineOnly] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [confirming, setConfirming] = useState(false);
+  const [outcome, setOutcome] = useState('');
   const [editing, setEditing] = useState<ProjectRequirement | 'new' | null>(null);
   const [detail, setDetail] = useState<ProjectRequirement | null>(null);
   const [deleting, setDeleting] = useState<ProjectRequirement | null>(null);
@@ -62,14 +67,28 @@ export function RequirementWorkbench({
       ? Math.min(pagination.page, Math.max(0, Math.ceil(rows.length / 50) - 1))
       : 0;
   const visibleRows = sorted.slice(page * 50, (page + 1) * 50);
+  const chosen = data.requirements.filter((r) => selected.has(r.id) && canApprove(r));
+  const approvable = sorted.filter(canApprove);
+  async function approveSelected() {
+    setOutcome('');
+    const ok = await session.run('Approving requirements', async (id) => {
+      const result = await approveEach(chosen, (r) => requirementsApi.review(id, r, 'APPROVED'));
+      setOutcome(
+        `${result.approved} of ${chosen.length} requirements approved.${result.problem ? ` ${result.problem}` : ''}`,
+      );
+      return result.workspace;
+    });
+    setConfirming(false);
+    if (ok) setSelected(new Set());
+  }
   const activeDetail = detail && data.requirements.find((r) => r.id === detail.id);
   return (
     <>
       <div className="engineering-note">
         <UserCheck size={16} />
         <span>
-          <strong>ENGINEER APPROVED ≠ ENGINEERING VERIFIED.</strong> Origin and extraction
-          confidence describe provenance, not technical correctness.
+          <strong>Approving is your decision, not a test.</strong> An approved requirement still
+          needs to be verified later.
         </span>
       </div>
       {session.error && (
@@ -86,24 +105,24 @@ export function RequirementWorkbench({
       {!session.loading && session.loaded && (
         <>
           <div className="metrics-row">
-            <Metric label="Project requirements" value={data.requirements.length} />
-            <Metric label="Engineer approved" value={approved} tone="metric-blue" />
+            <Metric label="All requirements" value={data.requirements.length} />
+            <Metric label="Approved" value={approved} tone="metric-blue" />
             <Metric
-              label="Awaiting decision"
+              label="Waiting for your decision"
               value={
                 data.requirements.filter((r) => !['APPROVED', 'REJECTED'].includes(r.review_status))
                   .length
               }
             />
             <Metric
-              label="Engineering verified"
+              label="Verified"
               value={data.requirements.filter((r) => r.verification_status === 'VERIFIED').length}
             />
           </div>
           {!register && data.analyses.length > 0 && (
             <Panel
-              title="Extraction history"
-              description="Each analysis appends unapproved drafts. Existing baseline decisions are retained."
+              title="Earlier AI analyses"
+              description="Each analysis adds new drafts. Your earlier decisions do not change."
             >
               <div className="version-list">
                 {data.analyses.map((a) => (
@@ -131,12 +150,8 @@ export function RequirementWorkbench({
             </Panel>
           )}
           <Panel
-            title={
-              register
-                ? 'Project requirements register'
-                : 'Extracted requirements · engineer review'
-            }
-            description="Edit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction."
+            title={register ? 'Requirements' : 'Draft requirements to review'}
+            description="Read each one. Then approve it, edit it or reject it. Set a priority before you approve."
             actions={
               <Button
                 variant="primary"
@@ -155,12 +170,32 @@ export function RequirementWorkbench({
                   checked={baselineOnly}
                   onChange={(e) => setBaselineOnly(e.target.checked)}
                 />
-                Approved baseline only
+                Approved only
               </label>
-              <Button size="small" disabled={session.busy} onClick={session.refresh}>
-                Reload
+              <Button
+                size="small"
+                disabled={session.busy || !approvable.length}
+                onClick={() => setSelected(new Set(approvable.map((r) => r.id)))}
+              >
+                Select all that can be approved ({approvable.length})
               </Button>
-              <span className="muted">{approved} approved · persisted in this project</span>
+              {chosen.length > 0 && (
+                <>
+                  <Button
+                    size="small"
+                    variant="primary"
+                    disabled={session.busy}
+                    onClick={() => setConfirming(true)}
+                  >
+                    <UserCheck size={14} />
+                    Approve selected ({chosen.length})
+                  </Button>
+                  <Button size="small" variant="ghost" onClick={() => setSelected(new Set())}>
+                    Clear selection
+                  </Button>
+                </>
+              )}
+              {outcome && <span role="status">{outcome}</span>}
             </div>
             <FilterBar
               search={search}
@@ -199,9 +234,13 @@ export function RequirementWorkbench({
                 ]}
               />
             </FilterBar>
-            <label className="form-field">
-              Sort requirements
-              <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <label className="sort-field">
+              Sort by
+              <select
+                aria-label="Sort requirements"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
                 <option value="id">Requirement ID</option>
                 <option value="title">Title</option>
                 <option value="review">Review status</option>
@@ -214,6 +253,15 @@ export function RequirementWorkbench({
               onDetail={setDetail}
               onEdit={setEditing}
               onDelete={setDeleting}
+              selected={selected}
+              onSelect={(id, on) =>
+                setSelected((current) => {
+                  const next = new Set(current);
+                  if (on) next.add(id);
+                  else next.delete(id);
+                  return next;
+                })
+              }
             />
             {rows.length > 50 && (
               <div className="toolbar" aria-label="Requirement pagination">
@@ -241,8 +289,8 @@ export function RequirementWorkbench({
       {editing && (
         <RequirementForm
           initial={editing === 'new' ? newRequirement : editing.content}
-          title={editing === 'new' ? 'Add engineer requirement' : `Edit ${editing.id}`}
-          description="Editing retains original provenance and resets review to Modified by engineer. Verification stays unverified."
+          title={editing === 'new' ? 'Add a requirement' : `Edit ${editing.id}`}
+          description="After an edit, the requirement needs your approval again."
           busy={session.busy}
           serverError={session.error}
           onClose={() => setEditing(null)}
@@ -255,6 +303,42 @@ export function RequirementWorkbench({
           }
         />
       )}
+      <DetailPanel
+        modal
+        open={confirming}
+        onOpenChange={(open) => {
+          if (!open && !session.busy) setConfirming(false);
+        }}
+        title={`Approve ${chosen.length} ${chosen.length === 1 ? 'requirement' : 'requirements'}?`}
+        description="Check the list. Later stages use only approved requirements."
+        footer={
+          <>
+            <Button disabled={session.busy} onClick={() => setConfirming(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              disabled={session.busy || !chosen.length}
+              onClick={() => void approveSelected()}
+            >
+              {session.busy ? 'Approving…' : `Approve ${chosen.length}`}
+            </Button>
+          </>
+        }
+      >
+        <ul className="approve-list">
+          {chosen.map((r) => (
+            <li key={r.id}>
+              <strong>
+                {r.id} · {r.content.title}
+              </strong>
+              <small>
+                {formatRequirementTarget(r.content)} {r.content.unit} · {plain(r.content.priority)}
+              </small>
+            </li>
+          ))}
+        </ul>
+      </DetailPanel>
       <RequirementDetails activeDetail={activeDetail} onClose={() => setDetail(null)} />
       <DetailPanel
         modal
@@ -262,8 +346,8 @@ export function RequirementWorkbench({
         onOpenChange={(open) => {
           if (!open && !session.busy) setDeleting(null);
         }}
-        title="Delete project requirement?"
-        description="The requirement is soft-deleted. Other IDs and original analysis provenance are retained."
+        title="Delete this requirement?"
+        description="It is removed from the list. Other requirements keep their IDs."
         footer={
           <>
             <Button disabled={session.busy} onClick={() => setDeleting(null)}>
