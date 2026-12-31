@@ -1,4 +1,4 @@
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when, soften } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelectionWorkspace } from '../../hooks/useSelectionWorkspace';
@@ -65,7 +65,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                     typeof v === 'string' &&
                     !['rationale', 'description', 'technical_justification'].includes(k),
                 )
-                .map(([k, v]) => `${readable(k)}: ${v}`)
+                .map(([k, v]) => `${readable(k)}: ${plain(v)}`)
                 .join(' · ')}
             </p>
             <p>
@@ -79,7 +79,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               <p>Evidence: {r.input.evidence_ids.join(', ') || 'None — unresolved'}</p>
             )}
             <small>
-              {plain(r.actor)} · {r.updated_at} ·{' '}
+              {plain(r.actor)} · {when(r.updated_at)} ·{' '}
               {r.upstream_stamp === w.upstream_stamp ||
               r.upstream_stamp === w.technical_stamp ||
               w.selections.some(
@@ -146,10 +146,10 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
         }
       >
         <p>
-          Architecture {w.architecture_id || 'UNKNOWN'} · Functional{' '}
-          {w.candidates.functional_baseline_id || 'UNKNOWN'} · Power{' '}
-          {w.candidates.power_baseline_id || 'UNKNOWN'} · Candidates{' '}
-          {w.candidate_baseline_id || 'UNKNOWN'}
+          Architecture {w.architecture_id || 'Unknown'} · Functional{' '}
+          {w.candidates.functional_baseline_id || 'Unknown'} · Power{' '}
+          {w.candidates.power_baseline_id || 'Unknown'} · Candidates{' '}
+          {w.candidate_baseline_id || 'Unknown'}
         </p>
         <p>
           Status: {plain(w.baselines.at(-1)?.approval_status || 'DRAFT')} · Current validation:{' '}
@@ -284,18 +284,18 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                             : key === 'Identity'
                               ? c?.identity_status
                               : key === 'Package'
-                                ? `${c?.package || 'UNKNOWN'} (declared; fit requires evidence)`
+                                ? `${c?.package || 'Unknown'} (declared; fit requires evidence)`
                                 : key === 'Lifecycle'
                                   ? c?.lifecycle
                                   : key === 'Availability / cost'
-                                    ? 'UNKNOWN'
+                                    ? 'Unknown'
                                     : w.candidates.evaluations
                                         .filter((e) => e.component_id === id)
                                         .map((e) => (
                                           <div key={e.id}>
                                             <strong>
                                               {e.functional_block_id} · {plain(e.status)} ·{' '}
-                                              {e.suitability}
+                                              {plain(e.suitability)}
                                             </strong>
                                             {e.results.map((r) => (
                                               <p key={r.id}>
@@ -369,7 +369,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
                         .filter((e) => e.component_id === s.input.component_id)
                         .map((e) => (
                           <p key={e.id}>
-                            {e.functional_block_id}: {plain(e.status)} · {e.suitability}
+                            {e.functional_block_id}: {plain(e.status)} · {plain(e.suitability)}
                           </p>
                         ))}
                       Power:{' '}
@@ -446,8 +446,8 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               {p.selection_id} · {plain(p.status)}
             </strong>
             <p>
-              Power {p.power_baseline_id || 'UNKNOWN'} · Rails {p.rail_ids.join(', ') || 'UNKNOWN'}{' '}
-              · Loads {p.load_ids.join(', ') || 'UNKNOWN'}
+              Power {p.power_baseline_id || 'Unknown'} · Rails {p.rail_ids.join(', ') || 'Unknown'}{' '}
+              · Loads {p.load_ids.join(', ') || 'Unknown'}
             </p>
             {p.observed_differences.map((x, i) => (
               <p key={i}>{x}</p>
@@ -468,7 +468,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
             <strong>
               {plain(i.severity)} · {plain(i.issue_type)} · {plain(i.status)}
             </strong>
-            <p>{i.description}</p>
+            <p>{soften(i.description)}</p>
             <small>
               {i.key} · {i.requirement_ids.join(', ')} ·{' '}
               {i.blocking ? 'Blocks approval' : 'Advisory'}{' '}
@@ -521,7 +521,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
               {b.id} · Revision {b.version} · {plain(b.approval_status)}
             </summary>
             <p>
-              {b.rationale} · {b.approved_by} · {b.approved_at}
+              {b.rationale} · {b.approved_by} · {when(b.approved_at)}
             </p>
             <p>
               Functional {b.functional_baseline_id} · Power {b.power_baseline_id} · Candidates{' '}
@@ -578,7 +578,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
             </strong>
             <p>{a.rationale}</p>
             <small>
-              {plain(a.actor)} · {a.created_at}
+              {plain(a.actor)} · {when(a.created_at)}
             </small>
           </article>
         ))}

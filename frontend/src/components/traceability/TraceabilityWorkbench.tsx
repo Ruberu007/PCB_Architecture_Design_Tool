@@ -1,5 +1,5 @@
 import { useEngineerName } from '../../hooks/useEngineerName';
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { traceabilityApi } from '../../api/traceability';
@@ -278,7 +278,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           <p>
             Latest baseline:{' '}
             {w.baselines.at(-1)
-              ? `${w.baselines.at(-1)?.id}@${w.baselines.at(-1)?.version} · ${w.baselines.at(-1)?.approval_status}`
+              ? `${w.baselines.at(-1)?.id}@${w.baselines.at(-1)?.version} · ${plain(w.baselines.at(-1)?.approval_status || '')}`
               : 'Not approved'}
           </p>
         </Panel>
@@ -473,7 +473,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           </p>
           <p>
             Verification:{' '}
-            {row.verification_outcomes.map(([id, s]) => `${id}: ${s}`).join('; ') || 'NOT_VERIFIED'}
+            {row.verification_outcomes.map(([id, s]) => `${id}: ${s}`).join('; ') || 'Not verified'}
           </p>
           <p>
             Completeness Findings: {label('COMPLETENESS_FINDING', row.completeness_finding_ids)}
@@ -854,7 +854,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   .filter((r) => r.impact_id === i.id)
                   .map((r) => (
                     <p key={r.id}>
-                      {plain(r.actor)} · {r.rationale} · {r.created_at}
+                      {plain(r.actor)} · {r.rationale} · {when(r.created_at)}
                     </p>
                   ))}
               </details>
@@ -989,7 +989,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
                   .map((e) => (
                     <p key={e.id}>
                       {plain(e.input.status)} · {e.input.rationale} · {plain(e.actor)} ·{' '}
-                      {e.created_at}
+                      {when(e.created_at)}
                     </p>
                   ))}
               </div>
@@ -1028,7 +1028,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           {w.baselines.map((b) => (
             <details key={b.version}>
               <summary>
-                {b.id}@{b.version} · {plain(b.approval_status)} · {b.approved_at}
+                {b.id}@{b.version} · {plain(b.approval_status)} · {when(b.approved_at)}
               </summary>
               <p>
                 {plain(b.actor)} · {b.rationale}
@@ -1067,7 +1067,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
               <option value="">Current live projection</option>
               {w.baselines.map((b) => (
                 <option key={b.version} value={String(b.version)}>
-                  {b.id}@{b.version} · {b.approval_status}
+                  {b.id}@{b.version} · {plain(b.approval_status)}
                 </option>
               ))}
             </select>
@@ -1125,7 +1125,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
           )}
           {w.exports.map((e) => (
             <p key={e.id}>
-              {e.id} · {e.report} · {e.format} · {e.generated_at} · hash {e.content_hash}
+              {e.id} · {e.report} · {e.format} · {when(e.generated_at)} · hash {e.content_hash}
             </p>
           ))}
         </Panel>

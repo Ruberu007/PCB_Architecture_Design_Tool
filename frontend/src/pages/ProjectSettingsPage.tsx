@@ -6,7 +6,7 @@ import { Panel } from '../components/common/Panel';
 import { Button } from '../components/common/Button';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { DemoBanner } from '../components/engineering/DemoBoundary';
-import { formatTime } from '../utils/format';
+import { formatTime, humanize } from '../utils/format';
 export function ProjectSettingsPage() {
   const workspace = useWorkspace();
   const [values, setValues] = useState(workspace.metadata);
@@ -21,9 +21,7 @@ export function ProjectSettingsPage() {
     event.preventDefault();
     workspace.saveMetadata(values);
     setSaved(true);
-    workspace.notify(
-      'Engineering metadata saved in this UI session. Identity is saved separately to the backend.',
-    );
+    workspace.notify('Details saved until you reload the page.');
   }
   function update<K extends keyof ProjectMetadata>(key: K, value: ProjectMetadata[K]) {
     setValues({ ...values, [key]: value });
@@ -36,8 +34,8 @@ export function ProjectSettingsPage() {
       )}
       <div className="settings-layout">
         <Panel
-          title="Project identity"
-          description="Update project identity while preserving all engineering artifact IDs."
+          title="Name and description"
+          description="A new name does not change your engineering records."
         >
           <form
             className="form-grid"
@@ -47,11 +45,7 @@ export function ProjectSettingsPage() {
               setIdentityError('');
               void workspace
                 .updateProject(name, description)
-                .then(() =>
-                  workspace.notify(
-                    'Project identity saved. Engineering IDs and approvals preserved.',
-                  ),
-                )
+                .then(() => workspace.notify('Name and description saved.'))
                 .catch((cause: unknown) =>
                   setIdentityError(
                     cause instanceof Error ? cause.message : 'Identity update failed.',
@@ -69,10 +63,6 @@ export function ProjectSettingsPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
-              <small>
-                Identity revision {workspace.project?.identity_revision ?? 0} · conflict-checked
-                persistence
-              </small>
             </label>
             <label className="form-field">
               Project description
@@ -88,7 +78,7 @@ export function ProjectSettingsPage() {
               variant="primary"
               disabled={busy || !workspace.project || workspace.isDemo}
             >
-              {busy ? 'Saving identity…' : 'Save project identity'}
+              {busy ? 'Saving…' : 'Save name and description'}
             </Button>
             {identityError && (
               <p role="alert">
@@ -103,7 +93,7 @@ export function ProjectSettingsPage() {
             )}
           </form>
           <form onSubmit={save} className="form-grid">
-            <h3>Session metadata</h3>
+            <h3>Other details</h3>
             <div className="form-row">
               <label className="form-field">
                 Project version
@@ -116,7 +106,9 @@ export function ProjectSettingsPage() {
                   onChange={(e) => update('status', e.target.value as ProjectMetadata['status'])}
                 >
                   {['DRAFT', 'ACTIVE', 'REVIEW', 'COMPLETED'].map((status) => (
-                    <option key={status}>{status}</option>
+                    <option key={status} value={status}>
+                      {humanize(status)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -149,16 +141,16 @@ export function ProjectSettingsPage() {
             </div>
             <Button type="submit" variant="primary">
               <Save size={15} />
-              {saved ? 'Session metadata saved' : 'Save session metadata'}
+              {saved ? 'Details saved' : 'Save details'}
             </Button>
             <small className="muted">
-              Metadata is not persisted by the backend. Setting “Completed” here does not complete
-              workflow stages or verify engineering data.
+              These details are kept only until you reload the page. The status here does not finish
+              any stage.
             </small>
           </form>
         </Panel>
         <div>
-          <Panel title="Engineering metadata" actions={<FolderCog size={17} />}>
+          <Panel title="Project information" actions={<FolderCog size={17} />}>
             <dl className="detail-dl">
               <div>
                 <dt>Project ID</dt>
@@ -179,10 +171,7 @@ export function ProjectSettingsPage() {
               <div>
                 <dt>Project status</dt>
                 <dd>
-                  <StatusBadge
-                    status={workspace.metadata.status}
-                    label={`${workspace.metadata.status} · UI metadata`}
-                  />
+                  <StatusBadge status={workspace.metadata.status} />
                 </dd>
               </div>
               <div>
@@ -193,11 +182,10 @@ export function ProjectSettingsPage() {
               </div>
             </dl>
           </Panel>
-          <Panel title="Persistence boundary" className="mt-4">
+          <Panel title="What is saved" className="mt-4">
             <p className="muted">
-              The backend persists project identity, its revision, natural-language requirements and
-              verification state. Version, region, market and status fields are frontend preparation
-              for later integration.
+              The name, description and requirement text are saved in the project. Version, status,
+              market and region are kept only until you reload the page.
             </p>
           </Panel>
         </div>

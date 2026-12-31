@@ -67,7 +67,7 @@ function Graph({
         strokeWidth: edge.interface === 'POWER' ? 2 : 1.5,
         strokeDasharray: edge.interface === 'POWER' ? undefined : '5 3',
       },
-      labelStyle: { fill: '#495c6e', fontSize: 10 },
+      labelStyle: { fill: '#495c6e', fontSize: 12 },
       labelBgStyle: { fill: '#f8fafc' },
       markerEnd: {
         type: MarkerType.ArrowClosed,
@@ -177,7 +177,7 @@ function Graph({
             Communication interface
           </span>
         )}
-        <span className="muted">DEMO GRAPH · drag to arrange · click a node for details</span>
+        <span className="muted">Demo diagram · drag to arrange · click a node for details</span>
       </div>
     </section>
   );

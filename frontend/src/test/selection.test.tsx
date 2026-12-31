@@ -226,8 +226,8 @@ describe('Live component selection', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Compare Candidates' }));
     await user.click(screen.getByLabelText('Synthetic Test Manufacturer · TEST-8-R1'));
-    expect(screen.getByText('UNKNOWN (declared; fit requires evidence)')).toBeInTheDocument();
-    expect(screen.getAllByText('UNKNOWN').length).toBeGreaterThan(0);
+    expect(screen.getByText('Unknown (declared; fit requires evidence)')).toBeInTheDocument();
+    expect(screen.getAllByText('Unknown').length).toBeGreaterThan(0);
   });
   it('requires rationale, actor and acknowledgment for explicit architecture approval', async () => {
     const w = fixture();

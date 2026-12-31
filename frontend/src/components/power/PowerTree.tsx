@@ -1,3 +1,4 @@
+import { plain } from '../../utils/format';
 import { useState } from 'react';
 import {
   ReactFlow,
@@ -46,7 +47,9 @@ export function PowerTree({
     return {
       id: r.id,
       position: { x: x * 250, y: d * 135 },
-      data: { label: `${r.id} · ${r.entity.input.name}\n${r.entity.kind} · ${r.status}` },
+      data: {
+        label: `${r.id} · ${r.entity.input.name}\n${plain(r.entity.kind)} · ${plain(r.status)}`,
+      },
       style: {
         width: 220,
         whiteSpace: 'pre-line',

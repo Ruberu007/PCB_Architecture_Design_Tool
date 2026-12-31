@@ -1,5 +1,5 @@
 import { useEngineerName } from '../../hooks/useEngineerName';
-import { plain } from '../../utils/format';
+import { plain, when } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useVerificationWorkspace } from '../../hooks/useVerificationWorkspace';
@@ -645,7 +645,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
             >
               {r.id} · {plain(r.status)}
             </Button>{' '}
-            · {r.started_at} · engine {r.engine_version} · {r.error_summary}
+            · {when(r.started_at)} · engine {r.engine_version} · {r.error_summary}
           </p>
         ))}
         {w.baselines.map((b) => (
@@ -663,7 +663,8 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
         ))}
         {audit.map((a) => (
           <p key={a.id}>
-            {a.id} · {a.entity_id} · {a.action} · {plain(a.actor)} · {a.rationale} · {a.created_at}
+            {a.id} · {a.entity_id} · {a.action} · {plain(a.actor)} · {a.rationale} ·{' '}
+            {when(a.created_at)}
           </p>
         ))}
       </Panel>

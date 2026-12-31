@@ -1,3 +1,4 @@
+import { plain } from '../utils/format';
 import { useTraceabilityWorkspace } from '../hooks/useTraceabilityWorkspace';
 import { useCompletenessWorkspace } from '../hooks/useCompletenessWorkspace';
 import { useVerificationWorkspace } from '../hooks/useVerificationWorkspace';
@@ -109,7 +110,8 @@ export function DashboardDetails() {
                 {completeness.data.metrics.resolved}
               </p>
               <p>
-                Baseline: {completeness.data.baselines.at(-1)?.approval_status || 'Not approved'}
+                Baseline:{' '}
+                {plain(completeness.data.baselines.at(-1)?.approval_status || 'Not approved')}
               </p>
             </>
           ) : (
@@ -134,7 +136,8 @@ export function DashboardDetails() {
                 {traceability.data.assessment.coverage.open_issues}
               </p>
               <p>
-                Baseline: {traceability.data.baselines.at(-1)?.approval_status || 'Not approved'}
+                Baseline:{' '}
+                {plain(traceability.data.baselines.at(-1)?.approval_status || 'Not approved')}
               </p>
             </>
           ) : (
@@ -255,7 +258,7 @@ export function DashboardDetails() {
             <p>
               {selection.error ||
                 (selection.data
-                  ? `${selection.data.validation.summary.component_types} selected component types · ${selection.data.validation.summary.physical_components} physical components · ${selection.data.baselines.at(-1)?.approval_status || 'No approved baseline'}`
+                  ? `${selection.data.validation.summary.component_types} selected component types · ${selection.data.validation.summary.physical_components} physical components · ${plain(selection.data.baselines.at(-1)?.approval_status || 'No approved baseline')}`
                   : '—')}
             </p>
             <Link className="panel-link" to="/component-selection">
@@ -294,7 +297,7 @@ export function DashboardDetails() {
                 ? 'Sample outcomes · verifier has not run'
                 : verification.error ||
                   (verification.data
-                    ? `${verification.data.coverage.evaluated}/${verification.data.coverage.total_requirements} evaluated · ${verification.data.coverage.evaluation_percent.toFixed(1)}% coverage · latest ${verification.data.runs.at(-1)?.status ?? 'NOT RUN'} · ${verification.data.baselines.at(-1)?.approval_status ?? 'No approved report'}`
+                    ? `${verification.data.coverage.evaluated}/${verification.data.coverage.total_requirements} evaluated · ${verification.data.coverage.evaluation_percent.toFixed(1)}% coverage · latest ${verification.data.runs.at(-1)?.status ?? 'NOT RUN'} · ${plain(verification.data.baselines.at(-1)?.approval_status ?? 'No approved report')}`
                     : 'Loading verification…')
             }
           >

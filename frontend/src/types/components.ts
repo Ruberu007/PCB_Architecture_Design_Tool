@@ -260,10 +260,10 @@ export const emptyComponents: ComponentsWorkspace = {
   distributor_provider: 'NOT_CONFIGURED',
 };
 export const parameterText = (v: ParameterValue | null | undefined): string => {
-  if (!v || v.kind === 'UNKNOWN') return 'UNKNOWN';
+  if (!v || v.kind === 'UNKNOWN') return 'Unknown';
   if (v.kind === 'NUMERIC')
-    return `Min ${v.minimum ?? 'UNKNOWN'} · Typ ${v.typical ?? 'UNKNOWN'} · Max ${v.maximum ?? 'UNKNOWN'}`;
-  if (v.kind === 'RANGE') return `${v.minimum ?? 'UNKNOWN'} to ${v.maximum ?? 'UNKNOWN'}`;
+    return `Min ${v.minimum ?? 'Unknown'} · Typ ${v.typical ?? 'Unknown'} · Max ${v.maximum ?? 'Unknown'}`;
+  if (v.kind === 'RANGE') return `${v.minimum ?? 'Unknown'} to ${v.maximum ?? 'Unknown'}`;
   if ('value' in v) return String(v.value);
   if ('values' in v) return v.values.join(', ');
   if (v.kind === 'CURVE') return v.points.map((p) => p.join(':')).join('; ');

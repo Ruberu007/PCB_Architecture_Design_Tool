@@ -1,4 +1,4 @@
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when } from '../../utils/format';
 import { comparisonApi } from '../../api/comparison';
 import { useWorkspace } from '../../hooks/workspace-context';
 import { useEffect, useState } from 'react';
@@ -493,8 +493,8 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
                   {s.id} · {readable(s.status)}
                 </h3>
                 <p>
-                  {s.started_at} · {plain(s.search_provider)} · AI: {s.provider || 'not configured'}{' '}
-                  / {s.model || '—'}
+                  {when(s.started_at)} · {plain(s.search_provider)} · AI:{' '}
+                  {s.provider || 'not configured'} / {s.model || '—'}
                 </p>
                 <p>
                   {s.query_count} queries · {s.sources_discovered} discovered · {s.sources_accepted}{' '}

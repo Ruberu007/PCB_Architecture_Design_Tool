@@ -43,7 +43,7 @@ export function Metric({
     <div className={`metric ${tone}`}>
       <div className="metric-label">{label}</div>
       <div className="metric-value">{plain(value)}</div>
-      {detail && <div className="metric-detail">{detail}</div>}
+      {detail && <div className="metric-detail">{plain(detail)}</div>}
     </div>
   );
 }

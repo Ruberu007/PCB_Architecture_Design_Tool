@@ -1,5 +1,5 @@
 import { useEngineerName } from '../../hooks/useEngineerName';
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { completenessApi } from '../../api/completeness';
@@ -143,7 +143,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
         <StatusBadge status={m.status} />
         <p>
           Latest analysis:{' '}
-          {latest ? `${latest.id} · ${latest.status} · ${latest.completed_at}` : 'Not run'}
+          {latest ? `${latest.id} · ${latest.status} · ${when(latest.completed_at)}` : 'Not run'}
         </p>
         <div className="metrics-grid">
           {(
@@ -488,8 +488,8 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
             .filter((r) => r.finding_id === finding.id)
             .map((r) => (
               <p key={r.id}>
-                {r.id} · {r.input.decision} · {r.input.rationale} · {plain(r.actor)} ·{' '}
-                {r.created_at} · {r.run_id}
+                {r.id} · {plain(r.input.decision)} · {r.input.rationale} · {plain(r.actor)} ·{' '}
+                {when(r.created_at)} · {r.run_id}
                 {r.input.accept_risk &&
                   ` · Accepted risk: ${r.input.known_risk}; corrective action: ${r.input.corrective_action}`}
               </p>
@@ -635,7 +635,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
           {w.runs.map((r) => (
             <details key={r.id}>
               <summary>
-                {r.id} · {plain(r.status)} · {r.completed_at} · {r.rule_set_version}
+                {r.id} · {plain(r.status)} · {when(r.completed_at)} · {r.rule_set_version}
               </summary>
               <p>
                 Verification: {r.verification_baseline_id}@{r.verification_baseline_version}

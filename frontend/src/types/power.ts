@@ -146,4 +146,4 @@ export const emptyPower: PowerWorkspace = {
   templates: {},
 };
 export const display = (value: number | null | undefined, unit = '') =>
-  value == null ? 'UNKNOWN' : `${Number(value.toPrecision(6))} ${unit}`.trim();
+  value == null ? 'Unknown' : `${Number(value.toPrecision(6))} ${unit}`.trim();

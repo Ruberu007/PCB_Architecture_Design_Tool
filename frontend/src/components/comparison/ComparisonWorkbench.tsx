@@ -1,4 +1,4 @@
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when } from '../../utils/format';
 import { useEffect, useState } from 'react';
 import { useComparisonWorkspace } from '../../hooks/useComparisonWorkspace';
 import { useRequirementWorkspace } from '../../hooks/useRequirementWorkspace';
@@ -89,7 +89,7 @@ function RatingEditor({
         </select>
       </label>
       <label>
-        Value (blank means UNKNOWN)
+        Value (leave empty if unknown)
         <input
           type="number"
           step="any"
@@ -240,7 +240,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
           </strong>
           <p>{currentSelection.rationale}</p>
           <p>
-            {plain(currentSelection.actor)} · {currentSelection.selected_at} · version{' '}
+            {plain(currentSelection.actor)} · {when(currentSelection.selected_at)} · version{' '}
             {currentSelection.architecture_revision} · UNVERIFIED
           </p>
         </Panel>
@@ -425,7 +425,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
           <Badge value={cmp.status} />
           {run && (
             <p>
-              {run.id} · {run.evaluated_at} · {label(run.status)}
+              {run.id} · {when(run.evaluated_at)} · {label(run.status)}
             </p>
           )}
         </div>
@@ -533,7 +533,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                         const score = a.scores.find((s) => s.criterion_id === c.id);
                         return (
                           <td key={a.architecture_id}>
-                            {score?.normalized == null ? 'UNKNOWN' : score.normalized.toFixed(2)}
+                            {score?.normalized == null ? 'Unknown' : score.normalized.toFixed(2)}
                             <small>{plain(score?.method)}</small>
                             <small>{score?.rationale}</small>
                           </td>
@@ -582,7 +582,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               {cmp.evaluations.map((previous) => (
                 <details key={previous.id}>
                   <summary>
-                    {previous.id} · {previous.evaluated_at} · {plain(previous.status)}
+                    {previous.id} · {when(previous.evaluated_at)} · {plain(previous.status)}
                   </summary>
                   <pre className="comparison-audit">{JSON.stringify(previous, null, 2)}</pre>
                 </details>
@@ -642,8 +642,8 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
                 .filter((r) => r.architecture_id === id)
                 .map((r) => (
                   <p key={r.criterion_id}>
-                    {r.criterion_id}: {r.value ?? 'UNKNOWN'} · {r.rationale} · {plain(r.actor)} ·{' '}
-                    {r.timestamp}
+                    {r.criterion_id}: {r.value ?? 'Unknown'} · {r.rationale} · {plain(r.actor)} ·{' '}
+                    {when(r.timestamp)}
                   </p>
                 ))}
             </Panel>
@@ -654,7 +654,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
         <>
           <h2>Risk register</h2>
           <p>
-            Likelihood × impact = 1–25 severity score. Unknown inputs stay UNKNOWN. AI estimates are
+            Likelihood × impact = 1–25 severity score. Unknown inputs stay unknown. AI estimates are
             not reviewed failures.
           </p>
           <div className="research-actions">
@@ -708,8 +708,8 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               <Badge value={r.status} />
               <Badge value={r.origin} />
               <p>
-                Likelihood: {r.likelihood ?? 'UNKNOWN'} · Impact: {r.impact ?? 'UNKNOWN'} · Score:{' '}
-                {r.score ?? 'UNKNOWN'}{' '}
+                Likelihood: {r.likelihood ?? 'Unknown'} · Impact: {r.impact ?? 'Unknown'} · Score:{' '}
+                {r.score ?? 'Unknown'}{' '}
                 {r.origin === 'AI_IDENTIFIED' && r.status !== 'APPROVED'
                   ? '· AI ESTIMATE / NOT REVIEWED'
                   : ''}
@@ -814,7 +814,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
               <Badge value={s.status === 'CURRENT' ? 'SELECTED_BY_ENGINEER' : s.status} />
               <p>{s.rationale}</p>
               <p>
-                {plain(s.actor)} · {s.selected_at} · {s.comparison_id} / {s.evaluation_id}
+                {plain(s.actor)} · {when(s.selected_at)} · {s.comparison_id} / {s.evaluation_id}
               </p>
               <p>Explicit acknowledgment: {s.acknowledged ? 'Yes' : 'Not required'}</p>
               <p>Known risks: {s.known_risks.join('; ') || 'None recorded'}</p>

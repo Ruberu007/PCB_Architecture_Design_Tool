@@ -59,7 +59,7 @@ export function ParameterValueEditor({
             <input
               type="number"
               step="any"
-              placeholder="UNKNOWN"
+              placeholder="Unknown"
               value={value[k] ?? ''}
               onChange={(e) =>
                 onChange({ ...value, [k]: e.target.value === '' ? null : Number(e.target.value) })

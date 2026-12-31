@@ -197,9 +197,9 @@ describe('Live component recommendations', () => {
     setup();
     await screen.findByRole('heading', { name: 'TEST-16BIT-R1' });
     expect(screen.getByRole('button', { name: 'BLOCK-001 · GNSS receiver' })).toBeInTheDocument();
-    expect(screen.getByText(/UNKNOWN — no distributor offer retrieved/)).toBeInTheDocument();
+    expect(screen.getByText(/Unknown. No distributor offer was found/)).toBeInTheDocument();
     expect(screen.getByText('Document extraction remains incomplete')).toBeInTheDocument();
-    expect(screen.getAllByText(/NOT_VERIFIED/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Not verified/).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /Select final/ })).not.toBeInTheDocument();
   });
   it('imports an exact MPN for real verification without sending identity or selected state', async () => {

@@ -1,4 +1,4 @@
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { functionalApi } from '../../api/functional';
@@ -76,7 +76,7 @@ function Evidence({ ids, w }: { ids: string[]; w: FunctionalWorkspace }) {
             {source && (
               <p>
                 {source.title} · {source.publisher || 'Publisher unknown'} · SHA256{' '}
-                {source.content_hash || 'UNKNOWN'}{' '}
+                {source.content_hash || 'Unknown'}{' '}
                 {safeUrl(source.canonical_url) && (
                   <a href={safeUrl(source.canonical_url)} target="_blank" rel="noreferrer">
                     Open source document
@@ -299,7 +299,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
               </h3>
               <p>
                 {run.provider || 'Deterministic requirement allocation'} {run.model} ·{' '}
-                {run.created_at}
+                {when(run.created_at)}
               </p>
               <h4>Assumptions</h4>
               <ul>
@@ -544,9 +544,9 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
                     <td>
                       {i.parameters.length
                         ? i.parameters
-                            .map((p) => `${p.name}: ${p.value ?? 'UNKNOWN'} ${p.unit || ''}`)
+                            .map((p) => `${p.name}: ${p.value ?? 'Unknown'} ${p.unit || ''}`)
                             .join('; ')
-                        : 'UNKNOWN · no parameters established'}
+                        : 'Unknown · no parameters yet'}
                     </td>
                     <td>
                       {words(i.origin)} · {words(i.status)}
@@ -577,7 +577,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
             </table>
           </div>
           {!w.interfaces.length && (
-            <p>No interfaces established; interface types and values remain UNKNOWN.</p>
+            <p>No interfaces established; interface types and values remain unknown.</p>
           )}
         </Panel>
       )}
@@ -772,7 +772,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           {w.validations.map((v) => (
             <details key={v.id}>
               <summary>
-                {v.id} · {v.created_at} ·{' '}
+                {v.id} · {when(v.created_at)} ·{' '}
                 {plain(v.fingerprint === w.fingerprint ? 'CURRENT' : 'STALE / REVIEW REQUIRED')} ·{' '}
                 {v.issues.length} issues
               </summary>
@@ -790,7 +790,8 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
                 {b.id} · {words(b.status)}
               </h3>
               <p>
-                {b.architecture_id} · selection {b.selection_id} · {plain(b.actor)} · {b.created_at}
+                {b.architecture_id} · selection {b.selection_id} · {plain(b.actor)} ·{' '}
+                {when(b.created_at)}
               </p>
               <p>{b.rationale}</p>
               <p>
@@ -1040,7 +1041,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
             <ul>
               {selectedInterface.parameters.map((p) => (
                 <li key={p.name}>
-                  {p.name}: {p.value ?? 'UNKNOWN'} {p.unit || ''} · evidence{' '}
+                  {p.name}: {p.value ?? 'Unknown'} {p.unit || ''} · evidence{' '}
                   {p.evidence_ids.join(', ') || 'None'}
                 </li>
               ))}

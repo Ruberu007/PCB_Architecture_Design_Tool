@@ -1,3 +1,4 @@
+import { when } from '../../utils/format';
 import type { ProjectRequirement } from '../../types/requirements';
 import { formatRequirementTarget } from '../../types/requirements';
 import { DetailPanel } from '../common/DetailPanel';
@@ -68,7 +69,7 @@ export function RequirementDetails({
             <div>
               <dt>Created / updated</dt>
               <dd>
-                {activeDetail.created_at} / {activeDetail.updated_at}
+                {when(activeDetail.created_at)} / {when(activeDetail.updated_at)}
               </dd>
             </div>
           </dl>

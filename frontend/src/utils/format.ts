@@ -85,6 +85,8 @@ export function plain<T>(value: T): T | string;
 export function plain(value: unknown) {
   if (typeof value !== 'string') return value;
   if (words[value]) return words[value];
+  // Stored reviewer labels look like LOCAL_UNAUTHENTICATED:Name.
+  if (value.startsWith('LOCAL_UNAUTHENTICATED:')) return value.slice(22);
   if (!single.has(value) && !/^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$/.test(value)) return value;
   const text = value
     .split('_')
@@ -105,4 +107,24 @@ export const humanize = (value: string) =>
 export const formatValue = (value: EngineeringValue) =>
   value.value === null ? 'Not available' : `${value.value}${value.unit ? ` ${value.unit}` : ''}`;
 export const formatTime = (value: string | null) =>
-  value ? new Date(value).toLocaleString() : 'Not provided by backend';
+  value ? new Date(value).toLocaleString() : 'Not recorded';
+
+/** Shows a stored time in the user's own format. Text that is not a time stays as it is. */
+export const when = (value: string | null | undefined) => {
+  if (!value) return '';
+  const epoch = value.match(/^([\d.]+) ?s since Unix epoch/);
+  const time = epoch
+    ? Number(epoch[1]) * 1000
+    : /^\d{4}-\d{2}-\d{2}T/.test(value)
+      ? Date.parse(value)
+      : NaN;
+  return Number.isFinite(time)
+    ? new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+    : value;
+};
+
+/** Writes stored codes inside a sentence as normal words. */
+export const soften = (text: string) =>
+  text
+    .replace(/\bNOT_VERIFIED\b|\bNotVerified\b/g, 'not verified')
+    .replace(/\bUNKNOWN\b/g, 'unknown');

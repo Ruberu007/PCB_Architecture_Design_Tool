@@ -1,4 +1,4 @@
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when } from '../../utils/format';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useComponentsWorkspace } from '../../hooks/useComponentsWorkspace';
@@ -113,8 +113,8 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
       </div>
       <Panel
         children={null}
-        title="Component recommendations"
-        description={`Search: ${w.search_provider} · Distributor availability: ${w.distributor_provider} · Functional ${w.functional_baseline_id || 'UNKNOWN'} · Power ${w.power_baseline_id || 'UNKNOWN'}`}
+        title="Candidate parts"
+        description={`Search: ${plain(w.search_provider)} · Distributor availability: ${plain(w.distributor_provider)} · Functional ${w.functional_baseline_id || 'Unknown'} · Power ${w.power_baseline_id || 'Unknown'}`}
         actions={
           <>
             <Button
@@ -247,7 +247,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 {s.candidates_verified} confirmed identities · {s.ai_calls} extraction calls
               </p>
               <p>
-                {s.started_at} · {s.completed_at || 'In progress'}
+                {when(s.started_at)} · {s.completed_at ? when(s.completed_at) : 'In progress'}
               </p>
               {s.errors.map((e, i) => (
                 <p key={i}>{e}</p>
@@ -280,11 +280,11 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                   Identity: {plain(c.identity_status)} · Review: {plain(candidate.status)}
                 </p>
                 <p>
-                  Suitability: {e?.suitability || 'NOT_EVALUATED'} ·{' '}
+                  Suitability: {plain(e?.suitability || 'NOT_EVALUATED')} ·{' '}
                   {plain(e?.status || 'NOT_VERIFIED')}
                 </p>
                 <p>
-                  Category: {plain(c.category)} · Declared package: {c.package || 'UNKNOWN'} ·
+                  Category: {plain(c.category)} · Declared package: {c.package || 'Unknown'} ·
                   Lifecycle: {plain(c.lifecycle)}
                 </p>
                 <p>
@@ -294,10 +294,10 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     ? offers
                         .map(
                           (o) =>
-                            `${o.distributor} ${o.stock_quantity ?? 'UNKNOWN'} observed ${o.observed_at}`,
+                            `${o.distributor} ${o.stock_quantity ?? 'Unknown'} observed ${when(o.observed_at)}`,
                         )
                         .join('; ')
-                    : 'UNKNOWN — no distributor offer retrieved'}
+                    : 'Unknown. No distributor offer was found.'}
                 </p>
                 {[
                   'SUPPLY_VOLTAGE',
@@ -309,12 +309,12 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                   const checks = e?.results.filter((r) => r.parameter === key) || [];
                   return (
                     <p key={key}>
-                      {key}:{' '}
+                      {plain(key)}:{' '}
                       {e?.status === 'STALE'
-                        ? 'STALE'
+                        ? 'Stale'
                         : checks.length
-                          ? checks.map((r) => r.status).join(', ')
-                          : 'NOT_VERIFIED'}
+                          ? checks.map((r) => plain(r.status)).join(', ')
+                          : 'Not verified'}
                     </p>
                   );
                 })}
@@ -362,7 +362,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
             return (
               <details key={c.id} open={compare.includes(c.component_id)}>
                 <summary>
-                  {c.component_id} · {e?.suitability || 'NOT_EVALUATED'} ·{' '}
+                  {c.component_id} · {plain(e?.suitability || 'NOT_EVALUATED')} ·{' '}
                   {plain(e?.status || 'NOT_VERIFIED')}
                 </summary>
                 {e && (
@@ -450,7 +450,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                 ),
               ).map((key) => (
                 <tr key={key}>
-                  <th>{key}</th>
+                  <th>{plain(key)}</th>
                   {candidates
                     .filter((c) => !compare.length || compare.includes(c.component_id))
                     .map((c) => {
@@ -458,11 +458,11 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                       return (
                         <td key={c.id}>
                           {e?.status === 'STALE'
-                            ? 'STALE'
+                            ? 'Stale'
                             : e?.results
                                 .filter((r) => r.parameter === key)
-                                .map((r) => r.status)
-                                .join(', ') || 'NOT_VERIFIED'}
+                                .map((r) => plain(r.status))
+                                .join(', ') || 'Not verified'}
                         </td>
                       );
                     })}
@@ -475,7 +475,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           <p key={r.component_id}>
             {r.component_id}:{' '}
             {plain(rankingFingerprint === w.fingerprint ? r.suitability : 'STALE')} · Score{' '}
-            {rankingFingerprint === w.fingerprint ? (r.score ?? 'UNKNOWN') : 'STALE'} · Evidence
+            {rankingFingerprint === w.fingerprint ? (r.score ?? 'Unknown') : 'Stale'} · Evidence
             completeness {r.completeness_percent}% · Rank {r.rank ?? 'NOT_RANKED'}
           </p>
         ))}
@@ -539,7 +539,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
           .map((b) => (
             <details key={b.id}>
               <summary>
-                {b.id} · {plain(b.status)} · {b.created_at}
+                {b.id} · {plain(b.status)} · {when(b.created_at)}
               </summary>
               <p>{b.rationale}</p>
               <p>{b.candidates.length} reviewed/rejected/investigation candidates</p>
@@ -586,9 +586,9 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     </a>
                   </p>
                   <p>
-                    Document {source.document_number || 'UNKNOWN'} · Revision{' '}
-                    {source.document_revision || 'UNKNOWN'} · Published{' '}
-                    {source.publication_date || 'UNKNOWN'}
+                    Document {source.document_number || 'Unknown'} · Revision{' '}
+                    {source.document_revision || 'Unknown'} · Published{' '}
+                    {source.publication_date || 'Unknown'}
                   </p>
                   <p>
                     Retrieved {source.retrieved_at} · Hash {source.content_hash}
@@ -599,7 +599,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     )
                     .map((e) => (
                       <blockquote key={e.id}>
-                        {e.id} · Page {e.locator.page ?? 'UNKNOWN'} · {e.evidence_text}
+                        {e.id} · Page {e.locator.page ?? 'Unknown'} · {e.evidence_text}
                       </blockquote>
                     ))}
                 </details>
@@ -642,14 +642,14 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                         <td>{p.unit}</td>
                         <td>
                           {p.conditions.basis} ·{' '}
-                          {plain(p.conditions.operating_mode || 'Mode UNKNOWN')} ·{' '}
-                          {p.conditions.supply_domain || 'Domain UNKNOWN'} · {p.conditions.sampling}
+                          {plain(p.conditions.operating_mode || 'Mode unknown')} ·{' '}
+                          {p.conditions.supply_domain || 'Domain unknown'} · {p.conditions.sampling}
                           <p>{p.conditions.notes}</p>
                         </td>
                         <td>
                           <details>
                             <summary>
-                              {p.evidence.id} · {p.source_id} · Page {p.locator.page ?? 'UNKNOWN'}
+                              {p.evidence.id} · {p.source_id} · Page {p.locator.page ?? 'Unknown'}
                             </summary>
                             <blockquote>{p.excerpt}</blockquote>
                             <p>

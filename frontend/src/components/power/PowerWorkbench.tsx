@@ -1,4 +1,4 @@
-import { plain, readable } from '../../utils/format';
+import { plain, readable, when, soften } from '../../utils/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePowerWorkspace } from '../../hooks/usePowerWorkspace';
@@ -29,7 +29,7 @@ const labels: Record<string, string> = {
   CHARGING: 'Charging requirements',
 };
 const q = (v: Json | undefined): string => {
-  if (v === null || v === undefined) return 'UNKNOWN';
+  if (v === null || v === undefined) return 'Unknown';
   if (Array.isArray(v)) return v.length ? v.map(q).join('; ') : 'None declared';
   if (typeof v === 'object') {
     if ('value' in v) return display(v.value as number | null, String(v.unit));
@@ -268,7 +268,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
       </Panel>
       <Panel
         title="Engineering inputs"
-        description="Every numeric input preserves unit, origin, evidence and rationale. Empty values mean UNKNOWN."
+        description="Every numeric input preserves unit, origin, evidence and rationale. Empty values mean “unknown”."
       >
         <label className="power-input-select">
           Input category
@@ -439,7 +439,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
               ))}
             </dl>
             <p>{t.assumptions.join(' ')}</p>
-            <p>{t.warnings.join(' ')}</p>
+            <p>{soften(t.warnings.join(' '))}</p>
             <details>
               <summary>Frozen input provenance</summary>
               <pre>
@@ -466,7 +466,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
             <strong>
               {plain(i.severity)} · {plain(i.category)} · {plain(i.status)}
             </strong>
-            <p>{i.description}</p>
+            <p>{soften(i.description)}</p>
             <p>
               {i.related_ids.join(', ')} · {i.rationale}
             </p>
@@ -521,7 +521,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
         {w.baselines.map((b) => (
           <details key={b.id}>
             <summary>
-              {b.id} · {plain(b.status)} · {b.approved_at}
+              {b.id} · {plain(b.status)} · {when(b.approved_at)}
             </summary>
             <p>{b.rationale}</p>
             <p>

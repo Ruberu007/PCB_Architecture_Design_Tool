@@ -66,7 +66,7 @@ export function ConditionsEditor({
       </label>
       {(['temperature', 'supply_voltage'] as const).map((k) => (
         <label key={k}>
-          {readable(k)} condition (minimum,maximum; blank UNKNOWN)
+          {readable(k)} condition (minimum,maximum; blank = unknown)
           <input
             defaultValue={value[k]?.join(',') || ''}
             onChange={(e) => {
@@ -266,7 +266,7 @@ export function ParameterForm({
         >
           {chunks.map((c) => (
             <option key={c.index} value={c.index}>
-              Chunk {c.index} · page {c.locator.page ?? 'UNKNOWN'} ·{' '}
+              Chunk {c.index} · page {c.locator.page ?? 'unknown'} ·{' '}
               {c.locator.heading || c.locator.section || 'Text'}
             </option>
           ))}

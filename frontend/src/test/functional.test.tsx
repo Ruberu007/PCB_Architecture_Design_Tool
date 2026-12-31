@@ -306,7 +306,7 @@ describe('Live functional architecture', () => {
     await user.click(screen.getByRole('tab', { name: 'Dependencies' }));
     expect(screen.getByText('Conditional host exchange')).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: 'Interfaces' }));
-    expect(screen.getByText(/Logic level: UNKNOWN V/)).toBeInTheDocument();
+    expect(screen.getByText(/Logic level: Unknown V/)).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: 'Requirement allocation' }));
     expect(
       screen.getByRole('table', { name: 'Approved requirement allocation matrix' }),

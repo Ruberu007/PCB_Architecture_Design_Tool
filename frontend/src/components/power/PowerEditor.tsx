@@ -48,7 +48,7 @@ export function PowerEditor({
             aria-label={label}
             type="number"
             step="any"
-            placeholder="UNKNOWN"
+            placeholder="Unknown"
             value={value === null ? '' : String(value)}
             onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
           />
@@ -206,7 +206,7 @@ export function PowerEditor({
           value={String(value || '')}
           onChange={(e) => onChange(e.target.value)}
         >
-          <option value="">UNKNOWN / select</option>
+          <option value="">Unknown / select</option>
           {choices.map((c) => (
             <option key={c.id} value={c.id}>
               {c.id} · {c.name}

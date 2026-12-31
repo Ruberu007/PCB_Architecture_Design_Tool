@@ -100,7 +100,7 @@ describe('Live power architecture', () => {
     setup();
     await screen.findByText('PWR-001');
     expect(screen.getByLabelText('Live power distribution tree')).toBeInTheDocument();
-    expect(screen.getAllByText('UNKNOWN').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Unknown').length).toBeGreaterThan(0);
     expect(screen.getByText('Source voltage unknown')).toBeInTheDocument();
     await userEvent.click(screen.getByText(/TRACE-001/));
     expect(screen.getByText('P = V × I')).toBeVisible();
