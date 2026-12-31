@@ -228,7 +228,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           <p>
             Functional architecture:{' '}
             {current
-              ? 'ENGINEER APPROVED · not electrically verified'
+              ? 'Approved by engineer · not electrically verified'
               : w.baselines.some((b) => b.status === 'STALE_REVIEW_REQUIRED')
                 ? 'STALE / REVIEW REQUIRED'
                 : 'DRAFT / HUMAN REVIEW REQUIRED'}

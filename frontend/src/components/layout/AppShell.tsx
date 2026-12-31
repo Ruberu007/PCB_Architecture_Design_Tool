@@ -18,6 +18,7 @@ import { runtime } from '../../config';
 import { DEMO_PROJECT_ID } from '../../data/demo/workspace';
 import { providerNames } from '../../types/ai';
 import { StatusBadge } from '../common/StatusBadge';
+import { PageHelp } from '../engineering/PageHelp';
 import { StageGate } from '../engineering/StageGate';
 import { StageMark } from '../engineering/StageMark';
 import { useStageProgress } from '../../progress/progress-context';
@@ -250,6 +251,7 @@ export function AppShell() {
           </div>
           <div className="page-actions">
             {workspace.isDemo && <StatusBadge status="DEMO_DATA" label="Demo workspace" />}
+            <PageHelp key={currentPath} path={currentPath} title={active.title} />
           </div>
         </div>
         {workspace.error && (

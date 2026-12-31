@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nextStep, stageGuides, stageStatuses, type ProgressData } from '../progress/stages';
+import { pageHelp } from '../data/page-help';
 import { workflowGroups } from '../routes/navigation';
 
 const requirement = (review_status: string) => ({ review_status });
@@ -28,6 +29,7 @@ describe('stage progress rules', () => {
       .flatMap((g) => g.paths)
       .filter((p) => p !== '/' && !p.includes('settings'));
     expect(stageGuides.map((g) => g.path)).toEqual(workflow);
+    expect(Object.keys(pageHelp).sort()).toEqual([...workflow].sort());
   });
   it('asks for a project first and locks the rest', () => {
     const statuses = stageStatuses(false, make());

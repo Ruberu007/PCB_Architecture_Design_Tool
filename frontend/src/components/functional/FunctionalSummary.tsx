@@ -20,7 +20,7 @@ export function FunctionalSummary({
           'Functional architecture status': !w.selection_current
             ? 'Selected architecture required / review'
             : baseline
-              ? 'ENGINEER APPROVED'
+              ? 'Approved by engineer'
               : w.baselines.some((b) => b.status === 'STALE_REVIEW_REQUIRED')
                 ? 'STALE / REVIEW REQUIRED'
                 : 'DRAFT / REVIEW REQUIRED',

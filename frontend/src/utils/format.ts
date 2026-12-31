@@ -46,6 +46,18 @@ const words: Record<string, string> = {
   LOCAL_UNAUTHENTICATED: 'Local user',
 };
 const single = new Set([
+  'BOOLEAN',
+  'NUMERIC',
+  'TEXT',
+  'RANGE',
+  'DURATION',
+  'QUANTITY',
+  'DIMENSION',
+  'ENUM',
+  'SOURCE',
+  'RAIL',
+  'STAGE',
+  'LOAD',
   'UNKNOWN',
   'STALE',
   'APPROVED',

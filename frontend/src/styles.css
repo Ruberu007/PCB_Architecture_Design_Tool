@@ -2699,7 +2699,7 @@ td strong,
   background: #fff;
   padding: 8px 10px;
 }
-.page-content .search-field input {
+.page-content .search-field input:not([class]):not([type='checkbox']):not([type='radio']) {
   border: 0;
   background: transparent;
 }
@@ -3010,4 +3010,33 @@ td strong,
 }
 .diagram-workbench p {
   margin: 8px 0;
+}
+.page-content td,
+.page-content th {
+  overflow-wrap: break-word;
+}
+.page-content td .mono {
+  white-space: nowrap;
+}
+.panel > .table-scroll {
+  max-width: none;
+}
+.help-steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style: decimal;
+  line-height: 1.6;
+}
+.help-words {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 0;
+}
+.help-words dt {
+  font-weight: 650;
+}
+.help-words dd {
+  margin: 2px 0 0;
 }
