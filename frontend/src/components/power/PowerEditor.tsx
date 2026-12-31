@@ -26,6 +26,8 @@ const ordered = (schema: Schema) =>
   Object.entries(schema.properties || {}).sort(([a, x], [b, y]) => rank(a, x) - rank(b, y));
 const isQuantity = (schema: Schema) =>
   !!(schema.properties?.value && schema.properties.unit && schema.properties.origin);
+/** Text the backend refuses when it is empty. The links it needs are the non-null "_id" fields. */
+const requiredText = new Set(['name', 'condition', 'concurrency_reason']);
 const NO_VALUE = 'UNKNOWN; engineer input required';
 function defaultValue(s: Schema, key = ''): Json {
   if (s.anyOf) {
@@ -53,12 +55,14 @@ export function PowerEditor({
   value,
   onChange,
   path = '',
+  optional = false,
   workspace: w,
 }: {
   schema: Schema;
   value: Json;
   onChange: (v: Json) => void;
   path?: string;
+  optional?: boolean;
   workspace: PowerWorkspace;
 }) {
   const key = path.split('.').at(-1) || '';
@@ -87,6 +91,7 @@ export function PowerEditor({
         value={value === null ? '' : value}
         onChange={(v) => onChange(v === '' && nullable ? null : v)}
         path={path}
+        optional={nullable}
         workspace={w}
       />
     );
@@ -269,9 +274,10 @@ export function PowerEditor({
             .map((r) => ({ id: r.id, name: String(r.entity.input.name) }));
     return (
       <label>
-        {title}
+        {optional ? title : `${title} (required)`}
         <select
           aria-label={label}
+          required={!optional}
           value={String(value || '')}
           onChange={(e) => onChange(e.target.value)}
         >
@@ -285,11 +291,13 @@ export function PowerEditor({
       </label>
     );
   }
+  const required = requiredText.has(key) && !optional;
   return (
     <label>
-      {title}
+      {required ? `${title} (required)` : title}
       <input
         aria-label={label}
+        required={required}
         type={schema.type === 'number' ? 'number' : 'text'}
         step="any"
         value={String(value ?? '')}

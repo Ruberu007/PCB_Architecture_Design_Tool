@@ -191,4 +191,26 @@ describe('Live power architecture', () => {
     expect(screen.getByLabelText('peak policy')).toBeInTheDocument();
     expect(screen.getByLabelText('concurrency reason')).toBeInTheDocument();
   });
+  it('marks the fields the backend requires before saving', () => {
+    const text = { type: 'string' };
+    const props = { value: {}, onChange: vi.fn(), workspace: fixture() };
+    render(
+      <PowerEditor
+        {...props}
+        schema={{
+          type: 'object',
+          properties: {
+            condition: text,
+            source_id: text,
+            expected_behavior: text,
+            power_path_block_id: { anyOf: [text, { type: 'null' }] },
+          },
+        }}
+      />,
+    );
+    expect(screen.getByLabelText('condition')).toBeRequired();
+    expect(screen.getByLabelText('source id')).toBeRequired();
+    expect(screen.getByLabelText('expected behavior')).not.toBeRequired();
+    expect(screen.getByLabelText('power path block id')).not.toBeRequired();
+  });
 });
