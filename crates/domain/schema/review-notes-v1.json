@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "justification": { "type": "string" },
+          "known_risk": { "type": "string" },
+          "corrective_action": { "type": "string" }
+        },
+        "required": ["key", "justification", "known_risk", "corrective_action"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["notes"],
+  "additionalProperties": false
+}

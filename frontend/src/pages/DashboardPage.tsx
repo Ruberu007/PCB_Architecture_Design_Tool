@@ -1,16 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  FileText,
-  FlaskConical,
-  Sparkles,
-} from 'lucide-react';
+import { Check, ChevronDown, FileText, FlaskConical, Sparkles } from 'lucide-react';
 import { useAi } from '../hooks/ai-context';
 import { useWorkspace } from '../hooks/workspace-context';
 import { DEMO_PROJECT_ID } from '../data/demo/workspace';
+import { AssistantPanel } from '../assistant/AssistantPanel';
 import { Button } from '../components/common/Button';
 import { Panel } from '../components/common/Panel';
 import { DemoBanner } from '../components/engineering/DemoBoundary';
@@ -23,7 +17,7 @@ import { DashboardDetails } from './DashboardDetails';
 /** Home: what to do next, where the project is, and the detailed numbers only on request. */
 export function DashboardPage() {
   const { project, isDemo, loading, error } = useWorkspace();
-  const { next, statuses, loading: progressLoading } = useStageProgress();
+  const { statuses } = useStageProgress();
   const [details, setDetails] = useState(false);
   if (isDemo)
     return (
@@ -41,47 +35,7 @@ export function DashboardPage() {
   const done = required.filter((s) => s.state === 'done').length;
   return (
     <>
-      <section className="next-step" aria-label="Next step">
-        {next ? (
-          <>
-            <div>
-              <span className="next-step-label">Your next step</span>
-              <h2>{next.action}</h2>
-              <p>{next.why}</p>
-              <p className="next-step-detail">{next.detail}</p>
-            </div>
-            <Button asChild variant="primary" size="large">
-              <Link to={next.path}>
-                Continue
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </Button>
-          </>
-        ) : progressLoading ? (
-          <p role="status">Checking your progress…</p>
-        ) : statuses.length && done === required.length ? (
-          <>
-            <div>
-              <span className="next-step-label">
-                <CheckCircle2 size={16} aria-hidden="true" /> All stages are finished
-              </span>
-              <h2>Download your final package</h2>
-              <p>Review it with your team before you start the schematic and layout.</p>
-            </div>
-            <Button asChild variant="primary" size="large">
-              <Link to="/final-engineering-package">
-                Open the package
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </Button>
-          </>
-        ) : (
-          <div>
-            <h2>Your progress could not be read</h2>
-            <p>Some project data did not load. Open a stage below to see the details.</p>
-          </div>
-        )}
-      </section>
+      <AssistantPanel />
       <StageList done={done} total={required.length} />
       <section>
         <Button
@@ -146,35 +100,56 @@ function StageList({ done, total }: { done?: number; total?: number }) {
 function Welcome() {
   const ai = useAi();
   const { projects, selectProject } = useWorkspace();
+  const connected = !!ai.config?.config;
   return (
     <>
       <section className="welcome">
         <h2>Welcome. Let’s plan your PCB.</h2>
         <p>
-          Describe your product. The app then guides you through 8 stages, from requirements to a
-          final engineering package. You make every decision.
+          You describe the product. The AI does the work in 8 stages, from the requirements to the
+          final engineering package. You check each result and approve it.
         </p>
-        <Button asChild variant="primary" size="large">
-          <Link to="/requirements">
-            <FileText size={18} aria-hidden="true" />
-            Describe your product
-          </Link>
-        </Button>
+        <ol className="welcome-steps">
+          <li className={connected ? 'welcome-done' : ''}>
+            <span>{connected ? <Check size={18} aria-label="Done" /> : 1}</span>
+            <div>
+              <strong>Connect your AI model</strong>
+              <p>
+                {connected
+                  ? `Connected: ${ai.config!.config!.model}`
+                  : 'You need an API key from OpenAI, Claude, Gemini or another service. Ollama on your computer needs no key.'}
+              </p>
+            </div>
+            <Button asChild variant={connected ? 'secondary' : 'primary'}>
+              <Link to="/ai-settings">
+                <Sparkles size={16} aria-hidden="true" />
+                {connected ? 'Change' : 'Connect AI'}
+              </Link>
+            </Button>
+          </li>
+          <li>
+            <span>2</span>
+            <div>
+              <strong>Describe your product</strong>
+              <p>Write in your own words. The AI starts from this text.</p>
+            </div>
+            <Button asChild variant={connected ? 'primary' : 'secondary'}>
+              <Link to="/requirements">
+                <FileText size={16} aria-hidden="true" />
+                Describe your product
+              </Link>
+            </Button>
+          </li>
+          <li>
+            <span>3</span>
+            <div>
+              <strong>Check and approve</strong>
+              <p>The AI stops after each stage and shows you what it prepared.</p>
+            </div>
+          </li>
+        </ol>
       </section>
       <div className="welcome-options">
-        <Panel title="Connect AI (optional)">
-          <p>
-            {ai.config?.config
-              ? 'An AI model is set up. It can draft requirements from your text.'
-              : 'With your own API key, AI can draft requirements from your text. You can also add them yourself.'}
-          </p>
-          <Button asChild>
-            <Link to="/ai-settings">
-              <Sparkles size={16} aria-hidden="true" />
-              {ai.config?.config ? 'Check the AI connection' : 'Connect AI'}
-            </Link>
-          </Button>
-        </Panel>
         <Panel title="Look at an example">
           <p>Open a demo project with sample data. You cannot break anything in it.</p>
           <Button onClick={() => selectProject(DEMO_PROJECT_ID)}>

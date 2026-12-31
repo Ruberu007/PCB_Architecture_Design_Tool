@@ -1,3 +1,4 @@
+import { AssistantBar } from '../../assistant/AssistantPanel';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -139,7 +140,7 @@ export function AppShell() {
                       ? 'Connection problem'
                       : ai.config?.config
                         ? 'Saved, not tested yet'
-                        : 'Optional. Select to connect'}
+                        : 'Select to connect'}
             </small>
           </div>
         </Link>
@@ -286,6 +287,7 @@ export function AppShell() {
         )}
         <div className="page-content" key={selectedId}>
           <StageGate key={currentPath} path={currentPath}>
+            <AssistantBar />
             <Outlet />
           </StageGate>
         </div>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { comparisonApi } from '../api/comparison';
 import { completenessApi } from '../api/completeness';
@@ -69,6 +69,19 @@ async function load(id: string, signal: AbortSignal): Promise<ProgressData> {
   };
 }
 
+const merge = (previous: ProgressData, next: ProgressData): ProgressData => ({
+  requirements: next.requirements ?? previous.requirements,
+  comparison: next.comparison ?? previous.comparison,
+  functional: next.functional ?? previous.functional,
+  power: next.power ?? previous.power,
+  components: next.components ?? previous.components,
+  selection: next.selection ?? previous.selection,
+  verification: next.verification ?? previous.verification,
+  completeness: next.completeness ?? previous.completeness,
+  traceability: next.traceability ?? previous.traceability,
+  diagrams: next.diagrams ?? previous.diagrams,
+});
+
 /** Reads the existing workspaces to show progress. Reloads after a save and on page changes. */
 export function StageProgressProvider({ children }: { children: ReactNode }) {
   const { project, isDemo, loading: projectsLoading, error } = useWorkspace();
@@ -76,25 +89,51 @@ export function StageProgressProvider({ children }: { children: ReactNode }) {
   const live = !runtime.demoMode && !isDemo;
   const projectId = live ? project?.id || null : null;
   const [snapshot, setSnapshot] = useState<{ id: string; data: ProgressData } | null>(null);
-  const [saves, setSaves] = useState(0);
-  useEffect(() => {
-    const saved = () => setSaves((v) => v + 1);
-    window.addEventListener(SAVED_EVENT, saved);
-    return () => window.removeEventListener(SAVED_EVENT, saved);
-  }, []);
+  /** Asks for a new load. A load that is already running finishes first, so a series of saves
+   * by the assistant cannot keep the progress marks away. */
+  const request = useRef<() => void>(() => {});
   useEffect(() => {
     if (!projectId) return;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      void load(projectId, controller.signal).then((data) => {
-        if (!controller.signal.aborted) setSnapshot({ id: projectId, data });
-      });
-    }, REFRESH_DELAY);
+    let timer = 0;
+    let busy = false;
+    let again = false;
+    const reload = () => {
+      if (busy) {
+        again = true;
+        return;
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        busy = true;
+        void load(projectId, controller.signal).then((data) => {
+          busy = false;
+          if (controller.signal.aborted) return;
+          // A save during the load can make single answers fail. Keep the earlier ones until the
+          // next load, which has already been requested.
+          const refresh = again;
+          setSnapshot((previous) => ({
+            id: projectId,
+            data: refresh && previous?.id === projectId ? merge(previous.data, data) : data,
+          }));
+          if (again) {
+            again = false;
+            reload();
+          }
+        });
+      }, REFRESH_DELAY);
+    };
+    request.current = reload;
+    reload();
+    window.addEventListener(SAVED_EVENT, reload);
     return () => {
+      request.current = () => {};
+      window.removeEventListener(SAVED_EVENT, reload);
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [projectId, saves, pathname]);
+  }, [projectId]);
+  useEffect(() => request.current(), [pathname]);
 
   const value = useMemo(() => {
     // Without a project list we cannot tell whether a project exists.

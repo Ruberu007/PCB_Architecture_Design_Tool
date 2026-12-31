@@ -271,6 +271,7 @@ impl AiProvider for PowerAi {
     }
     async fn structured(&self, r: StructuredRequest<'_>) -> Result<AiResponse, ProviderError> {
         assert!(r.system_prompt.contains("untrusted"));
+        let context: Value = serde_json::from_str(r.prompt).unwrap();
         let templates: Value =
             serde_json::from_str(include_str!("../../domain/schema/power-templates.json")).unwrap();
         let mode = self.0.load(Ordering::SeqCst);
@@ -279,7 +280,26 @@ impl AiProvider for PowerAi {
         let mut v =
             json!({"records":[{"key":"proposal_source","entity":{"kind":"SOURCE","input":input}}]});
         match mode {
-            1 => v["records"][0]["entity"]["input"]["voltage"]["nominal"]["value"] = json!(5.),
+            1 => {
+                // A value that claims to be evidence must still be saved as an AI estimate.
+                let q = &mut v["records"][0]["entity"]["input"]["voltage"]["nominal"];
+                q["value"] = json!(5.);
+                q["origin"] = json!("ENGINEER_ENTERED");
+                q["rationale"] = json!("USB supply");
+            }
+            8 => {
+                // The first answer is refused; the second one follows the given reason.
+                if context["previous_answer_was_refused_because"].is_null() {
+                    v["records"][0]["entity"]["input"]["evidence_ids"] = json!(["EVID-999"]);
+                } else {
+                    assert!(
+                        context["previous_answer_was_refused_because"]
+                            .as_str()
+                            .unwrap()
+                            .contains("evidence")
+                    );
+                }
+            }
             2 => v["records"][0]["entity"]["input"]["evidence_ids"] = json!(["EVID-999"]),
             3 => {
                 let mut load = templates["LOAD"].clone();
@@ -306,7 +326,7 @@ impl AiProvider for PowerAi {
     }
 }
 #[tokio::test]
-async fn ai_proposals_are_atomic_unknown_unapproved_and_errors_redacted() {
+async fn ai_proposals_are_atomic_labelled_unapproved_and_errors_redacted() {
     let mut f = ready().await;
     seed(&f).await;
     let mode = Arc::new(AtomicUsize::new(0));
@@ -321,7 +341,7 @@ async fn ai_proposals_are_atomic_unknown_unapproved_and_errors_redacted() {
         Arc::new(PowerAi(mode.clone())),
     ));
     let count = pw(&f).await["records"].as_array().unwrap().len();
-    for m in 1..=7 {
+    for m in 2..=7 {
         mode.store(m, Ordering::SeqCst);
         let (s, v) = call(&f, "POST", "power-architecture/suggest", Value::Null).await;
         assert_ne!(s, StatusCode::OK, "{m}: {v}");
@@ -336,6 +356,17 @@ async fn ai_proposals_are_atomic_unknown_unapproved_and_errors_redacted() {
     assert_eq!(r["origin"], "AI_SUGGESTED");
     assert_eq!(r["entity"]["input"]["name"], "proposal_source");
     assert!(r["entity"]["input"]["voltage"]["nominal"]["value"].is_null());
+    for (m, value) in [(8, Value::Null), (1, json!(5.))] {
+        mode.store(m, Ordering::SeqCst);
+        let (s, v) = call(&f, "POST", "power-architecture/suggest", Value::Null).await;
+        assert_eq!(s, StatusCode::OK, "{v}");
+        let w = pw(&f).await;
+        let r = w["records"].as_array().unwrap().last().unwrap();
+        let q = &r["entity"]["input"]["voltage"]["nominal"];
+        assert_eq!(q["value"], value);
+        assert_eq!(q["origin"], "AI_SUGGESTED");
+        assert_eq!(r["status"], "PENDING_REVIEW");
+    }
 }
 #[tokio::test]
 async fn evidence_values_units_revisions_and_foreign_project_are_enforced() {

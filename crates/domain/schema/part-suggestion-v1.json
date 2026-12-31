@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "manufacturer": { "type": "string" },
+          "manufacturer_part_number": { "type": "string" },
+          "description": { "type": "string" },
+          "category": { "type": "string" },
+          "package": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "product_url": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "datasheet_url": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "reason": { "type": "string" }
+        },
+        "required": [
+          "manufacturer",
+          "manufacturer_part_number",
+          "description",
+          "category",
+          "package",
+          "product_url",
+          "datasheet_url",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["parts"],
+  "additionalProperties": false
+}

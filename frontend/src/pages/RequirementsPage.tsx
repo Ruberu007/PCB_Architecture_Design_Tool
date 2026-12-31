@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAssistant } from '../assistant/assistant-context';
 import { useAi } from '../hooks/ai-context';
 import { useState, type FormEvent } from 'react';
 import { Copy, Save, Sparkles, Eraser, History } from 'lucide-react';
@@ -16,6 +17,8 @@ export function RequirementsPage() {
   const ai = useAi();
   const workspace = useWorkspace();
   const session = useRequirementWorkspace();
+  const assistant = useAssistant();
+  const navigate = useNavigate();
   const { draft, updateDraft, isDemo } = workspace;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -59,8 +62,13 @@ export function RequirementsPage() {
     } else if (saved) void saveChanges('Changes saved.');
     else
       void store(
-        () => workspace.createProject(draft),
-        'Project created. Next, turn your text into a requirement list.',
+        async () => {
+          const project = await workspace.createProject(draft);
+          if (!aiReady) return;
+          assistant.start(project.id);
+          navigate('/');
+        },
+        aiReady ? '' : 'Project created. Next, connect your AI model.',
       );
   }
   const copy = () =>
@@ -154,7 +162,9 @@ export function RequirementsPage() {
                         ? 'Save changes'
                         : isDemo
                           ? 'Save draft'
-                          : 'Create project'}
+                          : aiReady
+                            ? 'Create project and start the AI'
+                            : 'Create project'}
                   </Button>
                 )}
                 {saved && workspace.draftChanged && (
@@ -184,10 +194,10 @@ export function RequirementsPage() {
               {error}
             </p>
           )}
-          {saved && !aiReady && !ai.loading && (
+          {!isDemo && !aiReady && !ai.loading && (
             <div className="engineering-note">
-              <strong>AI is not connected.</strong> <Link to="/ai-settings">Connect AI</Link> to
-              turn this text into requirements, or add them yourself in the{' '}
+              <strong>AI is not connected.</strong> <Link to="/ai-settings">Connect AI</Link>, so
+              that it can write the requirements from this text. By hand, use the{' '}
               <Link to="/engineering-requirements">requirement list</Link>.
             </div>
           )}

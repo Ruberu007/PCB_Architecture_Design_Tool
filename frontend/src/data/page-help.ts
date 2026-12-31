@@ -8,7 +8,7 @@ export const pageHelp: Record<string, PageHelp> = {
     steps: [
       'Enter a project name and describe the product.',
       'Select “Create project”.',
-      'Select “Analyze requirements” to let AI draft the list, or add requirements yourself in the requirement list.',
+      'Select “Create project and start the AI”. The AI writes the requirement list, and you approve it on the Home page.',
     ],
     words: [
       ['Requirement', 'One thing the product must do, or a limit it must respect.'],

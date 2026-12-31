@@ -126,7 +126,7 @@ export const navigation = [
     path: '/ai-settings',
     label: 'AI connection',
     title: 'AI connection',
-    description: 'Connect an AI model with your own API key. The app also works without AI.',
+    description: 'Connect your AI model. It prepares every stage, and you approve the result.',
     icon: Settings2,
     group: 'system',
   },

@@ -900,3 +900,6 @@ async fn immutable_traceability_baseline_reopens_versions_and_exports_historical
 
 #[path = "support/diagrams_flow.rs"]
 mod diagram_tests;
+
+#[path = "support/assistant_flow.rs"]
+mod assistant_tests;

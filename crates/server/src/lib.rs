@@ -1,3 +1,4 @@
+pub mod assistant;
 pub mod comparison;
 pub mod completeness;
 pub mod components;
@@ -130,6 +131,7 @@ pub fn app(state: AppState) -> Router {
             header::HeaderName::from_static("x-pcb-client"),
         ]);
     Router::new()
+        .merge(assistant::routes())
         .merge(research::routes())
         .merge(comparison::routes())
         .merge(functional::routes())

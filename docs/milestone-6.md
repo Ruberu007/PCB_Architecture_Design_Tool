@@ -65,9 +65,9 @@ Fingerprints include upstream requirement/evidence/selection/functional state, f
 
 ## AI boundary
 
-The existing provider interface receives a dedicated untrusted-data system instruction, current functional baseline, approved requirements/evidence and existing records. Closed schema validation, bounded context (96,000 prompt bytes), a 30-second timeout and the existing shared AI concurrency gate apply. Temporary keys are resolved into backend IDs in one transaction. Invalid output rolls back the entire proposal and its counters.
+The existing provider interface receives a dedicated untrusted-data system instruction, current functional baseline, approved requirements/evidence and existing records. Closed schema validation, bounded context (96,000 prompt bytes), a 150-second timeout and the existing shared AI concurrency gate apply. Temporary keys are resolved into backend IDs in one transaction. Invalid output rolls back the entire proposal and its counters.
 
-AI may propose typed concepts and assumptions. All proposed electrical quantity values must be null. Records enter PENDING_REVIEW with AI_SUGGESTED provenance. AI cannot patch existing inputs, write calculation outputs, approve a baseline or select parts. Provider errors use the existing redacted error boundary. No paid provider was used for tests. Native adapters unavailable in earlier milestones remain unavailable.
+AI may propose typed concepts and assumptions. Proposed electrical quantity values may be planning estimates. The backend always stores them with AI_SUGGESTED origin, whatever origin the model claims, and records enter PENDING_REVIEW. A runtime target is copied from the linked approved requirement, never from the model. (Until December 2026, AI values had to be null.) A refused proposal is requested once more with the reason. AI cannot patch existing inputs, write calculation outputs, approve a baseline or select parts. Provider errors use the existing redacted error boundary. No paid provider was used for tests. Native adapters unavailable in earlier milestones remain unavailable.
 
 ## Persistence and API
 

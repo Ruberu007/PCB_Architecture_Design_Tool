@@ -1,10 +1,10 @@
 # PCB Architect AI
 
-Plan a PCB step by step, from a product description to a final engineering package.
+Plan a PCB with AI, from a product description to a final engineering package.
 
-You write what the product must do. The app guides you through 8 stages: requirements, architecture, functional blocks, power, parts, checks and diagrams. AI can suggest drafts, but **you make every decision**.
+You write what the product must do. **The AI does the work in every stage. You check the result and approve it.**
 
-![Home page with the next step and all stages](docs/images/readme/home.png)
+![The AI prepared the requirements and waits for approval](docs/images/readme/approve-requirements.png)
 
 > **Approved does not mean verified.** Your approval is a decision, not an engineering test. An AI answer never verifies anything. Unknown values stay "Unknown" until you enter them.
 
@@ -28,16 +28,16 @@ flowchart LR
   D --> E[5 · Verification] --> F[6 · Traceability] --> G[7 · Diagrams] --> H[8 · Final package]
 ```
 
-| Stage | What you do | Result |
+| Stage | What the AI and the app do | What you approve |
 | --- | --- | --- |
-| **1. Requirements** | Describe the product. Check and approve each requirement. | Approved requirement list |
-| **2. Architecture** | Collect manufacturer references (optional). Compare at least two architectures and select one. | Selected architecture |
-| **3. System design** | Define functional blocks. Plan power sources, rails and loads. | Approved blocks, power budget and battery estimate |
-| **4. Components** | Find candidate parts, compare them and choose the final parts. | Approved part selection |
-| **5. Verification** | Check each requirement against evidence. Look for missing hardware. | Verification report |
-| **6. Traceability** | Follow each requirement to its block, part, evidence and check. | Traceability matrix, as CSV or JSON |
-| **7. Diagrams** | Create, arrange and approve five system diagrams. | Diagrams as SVG, PNG, JSON or CSV |
-| **8. Final package** | Approve the final architecture and download it. | Engineering package as PDF, ZIP or JSON |
+| **1. Requirements** | The AI turns your text into a requirement list. | The requirements |
+| **2. Architecture** | The AI designs two architectures and compares them. | One architecture |
+| **3. System design** | The AI writes the functional blocks and estimates the power values. The app calculates the power budget and battery run time. | The blocks, the power values and the power result |
+| **4. Components** | The AI proposes real parts. The app looks for each exact part number in an official document. | The parts, and your final choice |
+| **5. Verification** | Rules in the app check each requirement and look for missing hardware. The AI writes the reason, risk and next action for each open point. | The report and each accepted risk |
+| **6. Traceability** | The app follows each requirement to its block, part and check. | The result and each accepted risk |
+| **7. Diagrams** | The app draws five system diagrams. | The diagrams |
+| **8. Final package** | The app writes the report and all files. | The PDF, ZIP and JSON package |
 
 A stage opens when the stages before it are finished. If you change an earlier stage, the app asks you to review the later stages again. It does not delete your work.
 
@@ -61,7 +61,7 @@ npm run dev
 
 **3. Open <http://127.0.0.1:5173> in your browser.**
 
-You do not need an API key to start. Your projects are saved on your computer in `data/pcb-architect.db`.
+You need an AI model for the automatic work. See [Connect an AI model](#connect-an-ai-model). Your projects are saved on your computer in `data/pcb-architect.db`.
 
 ![Welcome page for a new user](docs/images/readme/welcome.png)
 
@@ -78,34 +78,45 @@ You do not need an API key to start. Your projects are saved on your computer in
 
 ## Your first project
 
-1. On the home page, select **Describe your product**. Write in your own words, then select **Create project**.
-2. Turn the text into requirements. Use AI, or add them yourself.
-3. Open **Requirement list**. Check each requirement, then approve or reject it. You can approve several together.
-4. Go back to **Home**. The blue box always shows your next step.
+1. On the home page, select **Connect AI** and add your key.
+2. Select **Describe your product**. Write in your own words, then select **Create project and start the AI**.
+3. Wait for the AI. One answer can take up to two minutes.
+4. Check what the AI prepared. Untick what you do not want, then approve. The AI goes to the next stage by itself.
+5. Repeat step 4 until the final package is ready.
 
-Each stage page has a **Help** button that explains the page in simple words.
+You can stop at any time. Later, select **Let the AI do it** on the home page to continue.
 
-**Requirement list:** check every requirement before you approve it.
+![Home page with the next step and all stages](docs/images/readme/home.png)
 
-![Requirement list with approved requirements](docs/images/readme/requirements.png)
+**Power values** from the AI are estimates. They keep the label "AI estimate" until you approve them. Please check them.
 
-**Power architecture:** the app calculates average and peak power from your inputs.
+![Power inputs with the label AI estimate](docs/images/readme/approve-power.png)
+
+**Parts:** an AI can invent a part number. You can approve a part only when the app finds its exact number in an official document.
+
+![Part list with one invented part that cannot be approved](docs/images/readme/approve-parts.png)
+
+**Warnings:** failed checks and critical points are never ticked for you. Tick one only if you accept its risk. Otherwise, open the stage and correct the design.
+
+**Power architecture:** the app calculates average and peak power from the approved values.
 
 ![Power architecture page with calculated power](docs/images/readme/power.png)
 
 **System diagrams:** the app draws diagrams from your approved data. This one shows power distribution.
 
-![Power distribution diagram from source to load](docs/images/readme/power-diagram.png)
+![Power distribution diagram from the battery to two loads](docs/images/readme/power-diagram.png)
 
-**Final package:** approve the architecture, create the package and download it.
+**Final package:** download the report, diagrams and project data.
 
-![Final package page with download buttons](docs/images/readme/final-package.png)
+![Final package page](docs/images/readme/final-package.png)
 
-*The screenshots use example projects. The values are not real manufacturer data.*
+You can also do every stage by hand. Select **Do it by hand**, or open a stage in the menu. Each stage page has a **Help** button.
+
+*The screenshots use a practice AI and an example project. The part numbers and values are not real.*
 
 ## Connect an AI model
 
-AI is optional. It can draft requirements and suggest architectures, blocks and power plans. Every suggestion is a draft that you must review.
+The AI does the work, so connect a model first. Every AI result is a draft until you approve it. Use a strong model that supports structured output: weak models make more mistakes in the power and block stages.
 
 1. Open **Settings → AI connection**.
 2. Choose your provider and paste your API key.
@@ -127,15 +138,15 @@ AI is optional. It can draft requirements and suggest architectures, blocks and 
 
 - The key stays in the server's memory while the app is running. After a restart, enter it again.
 - The key is never saved to the database, shown again or written to logs.
-- AI requests send your project text to the provider you choose.
-- Your provider can charge you for requests. The connection test is also a small request.
+- AI requests send your project text and engineering data to the provider you choose.
+- Your provider can charge you for requests. A complete project needs many requests: about 20 in our small example with three parts, and more for a larger product.
 
 <details>
 <summary>Technical details</summary>
 
 - The endpoint must support non-streaming `POST <base_url>/chat/completions`. Anthropic and Gemini use their official OpenAI-compatible addresses. `CUSTOM` is listed but is not available yet.
 - The connection test asks for one word and stops at 1,024 tokens. It sends `max_completion_tokens` to OpenAI and `max_tokens` to other providers. If the endpoint refuses that field, it retries once without a limit.
-- Structured analysis waits up to 150 seconds.
+- One AI answer can take up to 150 seconds. If an architecture, block or power answer breaks a rule, the app asks once more and tells the AI what was wrong.
 - The default answer format is strict JSON schema. If your endpoint supports only JSON object mode, change it in **Advanced settings**. Anthropic accepts only strict JSON schema. The server checks every answer in both modes and does not save an invalid one.
 - Saving replaces the whole AI configuration. The app keeps the stored key when only the model or answer format changes (`keep_api_key`). A new provider or address always needs the key again. Through the API, an empty key without `keep_api_key` clears it.
 - `GET /api/ai/config` returns only `has_api_key`, never the key. Clearing the key from memory is best effort. It does not protect against memory inspection or copies made by HTTP libraries.
@@ -241,12 +252,15 @@ The tests use separate databases and local mock providers. You do not need a rea
 
 - **Linux:** the normal tests need no extra setup. Only the sample servers (`milestone…_smoke`, `serve_…_fixture`) write to `/private/tmp`, a macOS folder. Create it before you start them: `sudo mkdir -p -m 1777 /private/tmp`.
 - **Desktop app:** it is not part of the main Rust workspace. Build the frontend, then run `cargo check --manifest-path desktop/Cargo.toml`.
+- **Test the AI flow without a real key:** run `cargo test -p pcb-server --test traceability serve_assistant_fixture -- --ignored --nocapture`. It starts a server with practice datasheets on port 3143. Then connect any local mock AI.
 - **Sample power projects:** run `cargo run -p pcb-server --example milestone6_smoke --locked`. Then, in `frontend`, run `VITE_API_BASE_URL=http://127.0.0.1:3137 npm run dev`.
 
 ## Current limits
 
 - The app plans the design. It does not draw a schematic or PCB layout, and it does not replace electrical testing.
-- Automatic part search needs a Brave Search key. Without it, add parts with **Manual Import**.
+- Without a Brave Search key, the AI proposes part numbers and web addresses from its own knowledge. A new part, or a changed address, may not be found. Then add the part with **Manual Import**.
+- Manufacturer references in stage 2 are optional and are not automatic without a Brave Search key.
+- The AI cannot verify hardware. Rules in the app check the evidence, and most requirements stay "Not verified" until you test a prototype.
 - The automated tests use mock AI providers, not paid ones.
 - A complete wearable or data acquisition (DAQ) project with real parts has not been checked from start to finish. See the [Milestone 12 report](docs/milestone-12-report.md).
 - The app is for one local user. It has no login, so an engineer name is a note, not proof of identity.
@@ -255,7 +269,7 @@ The tests use separate databases and local mock providers. You do not need a rea
 
 ## Documentation
 
-**Start here:** [Architecture](docs/architecture.md) · [API](docs/api.md) · [Frontend](docs/frontend.md) · [Test results](docs/validation.md) · [Milestone overview](docs/milestones.md)
+**Start here:** [AI assistant](docs/ai-assistant.md) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Frontend](docs/frontend.md) · [Test results](docs/validation.md) · [Milestone overview](docs/milestones.md)
 
 | Topic | Guide | Report |
 | --- | --- | --- |

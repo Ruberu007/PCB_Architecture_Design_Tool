@@ -1,6 +1,6 @@
 use super::*;
 use ai_providers::{AiProvider, StructuredRequest};
-use std::{sync::Arc, time::Duration};
+use std::sync::Arc;
 async fn provider(s: &AppState) -> Result<(Arc<dyn AiProvider>, String, String), ApiError> {
     let active = s.ai.read().await;
     let a = active.as_ref().ok_or_else(|| {
@@ -30,7 +30,7 @@ async fn structured(ai: &dyn AiProvider, prompt: Value, schema: &str) -> Result<
     }
     let schema: Value = serde_json::from_str(schema).expect("checked schema");
     let response = tokio::time::timeout(
-        Duration::from_secs(30),
+        ai_providers::STRUCTURED_TIMEOUT,
         ai.structured(StructuredRequest {
             system_prompt: include_str!("../prompts/architecture-v1.txt"),
             prompt: &text,
@@ -73,7 +73,24 @@ pub async fn generate(s: &AppState, p: Uuid) -> Result<String, ApiError> {
             "Approve requirements before generating candidates",
         ));
     }
-    let output=structured(ai.as_ref(),json!({"task":"Suggest one unverified architecture candidate using the supplied evidence, capabilities only; no component selection","context":input_context(&c)}),include_str!("../../../domain/schema/system-architecture-v1.json")).await?;
+    let mut feedback = None;
+    loop {
+        match propose(s, p, ai.as_ref(), &c, feedback.as_deref()).await {
+            Err(e) if feedback.is_none() && e.1 == "INVALID_ARCHITECTURE_ANALYSIS" => {
+                feedback = Some(e.2);
+            }
+            result => return result,
+        }
+    }
+}
+async fn propose(
+    s: &AppState,
+    p: Uuid,
+    ai: &dyn AiProvider,
+    c: &Context,
+    feedback: Option<&str>,
+) -> Result<String, ApiError> {
+    let output=structured(ai,json!({"task":"Suggest one unverified architecture candidate using the supplied evidence, capabilities only; no component selection. When existing_candidates is not empty, propose a clearly different approach with a different name","existing_candidates":c.workspace.architectures.iter().filter(|a|!matches!(a.status,SystemStatus::Rejected|SystemStatus::Superseded)).map(|a|json!({"name":a.name,"description":a.description})).collect::<Vec<_>>(),"previous_answer_was_refused_because":feedback,"context":input_context(c)}),include_str!("../../../domain/schema/system-architecture-v1.json")).await?;
     let mut input: ArchitectureInput = serde_json::from_value(output).map_err(|_| invalid())?;
     if !matches!(
         input.architecture_type,
@@ -84,7 +101,13 @@ pub async fn generate(s: &AppState, p: Uuid) -> Result<String, ApiError> {
     input.assumptions.push(
         "AI-proposed system integration and all unsourced capabilities remain NOT_VERIFIED".into(),
     );
-    ArchitectureService::validate(&input, &c).map_err(|_| invalid())?;
+    ArchitectureService::validate(&input, c).map_err(|e| {
+        ApiError(
+            StatusCode::BAD_GATEWAY,
+            "INVALID_ARCHITECTURE_ANALYSIS",
+            format!("The AI answer was refused: {}. Nothing was saved", e.2),
+        )
+    })?;
     s.store
         .save_system(
             p,
