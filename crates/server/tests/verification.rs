@@ -1,6 +1,9 @@
 #[path = "support/research_fixture.rs"]
 #[allow(dead_code)]
 mod support;
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use support::*;
 fn block(name: &str) -> Value {
     json!({"name":name,"description":"Functional concept; no IC selected","category":"GNSS","roles":["PRIMARY_FUNCTION"],"necessity":"REQUIRED","integration":"UNDECIDED","integrated_into":null,"parent_block_id":null,"reason":"Approved GNSS requirement and explicit engineer allocation","requirement_ids":["REQ-001"],"evidence_ids":["EVID-001"],"capability_ids":[],"assumptions":["Antenna and electrical compatibility need review"],"limitations":[]})
@@ -483,10 +486,7 @@ async fn run_verify(f: &Fixture, affected: bool) -> Value {
 }
 #[tokio::test]
 async fn plans_runs_coverage_reviews_exceptions_baseline_and_staleness() {
-    let file = format!(
-        "/private/tmp/pcb-m9-persistence-{}.db",
-        uuid::Uuid::new_v4()
-    );
+    let file = temp_database::path("pcb-m9-persistence");
     let url = format!("sqlite://{file}?mode=rwc");
     let mut f = verification_ready_at(&url).await;
     let upstream = pw(&f).await["fingerprint"].clone();

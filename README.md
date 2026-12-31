@@ -239,7 +239,7 @@ npm run build
 
 The tests use separate databases and local mock providers. You do not need a real API key.
 
-- **Linux:** some server tests write to `/private/tmp`, a macOS folder. Create it first: `sudo mkdir -p -m 1777 /private/tmp`.
+- **Linux:** the normal tests need no extra setup. Only the sample servers (`milestone…_smoke`, `serve_…_fixture`) write to `/private/tmp`, a macOS folder. Create it before you start them: `sudo mkdir -p -m 1777 /private/tmp`.
 - **Desktop app:** it is not part of the main Rust workspace. Build the frontend, then run `cargo check --manifest-path desktop/Cargo.toml`.
 - **Sample power projects:** run `cargo run -p pcb-server --example milestone6_smoke --locked`. Then, in `frontend`, run `VITE_API_BASE_URL=http://127.0.0.1:3137 npm run dev`.
 

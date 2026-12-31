@@ -1046,13 +1046,13 @@ impl FunctionalDecompositionService {
                 .input
                 .parent_block_id
                 .as_deref()
-                .map(&resolve)
+                .map(resolve)
                 .transpose()?;
             b.input.integrated_into = b
                 .input
                 .integrated_into
                 .as_deref()
-                .map(&resolve)
+                .map(resolve)
                 .transpose()?;
             b.input.validate().map_err(bad)?;
             if !names.insert(b.input.name.trim().to_lowercase())

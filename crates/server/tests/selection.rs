@@ -1,6 +1,9 @@
 #[path = "support/research_fixture.rs"]
 #[allow(dead_code)]
 mod support;
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use support::*;
 fn block(name: &str) -> Value {
     json!({"name":name,"description":"Functional concept; no IC selected","category":"GNSS","roles":["PRIMARY_FUNCTION"],"necessity":"REQUIRED","integration":"UNDECIDED","integrated_into":null,"parent_block_id":null,"reason":"Approved GNSS requirement and explicit engineer allocation","requirement_ids":["REQ-001"],"evidence_ids":["EVID-001"],"capability_ids":[],"assumptions":["Antenna and electrical compatibility need review"],"limitations":[]})
@@ -736,10 +739,7 @@ async fn ai_is_advisory_rejects_invented_references_and_cannot_mutate_selection(
 }
 #[tokio::test]
 async fn approved_component_revision_and_frozen_evidence_survive_database_reopening() {
-    let path = format!(
-        "/private/tmp/pcb-selection-test-{}.db",
-        uuid::Uuid::new_v4()
-    );
+    let path = temp_database::path("pcb-selection-test");
     let url = format!("sqlite://{path}");
     let f = selection_ready_at(&url).await;
     create_choice(&f).await;
@@ -768,7 +768,7 @@ async fn approved_component_revision_and_frozen_evidence_survive_database_reopen
     );
     drop(app);
     drop(f);
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 #[tokio::test]
 async fn concurrent_human_approvals_create_one_revision_and_return_controlled_errors() {
