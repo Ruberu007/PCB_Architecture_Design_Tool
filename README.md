@@ -11,7 +11,8 @@ You write what the product must do. **The AI does the work in every stage. You c
 ## Contents
 
 - [What the app does](#what-the-app-does)
-- [Quick start](#quick-start)
+- [Install the app](#install-the-app)
+- [Run from the source code](#run-from-the-source-code)
 - [Your first project](#your-first-project)
 - [Connect an AI model](#connect-an-ai-model)
 - [Other ways to run it](#other-ways-to-run-it)
@@ -41,7 +42,34 @@ flowchart LR
 
 A stage opens when the stages before it are finished. If you change an earlier stage, the app asks you to review the later stages again. It does not delete your work.
 
-## Quick start
+## Install the app
+
+The app works on **macOS, Windows and Linux**. You do not need Rust, Node.js or a terminal. The app has its own window and starts its own server.
+
+| Your computer | File to install |
+| --- | --- |
+| Windows 10 or 11 (64-bit) | `PCB Architect AI_…_x64-setup.exe` (or the `.msi` file) |
+| Mac with Apple chip (M1 or newer), macOS 12 or newer | `PCB Architect AI_…_aarch64.dmg` |
+| Mac with Intel chip, macOS 12 or newer | `PCB Architect AI_…_x64.dmg` |
+| Ubuntu 22.04, Debian 12 or newer | `PCB Architect AI_…_amd64.deb` |
+| Fedora or other RPM systems | `PCB Architect AI-….x86_64.rpm` |
+| Other Linux systems | `PCB Architect AI_…_amd64.AppImage` |
+
+**Where to get the files:** open [Installers for macOS, Windows and Linux](https://github.com/Ruberu007/PCB_Architecture_Design_Tool/actions/workflows/native-installers.yml), select the newest run with a green check, then download the file for your system under **Artifacts**. You must be signed in to GitHub. GitHub keeps the files for 90 days. To make new files, select **Run workflow**.
+
+**The first start**
+
+The files are not signed with a paid developer certificate, so your computer warns you once:
+
+- **Windows:** if "Windows protected your PC" appears, select **More info → Run anyway**.
+- **macOS:** open the `.dmg` file, accept the license and drag the app to **Applications**. Open it once and close the warning. Then open **System Settings → Privacy & Security** and select **Open Anyway**.
+- **Linux AppImage:** make the file executable first: `chmod +x *.AppImage`.
+
+Install only files that you downloaded from this repository. Each download contains `SHA256SUMS.txt`, so you can check the files.
+
+**Your projects** are saved in the application data folder of your system (`com.pcbarchitect.ai`). They are separate from projects that you made in the browser version. The app makes a backup each time it opens existing projects. **Your API key** is saved in the password store of your computer, so you enter it only once.
+
+## Run from the source code
 
 **You need:** stable [Rust](https://rustup.rs) (edition 2024, developed with Rust 1.96), [Node.js 24 LTS](https://nodejs.org) and npm.
 
@@ -120,8 +148,8 @@ The AI does the work, so connect a model first. Every AI result is a draft until
 
 1. Open **Settings → AI connection**.
 2. Choose your provider and paste your API key.
-3. Type the exact model name from your provider's model page.
-4. Select **Save and test connection**.
+3. Type the exact model name from your provider's model page. **List models** shows the names that your key can use.
+4. Select **Save and test connection**. The app checks that the model answers, and that it can give the structured format that the app needs.
 
 ![AI connection page](docs/images/readme/ai-connection.png)
 
@@ -136,7 +164,8 @@ The AI does the work, so connect a model first. Every AI result is a draft until
 
 **Your key and your data**
 
-- The key stays in the server's memory while the app is running. After a restart, enter it again.
+- **Installed app:** the key is saved in Windows Credential Manager, macOS Keychain or the Linux secret service. Select **Remove the key** to delete it.
+- **Browser version:** the key stays in the server's memory. After a restart, enter it again.
 - The key is never saved to the database, shown again or written to logs.
 - AI requests send your project text and engineering data to the provider you choose.
 - Your provider can charge you for requests. A complete project needs many requests: about 20 in our small example with three parts, and more for a larger product.
@@ -144,9 +173,10 @@ The AI does the work, so connect a model first. Every AI result is a draft until
 <details>
 <summary>Technical details</summary>
 
-- The endpoint must support non-streaming `POST <base_url>/chat/completions`. Anthropic and Gemini use their official OpenAI-compatible addresses. `CUSTOM` is listed but is not available yet.
-- The connection test asks for one word and stops at 1,024 tokens. It sends `max_completion_tokens` to OpenAI and `max_tokens` to other providers. If the endpoint refuses that field, it retries once without a limit.
-- One AI answer can take up to 150 seconds. If an architecture, block or power answer breaks a rule, the app asks once more and tells the AI what was wrong.
+- The app supports two protocols: **Responses** (`POST <base_url>/responses`) and **Chat Completions** (`POST <base_url>/chat/completions`). OpenAI starts with Responses. You can change it in **Advanced settings**. Anthropic and Gemini always use Chat Completions at their official OpenAI-compatible addresses. `CUSTOM` is listed but is not available yet. See [provider protocols](docs/provider-protocols.md).
+- The app never changes the address, model, protocol or provider by itself.
+- If a test fails, **Technical details** shows the address, HTTP status and answer of the provider. The key is removed from it.
+- One AI answer can take up to 180 seconds. You can set 5 to 600 seconds in **Advanced settings**. If an architecture, block or power answer breaks a rule, the app asks once more and tells the AI what was wrong.
 - The default answer format is strict JSON schema. If your endpoint supports only JSON object mode, change it in **Advanced settings**. Anthropic accepts only strict JSON schema. The server checks every answer in both modes and does not save an invalid one.
 - Saving replaces the whole AI configuration. The app keeps the stored key when only the model or answer format changes (`keep_api_key`). A new provider or address always needs the key again. Through the API, an empty key without `keep_api_key` clears it.
 - `GET /api/ai/config` returns only `has_api_key`, never the key. Clearing the key from memory is best effort. It does not protect against memory inspection or copies made by HTTP libraries.
@@ -165,9 +195,13 @@ npm ci
 npm run desktop:dev
 ```
 
-The desktop app starts its own server, so stop any other server on port 3030 first. It saves projects in your system's application data folder (`com.pcbarchitect.ai`), separate from the browser version. It does not use `PCB_PORT` or `PCB_DATABASE_URL`.
+This starts the desktop app from the source code. It uses a free port and its own data folder, so it can run next to the browser version. To build an installer for the system you are using:
 
-`npm run desktop:build` creates a program file. It does not create an installer yet.
+```sh
+npm run desktop:build
+```
+
+An installer for macOS can only be built on a Mac, and one for Windows only on Windows. The [installer workflow](.github/workflows/native-installers.yml) builds all of them on GitHub, then installs and starts each one as a test.
 
 ### Demo without a server
 

@@ -1,0 +1,29 @@
+{$PUBLIC_HOST} {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+	}
+	route {
+		# Defense in depth: reject foreign browser origins before authenticated proxying.
+		@foreign expression `{http.request.header.Origin} != "" && {http.request.header.Origin} != "https://{$PUBLIC_HOST}"`
+		respond @foreign "Origin rejected" 403
+		basic_auth {
+			{$PCB_AUTH_USER} {$PCB_AUTH_HASH}
+		}
+		handle /api/* {
+			reverse_proxy 127.0.0.1:3030 {
+				header_up Host 127.0.0.1:3030
+				# Only this authenticated same-origin proxy may translate hosted transport.
+				header_up -Origin
+				header_up -Authorization
+			}
+		}
+		handle {
+			root * /srv/frontend
+			file_server
+		}
+	}
+}

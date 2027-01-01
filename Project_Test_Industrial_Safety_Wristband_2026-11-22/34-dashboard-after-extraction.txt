@@ -1,0 +1,275 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 container (expanded) Secondary Actions: Collapse
+						16 summary Project, Value: on
+							17 text Project
+						18 link Dashboard, Value: tauri://localhost#/
+					19 summary 01. Requirements, Value: off
+						20 text 01. Requirements
+					21 summary 02. Architecture Research, Value: off
+						22 text 02. Architecture Research
+					23 summary 03. System Design, Value: off
+						24 text 03. System Design
+					25 summary 04. Component Engineering, Value: off
+						26 text 04. Component Engineering
+					27 summary 05. Engineering Validation, Value: off
+						28 text 05. Engineering Validation
+					29 summary 06. Traceability, Value: off
+						30 text 06. Traceability
+					31 summary 07. System Diagrams, Value: off
+						32 text 07. System Diagrams
+					33 summary 08. Final Engineering Package, Value: off
+						34 text 08. Final Engineering Package
+					35 summary Settings, Value: off
+						36 text Settings
+				37 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			38 container
+				39 link Project, Value: tauri://localhost#/
+				40 text Industrial Safety Wristband — Test
+				41 text Project
+				42 text Dashboard
+				43 text PROJECT OVERVIEW
+				44 heading Project dashboard, Value: 1
+					45 text Project dashboard
+				46 text Engineering readiness, decisions, and coverage at a glance.
+				47 link Review requirements, Value: tauri://localhost#/requirements
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 heading Engineering health, Value: 2
+					54 text Engineering health
+				55 text Current backend records. Counts describe stored results, not physical hardware validation.
+				56 text Total requirements
+				57 text 63
+				58 text Approved requirements
+				59 text 0
+				60 text Selected component types
+				61 text 0
+				62 text Verification failures
+				63 text 0
+				64 text Approved functional blocks
+				65 text 0
+				66 text Verification PASS
+				67 text 0
+				68 text Verification NOT_VERIFIED
+				69 text 0
+				70 text Traceable / approved requirements
+				71 text 0/0
+				72 text Critical hardware gaps
+				73 text 0
+				74 heading Next recommended action, Value: 2
+					75 text Next recommended action
+				76 text Guidance from available prerequisites; this does not approve engineering decisions.
+				77 heading Review structured requirements, Value: 3
+					78 text Review structured requirements
+				79 text 63 stored requirements await a review decision; unresolved targets remain unverified.
+				80 link Open engineering workspace, Value: tauri://localhost#/engineering-requirements
+				81 text Pending requirement decisions: 63
+				82 heading Recent activity, Value: 2
+					83 text Recent activity
+				84 text Persisted identity and functional-block updates only.
+				85 text No timestamped activity available from these records. Review stage history for other engineering actions.
+				86 heading Final architecture and handoff, Value: 2
+					87 text Final architecture and handoff
+				88 text Diagrams: 0 · Final architecture: Not approved · Latest package: None
+				89 text Handoff readiness: REVIEW_REQUIRED
+				90 link Open final engineering package, Value: tauri://localhost#/final-engineering-package
+				91 text PROJECT / 9432F6CD
+				92 heading Industrial Safety Wristband — Test, Value: 2
+					93 text Industrial Safety Wristband — Test
+				94 text Test project for worker and traveler location tracking, terrestrial connectivity, and satellite emergency messaging. Engineering evaluation only.
+				95 text Requirements review required
+				96 text Unverified
+				97 text CURRENT ENGINEERING STAGE
+				98 text 04 · Architecture comparison
+				99 text Review each stage in its workspace
+				100 text Architecture decisions and unresolved evidence are recorded below.
+				101 heading Hardware Completeness, Value: 2
+					102 text Hardware Completeness
+				103 text Insufficient evidence
+				104 text Confirmed missing: 0 · Unverified dependencies: 0 · Critical open: 0 · Resolved findings: 0
+				105 text Baseline: Not approved
+				106 link Review hardware completeness, Value: tauri://localhost#/verification?view=completeness
+				107 heading Engineering Traceability, Value: 2
+					108 text Engineering Traceability
+				109 text Current coverage: 0/0 · Untraceable: 0 · Orphan components: 0 · Broken links: 0 · Stale links: 0 · Open issues: 0
+				110 text Baseline: Not approved
+				111 link Review engineering traceability, Value: tauri://localhost#/traceability
+				112 heading Requirements, Value: 2
+					113 text Requirements
+				114 text 63
+				115 text structured requirements
+				116 text 0
+				117 text Verified
+				118 text —
+				119 text  Failed
+				120 text 63
+				121 text Not verified
+				122 text 0 engineer approved · approval is not verification
+				123 link Requirement register, Value: tauri://localhost#/engineering-requirements
+				124 heading Architecture, Value: 2
+					125 text Architecture
+				126 text 3
+				127 text system architecture candidates
+				128 description list
+					129 text Comparison status
+					130 text STALE_REVIEW_REQUIRED
+					131 text Architectures evaluated
+					132 text 3
+					133 text Selected by engineer
+					134 text None current
+					135 text Mandatory support
+					136 text Not assessed
+					137 text Open risks
+					138 text 0
+					139 text Score completeness
+					140 text Not assessed
+					141 text Selection status
+					142 text Not selected
+				143 link Compare tradeoffs, Value: tauri://localhost#/architecture-comparison
+				144 heading Functional blocks, Value: 2
+					145 text Functional blocks
+				146 text 0
+				147 text functional concepts · not components
+				148 description list
+					149 text Functional architecture status
+					150 text Selected architecture required / review
+					151 text Approved blocks
+					152 text 0
+					153 text Pending blocks
+					154 text 0
+					155 text Missing capabilities
+					156 text 0
+					157 text Allocation coverage
+					158 text 0 / 0
+					159 text Unresolved critical issues
+					160 text 1
+				161 link Inspect block coverage, Value: tauri://localhost#/functional-blocks
+				162 heading Power architecture, Value: 2
+					163 text Power architecture
+				164 description list
+					165 text Power architecture status
+					166 text NOT_STARTED
+					167 text Power budget completeness
+					168 text NOT_VERIFIED
+					169 text Calculation status
+					170 text NOT_VERIFIED
+					171 text Average power
+					172 text UNKNOWN
+					173 text Peak power
+					174 text UNKNOWN
+					175 text Estimated battery runtime
+					176 text UNKNOWN
+					177 text Required battery runtime
+					178 text UNKNOWN
+					179 text Power warnings
+					180 text 0
+					181 text Approval status
+					182 text NOT_APPROVED
+				183 link Review power architecture, Value: tauri://localhost#/power-architecture
+				184 heading Component research, Value: 2
+					185 text Component research
+				186 description list
+					187 text Functional blocks to investigate
+					188 text 0
+					189 text Blocks researched
+					190 text 0
+					191 text Confirmed component identities
+					192 text 0
+					193 text Candidates found
+					194 text 0
+					195 text Candidates reviewed
+					196 text 0
+					197 text Compatibility failures
+					198 text 0
+					199 text Missing datasheet evidence
+					200 text 0
+					201 text Research status
+					202 text NOT_STARTED
+				203 link Open component recommendations, Value: tauri://localhost#/components
+				204 heading Component selection, Value: 2
+					205 text Component selection
+				206 text 0 selected component types · 0 physical components · No approved baseline
+				207 link Review component architecture, Value: tauri://localhost#/component-selection
+				208 heading Components, Value: 2
+					209 text Components
+				210 text —
+				211 text AI recommended
+				212 text —
+				213 text  Engineer selected
+				214 text —
+				215 text Unassigned blocks
+				216 link Review candidate decisions, Value: tauri://localhost#/component-selection
+				217 heading Engineering workflow, Value: 2
+					218 text Engineering workflow
+				219 text Twelve milestones. Status comes from recorded backend state; unavailable data is explicit.
+				220 container Twelve engineering milestones
+					221 link 01 Natural Language Input Pending review Review evidence and recorded decisions, Value: tauri://localhost#/requirements
+					222 link 02 Structured Requirements Pending review Review evidence and recorded decisions, Value: tauri://localhost#/engineering-requirements
+					223 link 03 Manufacturer References Pending review Review evidence and recorded decisions, Value: tauri://localhost#/reference-architectures
+					224 link 04 Architecture Comparison Pending review Review evidence and recorded decisions, Value: tauri://localhost#/architecture-comparison
+					225 link 05 Functional Architecture Not started Review evidence and recorded decisions, Value: tauri://localhost#/functional-blocks
+					226 link 06 Power Architecture Not started Review evidence and recorded decisions, Value: tauri://localhost#/power-architecture
+					227 link 07 Component Recommendations Not started Review evidence and recorded decisions, Value: tauri://localhost#/components
+					228 link 08 Human Component Selection Not started Review evidence and recorded decisions, Value: tauri://localhost#/component-selection
+					229 link 09 Requirement Verification Not started Review evidence and recorded decisions, Value: tauri://localhost#/verification
+					230 link 10 Hardware Completeness Not started Review evidence and recorded decisions, Value: tauri://localhost#/verification?view=completeness
+					231 link 11 Traceability Not started Review evidence and recorded decisions, Value: tauri://localhost#/traceability
+					232 link 12 System Diagram Not started Review evidence and recorded decisions, Value: tauri://localhost#/system-diagram
+				233 heading Verification summary, Value: 2
+					234 text Verification summary
+				235 text 0/0 evaluated · 0.0% coverage · latest NOT RUN · No approved report
+				236 text PASS
+				237 text 0
+				238 text FAIL
+				239 text 0
+				240 text WARNING
+				241 text 0
+				242 text NOT VERIFIED
+				243 text 0
+				244 link Inspect explained results, Value: tauri://localhost#/verification
+				245 heading Traceability coverage, Value: 2
+					246 text Traceability coverage
+				247 text —
+				248 text complete evidence chains
+				249 text Cross-stage verification traceability has not run.
+				250 link Open traceability matrix, Value: tauri://localhost#/traceability
+				251 heading Engineering attention, Value: 2
+					252 text Engineering attention
+				253 text Open the requirements, research and architecture workspaces for findings. Full system verification has not run.
+				254 container Related engineering workspaces
+					255 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					256 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				257 text Local engineering services
+				258 text AI suggestions require evidence and engineer review.
+				259 button About & Acknowledgements
+		260 scroll bar (settable, float) 0
+	261 close button
+	262 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	263 minimize button
+	264 text PCB Architect AI
+265 menu bar
+	266 PCB Architect AI
+	267 File
+	268 Edit
+	269 View
+	270 Window
+	271 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/

@@ -1,0 +1,25 @@
+# QA3 independent verification harness. Standalone workspace: it is NOT a member of the
+# application workspace, does not modify any application manifest and only depends on the
+# application crates by path. Build output must go to an external CARGO_TARGET_DIR.
+[package]
+name = "qa3-harness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+pcb-server = { path = "../../crates/server" }
+pcb-domain = { path = "../../crates/domain" }
+ai-providers = { path = "../../crates/ai-providers" }
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "sync", "time"] }
+serde_json = "1"
+async-trait = "0.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite"] }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+pdf-extract = "0.12"
+sha2 = "0.10"

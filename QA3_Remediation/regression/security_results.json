@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "live_api_checks": 33,
+  "live_api_failures": 0,
+  "paid_provider_requests": 0,
+  "credential_pattern_hits": [],
+  "bundle_and_runtime_log_scan": "PASS",
+  "project_isolation_host_origin_ssrf": "Existing Rust/API and live HTTP checks passed",
+  "pre_call_reuse": {
+    "status": "PASS",
+    "provider_calls": 0,
+    "counts": [
+      5,
+      5
+    ],
+    "reuse_log_present": true,
+    "created_log_present": true
+  }
+}

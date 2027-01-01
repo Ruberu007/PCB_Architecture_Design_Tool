@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "name": "ZIP CRC integrity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Manifest file SHA-256 hashes",
+      "status": "PASS",
+      "detail": {
+        "files": 16,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "Authoritative JSON and selected-component CSV agree",
+      "status": "PASS",
+      "detail": {
+        "selection_ids": [
+          "SEL-002",
+          "SEL-003"
+        ],
+        "schema": "engineering-architecture-v2"
+      }
+    },
+    {
+      "name": "Allocations reference active selections only",
+      "status": "PASS",
+      "detail": {
+        "allocations": 3
+      }
+    },
+    {
+      "name": "Every identity has explicit selection and baseline status",
+      "status": "PASS",
+      "detail": {
+        "COMP-001": {
+          "authoritative_component_baseline_id": "COMPBASE-001",
+          "baseline_status": "APPROVED_WITH_EXCEPTIONS",
+          "baseline_version": 1,
+          "currently_selected": true,
+          "identity_status": "IDENTITY_CONFIRMED",
+          "previously_selected": false,
+          "rejected_in_history": false,
+          "stale": false,
+          "status": "CURRENTLY_SELECTED"
+        },
+        "COMP-002": {
+          "authoritative_component_baseline_id": "COMPBASE-001",
+          "baseline_status": "APPROVED_WITH_EXCEPTIONS",
+          "baseline_version": 1,
+          "currently_selected": true,
+          "identity_status": "IDENTITY_CONFIRMED",
+          "previously_selected": false,
+          "rejected_in_history": false,
+          "stale": false,
+          "status": "CURRENTLY_SELECTED"
+        },
+        "COMP-003": {
+          "authoritative_component_baseline_id": "COMPBASE-001",
+          "baseline_status": "APPROVED_WITH_EXCEPTIONS",
+          "baseline_version": 1,
+          "currently_selected": false,
+          "identity_status": "IDENTITY_UNCONFIRMED",
+          "previously_selected": false,
+          "rejected_in_history": true,
+          "stale": false,
+          "status": "REJECTED"
+        },
+        "COMP-004": {
+          "authoritative_component_baseline_id": "COMPBASE-001",
+          "baseline_status": "APPROVED_WITH_EXCEPTIONS",
+          "baseline_version": 1,
+          "currently_selected": false,
+          "identity_status": "IDENTITY_CONFIRMED",
+          "previously_selected": false,
+          "rejected_in_history": true,
+          "stale": false,
+          "status": "REJECTED"
+        }
+      }
+    },
+    {
+      "name": "Rejected/unconfirmed identity cannot appear selected",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Completeness coverage metrics exported authoritatively",
+      "status": "PASS",
+      "detail": {
+        "confirmed_missing": 1,
+        "dependency_review_percent": 100.0,
+        "functional_coverage_percent": 23.076923076923077,
+        "implemented": 3,
+        "implemented_required_blocks": 3,
+        "likely_missing": 0,
+        "missing": 1,
+        "missing_evidence": 9,
+        "not_verified": 9,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 13,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INCOMPLETE",
+        "unallocated_required_blocks": 3,
+        "unverified_dependencies": 17,
+        "unverified_implementation": 3
+      }
+    },
+    {
+      "name": "Standalone and ZIP PDF byte identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "PDF selected summary excludes rejected candidates",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Traceability CSV contains approved requirement coverage",
+      "status": "PASS",
+      "detail": {
+        "rows": 8
+      }
+    },
+    {
+      "name": "Diagram SVG parses",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Diagram PNG is readable",
+      "status": "PASS",
+      "detail": {
+        "size": [
+          3280,
+          770
+        ]
+      }
+    },
+    {
+      "name": "No fixture credential in exports",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "passed": 13,
+  "failed": 0
+}

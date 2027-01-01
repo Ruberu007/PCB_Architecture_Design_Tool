@@ -1,0 +1,119 @@
+{
+  "status": "FINDINGS_REQUIRE_REVIEW",
+  "service": "OSV official batch API",
+  "checked_packages": 726,
+  "scope": "Full desktop Cargo graph (including build/other-platform dependencies) and frontend production packages; matches require applicability review",
+  "findings": [
+    {
+      "ecosystem": "crates.io",
+      "name": "glib",
+      "version": "0.18.5",
+      "advisory_ids": [
+        "GHSA-wrw7-89jp-8q8g",
+        "RUSTSEC-2024-0429"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "libsqlite3-sys",
+      "version": "0.30.1",
+      "advisory_ids": [
+        "RUSTSEC-2026-0459"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "proc-macro-error",
+      "version": "1.0.4",
+      "advisory_ids": [
+        "RUSTSEC-2024-0370"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "rsa",
+      "version": "0.9.10",
+      "advisory_ids": [
+        "RUSTSEC-2023-0071"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "rustybuzz",
+      "version": "0.20.1",
+      "advisory_ids": [
+        "RUSTSEC-2026-0206"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "ttf-parser",
+      "version": "0.25.1",
+      "advisory_ids": [
+        "RUSTSEC-2026-0192"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zbus_names",
+      "version": "3.0.0",
+      "advisory_ids": [
+        "RUSTSEC-2026-0371"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zbus_names",
+      "version": "4.3.5",
+      "advisory_ids": [
+        "RUSTSEC-2026-0371"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zip",
+      "version": "4.6.1",
+      "advisory_ids": [
+        "GHSA-8hxf-qr8p-62x4",
+        "GHSA-m665-v7pm-7grj",
+        "GHSA-q7v9-x93c-xqv3",
+        "RUSTSEC-2026-0367",
+        "RUSTSEC-2026-0368",
+        "RUSTSEC-2026-0369",
+        "RUSTSEC-2026-0429"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zvariant",
+      "version": "4.2.0",
+      "advisory_ids": [
+        "RUSTSEC-2026-0370"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zvariant",
+      "version": "5.15.1",
+      "advisory_ids": [
+        "RUSTSEC-2026-0370"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zvariant_derive",
+      "version": "4.2.0",
+      "advisory_ids": [
+        "RUSTSEC-2026-0372"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "name": "zvariant_derive",
+      "version": "5.15.1",
+      "advisory_ids": [
+        "RUSTSEC-2026-0372"
+      ]
+    }
+  ]
+}

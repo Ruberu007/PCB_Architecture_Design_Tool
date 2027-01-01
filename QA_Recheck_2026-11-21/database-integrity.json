@@ -1,0 +1,106 @@
+[
+  {
+    "database": "def001.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def001b.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def002.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def005.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def006.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def009.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def010.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def011.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def012.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "def013.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "main.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "mocked_ai.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  },
+  {
+    "database": "ui-server.db",
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "status": "PASS"
+  }
+]

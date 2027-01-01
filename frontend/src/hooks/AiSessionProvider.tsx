@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { aiApi } from '../api/ai';
 import { runtime } from '../config';
-import type { ConfigView, ConnectionState, ProviderConfig, ProviderInfo } from '../types/ai';
+import type {
+  ConfigView,
+  ConnectionState,
+  ProviderConfig,
+  ProviderInfo,
+  ConnectionTest,
+  ProbeKind,
+} from '../types/ai';
 import { AiContext } from './ai-context';
 
 export function AiSessionProvider({ children }: { children: ReactNode }) {
@@ -11,7 +18,11 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(!runtime.demoMode);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [diagnostics, setDiagnostics] = useState<ConnectionTest | null>(null);
+  const [textTestPassed, setTextTestPassed] = useState(false);
   const operation = useRef(false);
+  /** Read by a test that starts right after a save, before React renders again. */
+  const timeout = useRef(180);
   const refresh = useCallback(async () => {
     if (runtime.demoMode || operation.current) return;
     operation.current = true;
@@ -20,8 +31,11 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
     try {
       const [saved, available] = await Promise.all([aiApi.configuration(), aiApi.providers()]);
       setConfig(saved);
+      timeout.current = saved.config?.request_timeout_seconds || 180;
       setProviders(available);
       setConnection('DISCONNECTED');
+      setDiagnostics(null);
+      setTextTestPassed(false);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not load AI settings.');
       setConnection('CONFIGURATION_ERROR');
@@ -37,6 +51,7 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
       .then(([saved, available]) => {
         if (!active) return;
         setConfig(saved);
+        timeout.current = saved.config?.request_timeout_seconds || 180;
         setProviders(available);
       })
       .catch((cause: unknown) => {
@@ -60,7 +75,10 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
     setError('');
     try {
       setConfig(await aiApi.save(input, key, keepKey));
+      timeout.current = input.request_timeout_seconds || 180;
       setConnection('DISCONNECTED');
+      setDiagnostics(null);
+      setTextTestPassed(false);
     } catch (cause) {
       setConnection('CONFIGURATION_ERROR');
       throw cause;
@@ -69,17 +87,24 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
       setBusy(false);
     }
   }
-  async function test() {
+  async function test(kind: ProbeKind = 'TEXT') {
     if (loading || operation.current)
       throw new Error('Please wait. Another AI action is still running.');
     operation.current = true;
     setBusy(true);
     setError('');
+    const previousConnection = connection;
     setConnection('TESTING');
+    setDiagnostics(null);
+    if (kind === 'TEXT') setTextTestPassed(false);
     try {
-      const result = await aiApi.test();
-      setConnection(result.connected ? 'CONNECTED' : 'DISCONNECTED');
-      return result.message;
+      const result = await aiApi.test(kind, timeout.current);
+      setDiagnostics(result);
+      if (kind === 'TEXT') setTextTestPassed(result.connected);
+      setConnection(
+        kind === 'MODELS' ? previousConnection : result.connected ? 'CONNECTED' : 'DISCONNECTED',
+      );
+      return result;
     } catch (cause) {
       setConnection('CONFIGURATION_ERROR');
       throw cause;
@@ -90,7 +115,19 @@ export function AiSessionProvider({ children }: { children: ReactNode }) {
   }
   return (
     <AiContext.Provider
-      value={{ config, providers, connection, loading, busy, error, refresh, save, test }}
+      value={{
+        config,
+        providers,
+        connection,
+        loading,
+        busy,
+        error,
+        refresh,
+        save,
+        test,
+        diagnostics,
+        textTestPassed,
+      }}
     >
       {children}
     </AiContext.Provider>

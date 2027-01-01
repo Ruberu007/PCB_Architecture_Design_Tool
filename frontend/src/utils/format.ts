@@ -1,3 +1,4 @@
+import { timestampMillis } from './timestamps';
 import type { EngineeringValue } from '../types/domain';
 const upper = new Set([
   'AI',
@@ -123,17 +124,12 @@ export const formatTime = (value: string | null) =>
   value ? new Date(value).toLocaleString() : 'Not recorded';
 
 /** Shows a stored time in the user's own format. Text that is not a time stays as it is. */
-export const when = (value: string | null | undefined) => {
-  if (!value) return '';
-  const epoch = value.match(/^([\d.]+) ?s since Unix epoch/);
-  const time = epoch
-    ? Number(epoch[1]) * 1000
-    : /^\d{4}-\d{2}-\d{2}T/.test(value)
-      ? Date.parse(value)
-      : NaN;
-  return Number.isFinite(time)
-    ? new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
-    : value;
+export const when = (value: string | number | null | undefined) => {
+  if (value === null || value === undefined || value === '') return '';
+  const time = timestampMillis(value);
+  return time === null
+    ? String(value)
+    : new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 };
 
 /** Writes stored codes inside a sentence as normal words. */

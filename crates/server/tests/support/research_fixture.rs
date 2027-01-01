@@ -136,6 +136,9 @@ pub(super) async fn fixture_at(url: &str) -> Fixture {
             base_url: "http://127.0.0.1:1/v1".into(),
             model: "mock".into(),
             structured_output: Default::default(),
+            api_mode: Default::default(),
+            request_timeout_seconds: 180,
+            test_max_output_tokens: 4096,
         },
         Arc::new(MockAi(mode.clone())),
     ));

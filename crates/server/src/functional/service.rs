@@ -909,7 +909,10 @@ impl FunctionalValidationService {
         }
         let mut tx = store.pool.begin().await?;
         store::guard(&mut tx, p, &w.fingerprint).await?;
-        sqlx::query("INSERT INTO functional_issue_reviews(project_id,selection_id,id,status,rationale) VALUES (?,?,?,?,?) ON CONFLICT(project_id,id) DO UPDATE SET selection_id=excluded.selection_id,status=excluded.status,rationale=excluded.rationale,revision=revision+1").bind(p.to_string()).bind(&s.id).bind(id).bind(store::token(status)).bind(rationale).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO functional_issue_review_history(project_id,issue_id,selection_id,snapshot) SELECT project_id,id,selection_id,json_object('status',status,'rationale',rationale,'issue_fingerprint',issue_fingerprint,'revision',revision) FROM functional_issue_reviews WHERE project_id=? AND id=?")
+            .bind(p.to_string()).bind(id).execute(&mut *tx).await?;
+        sqlx::query("INSERT INTO functional_issue_reviews(project_id,selection_id,id,status,rationale,issue_fingerprint) VALUES (?,?,?,?,?,?) ON CONFLICT(project_id,id) DO UPDATE SET selection_id=excluded.selection_id,status=excluded.status,rationale=excluded.rationale,issue_fingerprint=excluded.issue_fingerprint,revision=revision+1")
+            .bind(p.to_string()).bind(&s.id).bind(id).bind(store::token(status)).bind(rationale).bind(store::issue_fingerprint(item,&w)).execute(&mut *tx).await?;
         tx.commit().await?;
         Ok(())
     }

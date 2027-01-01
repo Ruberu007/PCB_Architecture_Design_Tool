@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "TLS": "Verified against ephemeral local CA using a dedicated client trust context; no OS trust installed, no verification disabled",
+  "scope": "Loopback native Caddy with the production auth/Origin/proxy rules; local CA and static root substitutions only. Docker, public ACME and multi-tenant authorization remain untested/unimplemented.",
+  "checks": [
+    {
+      "check": "unauthenticated_frontend",
+      "actual": 401,
+      "expected": 401,
+      "status": "PASS"
+    },
+    {
+      "check": "unauthenticated_API",
+      "actual": 401,
+      "expected": 401,
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_owner",
+      "actual": 401,
+      "expected": 401,
+      "status": "PASS"
+    },
+    {
+      "check": "authenticated_frontend",
+      "actual": 200,
+      "expected": 200,
+      "status": "PASS"
+    },
+    {
+      "check": "authenticated_API",
+      "actual": 200,
+      "expected": 200,
+      "status": "PASS"
+    },
+    {
+      "check": "foreign_origin",
+      "actual": 403,
+      "expected": 403,
+      "status": "PASS"
+    },
+    {
+      "check": "client_guard_preserved",
+      "actual": 403,
+      "expected": 403,
+      "status": "PASS"
+    }
+  ]
+}

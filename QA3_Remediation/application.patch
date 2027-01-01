@@ -1,0 +1,2434 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 98df334..3d4dae1 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1497,6 +1497,7 @@ dependencies = [
+ name = "pcb-domain"
+ version = "0.1.0"
+ dependencies = [
++ "regex",
+  "serde",
+  "serde_json",
+  "thiserror",
+@@ -1896,6 +1897,18 @@ dependencies = [
+  "bitflags 2.13.2",
+ ]
+ 
++[[package]]
++name = "regex"
++version = "1.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
++dependencies = [
++ "aho-corasick",
++ "memchr",
++ "regex-automata",
++ "regex-syntax",
++]
++
+ [[package]]
+ name = "regex-automata"
+ version = "0.4.18"
+diff --git a/crates/domain/Cargo.toml b/crates/domain/Cargo.toml
+index 789cd54..d91bfec 100644
+--- a/crates/domain/Cargo.toml
++++ b/crates/domain/Cargo.toml
+@@ -10,3 +10,4 @@ thiserror.workspace = true
+ uuid.workspace = true
+ 
+ serde_json.workspace = true
++regex = "1"
+diff --git a/crates/domain/src/completeness.rs b/crates/domain/src/completeness.rs
+index b0813b2..47a7862 100644
+--- a/crates/domain/src/completeness.rs
++++ b/crates/domain/src/completeness.rs
+@@ -115,6 +115,8 @@ pub struct RequiredFunction {
+     pub applicability: Applicability,
+     pub implementation_status: ImplementationStatus,
+     pub implementation_type: ImplementationType,
++    #[serde(default)]
++    pub protection_functions: Vec<String>,
+     pub reason: String,
+ }
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+@@ -148,6 +150,16 @@ pub struct Finding {
+ #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+ pub struct Metrics {
+     pub required_functions: usize,
++    #[serde(default)]
++    pub required_functional_blocks: usize,
++    #[serde(default)]
++    pub implemented_required_blocks: usize,
++    #[serde(default)]
++    pub unallocated_required_blocks: usize,
++    #[serde(default)]
++    pub unverified_implementation: usize,
++    #[serde(default)]
++    pub missing_evidence: usize,
+     pub implemented: usize,
+     pub partially_implemented: usize,
+     pub missing: usize,
+diff --git a/crates/domain/src/completeness/engine.rs b/crates/domain/src/completeness/engine.rs
+index 46baa8d..7ed67dc 100644
+--- a/crates/domain/src/completeness/engine.rs
++++ b/crates/domain/src/completeness/engine.rs
+@@ -42,6 +42,7 @@ fn function(id: String, name: String, cat: String, origin: &str) -> RequiredFunc
+         applicability: Applicability::Applicable,
+         implementation_status: ImplementationStatus::NotVerified,
+         implementation_type: ImplementationType::Unknown,
++        protection_functions: vec![],
+         reason: "Implementation requires supporting evidence".into(),
+     }
+ }
+@@ -250,34 +251,124 @@ pub fn inventory(c: &Context<'_>) -> Vec<RequiredFunction> {
+             out.push(x);
+         }
+     }
+-    let rechargeable = c
++    let battery_records = c
++        .power
++        .records
++        .iter()
++        .filter(|r| r.status == crate::power::Review::Approved)
++        .filter_map(|r| {
++            if let crate::power::Entity::Battery(b) = &r.entity {
++                Some((r, b))
++            } else {
++                None
++            }
++        })
++        .collect::<Vec<_>>();
++    let battery_requirements = c
+         .requirements
+         .iter()
+         .filter(|r| r.review_status == crate::requirements::ReviewStatus::Approved)
+         .filter(|r| {
+-            let text = format!(
++            format!(
+                 "{} {} {:?}",
+                 r.content.title, r.content.description, r.content.target
+             )
+-            .to_ascii_lowercase();
+-            ["li-po", "lipo", "li-ion", "lithium", "rechargeable"]
+-                .iter()
+-                .any(|term| text.contains(term))
++            .to_lowercase()
++            .contains("batter")
++                || r.content.category == crate::requirements::RequirementCategory::Battery
+         })
+-        .map(|r| r.id.clone())
+         .collect::<Vec<_>>();
+-    let battery_records = c.power.records.iter().filter(|r| r.status == crate::power::Review::Approved)
+-        .filter(|r| matches!(&r.entity, crate::power::Entity::Battery(b) if matches!(b.chemistry, crate::power::Chemistry::LiIon | crate::power::Chemistry::LiPo | crate::power::Chemistry::LiFePo4)))
+-        .map(|r| r.id.clone()).collect::<Vec<_>>();
+-    if !rechargeable.is_empty() || !battery_records.is_empty() {
+-        let mut x = function("FUNC:BATTERY_PROTECTION".into(),
+-            "Rechargeable battery protection: protected pack, integrated or external implementation".into(),
+-            "PROTECTION".into(), "BATTERY_PROTECTION_INVESTIGATION");
+-        x.requirement_ids = rechargeable;
+-        x.dependency_ids = battery_records;
++    let text = battery_requirements
++        .iter()
++        .map(|r| {
++            format!(
++                "{} {} {:?}",
++                r.content.title, r.content.description, r.content.target
++            )
++        })
++        .collect::<Vec<_>>()
++        .join(" ")
++        .to_lowercase();
++    let primary = if battery_records.is_empty() {
++        [
++            "non-rechargeable",
++            "non rechargeable",
++            "primary lithium",
++            "primary cell",
++        ]
++        .iter()
++        .any(|t| text.contains(t))
++    } else {
++        battery_records
++            .iter()
++            .all(|(_, b)| b.chemistry == crate::power::Chemistry::PrimaryLithium)
++    };
++    let lithium = if battery_records.is_empty() {
++        !primary
++            && [
++                "li-ion",
++                "li ion",
++                "li-po",
++                "lipo",
++                "lifepo4",
++                "rechargeable lithium",
++            ]
++            .iter()
++            .any(|t| text.contains(t))
++    } else {
++        battery_records.iter().any(|(_, b)| {
++            matches!(
++                b.chemistry,
++                crate::power::Chemistry::LiIon
++                    | crate::power::Chemistry::LiPo
++                    | crate::power::Chemistry::LiFePo4
++            )
++        })
++    };
++    if !battery_records.is_empty() || !battery_requirements.is_empty() {
++        let (id, name, checks) = if lithium {
++            (
++                "FUNC:BATTERY_PROTECTION",
++                "Rechargeable lithium protection: overcharge, overdischarge, overcurrent and short circuit",
++                vec![
++                    "OVERCHARGE",
++                    "OVERDISCHARGE",
++                    "OVERCURRENT",
++                    "SHORT_CIRCUIT",
++                ],
++            )
++        } else if primary {
++            (
++                "FUNC:PRIMARY_BATTERY_SAFETY",
++                "Primary battery safety: current limits, short circuit and prevention of unintended charging",
++                vec![
++                    "PRIMARY_CURRENT_LIMIT",
++                    "PRIMARY_SHORT_CIRCUIT",
++                    "PREVENT_CHARGING",
++                ],
++            )
++        } else {
++            (
++                "FUNC:BATTERY_CHEMISTRY",
++                "Battery chemistry, rechargeable status and applicable protection require evidence",
++                vec![
++                    "CHEMISTRY_AND_RECHARGEABILITY",
++                    "CHEMISTRY_SPECIFIC_PROTECTION",
++                ],
++            )
++        };
++        let mut x = function(
++            id.into(),
++            name.into(),
++            "PROTECTION".into(),
++            "BATTERY_PROTECTION_INVESTIGATION",
++        );
++        x.requirement_ids = battery_requirements.iter().map(|r| r.id.clone()).collect();
++        x.dependency_ids = battery_records.iter().map(|(r, _)| r.id.clone()).collect();
++        x.protection_functions = checks.into_iter().map(String::from).collect();
+         x.applicability = Applicability::Unknown;
+         x.obligation_type = "CONDITIONALLY_REQUIRED".into();
+-        x.reason = "Confirm pack/device protection, charging safety and operating limits with evidence; no external protection IC is assumed missing".into();
++        x.reason="Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary".into();
+         out.push(x);
+     }
+     for selection in c
+@@ -551,6 +642,26 @@ pub fn metrics(a: &Analysis) -> Metrics {
+         ..Metrics::default()
+     };
+     for f in mandatory {
++        if f.origin == "M5_APPROVED_BLOCK" {
++            m.required_functional_blocks += 1;
++            if f.implementation_status == ImplementationStatus::Implemented {
++                m.implemented_required_blocks += 1;
++            } else {
++                m.unverified_implementation += 1;
++            }
++            if f.selection_ids.is_empty()
++                && !matches!(
++                    f.implementation_status,
++                    ImplementationStatus::Implemented | ImplementationStatus::NotApplicable
++                )
++            {
++                m.unallocated_required_blocks += 1;
++            }
++        }
++        if f.evidence_ids.is_empty() && f.implementation_status != ImplementationStatus::Implemented
++        {
++            m.missing_evidence += 1;
++        }
+         match f.implementation_status {
+             ImplementationStatus::Implemented => m.implemented += 1,
+             ImplementationStatus::PartiallyImplemented => m.partially_implemented += 1,
+diff --git a/crates/domain/src/functional.rs b/crates/domain/src/functional.rs
+index 4c06978..8a14058 100644
+--- a/crates/domain/src/functional.rs
++++ b/crates/domain/src/functional.rs
+@@ -290,6 +290,14 @@ pub struct Validation {
+     pub allocations: Vec<AllocationRow>,
+ }
+ #[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct IssueDecisionHistory {
++    pub issue_id: String,
++    pub selection_id: String,
++    pub status: IssueStatus,
++    pub rationale: String,
++    pub applicable: bool,
++}
++#[derive(Debug, Clone, Serialize, Deserialize)]
+ pub struct FunctionalWorkspace {
+     pub selection: Option<crate::comparison::Selection>,
+     pub selection_current: bool,
+@@ -306,6 +314,8 @@ pub struct FunctionalWorkspace {
+     pub evidence: Vec<crate::research::EngineeringEvidence>,
+     pub sources: Vec<crate::research::EngineeringSource>,
+     pub decomposition_runs: Vec<DecompositionRun>,
++    #[serde(default)]
++    pub issue_review_history: Vec<IssueDecisionHistory>,
+ }
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub struct DecompositionRun {
+diff --git a/crates/domain/src/lib.rs b/crates/domain/src/lib.rs
+index 4d5f3b6..5d66c52 100644
+--- a/crates/domain/src/lib.rs
++++ b/crates/domain/src/lib.rs
+@@ -1,4 +1,5 @@
+ //! Transport-independent Milestone 1 domain types. No AI assertion is verified here.
++mod requirement_quantities;
+ use serde::{Deserialize, Serialize};
+ use uuid::Uuid;
+ 
+diff --git a/crates/domain/src/requirements.rs b/crates/domain/src/requirements.rs
+index 210b198..935034e 100644
+--- a/crates/domain/src/requirements.rs
++++ b/crates/domain/src/requirements.rs
+@@ -276,6 +276,7 @@ impl RequirementExtractionResult {
+                     "Source text must be an exact excerpt of submitted input",
+                 ));
+             }
++            crate::requirement_quantities::validate(r)?;
+             // A numeric inference must be submitted as a clarification/assumption,
+             // not silently promoted to a concrete product constraint.
+             if r.origin == RequirementOrigin::AiInferred
+diff --git a/crates/domain/tests/completeness.rs b/crates/domain/tests/completeness.rs
+index 6c87fd0..dfc8670 100644
+--- a/crates/domain/tests/completeness.rs
++++ b/crates/domain/tests/completeness.rs
+@@ -530,3 +530,99 @@ fn rechargeable_battery_creates_a_protection_investigation_without_claiming_miss
+     assert_eq!(f.determination, hc::Determination::NotVerified);
+     assert_eq!(result.metrics.confirmed_missing, 0);
+ }
++
++#[test]
++fn backend_metrics_distinguish_unallocated_blocks_from_physical_missing_and_integrated_implementation()
++ {
++    let (mut cb, mut fb, pb) = baselines();
++    cb.allocations.clear();
++    let a = analysis(&cb, &fb, &pb, &[]);
++    assert_eq!(a.metrics.required_functional_blocks, 1);
++    assert_eq!(a.metrics.unallocated_required_blocks, 1);
++    assert_eq!(a.metrics.confirmed_missing, 0);
++    let mut integrated = dep(Some("FUNC:BLOCK-001"));
++    integrated.input.classification = hc::Classification::ConditionallyMandatory;
++    integrated.input.implementation_status = hc::ImplementationStatus::Implemented;
++    integrated.input.implementation_type = hc::ImplementationType::IntegratedFunction;
++    let a = analysis(&cb, &fb, &pb, &[integrated]);
++    assert_eq!(a.metrics.implemented_required_blocks, 1);
++    assert_eq!(a.metrics.unallocated_required_blocks, 0);
++    fb.blocks[0].input.necessity = f::Necessity::Optional;
++    assert_eq!(
++        analysis(&cb, &fb, &pb, &[])
++            .metrics
++            .required_functional_blocks,
++        0
++    );
++}
++#[test]
++fn battery_protection_is_chemistry_aware_and_enumerates_lithium_modes() {
++    let (cb, fb, mut pb) = baselines();
++    for (chemistry, expected) in [
++        (p::Chemistry::LiIon, true),
++        (p::Chemistry::LiPo, true),
++        (p::Chemistry::LiFePo4, true),
++        (p::Chemistry::PrimaryLithium, false),
++        (p::Chemistry::Nimh, false),
++        (p::Chemistry::Other, false),
++    ] {
++        for r in &mut pb.records {
++            if let p::Entity::Battery(b) = &mut r.entity {
++                b.chemistry = chemistry;
++            }
++        }
++        let a = analysis(&cb, &fb, &pb, &[]);
++        let protection = a
++            .functions
++            .iter()
++            .find(|f| f.id == "FUNC:BATTERY_PROTECTION");
++        assert_eq!(protection.is_some(), expected, "{chemistry:?}");
++        if let Some(f) = protection {
++            assert_eq!(
++                f.protection_functions,
++                vec![
++                    "OVERCHARGE",
++                    "OVERDISCHARGE",
++                    "OVERCURRENT",
++                    "SHORT_CIRCUIT"
++                ]
++            );
++            assert_eq!(
++                f.implementation_status,
++                hc::ImplementationStatus::NotVerified
++            );
++        }
++    }
++    pb.records
++        .retain(|r| !matches!(r.entity, p::Entity::Battery(_)));
++    for title in [
++        "non-rechargeable primary lithium coin cell",
++        "non rechargeable lithium battery",
++        "primary lithium battery",
++    ] {
++        let req = [requirement(
++            title,
++            "BATTERY",
++            json!({"kind":"BOOLEAN","value":true}),
++            "",
++        )];
++        let a = he::analyze(&he::Context {
++            component: &cb,
++            functional: &fb,
++            power: &pb,
++            requirements: &req,
++            verification: &[],
++            dependencies: &[],
++        });
++        assert!(
++            !a.functions
++                .iter()
++                .any(|f| f.id == "FUNC:BATTERY_PROTECTION")
++        );
++        assert!(
++            a.functions
++                .iter()
++                .any(|f| f.id == "FUNC:PRIMARY_BATTERY_SAFETY")
++        );
++    }
++}
+diff --git a/crates/server/src/comparison/service.rs b/crates/server/src/comparison/service.rs
+index 8702851..54fe489 100644
+--- a/crates/server/src/comparison/service.rs
++++ b/crates/server/src/comparison/service.rs
+@@ -820,6 +820,13 @@ impl ArchitectureSelectionService {
+                 sqlx::query(&format!("UPDATE {table} SET selection_id=?, revision=revision+1, status=CASE WHEN status='APPROVED' THEN 'PENDING_REVIEW' ELSE status END WHERE project_id=? AND selection_id=?"))
+                     .bind(&sid).bind(p.to_string()).bind(&old.id).execute(&mut *tx).await?;
+             }
++            for issue in &w.issues {
++                let fp = fs::issue_fingerprint(issue, w);
++                sqlx::query("INSERT INTO functional_issue_review_history(project_id,issue_id,selection_id,snapshot) SELECT project_id,id,selection_id,json_object('status',status,'rationale',rationale,'issue_fingerprint',issue_fingerprint,'revision',revision) FROM functional_issue_reviews WHERE project_id=? AND id=? AND selection_id=? AND issue_fingerprint=?")
++                    .bind(p.to_string()).bind(&issue.id).bind(&old.id).bind(&fp).execute(&mut *tx).await?;
++                sqlx::query("UPDATE functional_issue_reviews SET selection_id=?,revision=revision+1 WHERE project_id=? AND id=? AND selection_id=? AND issue_fingerprint=?")
++                    .bind(&sid).bind(p.to_string()).bind(&issue.id).bind(&old.id).bind(fp).execute(&mut *tx).await?;
++            }
+             sqlx::query("UPDATE functional_decompositions SET selection_id=? WHERE project_id=? AND selection_id=?")
+                 .bind(&sid).bind(p.to_string()).bind(&old.id).execute(&mut *tx).await?;
+         }
+diff --git a/crates/server/src/completeness/service.rs b/crates/server/src/completeness/service.rs
+index 1028e95..dec32e0 100644
+--- a/crates/server/src/completeness/service.rs
++++ b/crates/server/src/completeness/service.rs
+@@ -27,7 +27,7 @@ async fn inputs(s: &AppState, p: Uuid) -> Result<Inputs, ApiError> {
+     }
+     let v = crate::verification::service::inputs(s, p).await?;
+     let w = crate::verification::service::workspace(s, p).await?;
+-    let research = s.store.research_workspace(p).await?;
++    let research = crate::research::scope::workspace(&s.store, p).await?;
+     let raw_stamp = engineering_stamp(&mut *s.store.pool.acquire().await?, p).await?;
+     let upstream = digest(
+         &json!({"verification_fingerprint":w.fingerprint,"baselines":w.baselines,"results":w.results,"version":VERSION,"stamp":raw_stamp}),
+diff --git a/crates/server/src/diagrams/export.rs b/crates/server/src/diagrams/export.rs
+index b739a90..7d32158 100644
+--- a/crates/server/src/diagrams/export.rs
++++ b/crates/server/src/diagrams/export.rs
+@@ -256,6 +256,7 @@ pub(super) fn report(b: &Value) -> Result<Vec<u8>, ApiError> {
+         }
+     }
+     sections.push(("DOCUMENT CONTROL AND SOURCE BASELINES".into(), context));
++    sections.push(("HARDWARE IMPLEMENTATION COVERAGE".into(),vec![encode(&b["assessment"]["graph"]["baseline_context"]["completeness"]["metrics"]),"Unallocated implementation, missing evidence and confirmed missing hardware are distinct determinations.".into()]));
+     // Identity history remains in architecture.json. The selected summary only
+     // describes parts actually selected in this frozen engineering snapshot.
+     let selections = nodes
+@@ -664,7 +665,15 @@ pub(super) fn package_files(b: &Value) -> Result<BTreeMap<String, Vec<u8>>, ApiE
+         files.insert(format!("diagrams/{name}.svg"), svg(&d).into_bytes());
+     }
+     files.insert("reports/engineering_architecture.pdf".into(), report(b)?);
+-    files.insert("data/architecture.json".into(), encode(b).into_bytes());
++    let mut architecture = b.clone();
++    architecture["export_schema_version"] = json!("engineering-architecture-v2");
++    architecture["selected_component_baseline"] = json!({"authoritative":true,"context":b["source_baseline_context"],"selections":b["assessment"]["graph"]["nodes"].as_array().into_iter().flatten().filter(|n|n["artifact_type"]=="COMPONENT_SELECTION" && n["data"]["deleted"]!=true && n["data"]["input"]["status"]=="SELECTED").map(|n|n["data"].clone()).collect::<Vec<_>>()});
++    architecture["hardware_completeness_metrics"] =
++        b["assessment"]["graph"]["baseline_context"]["completeness"]["metrics"].clone();
++    files.insert(
++        "data/architecture.json".into(),
++        encode(&architecture).into_bytes(),
++    );
+     files.insert(
+         "approvals/approval_summary.json".into(),
+         encode(&b["reviews"]).into_bytes(),
+@@ -749,7 +758,7 @@ pub(super) fn package_files(b: &Value) -> Result<BTreeMap<String, Vec<u8>>, ApiE
+     Ok(files)
+ }
+ pub(super) fn manifest(b: &Value, files: &BTreeMap<String, Vec<u8>>, version: usize) -> Value {
+-    json!({"schema_version":"engineering-package-v1","project_id":b["project_id"],"project_name":b["project_name"],"package_version":version,"generation_timestamp":b["approved_at"],"timestamp_basis":"Package job generation time; final approval time is frozen in architecture.json","source_baseline_context":b["source_baseline_context"],"final_architecture_baseline_id":b["id"],"software_version":env!("CARGO_PKG_VERSION"),"diagram_projection_version":"diagram-v1","diagram_revisions":b["diagrams"].as_array().map(|ds|ds.iter().map(|d|json!({"id":d["id"],"revision":d["revision"],"diagram_type":d["diagram_type"]})).collect::<Vec<_>>()),"export_settings":{"diagram_format":"svg","pdf_diagram_scale":0.77,"text_encoding":"PDF core Helvetica ASCII; complete Unicode source preserved in JSON"},"approval_status":b["approval_status"],"files":files.iter().map(|(name,bytes)|json!({"path":name,"bytes":bytes.len(),"sha256":format!("{:x}",Sha256::digest(bytes))})).collect::<Vec<_>>(),"known_limitations":["Architecture complete does not mean schematic complete or production ready.","Source evidence is indexed; remote documents are not bundled.","Physical validation remains required."]})
++    json!({"schema_version":"engineering-package-v2","project_id":b["project_id"],"project_name":b["project_name"],"package_version":version,"generation_timestamp":b["approved_at"],"timestamp_basis":"Package job generation time; final approval time is frozen in architecture.json","source_baseline_context":b["source_baseline_context"],"final_architecture_baseline_id":b["id"],"software_version":env!("CARGO_PKG_VERSION"),"diagram_projection_version":"diagram-v1","diagram_revisions":b["diagrams"].as_array().map(|ds|ds.iter().map(|d|json!({"id":d["id"],"revision":d["revision"],"diagram_type":d["diagram_type"]})).collect::<Vec<_>>()),"export_settings":{"diagram_format":"svg","pdf_diagram_scale":0.77,"text_encoding":"PDF core Helvetica ASCII; complete Unicode source preserved in JSON"},"approval_status":b["approval_status"],"files":files.iter().map(|(name,bytes)|json!({"path":name,"bytes":bytes.len(),"sha256":format!("{:x}",Sha256::digest(bytes))})).collect::<Vec<_>>(),"known_limitations":["Architecture complete does not mean schematic complete or production ready.","Source evidence is indexed; remote documents are not bundled.","Physical validation remains required."]})
+ }
+ pub(super) fn zip_files(
+     mut files: BTreeMap<String, Vec<u8>>,
+diff --git a/crates/server/src/functional/service.rs b/crates/server/src/functional/service.rs
+index 23db347..4b4b97f 100644
+--- a/crates/server/src/functional/service.rs
++++ b/crates/server/src/functional/service.rs
+@@ -909,7 +909,10 @@ impl FunctionalValidationService {
+         }
+         let mut tx = store.pool.begin().await?;
+         store::guard(&mut tx, p, &w.fingerprint).await?;
+-        sqlx::query("INSERT INTO functional_issue_reviews(project_id,selection_id,id,status,rationale) VALUES (?,?,?,?,?) ON CONFLICT(project_id,id) DO UPDATE SET selection_id=excluded.selection_id,status=excluded.status,rationale=excluded.rationale,revision=revision+1").bind(p.to_string()).bind(&s.id).bind(id).bind(store::token(status)).bind(rationale).execute(&mut *tx).await?;
++        sqlx::query("INSERT INTO functional_issue_review_history(project_id,issue_id,selection_id,snapshot) SELECT project_id,id,selection_id,json_object('status',status,'rationale',rationale,'issue_fingerprint',issue_fingerprint,'revision',revision) FROM functional_issue_reviews WHERE project_id=? AND id=?")
++            .bind(p.to_string()).bind(id).execute(&mut *tx).await?;
++        sqlx::query("INSERT INTO functional_issue_reviews(project_id,selection_id,id,status,rationale,issue_fingerprint) VALUES (?,?,?,?,?,?) ON CONFLICT(project_id,id) DO UPDATE SET selection_id=excluded.selection_id,status=excluded.status,rationale=excluded.rationale,issue_fingerprint=excluded.issue_fingerprint,revision=revision+1")
++            .bind(p.to_string()).bind(&s.id).bind(id).bind(store::token(status)).bind(rationale).bind(store::issue_fingerprint(item,&w)).execute(&mut *tx).await?;
+         tx.commit().await?;
+         Ok(())
+     }
+diff --git a/crates/server/src/functional/store.rs b/crates/server/src/functional/store.rs
+index f02589c..b61e18e 100644
+--- a/crates/server/src/functional/store.rs
++++ b/crates/server/src/functional/store.rs
+@@ -88,6 +88,50 @@ pub async fn guard(conn: &mut SqliteConnection, p: Uuid, expected: &str) -> Resu
+     }
+     Ok(())
+ }
++pub fn issue_fingerprint(i: &Issue, w: &FunctionalWorkspace) -> String {
++    let blocks = w
++        .blocks
++        .iter()
++        .filter(|b| i.block_ids.contains(&b.id))
++        .map(|b| &b.input)
++        .collect::<Vec<_>>();
++    let interfaces = w
++        .interfaces
++        .iter()
++        .filter(|v| {
++            i.block_ids.contains(&v.input.source_block_id)
++                || i.block_ids.contains(&v.input.target_block_id)
++        })
++        .map(|v| &v.input)
++        .collect::<Vec<_>>();
++    let dependencies = w
++        .dependencies
++        .iter()
++        .filter(|v| {
++            i.block_ids.contains(&v.input.source_block_id)
++                || i.block_ids.contains(&v.input.target_block_id)
++        })
++        .map(|v| &v.input)
++        .collect::<Vec<_>>();
++    let requirements = w
++        .approved_requirements
++        .iter()
++        .filter(|r| i.requirement_ids.contains(&r.id))
++        .map(|r| (&r.id, &r.content))
++        .collect::<Vec<_>>();
++    crate::verification::store::digest(&(
++        &i.category,
++        &i.description,
++        &i.severity,
++        &i.block_ids,
++        &i.requirement_ids,
++        &i.evidence_ids,
++        blocks,
++        interfaces,
++        dependencies,
++        requirements,
++    ))
++}
+ pub async fn archive<T: Serialize>(
+     tx: &mut SqliteConnection,
+     p: Uuid,
+@@ -355,13 +399,18 @@ pub async fn load(
+             .collect(),
+         sources: c.research.sources.clone(),
+         decomposition_runs,
++        issue_review_history: vec![],
+     };
+     service::FunctionalValidationService::derive(&mut w);
++    let contexts = w
++        .issues
++        .iter()
++        .map(|i| (i.id.clone(), issue_fingerprint(i, &w)))
++        .collect::<std::collections::BTreeMap<_, _>>();
+     for i in &mut w.issues {
+-        if let Some(v) = tables["functional_issue_reviews"]
+-            .iter()
+-            .find(|v| v["id"] == i.id && v["selection_id"] == sid)
+-        {
++        if let Some(v) = tables["functional_issue_reviews"].iter().find(|v| {
++            v["id"] == i.id && v["selection_id"] == sid && v["issue_fingerprint"] == contexts[&i.id]
++        }) {
+             let state: IssueStatus = read(v["status"].clone())?;
+             i.status = if state == IssueStatus::Resolved && i.origin == IssueOrigin::RuleDetected {
+                 IssueStatus::Open
+@@ -371,5 +420,35 @@ pub async fn load(
+             i.rationale = field(v, "rationale");
+         }
+     }
++    // Legacy or changed-context decisions remain visible without waiving current issues.
++    for row in &tables["functional_issue_reviews"] {
++        w.issue_review_history.push(IssueDecisionHistory {
++            issue_id: field(row, "id"),
++            selection_id: field(row, "selection_id"),
++            status: read(row["status"].clone())?,
++            rationale: field(row, "rationale"),
++            applicable: row["selection_id"] == sid
++                && contexts
++                    .get(&field(row, "id"))
++                    .is_some_and(|fp| row["issue_fingerprint"] == *fp),
++        });
++    }
++    for row in rows(
++        &mut *store.pool.acquire().await?,
++        p,
++        "functional_issue_review_history",
++    )
++    .await?
++    {
++        let decision: Value = serde_json::from_str(row["snapshot"].as_str().unwrap_or("{}"))
++            .map_err(|_| ApiError::bad_request("Invalid functional decision history"))?;
++        w.issue_review_history.push(IssueDecisionHistory {
++            issue_id: field(&row, "issue_id"),
++            selection_id: field(&row, "selection_id"),
++            status: read(decision["status"].clone())?,
++            rationale: field(&decision, "rationale"),
++            applicable: false,
++        });
++    }
+     Ok(w)
+ }
+diff --git a/crates/server/src/lib.rs b/crates/server/src/lib.rs
+index 7c2750e..507429f 100644
+--- a/crates/server/src/lib.rs
++++ b/crates/server/src/lib.rs
+@@ -51,6 +51,7 @@ pub struct AppState {
+     ai: Arc<RwLock<Option<ActiveProvider>>>,
+     probe_slots: Arc<Semaphore>,
+     analysis_slots: Arc<Semaphore>,
++    requirement_analysis_lock: Arc<tokio::sync::Mutex<()>>,
+     verification_slots: Arc<Semaphore>,
+     diagram_slots: Arc<Semaphore>,
+     research: Arc<research::ResearchRuntime>,
+@@ -63,6 +64,7 @@ impl AppState {
+             ai: Arc::new(RwLock::new(None)),
+             probe_slots: Arc::new(Semaphore::new(1)),
+             analysis_slots: Arc::new(Semaphore::new(1)),
++            requirement_analysis_lock: Arc::new(tokio::sync::Mutex::new(())),
+             verification_slots: Arc::new(Semaphore::new(1)),
+             diagram_slots: Arc::new(Semaphore::new(1)),
+             research: Arc::new(research::ResearchRuntime::default()),
+diff --git a/crates/server/src/power/service.rs b/crates/server/src/power/service.rs
+index 66a39fd..d0d4324 100644
+--- a/crates/server/src/power/service.rs
++++ b/crates/server/src/power/service.rs
+@@ -33,13 +33,9 @@ fn prerequisite(w: &FunctionalWorkspace) -> Result<&pcb_domain::functional::Base
+         .find(|b| b.status == "CURRENT")
+         .ok_or_else(|| bad("Approve a current functional architecture baseline first"))
+ }
+-pub async fn stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
++async fn technical_stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
+     let mut bytes = fs::stamp(c, p).await?.into_bytes();
+-    for t in [
+-        "functional_baselines",
+-        "power_records",
+-        "power_issue_reviews",
+-    ] {
++    for t in ["functional_baselines", "power_records"] {
+         bytes.extend_from_slice(encoded(&fs::rows(c, p, t).await?).as_bytes());
+     }
+     // REAL columns need a typed query; the shared historical row reader handles integer/text only.
+@@ -62,6 +58,24 @@ pub async fn stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError
+     }
+     Ok(format!("{:x}", Sha256::digest(bytes)))
+ }
++pub async fn stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
++    let technical = technical_stamp(c, p).await?;
++    Ok(crate::verification::store::digest(&(
++        technical,
++        fs::rows(c, p, "power_issue_reviews").await?,
++    )))
++}
++fn issue_context(technical: &str, issue: &Issue) -> String {
++    crate::verification::store::digest(&(
++        technical,
++        &issue.category,
++        &issue.description,
++        &issue.severity,
++        &issue.related_ids,
++        &issue.requirement_ids,
++        &issue.evidence_ids,
++    ))
++}
+ async fn guard(c: &mut SqliteConnection, p: Uuid, f: &str) -> Result<(), ApiError> {
+     if stamp(c, p).await? != f {
+         return Err(ApiError(
+@@ -531,24 +545,26 @@ pub async fn calculate(
+     let mut tx = store.pool.begin().await?;
+     guard(&mut tx, p, &w.fingerprint).await?;
+     result.id = fs::next(&mut tx, p, "PBUDGET").await?;
+-    let reviews=sqlx::query("SELECT id,status,rationale FROM power_issue_reviews WHERE project_id=? AND architecture_id=?").bind(p.to_string()).bind(&a.id).fetch_all(&mut *tx).await?;
++    let reviews=sqlx::query("SELECT id,status,rationale,context_fingerprint FROM power_issue_reviews WHERE project_id=? AND architecture_id=?").bind(p.to_string()).bind(&a.id).fetch_all(&mut *tx).await?;
++    let technical = technical_stamp(&mut tx, p).await?;
+     for issue in &mut result.issues {
+-        if let Some(r) = reviews
+-            .iter()
+-            .find(|r| r.get::<String, _>("id") == issue.id)
+-        {
++        if let Some(r) = reviews.iter().find(|r| {
++            r.get::<String, _>("id") == issue.id
++                && r.get::<String, _>("context_fingerprint") == issue_context(&technical, issue)
++        }) {
+             issue.status = serde_json::from_value(json!(r.get::<String, _>("status")))
+                 .map_err(|_| bad("Invalid issue review"))?;
+             issue.rationale = r.get("rationale");
+         }
+     }
+-    sqlx::query("INSERT INTO power_calculations VALUES (?,?,?,?,?,?)")
++    sqlx::query("INSERT INTO power_calculations(project_id,architecture_id,id,fingerprint,snapshot,validated,technical_fingerprint) VALUES (?,?,?,?,?,?,?)")
+         .bind(p.to_string())
+         .bind(&a.id)
+         .bind(&result.id)
+         .bind(&w.fingerprint)
+         .bind(encoded(&result))
+         .bind(validated)
++        .bind(&technical)
+         .execute(&mut *tx)
+         .await?;
+     tx.commit().await?;
+@@ -659,7 +675,29 @@ pub async fn issue_review(
+     pcb_domain::comparison::check_text(&input.rationale, 2000).map_err(|e| bad(e.0))?;
+     let mut tx = store.pool.begin().await?;
+     guard(&mut tx, p, &w.fingerprint).await?;
+-    sqlx::query("INSERT INTO power_issue_reviews VALUES (?,?,?,?,?) ON CONFLICT(project_id,architecture_id,id) DO UPDATE SET status=excluded.status,rationale=excluded.rationale").bind(p.to_string()).bind(&a.id).bind(id).bind(fs::token(input.status)).bind(input.rationale).execute(&mut *tx).await?;
++    let issue = w
++        .calculations
++        .first()
++        .and_then(|c| c.issues.iter().find(|i| i.id == id))
++        .ok_or_else(|| bad("Recalculate current inputs before reviewing an issue"))?;
++    let technical = technical_stamp(&mut tx, p).await?;
++    let calculated: String = sqlx::query_scalar(
++        "SELECT technical_fingerprint FROM power_calculations WHERE project_id=? AND id=?",
++    )
++    .bind(p.to_string())
++    .bind(&w.calculations[0].id)
++    .fetch_one(&mut *tx)
++    .await?;
++    if calculated != technical {
++        return Err(bad(
++            "Recalculate changed technical inputs before reviewing an issue",
++        ));
++    }
++    let context = issue_context(&technical, issue);
++    sqlx::query("INSERT INTO power_issue_review_history(project_id,architecture_id,issue_id,snapshot) SELECT project_id,architecture_id,id,json_object('status',status,'rationale',rationale,'context_fingerprint',context_fingerprint) FROM power_issue_reviews WHERE project_id=? AND architecture_id=? AND id=?")
++        .bind(p.to_string()).bind(&a.id).bind(id).execute(&mut *tx).await?;
++    sqlx::query("INSERT INTO power_issue_reviews(project_id,architecture_id,id,status,rationale,context_fingerprint) VALUES (?,?,?,?,?,?) ON CONFLICT(project_id,architecture_id,id) DO UPDATE SET status=excluded.status,rationale=excluded.rationale,context_fingerprint=excluded.context_fingerprint")
++        .bind(p.to_string()).bind(&a.id).bind(id).bind(fs::token(input.status)).bind(input.rationale).bind(context).execute(&mut *tx).await?;
+     tx.commit().await?;
+     Ok(())
+ }
+diff --git a/crates/server/src/requirement_store.rs b/crates/server/src/requirement_store.rs
+index dbb9f95..437723f 100644
+--- a/crates/server/src/requirement_store.rs
++++ b/crates/server/src/requirement_store.rs
+@@ -71,6 +71,29 @@ async fn insert_requirement(
+     Ok(())
+ }
+ impl ProjectStore {
++    pub(crate) fn analysis_key(input: &str, provider: &str, model: &str, config: &str) -> String {
++        format!(
++            "{:x}",
++            Sha256::digest(json(&(
++                input,
++                provider,
++                model,
++                config,
++                crate::requirements::PROMPT_VERSION,
++                crate::requirements::SYSTEM_PROMPT,
++                crate::requirements::EXTRACTION_SCHEMA,
++                "numeric-policy-qa3-v1"
++            )))
++        )
++    }
++    pub(crate) async fn reusable_analysis(
++        &self,
++        project: Uuid,
++        key: &str,
++    ) -> Result<bool, ApiError> {
++        Ok(sqlx::query_scalar::<_,bool>("SELECT EXISTS(SELECT 1 FROM requirement_analysis_fingerprints WHERE project_id=? AND fingerprint=?)")
++            .bind(project.to_string()).bind(key).fetch_one(&self.pool).await?)
++    }
+     pub async fn persist_analysis(
+         &self,
+         project: Uuid,
+@@ -86,24 +109,32 @@ impl ProjectStore {
+                 "Invalid extraction; nothing was saved".into(),
+             )
+         })?;
++        let fingerprint = Self::analysis_key(input, provider, model, "");
++        self.persist_analysis_key(project, input, provider, model, result, &fingerprint)
++            .await
++    }
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) async fn persist_analysis_key(
++        &self,
++        project: Uuid,
++        input: &str,
++        provider: &str,
++        model: &str,
++        result: RequirementExtractionResult,
++        fingerprint: &str,
++    ) -> Result<Uuid, ApiError> {
++        result
++            .validate(input)
++            .map_err(|_| ApiError::bad_request("Invalid extraction; nothing saved"))?;
+         let analysis = Uuid::new_v4();
+         let mut tx = self.pool.begin().await?;
+-        let fingerprint = format!("{:x}", Sha256::digest(json(&(input, provider, model))));
+-        let previous: Option<String> = sqlx::query_scalar("SELECT a.id FROM requirement_analyses a LEFT JOIN requirement_analysis_fingerprints f ON a.id=f.analysis_id WHERE a.project_id=? AND (f.fingerprint=? OR (f.analysis_id IS NULL AND a.source_text=? AND a.provider=? AND a.model=?)) AND NOT EXISTS(SELECT 1 FROM engineering_requirements r WHERE r.analysis_id=a.id AND (r.review_status!='PENDING_REVIEW' OR r.content_revision!=1 OR r.deleted_at IS NOT NULL)) AND NOT EXISTS(SELECT 1 FROM requirement_issues i WHERE i.analysis_id=a.id AND i.status!='OPEN') ORDER BY a.rowid DESC LIMIT 1")
+-            .bind(project.to_string()).bind(&fingerprint).bind(input).bind(provider).bind(model).fetch_optional(&mut *tx).await?;
++        let previous: Option<String> = sqlx::query_scalar("SELECT analysis_id FROM requirement_analysis_fingerprints WHERE project_id=? AND fingerprint=? ORDER BY rowid DESC LIMIT 1")
++            .bind(project.to_string()).bind(fingerprint).fetch_optional(&mut *tx).await?;
+         if let Some(id) = previous {
+-            let analysis = Uuid::parse_str(&id)
+-                .map_err(|_| ApiError::bad_request("Invalid stored analysis ID"))?;
+-            sqlx::query("INSERT OR IGNORE INTO requirement_analysis_fingerprints VALUES (?,?,?)")
+-                .bind(&id)
+-                .bind(project.to_string())
+-                .bind(&fingerprint)
+-                .execute(&mut *tx)
+-                .await?;
+-            tx.commit().await?;
+-            return Ok(analysis);
++            return Uuid::parse_str(&id)
++                .map_err(|_| ApiError::bad_request("Invalid cached analysis"));
+         }
+-        sqlx::query("INSERT INTO requirement_analyses(id,project_id,source_text,provider,model,prompt_version,summary) VALUES (?,?,?,?,?,'requirements-v1',?)").bind(analysis.to_string()).bind(project.to_string()).bind(input).bind(provider).bind(model).bind(&result.summary).execute(&mut *tx).await?;
++        sqlx::query("INSERT INTO requirement_analyses(id,project_id,source_text,provider,model,prompt_version,summary) VALUES (?,?,?,?,?,?,?)").bind(analysis.to_string()).bind(project.to_string()).bind(input).bind(provider).bind(model).bind(crate::requirements::PROMPT_VERSION).bind(&result.summary).execute(&mut *tx).await?;
+         sqlx::query("INSERT INTO requirement_analysis_fingerprints VALUES (?,?,?)")
+             .bind(analysis.to_string())
+             .bind(project.to_string())
+@@ -111,12 +142,53 @@ impl ProjectStore {
+             .execute(&mut *tx)
+             .await?;
+         let mut ids = Vec::new();
++        let mut created = Vec::new();
+         for draft in &result.requirements {
+-            let (seq, id) = next_id(&mut tx, project).await?;
+-            insert_requirement(&mut tx, project, seq, &id, Some(analysis), draft).await?;
+-            ids.push(id);
++            let key = crate::verification::store::digest(&(
++                &draft.content,
++                &draft.source_text,
++                draft.origin,
++            ));
++            let cached: Option<String> = sqlx::query_scalar("SELECT entity_id FROM requirement_extraction_records WHERE project_id=? AND kind='REQUIREMENT' AND fingerprint=?")
++                .bind(project.to_string()).bind(&key).fetch_optional(&mut *tx).await?;
++            // Legacy rows without extraction identities still preserve reviews and edits.
++            let legacy = if cached.is_none() {
++                let rows = sqlx::query("SELECT * FROM engineering_requirements WHERE project_id=? AND source_text=? AND title=? AND category=? AND analysis_id IS NOT NULL ORDER BY sequence")
++                    .bind(project.to_string()).bind(&draft.source_text).bind(&draft.content.title).bind(token(draft.content.category)).fetch_all(&mut *tx).await?;
++                let records = rows
++                    .iter()
++                    .map(decode_requirement)
++                    .collect::<Result<Vec<_>, _>>()?;
++                records
++                    .into_iter()
++                    .find(|r| r.content_revision > 1 || json(&r.content) == json(&draft.content))
++                    .map(|r| r.id)
++            } else {
++                None
++            };
++            if let Some(id) = cached.or(legacy) {
++                sqlx::query("INSERT OR IGNORE INTO requirement_extraction_records VALUES (?,'REQUIREMENT',?,?)").bind(project.to_string()).bind(&key).bind(&id).execute(&mut *tx).await?;
++                ids.push(id);
++                created.push(false);
++            } else {
++                let (seq, id) = next_id(&mut tx, project).await?;
++                insert_requirement(&mut tx, project, seq, &id, Some(analysis), draft).await?;
++                sqlx::query(
++                    "INSERT INTO requirement_extraction_records VALUES (?,'REQUIREMENT',?,?)",
++                )
++                .bind(project.to_string())
++                .bind(&key)
++                .bind(&id)
++                .execute(&mut *tx)
++                .await?;
++                ids.push(id);
++                created.push(true);
++            }
+         }
+         for (i, draft) in result.requirements.iter().enumerate() {
++            if !created[i] {
++                continue;
++            }
+             for d in &draft.dependencies {
+                 sqlx::query("INSERT OR IGNORE INTO requirement_dependencies VALUES (?,?,?)")
+                     .bind(project.to_string())
+@@ -136,7 +208,27 @@ impl ProjectStore {
+             (IssueKind::Assumption, "ASM", result.assumptions),
+         ] {
+             for item in items {
++                let key = crate::verification::store::digest(&(
++                    kind,
++                    item.category,
++                    &item.source_text,
++                    &item.question,
++                ));
++                let existing: Option<String> = sqlx::query_scalar("SELECT id FROM requirement_issues WHERE project_id=? AND kind=? AND category=? AND source_text=? AND question=? LIMIT 1")
++                    .bind(project.to_string()).bind(token(kind)).bind(token(item.category)).bind(&item.source_text).bind(&item.question).fetch_optional(&mut *tx).await?;
++                if existing.is_some() {
++                    continue;
++                }
+                 let id = format!("{prefix}-{}", Uuid::new_v4());
++                sqlx::query(
++                    "INSERT OR IGNORE INTO requirement_extraction_records VALUES (?,?,?,?)",
++                )
++                .bind(project.to_string())
++                .bind(token(kind))
++                .bind(key)
++                .bind(&id)
++                .execute(&mut *tx)
++                .await?;
+                 sqlx::query("INSERT INTO requirement_issues(id,project_id,analysis_id,kind,category,source_text,question,reason,importance) VALUES (?,?,?,?,?,?,?,?,?)").bind(id).bind(project.to_string()).bind(analysis.to_string()).bind(token(kind)).bind(token(item.category)).bind(item.source_text).bind(item.question).bind(item.reason).bind(token(item.importance)).execute(&mut *tx).await?;
+             }
+         }
+diff --git a/crates/server/src/requirements/mod.rs b/crates/server/src/requirements/mod.rs
+index f341cc5..d6edbdf 100644
+--- a/crates/server/src/requirements/mod.rs
++++ b/crates/server/src/requirements/mod.rs
+@@ -12,7 +12,7 @@ use serde::Deserialize;
+ use std::time::Instant;
+ use uuid::Uuid;
+ 
+-pub const PROMPT_VERSION: &str = "requirements-v1";
++pub const PROMPT_VERSION: &str = "requirements-v2-qa3";
+ pub const SYSTEM_PROMPT: &str = include_str!("../prompts/requirements-v1.txt");
+ pub const EXTRACTION_SCHEMA: &str =
+     include_str!("../../../domain/schema/requirements-extraction-v1.json");
+@@ -113,14 +113,8 @@ pub async fn analyze(
+     let project = existing(&state, &id).await?;
+     let input = parse_body(body)?;
+     bounded(&input.text, 30_000, true).map_err(|e| ApiError::bad_request(e.to_string()))?;
+-    let _permit = state.analysis_slots.try_acquire().map_err(|_| {
+-        ApiError(
+-            StatusCode::TOO_MANY_REQUESTS,
+-            "ANALYSIS_IN_PROGRESS",
+-            "A requirements analysis is already running. Retry after it finishes.".into(),
+-        )
+-    })?;
+-    let (provider, kind, model) = {
++    let _analysis = state.requirement_analysis_lock.lock().await;
++    let (provider, kind, model, configuration) = {
+         let active = state.ai.read().await;
+         let active = active.as_ref().ok_or(ApiError(
+             StatusCode::CONFLICT,
+@@ -131,8 +125,24 @@ pub async fn analyze(
+             active.provider.clone(),
+             active.config.provider,
+             active.config.model.clone(),
++            serde_json::to_string(&active.config).expect("public provider configuration"),
+         )
+     };
++    let provider_name = serde_json::to_value(kind)
++        .expect("provider")
++        .as_str()
++        .expect("provider name")
++        .to_owned();
++    let key = crate::store::ProjectStore::analysis_key(
++        &input.text,
++        &provider_name,
++        &model,
++        &configuration,
++    );
++    if state.store.reusable_analysis(project, &key).await? {
++        tracing::info!(project_id=%project,prompt_version=PROMPT_VERSION,"Requirement analysis reused; provider not called");
++        return Ok(Json(state.store.requirement_workspace(project).await?));
++    }
+     let start = Instant::now();
+     tracing::info!(project_id=%project,provider=?kind,model=%model,prompt_version=PROMPT_VERSION,"Requirement analysis requested");
+     let result = RequirementExtractionService::extract(provider.as_ref(), &input.text).await;
+@@ -148,9 +158,9 @@ pub async fn analyze(
+                 .to_owned();
+             state
+                 .store
+-                .persist_analysis(project, &input.text, &provider, &model, result)
++                .persist_analysis_key(project, &input.text, &provider, &model, result, &key)
+                 .await?;
+-            tracing::info!(project_id=%project,requirement_count=count,missing_count=missing,ambiguity_count=ambiguous,duration_ms=start.elapsed().as_millis() as u64,"Requirement analysis saved as unapproved drafts");
++            tracing::info!(project_id=%project,requirement_count=count,missing_count=missing,ambiguity_count=ambiguous,duration_ms=start.elapsed().as_millis() as u64,"Requirement analysis created with record-level reuse; existing decisions preserved");
+             Ok(Json(state.store.requirement_workspace(project).await?))
+         }
+         Err(error) => {
+diff --git a/crates/server/src/research/mod.rs b/crates/server/src/research/mod.rs
+index a0872ed..568ce65 100644
+--- a/crates/server/src/research/mod.rs
++++ b/crates/server/src/research/mod.rs
+@@ -2,6 +2,7 @@
+ pub mod documents;
+ pub mod evidence;
+ pub mod policy;
++pub(crate) mod scope;
+ pub mod search;
+ pub(crate) mod store;
+ use crate::{AppState, error::ApiError, parse_body};
+diff --git a/crates/server/src/traceability/projection.rs b/crates/server/src/traceability/projection.rs
+index 092ee80..296d234 100644
+--- a/crates/server/src/traceability/projection.rs
++++ b/crates/server/src/traceability/projection.rs
+@@ -123,6 +123,17 @@ impl Builder {
+         }
+     }
+ }
++fn identity_selection_status(active: bool, historical: bool, rejected: bool) -> &'static str {
++    if active {
++        "CURRENTLY_SELECTED"
++    } else if historical {
++        "PREVIOUSLY_SELECTED"
++    } else if rejected {
++        "REJECTED"
++    } else {
++        "NEVER_SELECTED"
++    }
++}
+ fn state(s: bool) -> &'static str {
+     if s { "CURRENT" } else { "STALE" }
+ }
+@@ -143,7 +154,8 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
+     let cw = crate::completeness::service::workspace(s, p).await?;
+     let arch = s.store.comparison_workspace(p).await?;
+     let pw = crate::power::service::workspace(&s.store, p).await?;
+-    let research = s.store.research_workspace(p).await?;
++    let research = crate::research::scope::workspace(&s.store, p).await?;
++    let selection_workspace = crate::selection::service::workspace(s, p).await?;
+     let component = i.component.as_ref();
+     let functional = i.functional.as_ref();
+     let power = i.power.as_ref();
+@@ -311,6 +323,23 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
+     }
+     if let Some(c) = component {
+         for part in &c.components {
++            let active = c.selections.iter().any(|sel| {
++                !sel.deleted
++                    && sel.input.component_id == part.id
++                    && sel.input.status == selection::SelectionStatus::Selected
++            });
++            let historical = selection_workspace.selections.iter().any(|sel| {
++                sel.input.component_id == part.id
++                    && (sel.deleted || sel.input.status == selection::SelectionStatus::Superseded)
++            });
++            let rejected = selection_workspace.candidates.candidates.iter().any(|v| {
++                v.component_id == part.id && v.status == pcb_domain::components::Review::Rejected
++            }) || selection_workspace.selections.iter().any(|sel| {
++                sel.input.component_id == part.id
++                    && sel.input.status == selection::SelectionStatus::Rejected
++            });
++            let mut identity = serde_json::to_value(part).expect("component identity");
++            identity["selection_context"] = json!({"status":identity_selection_status(active,historical,rejected),"previously_selected":historical,"rejected_in_history":rejected,"stale":!i.ready,"currently_selected":active,"authoritative_component_baseline_id":c.id,"baseline_version":c.version,"baseline_status":c.approval_status,"identity_status":part.identity_status});
+             b.add(
+                 N::ComponentIdentity,
+                 &part.id,
+@@ -321,7 +350,7 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
+                 part.revision,
+                 state(part.identity_status == pcb_domain::components::Identity::IdentityConfirmed),
+                 Some(&c.id),
+-                part,
++                &identity,
+             );
+         }
+         for sel in &c.selections {
+@@ -1454,7 +1483,7 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
+     if b.nodes.len() > 20000 || b.edges.len() > 60000 {
+         return Err(bad("Traceability projection exceeds bounded graph size"));
+     }
+-    let baseline_context = json!({"requirements":i.refs,"architecture":selection.map(|a|json!({"id":a.id,"revision":a.architecture_revision,"status":a.status})),"component":component.map(|c|json!({"id":c.id,"version":c.version,"approval_status":c.approval_status})),"verification":vb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status})),"completeness":hb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status})),"consistent":ready});
++    let baseline_context = json!({"requirements":i.refs,"architecture":selection.map(|a|json!({"id":a.id,"revision":a.architecture_revision,"status":a.status})),"component":component.map(|c|json!({"id":c.id,"version":c.version,"approval_status":c.approval_status})),"verification":vb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status})),"completeness":hb.map(|v|json!({"id":v.id,"version":v.version,"approval_status":v.approval_status,"metrics":cw.metrics})),"consistent":ready});
+     Ok(Graph {
+         project_id: p.to_string(),
+         baseline_context,
+@@ -1467,3 +1496,28 @@ pub async fn build(s: &AppState, p: Uuid, fp: &str) -> Result<Graph, ApiError> {
+         reused_node_ids: vec![],
+     })
+ }
++
++#[cfg(test)]
++mod selection_status_tests {
++    use super::*;
++    #[test]
++    fn identity_states_preserve_authoritative_selection_and_history_distinctions() {
++        assert_eq!(
++            identity_selection_status(true, false, false),
++            "CURRENTLY_SELECTED"
++        );
++        assert_eq!(
++            identity_selection_status(false, true, false),
++            "PREVIOUSLY_SELECTED"
++        );
++        assert_eq!(identity_selection_status(false, false, true), "REJECTED");
++        assert_eq!(
++            identity_selection_status(false, false, false),
++            "NEVER_SELECTED"
++        );
++        assert_eq!(
++            identity_selection_status(true, true, true),
++            "CURRENTLY_SELECTED"
++        );
++    }
++}
+diff --git a/crates/server/src/verification/store.rs b/crates/server/src/verification/store.rs
+index d1315da..c9c29cd 100644
+--- a/crates/server/src/verification/store.rs
++++ b/crates/server/src/verification/store.rs
+@@ -37,17 +37,7 @@ pub async fn fingerprint(
+             values.push(r.get("item"));
+         }
+     }
+-    for query in [
+-        "SELECT id||':'||revision||':'||status||':'||COALESCE(content_hash,'') AS item FROM engineering_sources WHERE project_id=? ORDER BY id",
+-        "SELECT id||':'||revision||':'||review_status||':'||source_hash AS item FROM engineering_evidence WHERE project_id=? ORDER BY id",
+-    ] {
+-        values.extend(
+-            sqlx::query_scalar::<_, String>(query)
+-                .bind(p.to_string())
+-                .fetch_all(&mut *c)
+-                .await?,
+-        );
+-    }
++    values.push(crate::research::scope::fingerprint(c, p).await?);
+     Ok(digest(&values))
+ }
+ pub async fn review_stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
+diff --git a/crates/server/tests/functional.rs b/crates/server/tests/functional.rs
+index b2d96f7..2c000d8 100644
+--- a/crates/server/tests/functional.rs
++++ b/crates/server/tests/functional.rs
+@@ -684,3 +684,55 @@ async fn approving_an_interface_does_not_verify_unsupported_parameter_values() {
+             .any(|i| i["category"] == "UNVERIFIED_INTERFACE_PARAMETER")
+     );
+ }
++
++#[tokio::test]
++async fn changed_functional_issue_conditions_do_not_reuse_decisions() {
++    let (f, _) = selected_fixture().await;
++    let id = add(&f, "Stable GNSS name").await;
++    let w = functional(&f).await;
++    let issue = w["issues"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .find(|i| i["category"] == "CONDITIONAL_SUPPORT")
++        .unwrap();
++    let issue_id = issue["id"].as_str().unwrap();
++    let (status,body)=call(&f,"POST",&format!("functional-issues/{issue_id}/review"),json!({"status":"ACCEPTED_RISK","rationale":"Accepted for the original functional condition"})).await;
++    assert_eq!(status, StatusCode::OK, "{body}");
++    assert!(
++        functional(&f).await["issues"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .any(|i| i["id"] == issue_id && i["status"] == "ACCEPTED_RISK")
++    );
++    let mut changed = block("Stable GNSS name");
++    changed["description"] = json!("Changed functional condition requiring renewed investigation");
++    let (status, body) = call(
++        &f,
++        "PATCH",
++        &format!("functional-blocks/{id}"),
++        json!({"input":changed,"expected_revision":1}),
++    )
++    .await;
++    assert_eq!(status, StatusCode::OK, "{body}");
++    let w = functional(&f).await;
++    let issue = w["issues"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .find(|i| i["id"] == issue_id)
++        .unwrap();
++    assert_eq!(issue["status"], "OPEN");
++    assert_eq!(issue["rationale"], "");
++    assert!(
++        w["issue_review_history"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .any(
++                |r| r["rationale"] == "Accepted for the original functional condition"
++                    && r["applicable"] == false
++            )
++    );
++}
+diff --git a/crates/server/tests/requirements.rs b/crates/server/tests/requirements.rs
+index 51aba86..c3679a0 100644
+--- a/crates/server/tests/requirements.rs
++++ b/crates/server/tests/requirements.rs
+@@ -278,7 +278,8 @@ async fn extraction_drafts_review_edit_and_baseline_are_persisted_and_unverified
+     )
+     .await;
+     assert_eq!(again["requirements"][0]["review_status"], "APPROVED");
+-    assert_eq!(again["requirements"][9]["id"], "REQ-010");
++    assert_eq!(again["requirements"].as_array().unwrap().len(), 9);
++    assert_eq!(again["requirements"][1]["review_status"], "REJECTED");
+ }
+ #[tokio::test]
+ async fn manual_ids_soft_delete_and_project_isolation() {
+@@ -754,11 +755,101 @@ async fn pending_analysis_from_before_dedup_migration_is_reused_even_if_model_ou
+         .persist_analysis(p.id, INPUT, "MOCK", "test", variant)
+         .await
+         .unwrap();
+-    assert_eq!(first, second);
++    assert_ne!(first, second); // Missing policy key requires revalidation, not blind reuse.
+     let w = store.requirement_workspace(p.id).await.unwrap();
+     assert_eq!(w.requirements.len(), 9);
+-    assert_eq!(w.analyses.len(), 1);
++    assert_eq!(w.analyses.len(), 2);
+     pool.close().await;
+     drop(store);
+     std::fs::remove_file(path).unwrap();
+ }
++
++struct CountingExtraction(std::sync::Arc<std::sync::atomic::AtomicUsize>);
++#[async_trait]
++impl AiProvider for CountingExtraction {
++    async fn complete(&self, _: &str) -> Result<AiResponse, ProviderError> {
++        Err(ProviderError::Unsupported)
++    }
++    async fn test_connection(&self) -> Result<ConnectionTest, ProviderError> {
++        Err(ProviderError::Unsupported)
++    }
++    async fn structured(&self, _: StructuredRequest<'_>) -> Result<AiResponse, ProviderError> {
++        self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++        Ok(AiResponse {
++            text: OUTPUT.into(),
++            verification_state: VerificationState::Unverified,
++        })
++    }
++}
++#[tokio::test]
++async fn analysis_cache_prevents_provider_calls_after_review_and_concurrent_retries() {
++    use std::sync::atomic::{AtomicUsize, Ordering};
++    let store = ProjectStore::connect("sqlite::memory:").await.unwrap();
++    let calls = Arc::new(AtomicUsize::new(0));
++    let router = |model: &str| {
++        app(AppState::with_provider(
++            store.clone(),
++            ProviderConfig {
++                provider: ProviderKind::OpenAiCompatible,
++                model: model.into(),
++                base_url: "http://127.0.0.1:1/v1".into(),
++                structured_output: Default::default(),
++            },
++            Arc::new(CountingExtraction(calls.clone())),
++        ))
++    };
++    let a = router("first");
++    let p = project(&a).await;
++    let root = format!("/api/projects/{p}/requirements");
++    let path = format!("{root}/analyze");
++    let (status, first) = request(&a, "POST", &path, json!({"text":INPUT})).await;
++    assert_eq!(status, StatusCode::OK, "{first}");
++    request(
++        &a,
++        "POST",
++        &format!("{root}/REQ-001/approve"),
++        json!({"expected_revision":1}),
++    )
++    .await;
++    request(
++        &a,
++        "POST",
++        &format!("{root}/REQ-002/reject"),
++        json!({"expected_revision":1}),
++    )
++    .await;
++    let mut edited = first["requirements"][2]["content"].clone();
++    edited["description"] = json!("Engineer preserved clarification");
++    request(
++        &a,
++        "PATCH",
++        &format!("{root}/REQ-003"),
++        json!({"expected_revision":1,"content":edited}),
++    )
++    .await;
++    let body = json!({"text":INPUT});
++    let (x, y) = tokio::join!(
++        request(&a, "POST", &path, body.clone()),
++        request(&a, "POST", &path, body)
++    );
++    assert_eq!(x.0, StatusCode::OK, "{}", x.1);
++    assert_eq!(y.0, StatusCode::OK, "{}", y.1);
++    assert_eq!(calls.load(Ordering::SeqCst), 1);
++    assert_eq!(x.1["requirements"].as_array().unwrap().len(), 9);
++    assert_eq!(x.1["requirements"][0]["review_status"], "APPROVED");
++    assert_eq!(x.1["requirements"][1]["review_status"], "REJECTED");
++    assert_eq!(
++        x.1["requirements"][2]["content"]["description"],
++        "Engineer preserved clarification"
++    );
++    let changed = format!("{INPUT} Additional user context.");
++    let (status, out) = request(&a, "POST", &path, json!({"text":changed})).await;
++    assert_eq!(status, StatusCode::OK, "{out}");
++    assert_eq!(calls.load(Ordering::SeqCst), 2);
++    assert_eq!(out["requirements"].as_array().unwrap().len(), 9);
++    let b = router("second");
++    let (status, out) = request(&b, "POST", &path, json!({"text":INPUT})).await;
++    assert_eq!(status, StatusCode::OK, "{out}");
++    assert_eq!(calls.load(Ordering::SeqCst), 3);
++    assert_eq!(out["requirements"].as_array().unwrap().len(), 9);
++}
+diff --git a/frontend/src/components/comparison/ComparisonWorkbench.tsx b/frontend/src/components/comparison/ComparisonWorkbench.tsx
+index 9e5eb64..48130b3 100644
+--- a/frontend/src/components/comparison/ComparisonWorkbench.tsx
++++ b/frontend/src/components/comparison/ComparisonWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useEffect, useState } from 'react';
+ import { useComparisonWorkspace } from '../../hooks/useComparisonWorkspace';
+ import { useRequirementWorkspace } from '../../hooks/useRequirementWorkspace';
+@@ -239,7 +240,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
+           </strong>
+           <p>{currentSelection.rationale}</p>
+           <p>
+-            {currentSelection.actor} · {currentSelection.selected_at} · version{' '}
++            {currentSelection.actor} · {formatTimestamp(currentSelection.selected_at)} · version{' '}
+             {currentSelection.architecture_revision} · UNVERIFIED
+           </p>
+         </Panel>
+@@ -424,7 +425,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
+           <Badge value={cmp.status} />
+           {run && (
+             <p>
+-              {run.id} · {run.evaluated_at} · {label(run.status)}
++              {run.id} · {formatTimestamp(run.evaluated_at)} · {label(run.status)}
+             </p>
+           )}
+         </div>
+@@ -579,7 +580,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
+               {cmp.evaluations.map((previous) => (
+                 <details key={previous.id}>
+                   <summary>
+-                    {previous.id} · {previous.evaluated_at} · {previous.status}
++                    {previous.id} · {formatTimestamp(previous.evaluated_at)} · {previous.status}
+                   </summary>
+                   <pre className="comparison-audit">{JSON.stringify(previous, null, 2)}</pre>
+                 </details>
+@@ -640,7 +641,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
+                 .map((r) => (
+                   <p key={r.criterion_id}>
+                     {r.criterion_id}: {r.value ?? 'UNKNOWN'} · {r.rationale} · {r.actor} ·{' '}
+-                    {r.timestamp}
++                    {formatTimestamp(r.timestamp)}
+                   </p>
+                 ))}
+             </Panel>
+@@ -811,7 +812,7 @@ export function ComparisonWorkbench({ projectId }: { projectId: string }) {
+               <Badge value={s.status === 'CURRENT' ? 'SELECTED_BY_ENGINEER' : s.status} />
+               <p>{s.rationale}</p>
+               <p>
+-                {s.actor} · {s.selected_at} · {s.comparison_id} / {s.evaluation_id}
++                {s.actor} · {formatTimestamp(s.selected_at)} · {s.comparison_id} / {s.evaluation_id}
+               </p>
+               <p>Explicit acknowledgment: {s.acknowledged ? 'Yes' : 'Not required'}</p>
+               <p>Known risks: {s.known_risks.join('; ') || 'None recorded'}</p>
+diff --git a/frontend/src/components/completeness/CompletenessWorkbench.tsx b/frontend/src/components/completeness/CompletenessWorkbench.tsx
+index e5319ee..64ceeb4 100644
+--- a/frontend/src/components/completeness/CompletenessWorkbench.tsx
++++ b/frontend/src/components/completeness/CompletenessWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { completenessApi } from '../../api/completeness';
+@@ -141,7 +142,9 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
+         <StatusBadge status={m.status} />
+         <p>
+           Latest analysis:{' '}
+-          {latest ? `${latest.id} · ${latest.status} · ${latest.completed_at}` : 'Not run'}
++          {latest
++            ? `${latest.id} · ${latest.status} · ${formatTimestamp(latest.completed_at)}`
++            : 'Not run'}
+         </p>
+         <div className="metrics-grid">
+           {(
+@@ -150,16 +153,11 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
+               ['Implemented', m.implemented],
+               ['Partially Implemented', m.partially_implemented],
+               ['Missing', m.missing],
+-              [
+-                'Unallocated Required Blocks',
+-                w.functions.filter(
+-                  (f) =>
+-                    f.origin === 'M5_APPROVED_BLOCK' &&
+-                    f.obligation_type !== 'OPTIONAL' &&
+-                    f.applicability !== 'NOT_APPLICABLE' &&
+-                    f.selection_ids.length === 0,
+-                ).length,
+-              ],
++              ['Required Functional Blocks', m.required_functional_blocks ?? 0],
++              ['Implemented Required Blocks', m.implemented_required_blocks ?? 0],
++              ['Unallocated Required Blocks', m.unallocated_required_blocks ?? 0],
++              ['Unverified Implementation', m.unverified_implementation ?? 0],
++              ['Missing Evidence', m.missing_evidence ?? 0],
+               ['Not Verified', m.not_verified],
+               ['Confirmed Missing Findings', m.confirmed_missing],
+               ['Likely Missing Findings', m.likely_missing],
+@@ -480,8 +478,8 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
+             .filter((r) => r.finding_id === finding.id)
+             .map((r) => (
+               <p key={r.id}>
+-                {r.id} · {r.input.decision} · {r.input.rationale} · {r.actor} · {r.created_at} ·{' '}
+-                {r.run_id}
++                {r.id} · {r.input.decision} · {r.input.rationale} · {r.actor} ·{' '}
++                {formatTimestamp(r.created_at)} · {r.run_id}
+                 {r.input.accept_risk &&
+                   ` · Accepted risk: ${r.input.known_risk}; corrective action: ${r.input.corrective_action}`}
+               </p>
+@@ -626,7 +624,7 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
+           {w.runs.map((r) => (
+             <details key={r.id}>
+               <summary>
+-                {r.id} · {r.status} · {r.completed_at} · {r.rule_set_version}
++                {r.id} · {r.status} · {formatTimestamp(r.completed_at)} · {r.rule_set_version}
+               </summary>
+               <p>
+                 M9: {r.verification_baseline_id}@{r.verification_baseline_version}
+diff --git a/frontend/src/components/components/ComponentWorkbench.tsx b/frontend/src/components/components/ComponentWorkbench.tsx
+index 41263bd..89c157c 100644
+--- a/frontend/src/components/components/ComponentWorkbench.tsx
++++ b/frontend/src/components/components/ComponentWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useEffect, useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { useComponentsWorkspace } from '../../hooks/useComponentsWorkspace';
+@@ -246,7 +247,8 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
+                 {s.candidates_verified} confirmed identities · {s.ai_calls} extraction calls
+               </p>
+               <p>
+-                {s.started_at} · {s.completed_at || 'In progress'}
++                {formatTimestamp(s.started_at)} ·{' '}
++                {s.completed_at ? formatTimestamp(s.completed_at) : 'In progress'}
+               </p>
+               {s.errors.map((e, i) => (
+                 <p key={i}>{e}</p>
+@@ -292,7 +294,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
+                     ? offers
+                         .map(
+                           (o) =>
+-                            `${o.distributor} ${o.stock_quantity ?? 'UNKNOWN'} observed ${o.observed_at}`,
++                            `${o.distributor} ${o.stock_quantity ?? 'UNKNOWN'} observed ${formatTimestamp(o.observed_at)}`,
+                         )
+                         .join('; ')
+                     : 'UNKNOWN — no distributor offer retrieved'}
+@@ -535,7 +537,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
+           .map((b) => (
+             <details key={b.id}>
+               <summary>
+-                {b.id} · {b.status} · {b.created_at}
++                {b.id} · {b.status} · {formatTimestamp(b.created_at)}
+               </summary>
+               <p>{b.rationale}</p>
+               <p>{b.candidates.length} reviewed/rejected/investigation candidates</p>
+@@ -587,7 +589,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
+                     {source.publication_date || 'UNKNOWN'}
+                   </p>
+                   <p>
+-                    Retrieved {source.retrieved_at} · Hash {source.content_hash}
++                    Retrieved {formatTimestamp(source.retrieved_at)} · Hash {source.content_hash}
+                   </p>
+                   {w.identity_evidence
+                     .filter(
+diff --git a/frontend/src/components/diagrams/SystemDiagramWorkbench.tsx b/frontend/src/components/diagrams/SystemDiagramWorkbench.tsx
+index f2a0c78..944a7d1 100644
+--- a/frontend/src/components/diagrams/SystemDiagramWorkbench.tsx
++++ b/frontend/src/components/diagrams/SystemDiagramWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { timestampMillis } from '../../utils/timestamps';
+ import { DiagramInspector } from './DiagramInspector';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+@@ -305,12 +306,7 @@ export default function SystemDiagramWorkbench({
+         v.source_fingerprint === w.data?.fingerprint,
+     )
+     .sort((a, b) => {
+-      const time = (d: Diagram) => {
+-        const epoch = Number.parseFloat(d.created_at);
+-        return d.created_at.includes('since Unix epoch')
+-          ? epoch * 1000
+-          : Date.parse(d.created_at) || 0;
+-      };
++      const time = (d: Diagram) => timestampMillis(d.created_at) ?? 0;
+       return time(b) - time(a) || b.revision - a.revision || b.id.localeCompare(a.id);
+     })[0];
+   async function run(fn: () => Promise<unknown>, msg: string) {
+diff --git a/frontend/src/components/functional/FunctionalWorkbench.tsx b/frontend/src/components/functional/FunctionalWorkbench.tsx
+index b25d3a6..ef4812a 100644
+--- a/frontend/src/components/functional/FunctionalWorkbench.tsx
++++ b/frontend/src/components/functional/FunctionalWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { functionalApi } from '../../api/functional';
+@@ -298,7 +299,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
+               </h3>
+               <p>
+                 {run.provider || 'Deterministic requirement allocation'} {run.model} ·{' '}
+-                {run.created_at}
++                {formatTimestamp(run.created_at)}
+               </p>
+               <h4>Assumptions</h4>
+               <ul>
+@@ -736,6 +737,28 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
+           )}
+         </Panel>
+       )}
++      {(view === 'Engineering issues' || view === 'Baseline history') &&
++        !!w.issue_review_history?.length && (
++          <Panel title="Functional issue decision history">
++            <p>
++              Historical and changed-context decisions remain visible. They do not waive a current
++              issue unless its condition still matches.
++            </p>
++            {w.issue_review_history.map((decision, index) => (
++              <article className="research-card" key={`${decision.issue_id}-${index}`}>
++                <strong>
++                  {decision.issue_id} · {decision.status} · {decision.selection_id}
++                </strong>
++                <p>{decision.rationale}</p>
++                <p>
++                  {decision.applicable
++                    ? 'Applicable to the current condition'
++                    : 'Historical decision; current condition requires review'}
++                </p>
++              </article>
++            ))}
++          </Panel>
++        )}
+       {view === 'Human review' && (
+         <Panel title="Functional architecture review">
+           <p>
+@@ -771,7 +794,7 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
+           {w.validations.map((v) => (
+             <details key={v.id}>
+               <summary>
+-                {v.id} · {v.created_at} ·{' '}
++                {v.id} · {formatTimestamp(v.created_at)} ·{' '}
+                 {v.fingerprint === w.fingerprint ? 'CURRENT' : 'STALE / REVIEW REQUIRED'} ·{' '}
+                 {v.issues.length} issues
+               </summary>
+@@ -789,7 +812,8 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
+                 {b.id} · {words(b.status)}
+               </h3>
+               <p>
+-                {b.architecture_id} · selection {b.selection_id} · {b.actor} · {b.created_at}
++                {b.architecture_id} · selection {b.selection_id} · {b.actor} ·{' '}
++                {formatTimestamp(b.created_at)}
+               </p>
+               <p>{b.rationale}</p>
+               <p>
+diff --git a/frontend/src/components/power/PowerWorkbench.tsx b/frontend/src/components/power/PowerWorkbench.tsx
+index c80ae77..b3d5f14 100644
+--- a/frontend/src/components/power/PowerWorkbench.tsx
++++ b/frontend/src/components/power/PowerWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { usePowerWorkspace } from '../../hooks/usePowerWorkspace';
+@@ -519,7 +520,7 @@ export function PowerWorkbench({ projectId }: { projectId: string }) {
+         {w.baselines.map((b) => (
+           <details key={b.id}>
+             <summary>
+-              {b.id} · {b.status} · {b.approved_at}
++              {b.id} · {b.status} · {formatTimestamp(b.approved_at)}
+             </summary>
+             <p>{b.rationale}</p>
+             <p>
+diff --git a/frontend/src/components/requirements/RequirementDetails.tsx b/frontend/src/components/requirements/RequirementDetails.tsx
+index d000ed3..c17dfd2 100644
+--- a/frontend/src/components/requirements/RequirementDetails.tsx
++++ b/frontend/src/components/requirements/RequirementDetails.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import type { ProjectRequirement } from '../../types/requirements';
+ import { formatRequirementTarget } from '../../types/requirements';
+ import { DetailPanel } from '../common/DetailPanel';
+@@ -68,7 +69,8 @@ export function RequirementDetails({
+             <div>
+               <dt>Created / updated</dt>
+               <dd>
+-                {activeDetail.created_at} / {activeDetail.updated_at}
++                {formatTimestamp(activeDetail.created_at)} /{' '}
++                {formatTimestamp(activeDetail.updated_at)}
+               </dd>
+             </div>
+           </dl>
+diff --git a/frontend/src/components/requirements/RequirementWorkbench.tsx b/frontend/src/components/requirements/RequirementWorkbench.tsx
+index 71d6f31..41c05c3 100644
+--- a/frontend/src/components/requirements/RequirementWorkbench.tsx
++++ b/frontend/src/components/requirements/RequirementWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Plus, RefreshCw, UserCheck } from 'lucide-react';
+ import type { RequirementSession } from '../../hooks/useRequirementWorkspace';
+@@ -111,7 +112,7 @@ export function RequirementWorkbench({
+                     <summary>
+                       <strong>{a.summary}</strong>
+                       <small>
+-                        {new Date(a.created_at).toLocaleString()} · {a.provider} / {a.model} ·{' '}
++                        {formatTimestamp(a.created_at)} · {a.provider} / {a.model} ·{' '}
+                         {a.prompt_version}
+                       </small>
+                     </summary>
+diff --git a/frontend/src/components/research/ResearchWorkbench.tsx b/frontend/src/components/research/ResearchWorkbench.tsx
+index 9f450e5..cd08953 100644
+--- a/frontend/src/components/research/ResearchWorkbench.tsx
++++ b/frontend/src/components/research/ResearchWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { comparisonApi } from '../../api/comparison';
+ import { useWorkspace } from '../../hooks/workspace-context';
+ import { useEffect, useState } from 'react';
+@@ -490,8 +491,8 @@ export function LiveResearchWorkspace({ projectId }: { projectId: string }) {
+                   {s.id} · {s.status.replaceAll('_', ' ')}
+                 </h3>
+                 <p>
+-                  {s.started_at} · {s.search_provider} · AI: {s.provider || 'not configured'} /{' '}
+-                  {s.model || '—'}
++                  {formatTimestamp(s.started_at)} · {s.search_provider} · AI:{' '}
++                  {s.provider || 'not configured'} / {s.model || '—'}
+                 </p>
+                 <p>
+                   {s.query_count} queries · {s.sources_discovered} discovered · {s.sources_accepted}{' '}
+diff --git a/frontend/src/components/selection/SelectionWorkbench.tsx b/frontend/src/components/selection/SelectionWorkbench.tsx
+index 65f1c9f..a48b4f7 100644
+--- a/frontend/src/components/selection/SelectionWorkbench.tsx
++++ b/frontend/src/components/selection/SelectionWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { useSelectionWorkspace } from '../../hooks/useSelectionWorkspace';
+@@ -78,7 +79,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
+               <p>Evidence: {r.input.evidence_ids.join(', ') || 'None — unresolved'}</p>
+             )}
+             <small>
+-              {r.actor} · {r.updated_at} ·{' '}
++              {r.actor} · {formatTimestamp(r.updated_at)} ·{' '}
+               {r.upstream_stamp === w.upstream_stamp ||
+               r.upstream_stamp === w.technical_stamp ||
+               w.selections.some(
+@@ -516,7 +517,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
+               {b.id} · Revision {b.version} · {b.approval_status}
+             </summary>
+             <p>
+-              {b.rationale} · {b.approved_by} · {b.approved_at}
++              {b.rationale} · {b.approved_by} · {formatTimestamp(b.approved_at)}
+             </p>
+             <p>
+               Functional {b.functional_baseline_id} · Power {b.power_baseline_id} · Candidates{' '}
+@@ -573,7 +574,7 @@ export function SelectionWorkbench({ projectId }: { projectId: string }) {
+             </strong>
+             <p>{a.rationale}</p>
+             <small>
+-              {a.actor} · {a.created_at}
++              {a.actor} · {formatTimestamp(a.created_at)}
+             </small>
+           </article>
+         ))}
+diff --git a/frontend/src/components/traceability/TraceabilityWorkbench.tsx b/frontend/src/components/traceability/TraceabilityWorkbench.tsx
+index 2a9be4c..afe6c6f 100644
+--- a/frontend/src/components/traceability/TraceabilityWorkbench.tsx
++++ b/frontend/src/components/traceability/TraceabilityWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { traceabilityApi } from '../../api/traceability';
+@@ -844,7 +845,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
+                   .filter((r) => r.impact_id === i.id)
+                   .map((r) => (
+                     <p key={r.id}>
+-                      {r.actor} · {r.rationale} · {r.created_at}
++                      {r.actor} · {r.rationale} · {formatTimestamp(r.created_at)}
+                     </p>
+                   ))}
+               </details>
+@@ -977,7 +978,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
+                   .filter((e) => e.edge_id === r.id)
+                   .map((e) => (
+                     <p key={e.id}>
+-                      {e.input.status} · {e.input.rationale} · {e.actor} · {e.created_at}
++                      {e.input.status} · {e.input.rationale} · {e.actor} ·{' '}
++                      {formatTimestamp(e.created_at)}
+                     </p>
+                   ))}
+               </div>
+@@ -1016,7 +1018,7 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
+           {w.baselines.map((b) => (
+             <details key={b.version}>
+               <summary>
+-                {b.id}@{b.version} · {b.approval_status} · {b.approved_at}
++                {b.id}@{b.version} · {b.approval_status} · {formatTimestamp(b.approved_at)}
+               </summary>
+               <p>
+                 {b.actor} · {b.rationale}
+@@ -1111,7 +1113,8 @@ export function TraceabilityWorkbench({ projectId }: { projectId: string }) {
+           )}
+           {w.exports.map((e) => (
+             <p key={e.id}>
+-              {e.id} · {e.report} · {e.format} · {e.generated_at} · hash {e.content_hash}
++              {e.id} · {e.report} · {e.format} · {formatTimestamp(e.generated_at)} · hash{' '}
++              {e.content_hash}
+             </p>
+           ))}
+         </Panel>
+diff --git a/frontend/src/components/verification/VerificationWorkbench.tsx b/frontend/src/components/verification/VerificationWorkbench.tsx
+index 146d9ce..015f5ee 100644
+--- a/frontend/src/components/verification/VerificationWorkbench.tsx
++++ b/frontend/src/components/verification/VerificationWorkbench.tsx
+@@ -1,3 +1,4 @@
++import { formatTimestamp } from '../../utils/timestamps';
+ import { useState } from 'react';
+ import { Link } from 'react-router-dom';
+ import { useVerificationWorkspace } from '../../hooks/useVerificationWorkspace';
+@@ -492,7 +493,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
+                 </summary>
+                 <p>
+                   Output: {parameterText(x.result)} {x.unit} · version {x.calculation_version} ·{' '}
+-                  {x.calculated_at}
++                  {formatTimestamp(x.calculated_at)}
+                 </p>
+                 {x.inputs.map((input, index) => (
+                   <p key={index}>
+@@ -641,7 +642,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
+             >
+               {r.id} · {r.status}
+             </Button>{' '}
+-            · {r.started_at} · engine {r.engine_version} · {r.error_summary}
++            · {formatTimestamp(r.started_at)} · engine {r.engine_version} · {r.error_summary}
+           </p>
+         ))}
+         {w.baselines.map((b) => (
+@@ -659,7 +660,8 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
+         ))}
+         {audit.map((a) => (
+           <p key={a.id}>
+-            {a.id} · {a.entity_id} · {a.action} · {a.actor} · {a.rationale} · {a.created_at}
++            {a.id} · {a.entity_id} · {a.action} · {a.actor} · {a.rationale} ·{' '}
++            {formatTimestamp(a.created_at)}
+           </p>
+         ))}
+       </Panel>
+diff --git a/frontend/src/styles.css b/frontend/src/styles.css
+index a4397e3..06b2ac6 100644
+--- a/frontend/src/styles.css
++++ b/frontend/src/styles.css
+@@ -2664,3 +2664,23 @@ td strong,
+   white-space: normal;
+   overflow-wrap: anywhere;
+ }
++
++/* Candidate actions must stay inside the grid card at intermediate widths. */
++.component-candidate-grid,
++.component-candidate-grid > article {
++  min-width: 0;
++  max-width: 100%;
++}
++.component-candidate-grid .graph-toolbar {
++  display: flex;
++  flex-wrap: wrap;
++  min-width: 0;
++  gap: 8px;
++}
++.component-candidate-grid .button {
++  min-width: 0;
++  max-width: 100%;
++  white-space: normal;
++  height: auto;
++  overflow-wrap: anywhere;
++}
+diff --git a/frontend/src/test/comparison.test.tsx b/frontend/src/test/comparison.test.tsx
+index 7332b22..aced271 100644
+--- a/frontend/src/test/comparison.test.tsx
++++ b/frontend/src/test/comparison.test.tsx
+@@ -357,7 +357,7 @@ describe('Live architecture comparison', () => {
+       within(d).getByRole('checkbox', { name: /explicitly acknowledge mandatory failures/ }),
+     );
+     await user.click(within(d).getByRole('button', { name: 'Confirm selection' }));
+-    await screen.findByText('LOCAL_ENGINEER · today · CMP-001 / EVAL-001');
++    await screen.findByText('LOCAL_ENGINEER · Unknown date · CMP-001 / EVAL-001');
+     expect(screen.getAllByText('SELECTED BY ENGINEER').length).toBeGreaterThan(0);
+     expect(b.data.workspace.selections).toHaveLength(1);
+   });
+diff --git a/frontend/src/test/functional.test.tsx b/frontend/src/test/functional.test.tsx
+index 956b90c..6799dac 100644
+--- a/frontend/src/test/functional.test.tsx
++++ b/frontend/src/test/functional.test.tsx
+@@ -412,3 +412,24 @@ describe('Live functional architecture', () => {
+     expect(await screen.findByRole('alert')).toBeInTheDocument();
+   });
+ });
++
++it('keeps historical issue decisions visible without applying them to changed conditions', async () => {
++  const w = fixtures();
++  w.issue_review_history = [
++    {
++      issue_id: 'FI-legacy',
++      selection_id: 'SEL-old',
++      status: 'ACCEPTED_RISK',
++      rationale: 'Decision for the previous engineering condition',
++      applicable: false,
++    },
++  ];
++  backend(w);
++  await open();
++  await userEvent.setup().click(screen.getByRole('tab', { name: 'Engineering issues' }));
++  expect(screen.getByText('Functional issue decision history')).toBeInTheDocument();
++  expect(screen.getByText('Decision for the previous engineering condition')).toBeInTheDocument();
++  expect(
++    screen.getByText('Historical decision; current condition requires review'),
++  ).toBeInTheDocument();
++});
+diff --git a/frontend/src/types/completeness.ts b/frontend/src/types/completeness.ts
+index f29428e..3d829c3 100644
+--- a/frontend/src/types/completeness.ts
++++ b/frontend/src/types/completeness.ts
+@@ -49,6 +49,11 @@ export interface CompletenessFinding {
+ }
+ export interface CompletenessMetrics {
+   required_functions: number;
++  required_functional_blocks?: number;
++  implemented_required_blocks?: number;
++  unallocated_required_blocks?: number;
++  unverified_implementation?: number;
++  missing_evidence?: number;
+   implemented: number;
+   partially_implemented: number;
+   missing: number;
+diff --git a/frontend/src/types/functional.ts b/frontend/src/types/functional.ts
+index 6f40bd4..07cb4d2 100644
+--- a/frontend/src/types/functional.ts
++++ b/frontend/src/types/functional.ts
+@@ -220,6 +220,13 @@ export interface FunctionalBaseline {
+   evidence_revisions: [string, number][];
+ }
+ export interface FunctionalWorkspace {
++  issue_review_history?: {
++    issue_id: string;
++    selection_id: string;
++    status: string;
++    rationale: string;
++    applicable: boolean;
++  }[];
+   selection: Selection | null;
+   selection_current: boolean;
+   fingerprint: string;
+diff --git a/crates/domain/src/requirement_quantities.rs b/crates/domain/src/requirement_quantities.rs
+new file mode 100644
+index 0000000..c221613
+--- /dev/null
++++ b/crates/domain/src/requirement_quantities.rs
+@@ -0,0 +1,376 @@
++//! Deterministic guard for quantities in untrusted extraction output.
++use crate::{DomainError, requirements::*};
++use regex::Regex;
++use std::sync::LazyLock;
++static NUMBERS: LazyLock<Regex> = LazyLock::new(|| {
++    Regex::new(r"(?i)(?:^|[^a-z0-9_.])([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))\s*([a-zµ°%]+)?")
++        .unwrap()
++});
++fn unit(s: &str) -> Option<(&'static str, f64)> {
++    Some(match s.to_lowercase().as_str() {
++        "mah" => ("capacity", 0.001),
++        "ah" => ("capacity", 1.),
++        "ua" | "µa" => ("current", 1e-6),
++        "ma" => ("current", 0.001),
++        "a" => ("current", 1.),
++        "mv" => ("voltage", 0.001),
++        "v" | "volts" => ("voltage", 1.),
++        "hz" => ("frequency", 1.),
++        "khz" => ("frequency", 1e3),
++        "mhz" => ("frequency", 1e6),
++        "mm" => ("length", 0.001),
++        "cm" => ("length", 0.01),
++        "m" => ("length", 1.),
++        "mw" => ("power", 0.001),
++        "w" => ("power", 1.),
++        "s" | "second" | "seconds" => ("time", 1.),
++        "min" | "minute" | "minutes" => ("time", 60.),
++        "h" | "hour" | "hours" => ("time", 3600.),
++        "ksps" => ("sampling", 1e3),
++        "sps" => ("sampling", 1.),
++        "°c" | "c" => ("temperature", 1.),
++        "%" => ("fraction", 0.01),
++        "bit" | "bits" => ("bits", 1.),
++        "channel" | "channels" => ("channels", 1.),
++        "" => ("count", 1.),
++        _ => return None,
++    })
++}
++fn quantities(s: &str) -> Vec<(f64, Option<String>)> {
++    NUMBERS
++        .captures_iter(s)
++        .filter_map(|c| {
++            Some((
++                c[1].parse().ok()?,
++                c.get(2).map(|m| m.as_str().to_lowercase()),
++            ))
++        })
++        .collect()
++}
++fn numeric_values(c: &RequirementContent) -> Vec<f64> {
++    let mut n = match &c.target {
++        Some(EngineeringValue::Number(v)) => vec![*v],
++        Some(EngineeringValue::Range { minimum, maximum }) => vec![*minimum, *maximum],
++        Some(EngineeringValue::Dimensions(v)) => v.clone(),
++        _ => vec![],
++    };
++    n.extend([c.minimum, c.maximum, c.tolerance].into_iter().flatten());
++    n
++}
++fn supports_property(c: &RequirementContent, excerpt: &str) -> bool {
++    let title = format!("{} {}", c.title, c.description).to_lowercase();
++    let text = excerpt.to_lowercase();
++    // Distinguish same-unit properties (width vs height, input vs output, etc.).
++    for terms in [
++        vec!["width"],
++        vec!["height"],
++        vec!["thickness"],
++        vec!["input"],
++        vec!["output"],
++        vec!["peak"],
++        vec!["sleep"],
++        vec!["standby"],
++        vec!["idle"],
++        vec!["backup"],
++        vec!["usb", "vbus"],
++        vec!["resolution"],
++        vec!["sampling", "sample"],
++        vec!["temperature"],
++        vec!["runtime", "operate", "operation", "hours", "duration"],
++    ] {
++        if c.requirement_type == RequirementType::Dimension
++            && terms
++                .iter()
++                .any(|t| ["width", "height", "thickness"].contains(t))
++        {
++            continue;
++        }
++        if terms.iter().any(|t| title.contains(t)) && !terms.iter().any(|t| text.contains(t)) {
++            return false;
++        }
++    }
++    if title.contains("capacity")
++        && !["capacity", "battery", "cell"]
++            .iter()
++            .any(|word| text.contains(word))
++    {
++        return false;
++    }
++    if title.contains("voltage")
++        && title.contains("battery")
++        && !text.contains("battery")
++        && !text.contains("cell")
++    {
++        return false;
++    }
++    true
++}
++pub(crate) fn validate(r: &DraftRequirement) -> Result<(), DomainError> {
++    let c = &r.content;
++    let mut texts = match &c.target {
++        Some(EngineeringValue::Text(s)) => vec![s.as_str()],
++        Some(EngineeringValue::List(v)) => v.iter().map(String::as_str).collect(),
++        _ => vec![],
++    };
++    if c.requirement_type == RequirementType::Text {
++        texts.push(&c.description);
++        texts.push(&c.title);
++    }
++    let text_quantities = texts
++        .iter()
++        .flat_map(|s| quantities(s))
++        .filter(|(_, u)| {
++            u.as_deref().and_then(unit).is_some()
++                || c.unit.as_deref().is_some_and(|u| !u.is_empty())
++        })
++        .collect::<Vec<_>>();
++    let values = numeric_values(c);
++    if r.origin == RequirementOrigin::AiInferred
++        && (!values.is_empty() || !text_quantities.is_empty())
++    {
++        return Err(DomainError(
++            "Unsupported AI-inferred engineering quantity; request explicit engineer input",
++        ));
++    }
++    if r.origin != RequirementOrigin::UserStated {
++        return Ok(());
++    }
++    if values.is_empty() && text_quantities.is_empty() {
++        return Ok(());
++    }
++    if !supports_property(c, &r.source_text) {
++        return Err(DomainError(
++            "Numeric excerpt does not support this engineering property",
++        ));
++    }
++    let default = unit(c.unit.as_deref().unwrap_or(""));
++    let clauses = r.source_text.replace(". ", "\n").replace([';', ','], "\n");
++    let source = clauses
++        .lines()
++        .filter(|clause| supports_property(c, clause))
++        .flat_map(quantities)
++        .collect::<Vec<_>>();
++    let mut used_axes = std::collections::BTreeSet::new();
++    let typed = values
++        .into_iter()
++        .map(|v| (v, c.unit.clone()))
++        .chain(text_quantities)
++        .collect::<Vec<_>>();
++    for (number, u) in typed {
++        let target_unit = u.as_deref().and_then(unit).or(default).ok_or(DomainError(
++            "Unsupported numeric unit; enter explicitly through engineer review",
++        ))?;
++        let supported = source.iter().enumerate().position(|(index, (v, u))| {
++            if c.requirement_type == RequirementType::Dimension && used_axes.contains(&index) {
++                return false;
++            }
++
++            let source_unit = match u.as_deref() {
++                Some("x" | "to") | None => {
++                    if source.iter().any(|(_, u)| {
++                        u.as_deref()
++                            .and_then(unit)
++                            .is_some_and(|x| x.0 == target_unit.0)
++                    }) || target_unit.0 == "count"
++                    {
++                        Some(target_unit)
++                    } else {
++                        None
++                    }
++                }
++                Some(u) => unit(u),
++            };
++            source_unit.is_some_and(|x| {
++                x.0 == target_unit.0
++                    && (v * x.1 - number * target_unit.1).abs()
++                        <= 1e-9_f64.max((number * target_unit.1).abs() * 1e-9)
++            })
++        });
++        if let Some(index) = supported {
++            used_axes.insert(index);
++        } else {
++            return Err(DomainError(
++                "Numerical requirement is not supported by its exact source excerpt and unit",
++            ));
++        }
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use serde_json::json;
++    fn draft(
++        title: &str,
++        target: serde_json::Value,
++        unit: Option<&str>,
++        kind: &str,
++        origin: &str,
++        source: &str,
++    ) -> DraftRequirement {
++        serde_json::from_value(json!({"content":{"category":"BATTERY","title":title,"description":title,"requirement_type":kind,"target":target,"unit":unit,"minimum":null,"maximum":null,"tolerance":null,"priority":"MANDATORY"},"origin":origin,"confidence":"LOW","rationale":"Synthetic validation probe","source_text":source,"assumptions":[],"dependencies":[]})).unwrap()
++    }
++    #[test]
++    fn user_stated_numbers_require_property_value_and_equivalent_unit_support() {
++        for (title, value, u, source, expected) in [
++            (
++                "Battery capacity",
++                500.,
++                "mAh",
++                "Battery capacity is 500 mAh",
++                true,
++            ),
++            (
++                "Battery capacity",
++                500.,
++                "mAh",
++                "Rechargeable BLE environmental monitor",
++                false,
++            ),
++            (
++                "Battery capacity",
++                500.,
++                "mAh",
++                "Battery current is 500 mA",
++                false,
++            ),
++            (
++                "Battery capacity",
++                0.5,
++                "Ah",
++                "Battery capacity is 500 mAh",
++                true,
++            ),
++            ("Output voltage", 3.3, "V", "Input voltage is 3.3 V", false),
++            (
++                "Battery voltage",
++                3.3,
++                "V",
++                "Battery voltage is unknown",
++                false,
++            ),
++            ("PCB height", 25., "mm", "PCB width is 25 mm", false),
++            ("Sleep current", 10., "mA", "Peak current is 10 mA", false),
++            (
++                "Sleep current",
++                10.,
++                "mA",
++                "Peak current is 10 mA. Sleep current is 1 mA",
++                false,
++            ),
++            (
++                "Sleep current",
++                1.,
++                "mA",
++                "Peak current is 10 mA. Sleep current is 1 mA",
++                true,
++            ),
++            (
++                "Output voltage",
++                3.3,
++                "V",
++                "Output voltage is 3300 mV",
++                true,
++            ),
++        ] {
++            assert_eq!(
++                validate(&draft(
++                    title,
++                    json!({"kind":"NUMBER","value":value}),
++                    Some(u),
++                    "NUMERIC",
++                    "USER_STATED",
++                    source
++                ))
++                .is_ok(),
++                expected,
++                "{title}: {source}"
++            );
++        }
++        assert!(
++            validate(&draft(
++                "PCB dimensions",
++                json!({"kind":"DIMENSIONS","value":[25,20]}),
++                Some("mm"),
++                "DIMENSION",
++                "USER_STATED",
++                "PCB dimensions are 25 mm x 20 mm"
++            ))
++            .is_ok()
++        );
++        assert!(
++            validate(&draft(
++                "PCB dimensions",
++                json!({"kind":"DIMENSIONS","value":[25,20]}),
++                Some("mm"),
++                "DIMENSION",
++                "USER_STATED",
++                "PCB dimensions are not specified"
++            ))
++            .is_err()
++        );
++    }
++    #[test]
++    fn dimension_axes_cannot_reuse_one_source_value() {
++        assert!(
++            validate(&draft(
++                "PCB dimensions",
++                json!({"kind":"DIMENSIONS","value":[25,25]}),
++                Some("mm"),
++                "DIMENSION",
++                "USER_STATED",
++                "PCB width is 25 mm; height is unspecified"
++            ))
++            .is_err()
++        );
++    }
++    #[test]
++    fn text_quantities_cannot_bypass_provenance_but_identifiers_remain_valid() {
++        for text in [
++            "500 mAh",
++            "3.3 V",
++            "10 mA",
++            "2 MHz",
++            "25 mm",
++            "100 kHz",
++            "0.5 W",
++            "3.0 to 3.3 V",
++            "at least 500 mAh",
++        ] {
++            assert!(
++                validate(&draft(
++                    "Proposed engineering constraint",
++                    json!({"kind":"TEXT","value":text}),
++                    None,
++                    "TEXT",
++                    "AI_INFERRED",
++                    ""
++                ))
++                .is_err(),
++                "{text}"
++            );
++        }
++        for text in [
++            "ESP32-C6",
++            "USB 2.0",
++            "I2C",
++            "STM32WB55",
++            "802.11",
++            "TPS62740DSSR",
++        ] {
++            assert!(
++                validate(&draft(
++                    "Interface/device identifier",
++                    json!({"kind":"TEXT","value":text}),
++                    None,
++                    "TEXT",
++                    "AI_INFERRED",
++                    ""
++                ))
++                .is_ok(),
++                "{text}"
++            );
++        }
++    }
++}
+diff --git a/crates/server/src/research/scope.rs b/crates/server/src/research/scope.rs
+new file mode 100644
+index 0000000..ac4a5f1
+--- /dev/null
++++ b/crates/server/src/research/scope.rs
+@@ -0,0 +1,138 @@
++//! Conservative engineering dependency scope. Discovery alone is not a design input.
++use crate::{error::ApiError, store::ProjectStore};
++use pcb_domain::research::ResearchWorkspace;
++use serde_json::Value;
++use sqlx::SqliteConnection;
++use std::collections::BTreeSet;
++use uuid::Uuid;
++fn strings(v: &Value, ids: &mut BTreeSet<String>) {
++    match v {
++        Value::String(s) => {
++            ids.insert(s.clone());
++        }
++        Value::Array(a) => {
++            for v in a {
++                strings(v, ids);
++            }
++        }
++        Value::Object(o) => {
++            for v in o.values() {
++                strings(v, ids);
++            }
++        }
++        _ => {}
++    }
++}
++pub async fn ids(c: &mut SqliteConnection, p: Uuid) -> Result<BTreeSet<String>, ApiError> {
++    let mut ids = BTreeSet::new();
++    for table in [
++        "capability_evidence",
++        "risk_evidence",
++        "rating_evidence",
++        "functional_block_evidence",
++        "functional_allocation_evidence",
++        "functional_dependency_evidence",
++        "functional_interface_evidence",
++    ] {
++        ids.extend(
++            sqlx::query_scalar::<_, String>(&format!(
++                "SELECT evidence_id FROM {table} WHERE project_id=?"
++            ))
++            .bind(p.to_string())
++            .fetch_all(&mut *c)
++            .await?,
++        );
++    }
++    let refs = sqlx::query_scalar::<_, String>(
++        "SELECT reference_id FROM system_reference_links WHERE project_id=?",
++    )
++    .bind(p.to_string())
++    .fetch_all(&mut *c)
++    .await?;
++    for id in refs {
++        ids.insert(id.clone());
++        for (table, field) in [
++            ("reference_architecture_sources", "source_id"),
++            ("reference_architecture_evidence", "evidence_id"),
++        ] {
++            ids.extend(
++                sqlx::query_scalar::<_, String>(&format!(
++                    "SELECT {field} FROM {table} WHERE project_id=? AND architecture_id=?"
++                ))
++                .bind(p.to_string())
++                .bind(&id)
++                .fetch_all(&mut *c)
++                .await?,
++            );
++        }
++    }
++    // Frozen and editable engineering records both count. Unknown relationships
++    // remain conservatively included; research sessions/discovery do not count.
++    for table in [
++        "functional_baseline_records",
++        "power_records",
++        "component_baseline_items",
++        "verification_plans",
++        "requirement_implementation_links",
++        "verification_manual_evidence",
++        "verification_assumptions",
++    ] {
++        for raw in sqlx::query_scalar::<_, String>(&format!(
++            "SELECT snapshot FROM {table} WHERE project_id=?"
++        ))
++        .bind(p.to_string())
++        .fetch_all(&mut *c)
++        .await?
++        {
++            let v: Value = serde_json::from_str(&raw)
++                .map_err(|_| ApiError::bad_request("Invalid engineering dependency snapshot"))?;
++            strings(&v, &mut ids);
++        }
++    }
++    Ok(ids)
++}
++pub async fn workspace(store: &ProjectStore, p: Uuid) -> Result<ResearchWorkspace, ApiError> {
++    let mut w = store.research_workspace(p).await?;
++    let mut connection = store.pool.acquire().await?;
++    let mut ids = ids(&mut connection, p).await?;
++    for raw in sqlx::query_scalar::<_, String>(
++        "SELECT snapshot FROM completeness_dependencies WHERE project_id=?",
++    )
++    .bind(p.to_string())
++    .fetch_all(&mut *connection)
++    .await?
++    {
++        strings(
++            &serde_json::from_str(&raw)
++                .map_err(|_| ApiError::bad_request("Invalid completeness dependency"))?,
++            &mut ids,
++        );
++    }
++    drop(connection);
++    w.evidence.retain(|e| ids.contains(&e.id));
++    w.sources
++        .retain(|s| ids.contains(&s.id) || w.evidence.iter().any(|e| e.source_id == s.id));
++    w.architectures.retain(|a| ids.contains(&a.id));
++    Ok(w)
++}
++pub async fn fingerprint(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
++    let ids = ids(c, p).await?;
++    let mut values = vec![];
++    let evidence = sqlx::query_as::<_,(String,String,String)>("SELECT id,source_id,id||':'||revision||':'||review_status||':'||source_hash FROM engineering_evidence WHERE project_id=? ORDER BY id")
++        .bind(p.to_string()).fetch_all(&mut *c).await?;
++    let source_ids = evidence
++        .iter()
++        .filter(|e| ids.contains(&e.0))
++        .map(|e| e.1.clone())
++        .collect::<BTreeSet<_>>();
++    for (id, _, value) in evidence {
++        if ids.contains(&id) {
++            values.push(value);
++        }
++    }
++    for (id,value) in sqlx::query_as::<_,(String,String)>("SELECT id,id||':'||revision||':'||status||':'||COALESCE(content_hash,'') FROM engineering_sources WHERE project_id=? ORDER BY id")
++        .bind(p.to_string()).fetch_all(&mut *c).await? {
++        if ids.contains(&id)||source_ids.contains(&id) {values.push(value);}
++    }
++    Ok(crate::verification::store::digest(&values))
++}
+diff --git a/crates/server/migrations/0015_qa3_review_context.sql b/crates/server/migrations/0015_qa3_review_context.sql
+new file mode 100644
+index 0000000..08a9bac
+--- /dev/null
++++ b/crates/server/migrations/0015_qa3_review_context.sql
+@@ -0,0 +1,6 @@
++ALTER TABLE power_issue_reviews ADD COLUMN context_fingerprint TEXT NOT NULL DEFAULT '';
++CREATE TABLE power_issue_review_history(project_id TEXT NOT NULL, architecture_id TEXT NOT NULL, issue_id TEXT NOT NULL, snapshot TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
++ALTER TABLE functional_issue_reviews ADD COLUMN issue_fingerprint TEXT NOT NULL DEFAULT '';
++CREATE TABLE functional_issue_review_history(project_id TEXT NOT NULL, issue_id TEXT NOT NULL, selection_id TEXT NOT NULL, snapshot TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
++CREATE TABLE requirement_extraction_records(project_id TEXT NOT NULL REFERENCES projects(id), kind TEXT NOT NULL, fingerprint TEXT NOT NULL, entity_id TEXT NOT NULL, PRIMARY KEY(project_id,kind,fingerprint));
++ALTER TABLE power_calculations ADD COLUMN technical_fingerprint TEXT NOT NULL DEFAULT '';
+diff --git a/frontend/src/utils/timestamps.ts b/frontend/src/utils/timestamps.ts
+new file mode 100644
+index 0000000..2bcea21
+--- /dev/null
++++ b/frontend/src/utils/timestamps.ts
+@@ -0,0 +1,25 @@
++/** Explicit UTC presentation; storage and API values remain unchanged. */
++export function timestampMillis(value: string | number | null | undefined): number | null {
++  if (value === null || value === undefined || value === '') return null;
++  const text = String(value).trim();
++  const epoch = text.match(/^(-?\d+(?:\.\d+)?) s since Unix epoch UTC$/);
++  let ms: number;
++  if (epoch) ms = Number(epoch[1]) * 1000;
++  else if (/^-?\d+(?:\.\d+)?$/.test(text)) {
++    const n = Number(text);
++    ms = Math.abs(n) < 100_000_000_000 ? n * 1000 : n;
++  } else if (/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(text)) ms = Date.parse(text);
++  else return null;
++  return Number.isFinite(ms) && Math.abs(ms) <= 8.64e15 ? ms : null;
++}
++export function formatTimestamp(value: string | number | null | undefined): string {
++  if (value === null || value === undefined || value === '') return '—';
++  const ms = timestampMillis(value);
++  return ms === null
++    ? 'Unknown date'
++    : new Intl.DateTimeFormat('en-GB', {
++        timeZone: 'UTC',
++        dateStyle: 'medium',
++        timeStyle: 'medium',
++      }).format(ms) + ' UTC';
++}
+diff --git a/frontend/src/test/timestamps.test.ts b/frontend/src/test/timestamps.test.ts
+new file mode 100644
+index 0000000..ceefa03
+--- /dev/null
++++ b/frontend/src/test/timestamps.test.ts
+@@ -0,0 +1,27 @@
++import { describe, it, expect } from 'vitest';
++import { formatTimestamp, timestampMillis } from '../utils/timestamps';
++describe('UTC timestamp presentation', () => {
++  it('interprets Unix units, legacy epoch strings and explicit ISO offsets consistently', () => {
++    const iso = '2026-11-08T12:00:00Z';
++    const ms = Date.parse(iso);
++    for (const value of [
++      ms,
++      ms / 1000,
++      String(ms),
++      `${ms / 1000} s since Unix epoch UTC`,
++      iso,
++      '2026-11-08T17:30:00+05:30',
++    ]) {
++      expect(timestampMillis(value)).toBe(ms);
++      expect(formatTimestamp(value)).toBe('8 Nov 2026, 12:00:00 UTC');
++    }
++  });
++  it('handles absent, invalid and ambiguous timezone-free values', () => {
++    expect(formatTimestamp(null)).toBe('—');
++    expect(formatTimestamp(undefined)).toBe('—');
++    for (const value of ['bad date', '2026-11-08T12:00:00', Number.POSITIVE_INFINITY]) {
++      expect(timestampMillis(value)).toBeNull();
++      expect(formatTimestamp(value)).toBe('Unknown date');
++    }
++  });
++});

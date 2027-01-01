@@ -37,17 +37,7 @@ pub async fn fingerprint(
             values.push(r.get("item"));
         }
     }
-    for query in [
-        "SELECT id||':'||revision||':'||status||':'||COALESCE(content_hash,'') AS item FROM engineering_sources WHERE project_id=? ORDER BY id",
-        "SELECT id||':'||revision||':'||review_status||':'||source_hash AS item FROM engineering_evidence WHERE project_id=? ORDER BY id",
-    ] {
-        values.extend(
-            sqlx::query_scalar::<_, String>(query)
-                .bind(p.to_string())
-                .fetch_all(&mut *c)
-                .await?,
-        );
-    }
+    values.push(crate::research::scope::fingerprint(c, p).await?);
     Ok(digest(&values))
 }
 pub async fn review_stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {

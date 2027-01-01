@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { transferableAbortController } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { aiApi } from '../api/ai';
@@ -36,8 +36,14 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
         response.writeHead(responseStatus, { 'Content-Type': 'application/json' });
         response.end(
           responseStatus === 200
-            ? JSON.stringify({ choices: [{ message: { content: 'OK' } }] })
-            : JSON.stringify({ message: 'upstream body must not reach the UI' }),
+            ? JSON.stringify({
+                choices: [
+                  { message: { content: JSON.parse(body).response_format ? '{"ok":true}' : 'OK' } },
+                ],
+              })
+            : JSON.stringify({
+                error: { message: 'Fixture authentication rejected test-credential-ui-only' },
+              }),
         );
       });
     });
@@ -57,6 +63,8 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
     const user = userEvent.setup();
     await user.selectOptions(await screen.findByLabelText('AI provider'), 'OPENAI_COMPATIBLE');
     const baseUrl = screen.getByRole('textbox', { name: /API address/ });
+    await user.click(screen.getByText('Advanced settings'));
+    await user.selectOptions(screen.getByLabelText(/API protocol/), 'CHAT_COMPLETIONS');
     await user.clear(baseUrl);
     await user.type(baseUrl, providerUrl);
     await user.type(screen.getByLabelText(/Model name/), 'ui-test-model');
@@ -66,14 +74,20 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
     expect(screen.getByLabelText(/^API key/)).toHaveValue('');
     expect(JSON.stringify(await aiApi.configuration())).not.toContain('test-credential-ui-only');
     expect(requests.at(-1)?.model).toBe('ui-test-model');
-    expect(requests.at(-1)?.messages.at(-1)?.content).toBe('Connection test only. Reply OK.');
+    expect(requests[0].messages.at(-1)?.content).toBe('Reply OK.');
     responseStatus = 401;
     await user.click(screen.getByRole('button', { name: 'Test connection' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Provider rejected the API key');
-    expect(document.body.textContent).not.toContain('upstream body must not reach the UI');
+    const details = screen.getByRole('region', { name: 'Connection test details' });
+    expect(within(details).getByText('401')).toBeInTheDocument();
+    expect(details).toHaveTextContent(`${providerUrl}/chat/completions`);
+    expect(details).toHaveTextContent('Fixture authentication rejected [REDACTED]');
+    expect(document.body.textContent).not.toContain('test-credential-ui-only');
     expect(screen.queryByText(/answered the test/)).not.toBeInTheDocument();
   });
   it('captures requirements through the real project endpoint without calling the provider', async () => {
+    // With a saved model the same button also starts the AI.
+    await aiApi.remove();
     window.location.hash = '#/requirements';
     render(<App />);
     const user = userEvent.setup();

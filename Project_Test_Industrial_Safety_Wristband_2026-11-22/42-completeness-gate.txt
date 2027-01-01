@@ -1,0 +1,159 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/verification?view=completeness
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 summary 04. Component Engineering, Value: off
+						24 text 04. Component Engineering
+					25 container (expanded) Secondary Actions: Collapse
+						26 summary 05. Engineering Validation, Value: on
+							27 text 05. Engineering Validation
+						28 link Requirement Verification, Value: tauri://localhost#/verification
+						29 link Hardware Completeness, Value: tauri://localhost#/verification?view=completeness
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 05. Engineering Validation
+				43 text Hardware Completeness
+				44 text 05. ENGINEERING VALIDATION
+				45 heading Hardware completeness, Value: 1
+					46 text Hardware completeness
+				47 text Review findings, dependencies, and explicit human resolution decisions.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 tab group (selectable) Verification workflows
+					54 tab (selectable) Requirement Verification
+					55 tab (selected) Hardware Completeness
+				56 heading Hardware Completeness, Value: 2
+					57 text Hardware Completeness
+				58 text Architecture assessment using available evidence. Approval records review of the assessment; it does not establish production readiness.
+				59 text Engineer name
+				60 text field (settable) Engineer name
+				61 button (disabled) Run Analysis
+				62 button (disabled) Re-run Affected Analysis
+				63 button Review Findings
+				64 button (disabled) AI Investigation
+				65 button Refresh
+				66 text Requires current approved M2–M8 inputs and an approved M9 verification report; exceptions remain visible
+				67 text Insufficient evidence
+				68 text Latest analysis: Not run
+				69 text Required Functions
+				70 text —
+				71 text Implemented
+				72 text —
+				73 text Partially Implemented
+				74 text —
+				75 text Missing
+				76 text —
+				77 text Required Functional Blocks
+				78 text —
+				79 text Implemented Required Blocks
+				80 text —
+				81 text Unallocated Required Blocks
+				82 text —
+				83 text Unverified Implementation
+				84 text —
+				85 text Missing Evidence
+				86 text —
+				87 text Not Verified
+				88 text —
+				89 text Confirmed Missing Findings
+				90 text —
+				91 text Likely Missing Findings
+				92 text —
+				93 text Unverified Dependencies
+				94 text —
+				95 text Open Critical Findings
+				96 text —
+				97 text Resolved Findings
+				98 text —
+				99 text Unallocated required blocks are gaps in the recorded implementation. Confirm integrated, external or non-component implementation before making a missing-hardware determination. A zero missing count does not establish hardware completeness.
+				100 text Functional coverage: —% · Dependency review coverage: —% · Finding resolution rate: —%
+				101 container Completeness views
+					102 toggle button Findings, Value: on
+					103 toggle button Function Coverage, Value: off
+					104 toggle button Dependencies, Value: off
+					105 toggle button Power, Value: off
+					106 toggle button Interfaces, Value: off
+					107 toggle button RF, Value: off
+					108 toggle button Manufacturer Evidence, Value: off
+					109 toggle button Verification Gaps, Value: off
+					110 toggle button History, Value: off
+					111 toggle button Approval, Value: off
+				112 heading Missing Hardware Findings, Value: 2
+					113 text Missing Hardware Findings
+				114 text category
+				115 pop up button (collapsed) Filter category, Value: All, Secondary Actions: Expand
+				116 text severity
+				117 pop up button (collapsed) Filter severity, Value: All, Secondary Actions: Expand
+				118 text determination
+				119 pop up button (collapsed) Filter determination, Value: All, Secondary Actions: Expand
+				120 text origin
+				121 pop up button (collapsed) Filter origin, Value: All, Secondary Actions: Expand
+				122 text review status
+				123 pop up button (collapsed) Filter review status, Value: All, Secondary Actions: Expand
+				124 text resolution status
+				125 pop up button (collapsed) Filter resolution status, Value: All, Secondary Actions: Expand
+				126 table
+					127 row (selectable) FINDING
+CATEGORY
+DESCRIPTION
+COMPONENT
+SEVERITY
+DETERMINATION
+EVIDENCE
+REVIEW
+RESOLUTION
+				128 text Run analysis to generate findings.
+				129 container Related engineering workspaces
+					130 link Requirement Verification, Value: tauri://localhost#/verification
+					131 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					132 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				133 text Local engineering services
+				134 text AI suggestions require evidence and engineer review.
+				135 button About & Acknowledgements
+		136 scroll bar (settable, float) 0
+	137 close button
+	138 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	139 minimize button
+	140 text PCB Architect AI
+141 menu bar
+	142 PCB Architect AI
+	143 File
+	144 Edit
+	145 View
+	146 Window
+	147 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/verification?view=completeness

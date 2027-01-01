@@ -42,6 +42,7 @@ fn function(id: String, name: String, cat: String, origin: &str) -> RequiredFunc
         applicability: Applicability::Applicable,
         implementation_status: ImplementationStatus::NotVerified,
         implementation_type: ImplementationType::Unknown,
+        protection_functions: vec![],
         reason: "Implementation requires supporting evidence".into(),
     }
 }
@@ -250,34 +251,124 @@ pub fn inventory(c: &Context<'_>) -> Vec<RequiredFunction> {
             out.push(x);
         }
     }
-    let rechargeable = c
+    let battery_records = c
+        .power
+        .records
+        .iter()
+        .filter(|r| r.status == crate::power::Review::Approved)
+        .filter_map(|r| {
+            if let crate::power::Entity::Battery(b) = &r.entity {
+                Some((r, b))
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>();
+    let battery_requirements = c
         .requirements
         .iter()
         .filter(|r| r.review_status == crate::requirements::ReviewStatus::Approved)
         .filter(|r| {
-            let text = format!(
+            format!(
                 "{} {} {:?}",
                 r.content.title, r.content.description, r.content.target
             )
-            .to_ascii_lowercase();
-            ["li-po", "lipo", "li-ion", "lithium", "rechargeable"]
-                .iter()
-                .any(|term| text.contains(term))
+            .to_lowercase()
+            .contains("batter")
+                || r.content.category == crate::requirements::RequirementCategory::Battery
         })
-        .map(|r| r.id.clone())
         .collect::<Vec<_>>();
-    let battery_records = c.power.records.iter().filter(|r| r.status == crate::power::Review::Approved)
-        .filter(|r| matches!(&r.entity, crate::power::Entity::Battery(b) if matches!(b.chemistry, crate::power::Chemistry::LiIon | crate::power::Chemistry::LiPo | crate::power::Chemistry::LiFePo4)))
-        .map(|r| r.id.clone()).collect::<Vec<_>>();
-    if !rechargeable.is_empty() || !battery_records.is_empty() {
-        let mut x = function("FUNC:BATTERY_PROTECTION".into(),
-            "Rechargeable battery protection: protected pack, integrated or external implementation".into(),
-            "PROTECTION".into(), "BATTERY_PROTECTION_INVESTIGATION");
-        x.requirement_ids = rechargeable;
-        x.dependency_ids = battery_records;
+    let text = battery_requirements
+        .iter()
+        .map(|r| {
+            format!(
+                "{} {} {:?}",
+                r.content.title, r.content.description, r.content.target
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase();
+    let primary = if battery_records.is_empty() {
+        [
+            "non-rechargeable",
+            "non rechargeable",
+            "primary lithium",
+            "primary cell",
+        ]
+        .iter()
+        .any(|t| text.contains(t))
+    } else {
+        battery_records
+            .iter()
+            .all(|(_, b)| b.chemistry == crate::power::Chemistry::PrimaryLithium)
+    };
+    let lithium = if battery_records.is_empty() {
+        !primary
+            && [
+                "li-ion",
+                "li ion",
+                "li-po",
+                "lipo",
+                "lifepo4",
+                "rechargeable lithium",
+            ]
+            .iter()
+            .any(|t| text.contains(t))
+    } else {
+        battery_records.iter().any(|(_, b)| {
+            matches!(
+                b.chemistry,
+                crate::power::Chemistry::LiIon
+                    | crate::power::Chemistry::LiPo
+                    | crate::power::Chemistry::LiFePo4
+            )
+        })
+    };
+    if !battery_records.is_empty() || !battery_requirements.is_empty() {
+        let (id, name, checks) = if lithium {
+            (
+                "FUNC:BATTERY_PROTECTION",
+                "Rechargeable lithium protection: overcharge, overdischarge, overcurrent and short circuit",
+                vec![
+                    "OVERCHARGE",
+                    "OVERDISCHARGE",
+                    "OVERCURRENT",
+                    "SHORT_CIRCUIT",
+                ],
+            )
+        } else if primary {
+            (
+                "FUNC:PRIMARY_BATTERY_SAFETY",
+                "Primary battery safety: current limits, short circuit and prevention of unintended charging",
+                vec![
+                    "PRIMARY_CURRENT_LIMIT",
+                    "PRIMARY_SHORT_CIRCUIT",
+                    "PREVENT_CHARGING",
+                ],
+            )
+        } else {
+            (
+                "FUNC:BATTERY_CHEMISTRY",
+                "Battery chemistry, rechargeable status and applicable protection require evidence",
+                vec![
+                    "CHEMISTRY_AND_RECHARGEABILITY",
+                    "CHEMISTRY_SPECIFIC_PROTECTION",
+                ],
+            )
+        };
+        let mut x = function(
+            id.into(),
+            name.into(),
+            "PROTECTION".into(),
+            "BATTERY_PROTECTION_INVESTIGATION",
+        );
+        x.requirement_ids = battery_requirements.iter().map(|r| r.id.clone()).collect();
+        x.dependency_ids = battery_records.iter().map(|(r, _)| r.id.clone()).collect();
+        x.protection_functions = checks.into_iter().map(String::from).collect();
         x.applicability = Applicability::Unknown;
         x.obligation_type = "CONDITIONALLY_REQUIRED".into();
-        x.reason = "Confirm pack/device protection, charging safety and operating limits with evidence; no external protection IC is assumed missing".into();
+        x.reason="Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary".into();
         out.push(x);
     }
     for selection in c
@@ -551,6 +642,26 @@ pub fn metrics(a: &Analysis) -> Metrics {
         ..Metrics::default()
     };
     for f in mandatory {
+        if f.origin == "M5_APPROVED_BLOCK" {
+            m.required_functional_blocks += 1;
+            if f.implementation_status == ImplementationStatus::Implemented {
+                m.implemented_required_blocks += 1;
+            } else {
+                m.unverified_implementation += 1;
+            }
+            if f.selection_ids.is_empty()
+                && !matches!(
+                    f.implementation_status,
+                    ImplementationStatus::Implemented | ImplementationStatus::NotApplicable
+                )
+            {
+                m.unallocated_required_blocks += 1;
+            }
+        }
+        if f.evidence_ids.is_empty() && f.implementation_status != ImplementationStatus::Implemented
+        {
+            m.missing_evidence += 1;
+        }
         match f.implementation_status {
             ImplementationStatus::Implemented => m.implemented += 1,
             ImplementationStatus::PartiallyImplemented => m.partially_implemented += 1,

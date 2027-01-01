@@ -155,16 +155,11 @@ export function CompletenessWorkbench({ projectId }: { projectId: string }) {
               ['Implemented', m.implemented],
               ['Partially Implemented', m.partially_implemented],
               ['Missing', m.missing],
-              [
-                'Unallocated Required Blocks',
-                w.functions.filter(
-                  (f) =>
-                    f.origin === 'M5_APPROVED_BLOCK' &&
-                    f.obligation_type !== 'OPTIONAL' &&
-                    f.applicability !== 'NOT_APPLICABLE' &&
-                    f.selection_ids.length === 0,
-                ).length,
-              ],
+              ['Required Functional Blocks', m.required_functional_blocks ?? 0],
+              ['Implemented Required Blocks', m.implemented_required_blocks ?? 0],
+              ['Unallocated Required Blocks', m.unallocated_required_blocks ?? 0],
+              ['Unverified Implementation', m.unverified_implementation ?? 0],
+              ['Missing Evidence', m.missing_evidence ?? 0],
               ['Not Verified', m.not_verified],
               ['Confirmed Missing Findings', m.confirmed_missing],
               ['Likely Missing Findings', m.likely_missing],

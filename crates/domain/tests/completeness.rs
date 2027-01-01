@@ -530,3 +530,99 @@ fn rechargeable_battery_creates_a_protection_investigation_without_claiming_miss
     assert_eq!(f.determination, hc::Determination::NotVerified);
     assert_eq!(result.metrics.confirmed_missing, 0);
 }
+
+#[test]
+fn backend_metrics_distinguish_unallocated_blocks_from_physical_missing_and_integrated_implementation()
+ {
+    let (mut cb, mut fb, pb) = baselines();
+    cb.allocations.clear();
+    let a = analysis(&cb, &fb, &pb, &[]);
+    assert_eq!(a.metrics.required_functional_blocks, 1);
+    assert_eq!(a.metrics.unallocated_required_blocks, 1);
+    assert_eq!(a.metrics.confirmed_missing, 0);
+    let mut integrated = dep(Some("FUNC:BLOCK-001"));
+    integrated.input.classification = hc::Classification::ConditionallyMandatory;
+    integrated.input.implementation_status = hc::ImplementationStatus::Implemented;
+    integrated.input.implementation_type = hc::ImplementationType::IntegratedFunction;
+    let a = analysis(&cb, &fb, &pb, &[integrated]);
+    assert_eq!(a.metrics.implemented_required_blocks, 1);
+    assert_eq!(a.metrics.unallocated_required_blocks, 0);
+    fb.blocks[0].input.necessity = f::Necessity::Optional;
+    assert_eq!(
+        analysis(&cb, &fb, &pb, &[])
+            .metrics
+            .required_functional_blocks,
+        0
+    );
+}
+#[test]
+fn battery_protection_is_chemistry_aware_and_enumerates_lithium_modes() {
+    let (cb, fb, mut pb) = baselines();
+    for (chemistry, expected) in [
+        (p::Chemistry::LiIon, true),
+        (p::Chemistry::LiPo, true),
+        (p::Chemistry::LiFePo4, true),
+        (p::Chemistry::PrimaryLithium, false),
+        (p::Chemistry::Nimh, false),
+        (p::Chemistry::Other, false),
+    ] {
+        for r in &mut pb.records {
+            if let p::Entity::Battery(b) = &mut r.entity {
+                b.chemistry = chemistry;
+            }
+        }
+        let a = analysis(&cb, &fb, &pb, &[]);
+        let protection = a
+            .functions
+            .iter()
+            .find(|f| f.id == "FUNC:BATTERY_PROTECTION");
+        assert_eq!(protection.is_some(), expected, "{chemistry:?}");
+        if let Some(f) = protection {
+            assert_eq!(
+                f.protection_functions,
+                vec![
+                    "OVERCHARGE",
+                    "OVERDISCHARGE",
+                    "OVERCURRENT",
+                    "SHORT_CIRCUIT"
+                ]
+            );
+            assert_eq!(
+                f.implementation_status,
+                hc::ImplementationStatus::NotVerified
+            );
+        }
+    }
+    pb.records
+        .retain(|r| !matches!(r.entity, p::Entity::Battery(_)));
+    for title in [
+        "non-rechargeable primary lithium coin cell",
+        "non rechargeable lithium battery",
+        "primary lithium battery",
+    ] {
+        let req = [requirement(
+            title,
+            "BATTERY",
+            json!({"kind":"BOOLEAN","value":true}),
+            "",
+        )];
+        let a = he::analyze(&he::Context {
+            component: &cb,
+            functional: &fb,
+            power: &pb,
+            requirements: &req,
+            verification: &[],
+            dependencies: &[],
+        });
+        assert!(
+            !a.functions
+                .iter()
+                .any(|f| f.id == "FUNC:BATTERY_PROTECTION")
+        );
+        assert!(
+            a.functions
+                .iter()
+                .any(|f| f.id == "FUNC:PRIMARY_BATTERY_SAFETY")
+        );
+    }
+}

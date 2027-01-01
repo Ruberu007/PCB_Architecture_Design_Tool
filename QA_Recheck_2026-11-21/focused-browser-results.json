@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "Actual synthetic component data loaded",
+      "status": "PASS",
+      "details": {
+        "cards": 2,
+        "project": "e18a17c4-c7c3-4b23-a542-81b61da05466"
+      }
+    },
+    {
+      "name": "Loaded candidate layout at 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile panel title retains a readable width",
+      "status": "PASS",
+      "details": {
+        "x": 33,
+        "y": 977.296875,
+        "width": 324,
+        "height": 27
+      }
+    },
+    {
+      "name": "Loaded candidate layout at 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved system diagram opens with actual nodes",
+      "status": "PASS",
+      "details": {
+        "nodes": 15
+      }
+    },
+    {
+      "name": "Blank OpenAI key rejected before any save request",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop health rejects missing session token",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop health accepts fixture session token",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop endpoint rejects untrusted origin",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

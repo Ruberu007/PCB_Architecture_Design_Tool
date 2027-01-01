@@ -15,7 +15,7 @@ import { RequirementDetails } from './RequirementDetails';
 import { DetailPanel } from '../common/DetailPanel';
 import { formatRequirementTarget, newRequirement } from '../../types/requirements';
 import { approveEach, canApprove } from '../../utils/requirement-review';
-import { plain } from '../../utils/format';
+import { plain, when } from '../../utils/format';
 import { RequirementForm } from './RequirementForm';
 import { AnalysisIssues } from './AnalysisIssues';
 export function RequirementWorkbench({
@@ -130,8 +130,7 @@ export function RequirementWorkbench({
                     <summary>
                       <strong>{a.summary}</strong>
                       <small>
-                        {new Date(a.created_at).toLocaleString()} · {a.provider} / {a.model} ·{' '}
-                        {a.prompt_version}
+                        {when(a.created_at)} · {a.provider} / {a.model} · {a.prompt_version}
                       </small>
                     </summary>
                     <p className="requirement-source">{a.source_text}</p>

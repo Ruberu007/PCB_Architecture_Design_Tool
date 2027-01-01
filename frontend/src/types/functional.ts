@@ -220,6 +220,13 @@ export interface FunctionalBaseline {
   evidence_revisions: [string, number][];
 }
 export interface FunctionalWorkspace {
+  issue_review_history?: {
+    issue_id: string;
+    selection_id: string;
+    status: string;
+    rationale: string;
+    applicable: boolean;
+  }[];
   selection: Selection | null;
   selection_current: boolean;
   fingerprint: string;

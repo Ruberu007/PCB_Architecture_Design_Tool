@@ -1,0 +1,148 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/architecture-comparison
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 container (expanded) Secondary Actions: Collapse
+						20 summary 02. Architecture Research, Value: on
+							21 text 02. Architecture Research
+						22 link Manufacturer References, Value: tauri://localhost#/reference-architectures
+						23 link Architecture Comparison, Value: tauri://localhost#/architecture-comparison
+					24 summary 03. System Design, Value: off
+						25 text 03. System Design
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 02. Architecture Research
+				43 text Architecture Comparison
+				44 text 02. ARCHITECTURE RESEARCH
+				45 heading Architecture comparison, Value: 1
+					46 text Architecture comparison
+				47 text Compare tradeoffs. The final decision belongs to the engineer.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 button Refresh comparison
+				54 button Create architecture manually
+				55 button (disabled) AI suggest candidate
+				56 text AI recommended ≠ engineer selected. Reference architecture ≠ complete system. UNKNOWN ≠ PASS. High score never overrides mandatory failure. All system integration remains NOT VERIFIED.
+				57 tab group (selectable) Architecture comparison views
+					58 tab (selected) Candidates
+					59 tab (selectable) Coverage
+					60 tab (selectable) Decision matrix
+					61 tab (selectable) Criteria
+					62 tab (selectable) Risks
+					63 tab (selectable) AI recommendation
+					64 tab (selectable) Selection history
+				65 heading Derive from approved manufacturer references, Value: 2
+					66 text Derive from approved manufacturer references
+				67 text Proposed system name
+				68 text field (settable) Proposed system name, Value: Proposed reference-derived system
+				69 text No approved references available. Research sources and approve their evidence first, or create a conceptual candidate manually.
+				70 button (disabled) Create from reference
+				71 text Combining references preserves patterns and adds an unverified integration risk.
+				72 container SYSARCH-001 · A — Integrated cellular/NTN with BLE and GNSS
+					73 heading SYSARCH-001 · A — Integrated cellular/NTN with BLE and GNSS, Value: 3
+						74 text SYSARCH-001 · A — Integrated cellular/NTN with BLE and GNSS
+					75 text ENGINEER CREATED DRAFT
+					76 text User-requested concept: an integrated LTE-M/NB-IoT/NTN modem architecture with BLE and GNSS at system level. Companion devices may be necessary; this is not a claim that one part integrates every radio.
+					77 text Contributing references: None · proposed concept
+					78 text Coverage: 0 supported / 0 approved requirements · Evidence: 0
+					79 text Mandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE
+					80 text 0 open risks · 5 unresolved issues · Missing capability mappings: None
+					81 container
+						82 checkbox Add SYSARCH-001 to comparison, Value: 0
+						83 text Add SYSARCH-001 to comparison
+					84 button View details SYSARCH-001
+					85 button Edit SYSARCH-001
+					86 button Reject SYSARCH-001
+					87 button Add risk for SYSARCH-001
+				88 container SYSARCH-002 · B — Cat-1 bis plus dedicated satellite modem
+					89 heading SYSARCH-002 · B — Cat-1 bis plus dedicated satellite modem, Value: 3
+						90 text SYSARCH-002 · B — Cat-1 bis plus dedicated satellite modem
+					91 text ENGINEER CREATED DRAFT
+					92 text User-requested concept: LTE Cat-1 bis modem plus a dedicated satellite modem, GNSS and a BLE MCU. Module identities, interfaces, network access and antennas require research.
+					93 text Contributing references: None · proposed concept
+					94 text Coverage: 0 supported / 0 approved requirements · Evidence: 0
+					95 text Mandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE
+					96 text 0 open risks · 5 unresolved issues · Missing capability mappings: None
+					97 container
+						98 checkbox Add SYSARCH-002 to comparison, Value: 0
+						99 text Add SYSARCH-002 to comparison
+					100 button View details SYSARCH-002
+					101 button Edit SYSARCH-002
+					102 button Reject SYSARCH-002
+					103 button Add risk for SYSARCH-002
+				104 container SYSARCH-003 · C — Low-power MCU with cellular and LoRa/LR-FHSS
+					105 heading SYSARCH-003 · C — Low-power MCU with cellular and LoRa/LR-FHSS, Value: 3
+						106 text SYSARCH-003 · C — Low-power MCU with cellular and LoRa/LR-FHSS
+					107 text ENGINEER CREATED DRAFT
+					108 text User-requested concept: low-power MCU, cellular connectivity, LoRa/LR-FHSS gateway reporting, and a satellite-compatible communication path. LoRa satellite compatibility is not assumed.
+					109 text Contributing references: None · proposed concept
+					110 text Coverage: 0 supported / 0 approved requirements · Evidence: 0
+					111 text Mandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE
+					112 text 0 open risks · 5 unresolved issues · Missing capability mappings: None
+					113 container
+						114 checkbox Add SYSARCH-003 to comparison, Value: 0
+						115 text Add SYSARCH-003 to comparison
+					116 button View details SYSARCH-003
+					117 button Edit SYSARCH-003
+					118 button Reject SYSARCH-003
+					119 button Add risk for SYSARCH-003
+				120 heading Create comparison, Value: 2
+					121 text Create comparison
+				122 text Comparison name
+				123 text field (settable) Comparison name, Value: Architecture comparison
+				124 text Choose 2–4 candidates. Selected: none
+				125 button (disabled) Create comparison session
+				126 container Related engineering workspaces
+					127 link Manufacturer References, Value: tauri://localhost#/reference-architectures
+					128 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					129 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				130 text Local engineering services
+				131 text AI suggestions require evidence and engineer review.
+				132 button About & Acknowledgements
+		133 scroll bar (settable, float) 0
+	134 close button
+	135 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	136 minimize button
+	137 text PCB Architect AI
+138 menu bar
+	139 PCB Architect AI
+	140 File
+	141 Edit
+	142 View
+	143 Window
+	144 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/architecture-comparison

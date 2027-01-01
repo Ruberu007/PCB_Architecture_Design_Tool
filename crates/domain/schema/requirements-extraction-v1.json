@@ -7,62 +7,56 @@
         "type": "object",
         "properties": {
           "content": {
-            "type": "object",
-            "properties": {
-              "category": {
-                "type": "string",
-                "enum": [
-                  "SYSTEM",
-                  "FUNCTIONAL",
-                  "PROCESSING",
-                  "POWER",
-                  "BATTERY",
-                  "CHARGING",
-                  "CELLULAR",
-                  "GNSS",
-                  "BLE",
-                  "WIFI",
-                  "RF",
-                  "INTERFACE",
-                  "SENSOR",
-                  "STORAGE",
-                  "SECURITY",
-                  "MECHANICAL",
-                  "ENVIRONMENTAL",
-                  "THERMAL",
-                  "REGULATORY",
-                  "MANUFACTURING",
-                  "COST",
-                  "FIRMWARE",
-                  "USER_INTERFACE",
-                  "RELIABILITY",
-                  "TEST",
-                  "OTHER"
-                ]
-              },
-              "title": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              },
-              "requirement_type": {
-                "type": "string",
-                "enum": [
-                  "BOOLEAN",
-                  "NUMERIC",
-                  "RANGE",
-                  "ENUM",
-                  "TEXT",
-                  "INTERFACE",
-                  "DIMENSION",
-                  "DURATION",
-                  "QUANTITY"
-                ]
-              },
-              "target": {
-                "anyOf": [
-                  {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SYSTEM",
+                      "FUNCTIONAL",
+                      "PROCESSING",
+                      "POWER",
+                      "BATTERY",
+                      "CHARGING",
+                      "CELLULAR",
+                      "GNSS",
+                      "BLE",
+                      "WIFI",
+                      "RF",
+                      "INTERFACE",
+                      "SENSOR",
+                      "STORAGE",
+                      "SECURITY",
+                      "MECHANICAL",
+                      "ENVIRONMENTAL",
+                      "THERMAL",
+                      "REGULATORY",
+                      "MANUFACTURING",
+                      "COST",
+                      "FIRMWARE",
+                      "USER_INTERFACE",
+                      "RELIABILITY",
+                      "TEST",
+                      "OTHER"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "requirement_type": {
+                    "type": "string",
+                    "enum": [
+                      "NUMERIC",
+                      "DURATION",
+                      "QUANTITY"
+                    ]
+                  },
+                  "target": {
                     "anyOf": [
                       {
                         "type": "object",
@@ -84,43 +78,124 @@
                         "additionalProperties": false
                       },
                       {
-                        "type": "object",
-                        "properties": {
-                          "kind": {
-                            "type": "string",
-                            "enum": [
-                              "BOOLEAN"
-                            ]
-                          },
-                          "value": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "kind",
-                          "value"
-                        ],
-                        "additionalProperties": false
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string"
                       },
                       {
-                        "type": "object",
-                        "properties": {
-                          "kind": {
-                            "type": "string",
-                            "enum": [
-                              "TEXT"
-                            ]
-                          },
-                          "value": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "kind",
-                          "value"
-                        ],
-                        "additionalProperties": false
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tolerance": {
+                    "anyOf": [
+                      {
+                        "type": "number"
                       },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "minimum": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maximum": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "MANDATORY",
+                      "HIGH",
+                      "MEDIUM",
+                      "LOW",
+                      "OPTIONAL",
+                      "UNRESOLVED"
+                    ]
+                  }
+                },
+                "required": [
+                  "category",
+                  "title",
+                  "description",
+                  "requirement_type",
+                  "target",
+                  "unit",
+                  "tolerance",
+                  "minimum",
+                  "maximum",
+                  "priority"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SYSTEM",
+                      "FUNCTIONAL",
+                      "PROCESSING",
+                      "POWER",
+                      "BATTERY",
+                      "CHARGING",
+                      "CELLULAR",
+                      "GNSS",
+                      "BLE",
+                      "WIFI",
+                      "RF",
+                      "INTERFACE",
+                      "SENSOR",
+                      "STORAGE",
+                      "SECURITY",
+                      "MECHANICAL",
+                      "ENVIRONMENTAL",
+                      "THERMAL",
+                      "REGULATORY",
+                      "MANUFACTURING",
+                      "COST",
+                      "FIRMWARE",
+                      "USER_INTERFACE",
+                      "RELIABILITY",
+                      "TEST",
+                      "OTHER"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "requirement_type": {
+                    "type": "string",
+                    "enum": [
+                      "RANGE"
+                    ]
+                  },
+                  "target": {
+                    "anyOf": [
                       {
                         "type": "object",
                         "properties": {
@@ -154,6 +229,360 @@
                         "additionalProperties": false
                       },
                       {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tolerance": {
+                    "type": "null"
+                  },
+                  "minimum": {
+                    "type": "null"
+                  },
+                  "maximum": {
+                    "type": "null"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "MANDATORY",
+                      "HIGH",
+                      "MEDIUM",
+                      "LOW",
+                      "OPTIONAL",
+                      "UNRESOLVED"
+                    ]
+                  }
+                },
+                "required": [
+                  "category",
+                  "title",
+                  "description",
+                  "requirement_type",
+                  "target",
+                  "unit",
+                  "tolerance",
+                  "minimum",
+                  "maximum",
+                  "priority"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SYSTEM",
+                      "FUNCTIONAL",
+                      "PROCESSING",
+                      "POWER",
+                      "BATTERY",
+                      "CHARGING",
+                      "CELLULAR",
+                      "GNSS",
+                      "BLE",
+                      "WIFI",
+                      "RF",
+                      "INTERFACE",
+                      "SENSOR",
+                      "STORAGE",
+                      "SECURITY",
+                      "MECHANICAL",
+                      "ENVIRONMENTAL",
+                      "THERMAL",
+                      "REGULATORY",
+                      "MANUFACTURING",
+                      "COST",
+                      "FIRMWARE",
+                      "USER_INTERFACE",
+                      "RELIABILITY",
+                      "TEST",
+                      "OTHER"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "requirement_type": {
+                    "type": "string",
+                    "enum": [
+                      "DIMENSION"
+                    ]
+                  },
+                  "target": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "DIMENSIONS"
+                            ]
+                          },
+                          "value": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tolerance": {
+                    "type": "null"
+                  },
+                  "minimum": {
+                    "type": "null"
+                  },
+                  "maximum": {
+                    "type": "null"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "MANDATORY",
+                      "HIGH",
+                      "MEDIUM",
+                      "LOW",
+                      "OPTIONAL",
+                      "UNRESOLVED"
+                    ]
+                  }
+                },
+                "required": [
+                  "category",
+                  "title",
+                  "description",
+                  "requirement_type",
+                  "target",
+                  "unit",
+                  "tolerance",
+                  "minimum",
+                  "maximum",
+                  "priority"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SYSTEM",
+                      "FUNCTIONAL",
+                      "PROCESSING",
+                      "POWER",
+                      "BATTERY",
+                      "CHARGING",
+                      "CELLULAR",
+                      "GNSS",
+                      "BLE",
+                      "WIFI",
+                      "RF",
+                      "INTERFACE",
+                      "SENSOR",
+                      "STORAGE",
+                      "SECURITY",
+                      "MECHANICAL",
+                      "ENVIRONMENTAL",
+                      "THERMAL",
+                      "REGULATORY",
+                      "MANUFACTURING",
+                      "COST",
+                      "FIRMWARE",
+                      "USER_INTERFACE",
+                      "RELIABILITY",
+                      "TEST",
+                      "OTHER"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "requirement_type": {
+                    "type": "string",
+                    "enum": [
+                      "BOOLEAN"
+                    ]
+                  },
+                  "target": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "BOOLEAN"
+                            ]
+                          },
+                          "value": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tolerance": {
+                    "type": "null"
+                  },
+                  "minimum": {
+                    "type": "null"
+                  },
+                  "maximum": {
+                    "type": "null"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "MANDATORY",
+                      "HIGH",
+                      "MEDIUM",
+                      "LOW",
+                      "OPTIONAL",
+                      "UNRESOLVED"
+                    ]
+                  }
+                },
+                "required": [
+                  "category",
+                  "title",
+                  "description",
+                  "requirement_type",
+                  "target",
+                  "unit",
+                  "tolerance",
+                  "minimum",
+                  "maximum",
+                  "priority"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SYSTEM",
+                      "FUNCTIONAL",
+                      "PROCESSING",
+                      "POWER",
+                      "BATTERY",
+                      "CHARGING",
+                      "CELLULAR",
+                      "GNSS",
+                      "BLE",
+                      "WIFI",
+                      "RF",
+                      "INTERFACE",
+                      "SENSOR",
+                      "STORAGE",
+                      "SECURITY",
+                      "MECHANICAL",
+                      "ENVIRONMENTAL",
+                      "THERMAL",
+                      "REGULATORY",
+                      "MANUFACTURING",
+                      "COST",
+                      "FIRMWARE",
+                      "USER_INTERFACE",
+                      "RELIABILITY",
+                      "TEST",
+                      "OTHER"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "requirement_type": {
+                    "type": "string",
+                    "enum": [
+                      "ENUM"
+                    ]
+                  },
+                  "target": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "TEXT"
+                            ]
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
                         "type": "object",
                         "properties": {
                           "kind": {
@@ -176,19 +605,115 @@
                         "additionalProperties": false
                       },
                       {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "tolerance": {
+                    "type": "null"
+                  },
+                  "minimum": {
+                    "type": "null"
+                  },
+                  "maximum": {
+                    "type": "null"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "MANDATORY",
+                      "HIGH",
+                      "MEDIUM",
+                      "LOW",
+                      "OPTIONAL",
+                      "UNRESOLVED"
+                    ]
+                  }
+                },
+                "required": [
+                  "category",
+                  "title",
+                  "description",
+                  "requirement_type",
+                  "target",
+                  "unit",
+                  "tolerance",
+                  "minimum",
+                  "maximum",
+                  "priority"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SYSTEM",
+                      "FUNCTIONAL",
+                      "PROCESSING",
+                      "POWER",
+                      "BATTERY",
+                      "CHARGING",
+                      "CELLULAR",
+                      "GNSS",
+                      "BLE",
+                      "WIFI",
+                      "RF",
+                      "INTERFACE",
+                      "SENSOR",
+                      "STORAGE",
+                      "SECURITY",
+                      "MECHANICAL",
+                      "ENVIRONMENTAL",
+                      "THERMAL",
+                      "REGULATORY",
+                      "MANUFACTURING",
+                      "COST",
+                      "FIRMWARE",
+                      "USER_INTERFACE",
+                      "RELIABILITY",
+                      "TEST",
+                      "OTHER"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "requirement_type": {
+                    "type": "string",
+                    "enum": [
+                      "TEXT",
+                      "INTERFACE"
+                    ]
+                  },
+                  "target": {
+                    "anyOf": [
+                      {
                         "type": "object",
                         "properties": {
                           "kind": {
                             "type": "string",
                             "enum": [
-                              "DIMENSIONS"
+                              "TEXT"
                             ]
                           },
                           "value": {
-                            "type": "array",
-                            "items": {
-                              "type": "number"
-                            }
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -196,79 +721,58 @@
                           "value"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
                       }
                     ]
                   },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "unit": {
-                "anyOf": [
-                  {
-                    "type": "string"
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
-                  {
+                  "tolerance": {
                     "type": "null"
-                  }
-                ]
-              },
-              "tolerance": {
-                "anyOf": [
-                  {
-                    "type": "number"
                   },
-                  {
+                  "minimum": {
                     "type": "null"
-                  }
-                ]
-              },
-              "minimum": {
-                "anyOf": [
-                  {
-                    "type": "number"
                   },
-                  {
+                  "maximum": {
                     "type": "null"
-                  }
-                ]
-              },
-              "maximum": {
-                "anyOf": [
-                  {
-                    "type": "number"
                   },
-                  {
-                    "type": "null"
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "MANDATORY",
+                      "HIGH",
+                      "MEDIUM",
+                      "LOW",
+                      "OPTIONAL",
+                      "UNRESOLVED"
+                    ]
                   }
-                ]
-              },
-              "priority": {
-                "type": "string",
-                "enum": [
-                  "MANDATORY",
-                  "HIGH",
-                  "MEDIUM",
-                  "LOW",
-                  "OPTIONAL",
-                  "UNRESOLVED"
-                ]
+                },
+                "required": [
+                  "category",
+                  "title",
+                  "description",
+                  "requirement_type",
+                  "target",
+                  "unit",
+                  "tolerance",
+                  "minimum",
+                  "maximum",
+                  "priority"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "category",
-              "title",
-              "description",
-              "requirement_type",
-              "target",
-              "unit",
-              "tolerance",
-              "minimum",
-              "maximum",
-              "priority"
-            ],
-            "additionalProperties": false
+            ]
           },
           "origin": {
             "type": "string",

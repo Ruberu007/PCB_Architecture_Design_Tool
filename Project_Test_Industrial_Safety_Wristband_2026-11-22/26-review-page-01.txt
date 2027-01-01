@@ -1,0 +1,1651 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/requirements
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 container (expanded) Secondary Actions: Collapse
+						18 summary 01. Requirements, Value: on
+							19 text 01. Requirements
+						20 link Natural Language Input, Value: tauri://localhost#/requirements
+						21 link Structured Requirements, Value: tauri://localhost#/engineering-requirements
+					22 summary 02. Architecture Research, Value: off
+						23 text 02. Architecture Research
+					24 summary 03. System Design, Value: off
+						25 text 03. System Design
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 01. Requirements
+				43 text Natural Language Input
+				44 text 01. REQUIREMENTS
+				45 heading Product requirements, Value: 1
+					46 text Product requirements
+				47 text Capture product intent before making engineering decisions.
+				48 container
+					49 text The configured model accepted the test. Engineering information remains unverified.
+					50 button Dismiss notification
+				51 container Engineering context
+					52 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					53 link Project actions, Value: tauri://localhost#/project-settings
+				54 heading Product intent, Value: 2
+					55 text Product intent
+				56 text Functions, constraints, operating conditions, and unknowns.
+				57 text Unverified
+				58 container
+					59 text Project name
+					60 text field (settable) Project name, Value: Industrial Safety Wristband — Test, Placeholder: e.g. Wearable GPS Tracker
+					61 text Project description
+					62 text entry area (settable) Project description, Placeholder: Product purpose and context, Value: Test project for worker and traveler location tracking, terrestrial connectivity, and satellite emergency messaging. Engineering evaluation only.
+						63 text (settable) Test project for worker and traveler location tracking, terrestrial connectivity, and satellite emergency messaging. Engineering evaluation only.
+					64 text Natural-language requirements
+					65 text entry area (settable) Natural-language requirements Plain text · engineer-authored intent 5,705 / 30,000, Value: Design a compact, low-power, battery-operated industrial safety wristband capable of tracking workers/ travelers and transmitting emergency alerts through terrestrial and satellite communication networks.
+
+1. Location Tracking Requirements
+
+- GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+- Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+- Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+- Bluetooth Low Energy (BLE): Support indoor positioning using BLE beacons and gateways.
+- LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+- Automatically select the most suitable positioning method based on location, signal availability and power consumption.
+- Support configurable location tracking intervals.
+
+2. Cellular Communication Requirements
+
+- Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+- Transmit location coordinates and device status to a remote monitoring platform.
+- Support SIM/eSIM connectivity.
+- Support low-power operating modes, including PSM and eDRX where available.
+- Automatically reconnect after network loss.
+- Evaluate cellular module power consumption, network coverage and commercial availability.
+
+3. Satellite Communication Requirements
+
+- Mandatory: Support emergency SOS communication through a commercially available satellite communication network.
+- Evaluate 3GPP Release 17 NB-NTN and alternative satellite IoT technologies.
+- Investigate satellite-compatible communication modules, including Nordic nRF9151 and other suitable solutions.
+- Support emergency transmission when cellular networks are unavailable.
+- Transmit device ID, last known GNSS coordinates, location timestamp, battery status and emergency information.
+- Evaluate satellite coverage, antenna requirements, transmission power, network compatibility and subscription requirements.
+- Do not assume satellite communication is available indoors or underground.
+
+4. Emergency and Safety Requirements
+
+- Dedicated physical SOS emergency button.
+- Automatic fall detection using an accelerometer/IMU.
+- Optional worker inactivity detection.
+- Vibration motor and LED indicators for emergency confirmation.
+- Store location and emergency information during network outages.
+- Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+- Prioritize emergency communication over normal location reporting.
+
+5. Processing and Hardware Requirements
+
+- Use an ultra-low-power MCU suitable for wearable applications.
+- Evaluate Nordic nRF54L15, nRF9151 and other suitable commercial devices.
+- Support GNSS, cellular, satellite, BLE and optional additional communication modules.
+- Include watchdog, RTC, secure boot and firmware update capability.
+- Minimize PCB size, component count and power consumption.
+
+6. Battery and Power Requirements
+
+- Rechargeable single-cell Li-ion/LiPo battery.
+- Evaluate 500–1000 mAh battery capacities.
+- Target 5–7 days of normal operation, subject to power-budget verification.
+- Support deep sleep, periodic wake-up and automatic peripheral power control.
+- Include battery charging, protection, fuel gauge and temperature monitoring.
+- Reserve sufficient battery energy for emergency communication.
+- Evaluate peak current requirements for cellular and satellite transmissions.
+
+7. RF and Antenna Requirements
+
+- Use compact antennas suitable for wrist-worn devices.
+- Evaluate GNSS, cellular, NTN, BLE, Wi-Fi and optional LoRa/UWB antennas.
+- Consider human-body absorption, antenna detuning, RF interference and isolation.
+- Include impedance matching and RF testing provisions where required.
+- Prioritize manufacturer-supported antenna designs and reference layouts.
+
+8. Industrial and Mechanical Requirements
+
+- Compact wristband form factor.
+- Target IP67 water and dust resistance.
+- Industrial operating temperature target: -20°C to +60°C.
+- Resistance to vibration, sweat, moisture and mechanical impact.
+- Magnetic pogo-pin or equivalent compact charging interface.
+- Secure and durable wrist strap.
+
+9. Security Requirements
+
+- Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+
+10. Architecture and Component Selection
+
+Evaluate multiple hardware architectures:
+
+1. Integrated LTE-M/NB-IoT/NTN modem with BLE and GNSS.
+2. LTE Cat-1 bis modem + dedicated satellite modem + GNSS + BLE MCU.
+3. Low-power MCU + cellular + LoRa/LR-FHSS + satellite-compatible communication.
+4. Alternative manufacturer-supported architectures offering lower power, cost or PCB area.
+
+Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+
+Final Objective: Identify the most practical, commercially manufacturable, low-power PCB architecture for an industrial wearable wristband supporting multi-technology location tracking, reliable terrestrial communication and satellite-based emergency messaging.
+
+Recommend only real manufacturer components with verifiable datasheets and reference designs. Clearly identify unsupported requirements, technical limitations and missing hardware blocks., Placeholder: Design a low-power wearable panic button supporting LTE Cat-1 bis, GNSS, BLE, USB-C charging and a rechargeable Li-Po battery…
+						66 text (settable) Design a compact, low-power, battery-operated industrial safety wristband capable of tracking workers/ travelers and transmitting emergency alerts through terrestrial and satellite communication networks.
+
+1. Location Tracking Requirements
+
+- GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+- Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+- Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+- B
+					67 text Plain text · engineer-authored intent 5,705 / 30,000
+					68 button Save as new project
+					69 button Analyze requirements
+					70 button Clear
+				71 text Analyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; edit project identity in Project Settings.
+				72 text Analysis complete. Unapproved, unverified drafts are saved for review below.
+				73 button Review extraction
+				74 text Analysis creates unapproved, unverified drafts for this saved project. Review results below before continuing.
+				75 heading Analysis readiness, Value: 2
+					76 text Analysis readiness
+				77 text Review product intent before requesting extraction.
+				78 description list
+					79 text Provider
+					80 text OpenAI-compatible
+					81 text Model
+					82 text gpt-5.4
+					83 text Connection
+					84 text Connected
+					85 text Input length
+					86 container
+						87 text 5,705  / 30,000 characters
+				88 text Include functions, constraints, operating conditions, and known uncertainties. Extraction remains unverified until reviewed.
+				89 link Configure provider, Value: tauri://localhost#/ai-settings
+				90 text  ·
+				91 link Open structured requirements, Value: tauri://localhost#/engineering-requirements
+				92 text  ·
+				93 link Edit project identity, Value: tauri://localhost#/project-settings
+				94 heading Requirement history, Value: 2
+					95 text Requirement history
+				96 text Versions captured during this session
+				97 text No versions captured this session.
+				98 text The current saved text is loaded. Persistent version metadata is not provided by the API.
+				99 heading Writing useful requirements, Value: 2
+					100 text Writing useful requirements
+				101 content list
+					102 container State required functions and interfaces.
+						103 list marker •
+						104 text State required functions and interfaces.
+					105 container Include known electrical and environmental limits.
+						106 list marker •
+						107 text Include known electrical and environmental limits.
+					108 container Separate mandatory constraints from preferences.
+						109 list marker •
+						110 text Separate mandatory constraints from preferences.
+					111 container Call out unknown values and uncertainties.
+						112 list marker •
+						113 text Call out unknown values and uncertainties.
+					114 container Keep source documents for evidence review.
+						115 list marker •
+						116 text Keep source documents for evidence review.
+				117 container Extraction review
+					118 text ENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.
+					119 text Project requirements
+					120 text 63
+					121 text Engineer approved
+					122 text 0
+					123 text Awaiting decision
+					124 text 63
+					125 text Engineering verified
+					126 text 0
+					127 heading Extraction history, Value: 2
+						128 text Extraction history
+					129 text Each analysis appends unapproved drafts. Existing baseline decisions are retained.
+					130 summary Value: off, Extracted 59 product and evaluation requirements for a battery-operated industrial safety wristband covering multi-technology positioning, cellular and satellite emergency communication, safety features, low-power hardware, battery management, RF/antenna design, industrial/mechanical targets, security, and architecture tradeoff criteria. Key unresolved areas include quantitative definitions for compactness, low power, positioning accuracy, tracking intervals, battery-life usage profile, regional network sco
+						131 text Extracted 59 product and evaluation requirements for a battery-operated industrial safety wristband covering multi-technology positioning, cellular and satellite emergency communication, safety features, low-power hardware, battery management, RF/antenna design, industrial/mechanical targets, security, and architecture tradeoff criteria. Key unresolved areas include quantitative definitions for compactness, low power, positioning accuracy, tracking intervals, battery-life usage profile, regional network sco
+						132 text 22 Nov 2026 at 17:08:10 UTC · OPENAI_COMPATIBLE / gpt-5.4 · requirements-v4-typed-contract
+					133 heading Extracted requirements · engineer review, Value: 2
+						134 text Extracted requirements · engineer review
+					135 text Edit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.
+					136 button Add requirement
+					137 container
+						138 checkbox Approved baseline only, Value: 0
+						139 text Approved baseline only
+					140 button Reload
+					141 text 0 approved · persisted in this project
+					142 text field (settable) Search project requirements…
+					143 pop up button (collapsed) Filter by Category, Value: All category, Secondary Actions: Expand
+					144 pop up button (collapsed) Filter by Priority, Value: All priority, Secondary Actions: Expand
+					145 pop up button (collapsed) Filter by Origin, Value: All origin, Secondary Actions: Expand
+					146 pop up button (collapsed) Filter by Review, Value: All review, Secondary Actions: Expand
+					147 text 63 results
+					148 container
+						149 text Sort requirements
+						150 pop up button (collapsed) Sort requirements, Value: Requirement ID, Secondary Actions: Expand
+					151 table Persisted project engineering requirements
+						152 text Persisted project engineering requirements
+						153 row (selectable) ID
+CATEGORY
+REQUIREMENT
+TARGET / TYPE
+UNIT
+PRIORITY
+ORIGIN / CONFIDENCE
+HUMAN REVIEW
+VERIFICATION
+ACTIONS
+						154 row (selectable)
+							155 cell (selectable) REQ-001
+							156 cell (selectable) SYSTEM
+							157 cell (selectable) Battery-Operated Industrial Safety Wristband, Value: The device shall be a battery-operated industrial safety wristband.
+							158 cell (selectable) battery-operated industrial safety wristband
+TEXT
+							159 cell (selectable) —
+							160 cell (selectable) Unresolved
+							161 cell (selectable) User stated
+HIGH original extraction confidence
+							162 cell (selectable) Pending review
+							163 cell (selectable) Unverified
+							164 cell (selectable) Approve REQ-001
+Reject REQ-001
+Needs clarification
+Edit REQ-001
+Delete REQ-001, Description: Edit REQ-001
+Delete REQ-001
+						165 row (selectable)
+							166 cell (selectable) REQ-002
+							167 cell (selectable) GNSS
+							168 cell (selectable) Multi-Constellation GNSS Support, Value: The device shall support GPS, Galileo, BeiDou, and GLONASS.
+							169 cell (selectable) GPS, Galileo, BeiDou, GLONASS
+ENUM
+							170 cell (selectable) —
+							171 cell (selectable) Unresolved
+							172 cell (selectable) User stated
+HIGH original extraction confidence
+							173 cell (selectable) Pending review
+							174 cell (selectable) Unverified
+							175 cell (selectable) Approve REQ-002
+Reject REQ-002
+Needs clarification
+Edit REQ-002
+Delete REQ-002, Description: Edit REQ-002
+Delete REQ-002
+						176 row (selectable)
+							177 cell (selectable) REQ-003
+							178 cell (selectable) CELLULAR
+							179 cell (selectable) Cellular Positioning Support, Value: The device shall support 4G LTE cell-based positioning using available network information.
+							180 cell (selectable) 4G LTE cell-based positioning using available network information
+TEXT
+							181 cell (selectable) —
+							182 cell (selectable) Unresolved
+							183 cell (selectable) User stated
+HIGH original extraction confidence
+							184 cell (selectable) Pending review
+							185 cell (selectable) Unverified
+							186 cell (selectable) Approve REQ-003
+Reject REQ-003
+Needs clarification
+Edit REQ-003
+Delete REQ-003, Description: Edit REQ-003
+Delete REQ-003
+						187 row (selectable)
+							188 cell (selectable) REQ-004
+							189 cell (selectable) WIFI
+							190 cell (selectable) Wi-Fi Positioning Support, Value: The device shall support Wi-Fi scanning for indoor and urban location estimation.
+							191 cell (selectable) Wi-Fi scanning for indoor and urban location estimation
+TEXT
+							192 cell (selectable) —
+							193 cell (selectable) Unresolved
+							194 cell (selectable) User stated
+HIGH original extraction confidence
+							195 cell (selectable) Pending review
+							196 cell (selectable) Unverified
+							197 cell (selectable) Approve REQ-004
+Reject REQ-004
+Needs clarification
+Edit REQ-004
+Delete REQ-004, Description: Edit REQ-004
+Delete REQ-004
+						198 row (selectable)
+							199 cell (selectable) REQ-005
+							200 cell (selectable) BLE
+							201 cell (selectable) BLE Indoor Positioning Support, Value: The device shall support indoor positioning using BLE beacons and gateways.
+							202 cell (selectable) indoor positioning using BLE beacons and gateways
+TEXT
+							203 cell (selectable) —
+							204 cell (selectable) Unresolved
+							205 cell (selectable) User stated
+HIGH original extraction confidence
+							206 cell (selectable) Pending review
+							207 cell (selectable) Unverified
+							208 cell (selectable) Approve REQ-005
+Reject REQ-005
+Needs clarification
+Edit REQ-005
+Delete REQ-005, Description: Edit REQ-005
+Delete REQ-005
+						209 row (selectable)
+							210 cell (selectable) REQ-006
+							211 cell (selectable) RF
+							212 cell (selectable) Evaluate LoRa/LoRaWAN Location Reporting, Value: The design shall evaluate low-power, long-range location reporting through industrial gateways using LoRa/LoRaWAN.
+							213 cell (selectable) Evaluate low-power, long-range location reporting through industrial gateways using LoRa/LoRaWAN
+TEXT
+							214 cell (selectable) —
+							215 cell (selectable) Unresolved
+							216 cell (selectable) User stated
+HIGH original extraction confidence
+							217 cell (selectable) Pending review
+							218 cell (selectable) Unverified
+							219 cell (selectable) Approve REQ-006
+Reject REQ-006
+Needs clarification
+Edit REQ-006
+Delete REQ-006, Description: Edit REQ-006
+Delete REQ-006
+						220 row (selectable)
+							221 cell (selectable) REQ-007
+							222 cell (selectable) RF
+							223 cell (selectable) Evaluate UWB Positioning, Value: The design shall evaluate optional high-accuracy indoor positioning using UWB.
+							224 cell (selectable) Evaluate optional high-accuracy indoor positioning using UWB
+TEXT
+							225 cell (selectable) —
+							226 cell (selectable) Unresolved
+							227 cell (selectable) User stated
+HIGH original extraction confidence
+							228 cell (selectable) Pending review
+							229 cell (selectable) Unverified
+							230 cell (selectable) Approve REQ-007
+Reject REQ-007
+Needs clarification
+Edit REQ-007
+Delete REQ-007, Description: Edit REQ-007
+Delete REQ-007
+						231 row (selectable)
+							232 cell (selectable) REQ-008
+							233 cell (selectable) SYSTEM
+							234 cell (selectable) Investigate Additional Positioning Technologies, Value: The design shall investigate additional commercially available low-power positioning technologies.
+							235 cell (selectable) Investigate additional commercially available low-power positioning technologies
+TEXT
+							236 cell (selectable) —
+							237 cell (selectable) Unresolved
+							238 cell (selectable) User stated
+HIGH original extraction confidence
+							239 cell (selectable) Pending review
+							240 cell (selectable) Unverified
+							241 cell (selectable) Approve REQ-008
+Reject REQ-008
+Needs clarification
+Edit REQ-008
+Delete REQ-008, Description: Edit REQ-008
+Delete REQ-008
+						242 row (selectable)
+							243 cell (selectable) REQ-009
+							244 cell (selectable) PROCESSING
+							245 cell (selectable) Automatic Positioning Method Selection, Value: The device shall automatically select the most suitable positioning method based on location, signal availability, and power consumption.
+							246 cell (selectable) Automatically select the most suitable positioning method based on location, signal availability and power consumption
+TEXT
+							247 cell (selectable) —
+							248 cell (selectable) Unresolved
+							249 cell (selectable) User stated
+HIGH original extraction confidence
+							250 cell (selectable) Pending review
+							251 cell (selectable) Unverified
+							252 cell (selectable) Approve REQ-009
+Reject REQ-009
+Needs clarification
+Edit REQ-009
+Delete REQ-009, Description: Edit REQ-009
+Delete REQ-009
+						253 row (selectable)
+							254 cell (selectable) REQ-010
+							255 cell (selectable) FUNCTIONAL
+							256 cell (selectable) Configurable Tracking Intervals, Value: The device shall support configurable location tracking intervals.
+							257 cell (selectable) configurable location tracking intervals
+TEXT
+							258 cell (selectable) —
+							259 cell (selectable) Unresolved
+							260 cell (selectable) User stated
+HIGH original extraction confidence
+							261 cell (selectable) Pending review
+							262 cell (selectable) Unverified
+							263 cell (selectable) Approve REQ-010
+Reject REQ-010
+Needs clarification
+Edit REQ-010
+Delete REQ-010, Description: Edit REQ-010
+Delete REQ-010
+						264 row (selectable)
+							265 cell (selectable) REQ-011
+							266 cell (selectable) CELLULAR
+							267 cell (selectable) Cellular Access Technology Support, Value: The device shall support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+							268 cell (selectable) 4G LTE Cat-1 bis, LTE-M, NB-IoT
+ENUM
+							269 cell (selectable) —
+							270 cell (selectable) Unresolved
+							271 cell (selectable) User stated
+HIGH original extraction confidence
+							272 cell (selectable) Pending review
+							273 cell (selectable) Unverified
+							274 cell (selectable) Approve REQ-011
+Reject REQ-011
+Needs clarification
+Edit REQ-011
+Delete REQ-011, Description: Edit REQ-011
+Delete REQ-011
+						275 row (selectable)
+							276 cell (selectable) REQ-012
+							277 cell (selectable) CELLULAR
+							278 cell (selectable) Transmit Location and Status, Value: The device shall transmit location coordinates and device status to a remote monitoring platform.
+							279 cell (selectable) Transmit location coordinates and device status to a remote monitoring platform
+TEXT
+							280 cell (selectable) —
+							281 cell (selectable) Unresolved
+							282 cell (selectable) User stated
+HIGH original extraction confidence
+							283 cell (selectable) Pending review
+							284 cell (selectable) Unverified
+							285 cell (selectable) Approve REQ-012
+Reject REQ-012
+Needs clarification
+Edit REQ-012
+Delete REQ-012, Description: Edit REQ-012
+Delete REQ-012
+						286 row (selectable)
+							287 cell (selectable) REQ-013
+							288 cell (selectable) CELLULAR
+							289 cell (selectable) SIM or eSIM Connectivity, Value: The device shall support SIM and/or eSIM connectivity.
+							290 cell (selectable) SIM, eSIM
+ENUM
+							291 cell (selectable) —
+							292 cell (selectable) Unresolved
+							293 cell (selectable) User stated
+HIGH original extraction confidence
+							294 cell (selectable) Pending review
+							295 cell (selectable) Unverified
+							296 cell (selectable) Approve REQ-013
+Reject REQ-013
+Needs clarification
+Edit REQ-013
+Delete REQ-013, Description: Edit REQ-013
+Delete REQ-013
+						297 row (selectable)
+							298 cell (selectable) REQ-014
+							299 cell (selectable) POWER
+							300 cell (selectable) Low-Power Cellular Modes, Value: The device shall support low-power operating modes including PSM and eDRX where available.
+							301 cell (selectable) PSM, eDRX
+ENUM
+							302 cell (selectable) —
+							303 cell (selectable) Unresolved
+							304 cell (selectable) User stated
+HIGH original extraction confidence
+							305 cell (selectable) Pending review
+							306 cell (selectable) Unverified
+							307 cell (selectable) Approve REQ-014
+Reject REQ-014
+Needs clarification
+Edit REQ-014
+Delete REQ-014, Description: Edit REQ-014
+Delete REQ-014
+						308 row (selectable)
+							309 cell (selectable) REQ-015
+							310 cell (selectable) CELLULAR
+							311 cell (selectable) Automatic Cellular Reconnection, Value: The device shall automatically reconnect after network loss.
+							312 cell (selectable) Required
+BOOLEAN
+							313 cell (selectable) —
+							314 cell (selectable) Unresolved
+							315 cell (selectable) User stated
+HIGH original extraction confidence
+							316 cell (selectable) Pending review
+							317 cell (selectable) Unverified
+							318 cell (selectable) Approve REQ-015
+Reject REQ-015
+Needs clarification
+Edit REQ-015
+Delete REQ-015, Description: Edit REQ-015
+Delete REQ-015
+						319 row (selectable)
+							320 cell (selectable) REQ-016
+							321 cell (selectable) CELLULAR
+							322 cell (selectable) Evaluate Cellular Module Tradeoffs, Value: The design shall evaluate cellular module power consumption, network coverage, and commercial availability.
+							323 cell (selectable) Evaluate cellular module power consumption, network coverage and commercial availability
+TEXT
+							324 cell (selectable) —
+							325 cell (selectable) Unresolved
+							326 cell (selectable) User stated
+HIGH original extraction confidence
+							327 cell (selectable) Pending review
+							328 cell (selectable) Unverified
+							329 cell (selectable) Approve REQ-016
+Reject REQ-016
+Needs clarification
+Edit REQ-016
+Delete REQ-016, Description: Edit REQ-016
+Delete REQ-016
+						330 row (selectable)
+							331 cell (selectable) REQ-017
+							332 cell (selectable) RF
+							333 cell (selectable) Satellite Emergency SOS Support, Value: The device shall support emergency SOS communication through a commercially available satellite communication network.
+							334 cell (selectable) emergency SOS communication through a commercially available satellite communication network
+TEXT
+							335 cell (selectable) —
+							336 cell (selectable) Mandatory
+							337 cell (selectable) User stated
+HIGH original extraction confidence
+							338 cell (selectable) Pending review
+							339 cell (selectable) Unverified
+							340 cell (selectable) Approve REQ-017
+Reject REQ-017
+Needs clarification
+Edit REQ-017
+Delete REQ-017, Description: Edit REQ-017
+Delete REQ-017
+						341 row (selectable)
+							342 cell (selectable) REQ-018
+							343 cell (selectable) RF
+							344 cell (selectable) Evaluate Satellite IoT Technologies, Value: The design shall evaluate 3GPP Release 17 NB-NTN and alternative satellite IoT technologies.
+							345 cell (selectable) Evaluate 3GPP Release 17 NB-NTN and alternative satellite IoT technologies
+TEXT
+							346 cell (selectable) —
+							347 cell (selectable) Unresolved
+							348 cell (selectable) User stated
+HIGH original extraction confidence
+							349 cell (selectable) Pending review
+							350 cell (selectable) Unverified
+							351 cell (selectable) Approve REQ-018
+Reject REQ-018
+Needs clarification
+Edit REQ-018
+Delete REQ-018, Description: Edit REQ-018
+Delete REQ-018
+						352 row (selectable)
+							353 cell (selectable) REQ-019
+							354 cell (selectable) RF
+							355 cell (selectable) Investigate Satellite-Compatible Modules, Value: The design shall investigate satellite-compatible communication modules, including Nordic nRF9151 and other suitable solutions.
+							356 cell (selectable) Investigate satellite-compatible communication modules, including Nordic nRF9151 and other suitable solutions
+TEXT
+							357 cell (selectable) —
+							358 cell (selectable) Unresolved
+							359 cell (selectable) User stated
+HIGH original extraction confidence
+							360 cell (selectable) Pending review
+							361 cell (selectable) Unverified
+							362 cell (selectable) Approve REQ-019
+Reject REQ-019
+Needs clarification
+Edit REQ-019
+Delete REQ-019, Description: Edit REQ-019
+Delete REQ-019
+						363 row (selectable)
+							364 cell (selectable) REQ-020
+							365 cell (selectable) RF
+							366 cell (selectable) Emergency Transmission Without Cellular, Value: The device shall support emergency transmission when cellular networks are unavailable.
+							367 cell (selectable) Support emergency transmission when cellular networks are unavailable
+TEXT
+							368 cell (selectable) —
+							369 cell (selectable) Unresolved
+							370 cell (selectable) User stated
+HIGH original extraction confidence
+							371 cell (selectable) Pending review
+							372 cell (selectable) Unverified
+							373 cell (selectable) Approve REQ-020
+Reject REQ-020
+Needs clarification
+Edit REQ-020
+Delete REQ-020, Description: Edit REQ-020
+Delete REQ-020
+						374 row (selectable)
+							375 cell (selectable) REQ-021
+							376 cell (selectable) FUNCTIONAL
+							377 cell (selectable) Emergency Message Payload Fields, Value: Emergency transmissions shall include device ID, last known GNSS coordinates, location timestamp, battery status, and emergency information.
+							378 cell (selectable) device ID, last known GNSS coordinates, location timestamp, battery status, emergency information
+ENUM
+							379 cell (selectable) —
+							380 cell (selectable) Unresolved
+							381 cell (selectable) User stated
+HIGH original extraction confidence
+							382 cell (selectable) Pending review
+							383 cell (selectable) Unverified
+							384 cell (selectable) Approve REQ-021
+Reject REQ-021
+Needs clarification
+Edit REQ-021
+Delete REQ-021, Description: Edit REQ-021
+Delete REQ-021
+						385 row (selectable)
+							386 cell (selectable) REQ-022
+							387 cell (selectable) RF
+							388 cell (selectable) Evaluate Satellite System Tradeoffs, Value: The design shall evaluate satellite coverage, antenna requirements, transmission power, network compatibility, and subscription requirements.
+							389 cell (selectable) Evaluate satellite coverage, antenna requirements, transmission power, network compatibility and subscription requirements
+TEXT
+							390 cell (selectable) —
+							391 cell (selectable) Unresolved
+							392 cell (selectable) User stated
+HIGH original extraction confidence
+							393 cell (selectable) Pending review
+							394 cell (selectable) Unverified
+							395 cell (selectable) Approve REQ-022
+Reject REQ-022
+Needs clarification
+Edit REQ-022
+Delete REQ-022, Description: Edit REQ-022
+Delete REQ-022
+						396 row (selectable)
+							397 cell (selectable) REQ-023
+							398 cell (selectable) RF
+							399 cell (selectable) No Indoor or Underground Satellite Assumption, Value: The design shall not assume satellite communication is available indoors or underground.
+							400 cell (selectable) Do not assume satellite communication is available indoors or underground
+TEXT
+							401 cell (selectable) —
+							402 cell (selectable) Unresolved
+							403 cell (selectable) User stated
+HIGH original extraction confidence
+							404 cell (selectable) Pending review
+							405 cell (selectable) Unverified
+							406 cell (selectable) Approve REQ-023
+Reject REQ-023
+Needs clarification
+Edit REQ-023
+Delete REQ-023, Description: Edit REQ-023
+Delete REQ-023
+						407 row (selectable)
+							408 cell (selectable) REQ-024
+							409 cell (selectable) USER_INTERFACE
+							410 cell (selectable) Dedicated SOS Button, Value: The device shall include a dedicated physical SOS emergency button.
+							411 cell (selectable) Required
+BOOLEAN
+							412 cell (selectable) —
+							413 cell (selectable) Unresolved
+							414 cell (selectable) User stated
+HIGH original extraction confidence
+							415 cell (selectable) Pending review
+							416 cell (selectable) Unverified
+							417 cell (selectable) Approve REQ-024
+Reject REQ-024
+Needs clarification
+Edit REQ-024
+Delete REQ-024, Description: Edit REQ-024
+Delete REQ-024
+						418 row (selectable)
+							419 cell (selectable) REQ-025
+							420 cell (selectable) SENSOR
+							421 cell (selectable) Automatic Fall Detection, Value: The device shall support automatic fall detection using an accelerometer/IMU.
+							422 cell (selectable) automatic fall detection using an accelerometer/IMU
+TEXT
+							423 cell (selectable) —
+							424 cell (selectable) Unresolved
+							425 cell (selectable) User stated
+HIGH original extraction confidence
+							426 cell (selectable) Pending review
+							427 cell (selectable) Unverified
+							428 cell (selectable) Approve REQ-025
+Reject REQ-025
+Needs clarification
+Edit REQ-025
+Delete REQ-025, Description: Edit REQ-025
+Delete REQ-025
+						429 row (selectable)
+							430 cell (selectable) REQ-026
+							431 cell (selectable) SENSOR
+							432 cell (selectable) Optional Worker Inactivity Detection, Value: The design shall support optional worker inactivity detection.
+							433 cell (selectable) Required
+BOOLEAN
+							434 cell (selectable) —
+							435 cell (selectable) Optional
+							436 cell (selectable) User stated
+HIGH original extraction confidence
+							437 cell (selectable) Pending review
+							438 cell (selectable) Unverified
+							439 cell (selectable) Approve REQ-026
+Reject REQ-026
+Needs clarification
+Edit REQ-026
+Delete REQ-026, Description: Edit REQ-026
+Delete REQ-026
+						440 row (selectable)
+							441 cell (selectable) REQ-027
+							442 cell (selectable) USER_INTERFACE
+							443 cell (selectable) Emergency Confirmation Indicators, Value: The device shall include a vibration motor and LED indicators for emergency confirmation.
+							444 cell (selectable) vibration motor, LED indicators
+ENUM
+							445 cell (selectable) —
+							446 cell (selectable) Unresolved
+							447 cell (selectable) User stated
+HIGH original extraction confidence
+							448 cell (selectable) Pending review
+							449 cell (selectable) Unverified
+							450 cell (selectable) Approve REQ-027
+Reject REQ-027
+Needs clarification
+Edit REQ-027
+Delete REQ-027, Description: Edit REQ-027
+Delete REQ-027
+						451 row (selectable)
+							452 cell (selectable) REQ-028
+							453 cell (selectable) STORAGE
+							454 cell (selectable) Outage Data Storage, Value: The device shall store location and emergency information during network outages.
+							455 cell (selectable) store location and emergency information during network outages
+TEXT
+							456 cell (selectable) —
+							457 cell (selectable) Unresolved
+							458 cell (selectable) User stated
+HIGH original extraction confidence
+							459 cell (selectable) Pending review
+							460 cell (selectable) Unverified
+							461 cell (selectable) Approve REQ-028
+Reject REQ-028
+Needs clarification
+Edit REQ-028
+Delete REQ-028, Description: Edit REQ-028
+Delete REQ-028
+						462 row (selectable)
+							463 cell (selectable) REQ-029
+							464 cell (selectable) FUNCTIONAL
+							465 cell (selectable) Emergency Retry Behavior, Value: The device shall automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+							466 cell (selectable) Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit
+TEXT
+							467 cell (selectable) —
+							468 cell (selectable) Unresolved
+							469 cell (selectable) User stated
+HIGH original extraction confidence
+							470 cell (selectable) Pending review
+							471 cell (selectable) Unverified
+							472 cell (selectable) Approve REQ-029
+Reject REQ-029
+Needs clarification
+Edit REQ-029
+Delete REQ-029, Description: Edit REQ-029
+Delete REQ-029
+						473 row (selectable)
+							474 cell (selectable) REQ-030
+							475 cell (selectable) FUNCTIONAL
+							476 cell (selectable) Emergency Communication Priority, Value: The device shall prioritize emergency communication over normal location reporting.
+							477 cell (selectable) Prioritize emergency communication over normal location reporting
+TEXT
+							478 cell (selectable) —
+							479 cell (selectable) Unresolved
+							480 cell (selectable) User stated
+HIGH original extraction confidence
+							481 cell (selectable) Pending review
+							482 cell (selectable) Unverified
+							483 cell (selectable) Approve REQ-030
+Reject REQ-030
+Needs clarification
+Edit REQ-030
+Delete REQ-030, Description: Edit REQ-030
+Delete REQ-030
+						484 row (selectable)
+							485 cell (selectable) REQ-031
+							486 cell (selectable) PROCESSING
+							487 cell (selectable) Ultra-Low-Power Wearable MCU, Value: The device shall use an ultra-low-power MCU suitable for wearable applications.
+							488 cell (selectable) ultra-low-power MCU suitable for wearable applications
+TEXT
+							489 cell (selectable) —
+							490 cell (selectable) Unresolved
+							491 cell (selectable) User stated
+HIGH original extraction confidence
+							492 cell (selectable) Pending review
+							493 cell (selectable) Unverified
+							494 cell (selectable) Approve REQ-031
+Reject REQ-031
+Needs clarification
+Edit REQ-031
+Delete REQ-031, Description: Edit REQ-031
+Delete REQ-031
+						495 row (selectable)
+							496 cell (selectable) REQ-032
+							497 cell (selectable) PROCESSING
+							498 cell (selectable) Evaluate Candidate Processing/Communication Devices, Value: The design shall evaluate Nordic nRF54L15, nRF9151, and other suitable commercial devices.
+							499 cell (selectable) Evaluate Nordic nRF54L15, nRF9151 and other suitable commercial devices
+TEXT
+							500 cell (selectable) —
+							501 cell (selectable) Unresolved
+							502 cell (selectable) User stated
+HIGH original extraction confidence
+							503 cell (selectable) Pending review
+							504 cell (selectable) Unverified
+							505 cell (selectable) Approve REQ-032
+Reject REQ-032
+Needs clarification
+Edit REQ-032
+Delete REQ-032, Description: Edit REQ-032
+Delete REQ-032
+						506 row (selectable)
+							507 cell (selectable) REQ-033
+							508 cell (selectable) SYSTEM
+							509 cell (selectable) Communication and Positioning Module Support, Value: The device shall support GNSS, cellular, satellite, BLE, and optional additional communication modules.
+							510 cell (selectable) GNSS, cellular, satellite, BLE, optional additional communication modules
+ENUM
+							511 cell (selectable) —
+							512 cell (selectable) Unresolved
+							513 cell (selectable) User stated
+HIGH original extraction confidence
+							514 cell (selectable) Pending review
+							515 cell (selectable) Unverified
+							516 cell (selectable) Approve REQ-033
+Reject REQ-033
+Needs clarification
+Edit REQ-033
+Delete REQ-033, Description: Edit REQ-033
+Delete REQ-033
+						517 row (selectable)
+							518 cell (selectable) REQ-034
+							519 cell (selectable) FIRMWARE
+							520 cell (selectable) Core Firmware and Platform Features, Value: The device shall include watchdog, RTC, secure boot, and firmware update capability.
+							521 cell (selectable) watchdog, RTC, secure boot, firmware update capability
+ENUM
+							522 cell (selectable) —
+							523 cell (selectable) Unresolved
+							524 cell (selectable) User stated
+HIGH original extraction confidence
+							525 cell (selectable) Pending review
+							526 cell (selectable) Unverified
+							527 cell (selectable) Approve REQ-034
+Reject REQ-034
+Needs clarification
+Edit REQ-034
+Delete REQ-034, Description: Edit REQ-034
+Delete REQ-034
+						528 row (selectable)
+							529 cell (selectable) REQ-035
+							530 cell (selectable) MECHANICAL
+							531 cell (selectable) Minimize Size, Count, and Power, Value: The design shall minimize PCB size, component count, and power consumption.
+							532 cell (selectable) Minimize PCB size, component count and power consumption
+TEXT
+							533 cell (selectable) —
+							534 cell (selectable) Unresolved
+							535 cell (selectable) User stated
+HIGH original extraction confidence
+							536 cell (selectable) Pending review
+							537 cell (selectable) Unverified
+							538 cell (selectable) Approve REQ-035
+Reject REQ-035
+Needs clarification
+Edit REQ-035
+Delete REQ-035, Description: Edit REQ-035
+Delete REQ-035
+						539 row (selectable)
+							540 cell (selectable) REQ-036
+							541 cell (selectable) BATTERY
+							542 cell (selectable) Rechargeable Single-Cell Battery Chemistry, Value: The device shall use a rechargeable single-cell Li-ion or LiPo battery.
+							543 cell (selectable) single-cell Li-ion, LiPo
+ENUM
+							544 cell (selectable) —
+							545 cell (selectable) Unresolved
+							546 cell (selectable) User stated
+HIGH original extraction confidence
+							547 cell (selectable) Pending review
+							548 cell (selectable) Unverified
+							549 cell (selectable) Approve REQ-036
+Reject REQ-036
+Needs clarification
+Edit REQ-036
+Delete REQ-036, Description: Edit REQ-036
+Delete REQ-036
+						550 row (selectable)
+							551 cell (selectable) REQ-037
+							552 cell (selectable) BATTERY
+							553 cell (selectable) Evaluate Battery Capacity Range, Value: The design shall evaluate battery capacities from 500 mAh to 1000 mAh.
+							554 cell (selectable) 500 to 1000
+RANGE
+							555 cell (selectable) mAh
+							556 cell (selectable) Unresolved
+							557 cell (selectable) User stated
+HIGH original extraction confidence
+							558 cell (selectable) Pending review
+							559 cell (selectable) Unverified
+							560 cell (selectable) Approve REQ-037
+Reject REQ-037
+Needs clarification
+Edit REQ-037
+Delete REQ-037, Description: Edit REQ-037
+Delete REQ-037
+						561 row (selectable)
+							562 cell (selectable) REQ-038
+							563 cell (selectable) BATTERY
+							564 cell (selectable) Target Normal Operation Battery Life, Value: The target battery life for normal operation shall be 5 h to 7 h, subject to power-budget verification.
+							565 cell (selectable) 5 to 7
+RANGE
+							566 cell (selectable) days
+							567 cell (selectable) Unresolved
+							568 cell (selectable) User stated
+HIGH original extraction confidence
+							569 cell (selectable) Pending review
+							570 cell (selectable) Unverified
+							571 cell (selectable) Approve REQ-038
+Reject REQ-038
+Needs clarification
+Edit REQ-038
+Delete REQ-038, Description: Edit REQ-038
+Delete REQ-038
+						572 row (selectable)
+							573 cell (selectable) REQ-039
+							574 cell (selectable) POWER
+							575 cell (selectable) Power Management Features, Value: The device shall support deep sleep, periodic wake-up, and automatic peripheral power control.
+							576 cell (selectable) deep sleep, periodic wake-up, automatic peripheral power control
+ENUM
+							577 cell (selectable) —
+							578 cell (selectable) Unresolved
+							579 cell (selectable) User stated
+HIGH original extraction confidence
+							580 cell (selectable) Pending review
+							581 cell (selectable) Unverified
+							582 cell (selectable) Approve REQ-039
+Reject REQ-039
+Needs clarification
+Edit REQ-039
+Delete REQ-039, Description: Edit REQ-039
+Delete REQ-039
+						583 row (selectable)
+							584 cell (selectable) REQ-040
+							585 cell (selectable) BATTERY
+							586 cell (selectable) Battery Management Features, Value: The device shall include battery charging, protection, fuel gauge, and temperature monitoring.
+							587 cell (selectable) battery charging, protection, fuel gauge, temperature monitoring
+ENUM
+							588 cell (selectable) —
+							589 cell (selectable) Unresolved
+							590 cell (selectable) User stated
+HIGH original extraction confidence
+							591 cell (selectable) Pending review
+							592 cell (selectable) Unverified
+							593 cell (selectable) Approve REQ-040
+Reject REQ-040
+Needs clarification
+Edit REQ-040
+Delete REQ-040, Description: Edit REQ-040
+Delete REQ-040
+						594 row (selectable)
+							595 cell (selectable) REQ-041
+							596 cell (selectable) POWER
+							597 cell (selectable) Emergency Energy Reserve, Value: The design shall reserve sufficient battery energy for emergency communication.
+							598 cell (selectable) Reserve sufficient battery energy for emergency communication
+TEXT
+							599 cell (selectable) —
+							600 cell (selectable) Unresolved
+							601 cell (selectable) User stated
+HIGH original extraction confidence
+							602 cell (selectable) Pending review
+							603 cell (selectable) Unverified
+							604 cell (selectable) Approve REQ-041
+Reject REQ-041
+Needs clarification
+Edit REQ-041
+Delete REQ-041, Description: Edit REQ-041
+Delete REQ-041
+						605 row (selectable)
+							606 cell (selectable) REQ-042
+							607 cell (selectable) POWER
+							608 cell (selectable) Evaluate Peak Transmission Current, Value: The design shall evaluate peak current requirements for cellular and satellite transmissions.
+							609 cell (selectable) Evaluate peak current requirements for cellular and satellite transmissions
+TEXT
+							610 cell (selectable) —
+							611 cell (selectable) Unresolved
+							612 cell (selectable) User stated
+HIGH original extraction confidence
+							613 cell (selectable) Pending review
+							614 cell (selectable) Unverified
+							615 cell (selectable) Approve REQ-042
+Reject REQ-042
+Needs clarification
+Edit REQ-042
+Delete REQ-042, Description: Edit REQ-042
+Delete REQ-042
+						616 row (selectable)
+							617 cell (selectable) REQ-043
+							618 cell (selectable) RF
+							619 cell (selectable) Compact Wrist-Worn Antennas, Value: The device shall use compact antennas suitable for wrist-worn devices.
+							620 cell (selectable) compact antennas suitable for wrist-worn devices
+TEXT
+							621 cell (selectable) —
+							622 cell (selectable) Unresolved
+							623 cell (selectable) User stated
+HIGH original extraction confidence
+							624 cell (selectable) Pending review
+							625 cell (selectable) Unverified
+							626 cell (selectable) Approve REQ-043
+Reject REQ-043
+Needs clarification
+Edit REQ-043
+Delete REQ-043, Description: Edit REQ-043
+Delete REQ-043
+						627 row (selectable)
+							628 cell (selectable) REQ-044
+							629 cell (selectable) RF
+							630 cell (selectable) Evaluate Antenna Technologies, Value: The design shall evaluate GNSS, cellular, NTN, BLE, Wi-Fi, and optional LoRa/UWB antennas.
+							631 cell (selectable) GNSS, cellular, NTN, BLE, Wi-Fi, optional LoRa/UWB
+ENUM
+							632 cell (selectable) —
+							633 cell (selectable) Unresolved
+							634 cell (selectable) User stated
+HIGH original extraction confidence
+							635 cell (selectable) Pending review
+							636 cell (selectable) Unverified
+							637 cell (selectable) Approve REQ-044
+Reject REQ-044
+Needs clarification
+Edit REQ-044
+Delete REQ-044, Description: Edit REQ-044
+Delete REQ-044
+						638 row (selectable)
+							639 cell (selectable) REQ-045
+							640 cell (selectable) RF
+							641 cell (selectable) RF Wearable Integration Considerations, Value: The design shall consider human-body absorption, antenna detuning, RF interference, and isolation.
+							642 cell (selectable) human-body absorption, antenna detuning, RF interference, isolation
+ENUM
+							643 cell (selectable) —
+							644 cell (selectable) Unresolved
+							645 cell (selectable) User stated
+HIGH original extraction confidence
+							646 cell (selectable) Pending review
+							647 cell (selectable) Unverified
+							648 cell (selectable) Approve REQ-045
+Reject REQ-045
+Needs clarification
+Edit REQ-045
+Delete REQ-045, Description: Edit REQ-045
+Delete REQ-045
+						649 row (selectable)
+							650 cell (selectable) REQ-046
+							651 cell (selectable) RF
+							652 cell (selectable) Impedance Matching and RF Test Provisions, Value: The design shall include impedance matching and RF testing provisions where required.
+							653 cell (selectable) Include impedance matching and RF testing provisions where required
+TEXT
+							654 cell (selectable) —
+							655 cell (selectable) Unresolved
+							656 cell (selectable) User stated
+HIGH original extraction confidence
+							657 cell (selectable) Pending review
+							658 cell (selectable) Unverified
+							659 cell (selectable) Approve REQ-046
+Reject REQ-046
+Needs clarification
+Edit REQ-046
+Delete REQ-046, Description: Edit REQ-046
+Delete REQ-046
+						660 row (selectable)
+							661 cell (selectable) REQ-047
+							662 cell (selectable) RF
+							663 cell (selectable) Prefer Supported Antenna References, Value: The design shall prioritize manufacturer-supported antenna designs and reference layouts.
+							664 cell (selectable) Prioritize manufacturer-supported antenna designs and reference layouts
+TEXT
+							665 cell (selectable) —
+							666 cell (selectable) Unresolved
+							667 cell (selectable) User stated
+HIGH original extraction confidence
+							668 cell (selectable) Pending review
+							669 cell (selectable) Unverified
+							670 cell (selectable) Approve REQ-047
+Reject REQ-047
+Needs clarification
+Edit REQ-047
+Delete REQ-047, Description: Edit REQ-047
+Delete REQ-047
+						671 row (selectable)
+							672 cell (selectable) REQ-048
+							673 cell (selectable) MECHANICAL
+							674 cell (selectable) Compact Wristband Form Factor, Value: The device shall use a compact wristband form factor.
+							675 cell (selectable) compact wristband form factor
+TEXT
+							676 cell (selectable) —
+							677 cell (selectable) Unresolved
+							678 cell (selectable) User stated
+HIGH original extraction confidence
+							679 cell (selectable) Pending review
+							680 cell (selectable) Unverified
+							681 cell (selectable) Approve REQ-048
+Reject REQ-048
+Needs clarification
+Edit REQ-048
+Delete REQ-048, Description: Edit REQ-048
+Delete REQ-048
+						682 row (selectable)
+							683 cell (selectable) REQ-049
+							684 cell (selectable) ENVIRONMENTAL
+							685 cell (selectable) Ingress Protection Target, Value: The device shall target IP67 water and dust resistance.
+							686 cell (selectable) IP67
+ENUM
+							687 cell (selectable) —
+							688 cell (selectable) Unresolved
+							689 cell (selectable) User stated
+HIGH original extraction confidence
+							690 cell (selectable) Pending review
+							691 cell (selectable) Unverified
+							692 cell (selectable) Approve REQ-049
+Reject REQ-049
+Needs clarification
+Edit REQ-049
+Delete REQ-049, Description: Edit REQ-049
+Delete REQ-049
+						693 row (selectable)
+							694 cell (selectable) REQ-050
+							695 cell (selectable) THERMAL
+							696 cell (selectable) Operating Temperature Range Target, Value: The industrial operating temperature target shall be from -20°C to +60°C.
+							697 cell (selectable) -20 to 60
+RANGE
+							698 cell (selectable) °C
+							699 cell (selectable) Unresolved
+							700 cell (selectable) User stated
+HIGH original extraction confidence
+							701 cell (selectable) Pending review
+							702 cell (selectable) Unverified
+							703 cell (selectable) Approve REQ-050
+Reject REQ-050
+Needs clarification
+Edit REQ-050
+Delete REQ-050, Description: Edit REQ-050
+Delete REQ-050
+					704 container Requirement pagination
+						705 button (disabled) Previous page
+						706 text Page 1 of 2 · 63 requirements
+						707 button Next page
+					708 heading Missing engineering information, Value: 2
+						709 text Missing engineering information
+					710 text AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+					711 container Which features are required in the production product versus only evaluated during architecture tradeoff: LoRa/LoRaWAN, UWB, Wi-Fi positioning, BLE indoor positioning, and additional positioning technologies?
+						712 text Mandatory Open SYSTEM
+						713 heading Value: 3, Which features are required in the production product versus only evaluated during architecture tradeoff: LoRa/LoRaWAN, UWB, Wi-Fi positioning, BLE indoor positioning, and additional positioning technologies?
+							714 text Which features are required in the production product versus only evaluated during architecture tradeoff: LoRa/LoRaWAN, UWB, Wi-Fi positioning, BLE indoor positioning, and additional positioning technologies?
+						715 text The implementation scope is not fully defined, which affects hardware architecture, power, RF, and cost.
+						716 text - LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+						717 button Answer
+						718 button Dismiss
+						719 button Mark not applicable
+					720 container What location tracking interval values or range must be supported for normal operation, emergency mode, and motion/no-motion conditions?
+						721 text Mandatory Open FUNCTIONAL
+						722 heading Value: 3, What location tracking interval values or range must be supported for normal operation, emergency mode, and motion/no-motion conditions?
+							723 text What location tracking interval values or range must be supported for normal operation, emergency mode, and motion/no-motion conditions?
+						724 text Tracking interval directly drives battery life, data cost, and processor scheduling.
+						725 text Support configurable location tracking intervals.
+						726 button Answer
+						727 button Dismiss
+						728 button Mark not applicable
+					729 container What remote monitoring platform interface is required, including protocol, data format, and cloud/backend ownership?
+						730 text High Open FUNCTIONAL
+						731 heading Value: 3, What remote monitoring platform interface is required, including protocol, data format, and cloud/backend ownership?
+							732 text What remote monitoring platform interface is required, including protocol, data format, and cloud/backend ownership?
+						733 text The device must transmit to a remote platform, but the interface contract is unspecified.
+						734 text Transmit location coordinates and device status to a remote monitoring platform.
+						735 button Answer
+						736 button Dismiss
+						737 button Mark not applicable
+					738 container Which geographic regions and mobile operators must be supported?
+						739 text High Open CELLULAR
+						740 heading Which geographic regions and mobile operators must be supported?, Value: 3
+							741 text Which geographic regions and mobile operators must be supported?
+						742 text Regional deployment determines modem bands, certifications, and whether Cat-1 bis, LTE-M, or NB-IoT are viable.
+						743 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+						744 button Answer
+						745 button Dismiss
+						746 button Mark not applicable
+					747 container Is a physical SIM, eSIM, or both required in the final design?
+						748 text High Open CELLULAR
+						749 heading Is a physical SIM, eSIM, or both required in the final design?, Value: 3
+							750 text Is a physical SIM, eSIM, or both required in the final design?
+						751 text The electrical, mechanical, provisioning, and manufacturing implications differ significantly.
+						752 text Support SIM/eSIM connectivity.
+						753 button Answer
+						754 button Dismiss
+						755 button Mark not applicable
+					756 container What network-loss reconnection timing and retry behavior are required?
+						757 text High Open CELLULAR
+						758 heading What network-loss reconnection timing and retry behavior are required?, Value: 3
+							759 text What network-loss reconnection timing and retry behavior are required?
+						760 text "Automatically reconnect" needs measurable behavior for firmware and power budgeting.
+						761 text Automatically reconnect after network loss.
+						762 button Answer
+						763 button Dismiss
+						764 button Mark not applicable
+					765 container Must the device support voice or only packet data/SMS-style messaging for emergency use?
+						766 text High Open CELLULAR
+						767 heading Must the device support voice or only packet data/SMS-style messaging for emergency use?, Value: 3
+							768 text Must the device support voice or only packet data/SMS-style messaging for emergency use?
+						769 text Emergency communication scope affects modem selection and power consumption.
+						770 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+						771 button Answer
+						772 button Dismiss
+						773 button Mark not applicable
+					774 container Which cellular positioning methods are required, such as serving-cell only, neighboring cells, OTDOA, or vendor cloud-assisted methods?
+						775 text High Open CELLULAR
+						776 heading Value: 3, Which cellular positioning methods are required, such as serving-cell only, neighboring cells, OTDOA, or vendor cloud-assisted methods?
+							777 text Which cellular positioning methods are required, such as serving-cell only, neighboring cells, OTDOA, or vendor cloud-assisted methods?
+						778 text "4G LTE cell-based positioning" can mean multiple different technical approaches with different support requirements.
+						779 text Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+						780 button Answer
+						781 button Dismiss
+						782 button Mark not applicable
+					783 container Is Wi-Fi positioning based on passive scan results only, or must the device also associate to Wi-Fi networks?
+						784 text High Open WIFI
+						785 heading Value: 3, Is Wi-Fi positioning based on passive scan results only, or must the device also associate to Wi-Fi networks?
+							786 text Is Wi-Fi positioning based on passive scan results only, or must the device also associate to Wi-Fi networks?
+						787 text Power, security, and certification implications differ between scanning-only and full connectivity.
+						788 text Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+						789 button Answer
+						790 button Dismiss
+						791 button Mark not applicable
+					792 container What BLE positioning ecosystem is intended, including beacon formats, gateway behavior, and required accuracy/latency?
+						793 text High Open BLE
+						794 heading Value: 3, What BLE positioning ecosystem is intended, including beacon formats, gateway behavior, and required accuracy/latency?
+							795 text What BLE positioning ecosystem is intended, including beacon formats, gateway behavior, and required accuracy/latency?
+						796 text BLE indoor positioning can be implemented in multiple incompatible ways.
+						797 text Bluetooth Low Energy (BLE): Support indoor positioning using BLE beacons and gateways.
+						798 button Answer
+						799 button Dismiss
+						800 button Mark not applicable
+					801 container What outdoor positioning performance targets are required for accuracy, time to first fix, and update latency?
+						802 text High Open GNSS
+						803 heading Value: 3, What outdoor positioning performance targets are required for accuracy, time to first fix, and update latency?
+							804 text What outdoor positioning performance targets are required for accuracy, time to first fix, and update latency?
+						805 text GNSS support is specified, but measurable performance criteria are missing.
+						806 text GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+						807 button Answer
+						808 button Dismiss
+						809 button Mark not applicable
+					810 container What fall detection sensitivity, detection algorithm behavior, false alarm tolerance, and user cancellation flow are required?
+						811 text High Open SENSOR
+						812 heading Value: 3, What fall detection sensitivity, detection algorithm behavior, false alarm tolerance, and user cancellation flow are required?
+							813 text What fall detection sensitivity, detection algorithm behavior, false alarm tolerance, and user cancellation flow are required?
+						814 text Automatic fall detection needs clear performance and UX criteria.
+						815 text Automatic fall detection using an accelerometer/IMU.
+						816 button Answer
+						817 button Dismiss
+						818 button Mark not applicable
+					819 container Under what conditions is worker inactivity detection required, and what inactivity timeout should be used?
+						820 text Medium Open SENSOR
+						821 heading Value: 3, Under what conditions is worker inactivity detection required, and what inactivity timeout should be used?
+							822 text Under what conditions is worker inactivity detection required, and what inactivity timeout should be used?
+						823 text The feature is marked optional and lacks detection criteria.
+						824 text Optional worker inactivity detection.
+						825 button Answer
+						826 button Dismiss
+						827 button Mark not applicable
+					828 container How many unsent location/emergency records must be stored during network outages, and for how long?
+						829 text High Open FUNCTIONAL
+						830 heading How many unsent location/emergency records must be stored during network outages, and for how long?, Value: 3
+							831 text How many unsent location/emergency records must be stored during network outages, and for how long?
+						832 text Storage depth and retention affect memory sizing and data model design.
+						833 text Store location and emergency information during network outages.
+						834 button Answer
+						835 button Dismiss
+						836 button Mark not applicable
+					837 container What retry interval and maximum retry limit should be used for emergency transmissions?
+						838 text High Open FUNCTIONAL
+						839 heading What retry interval and maximum retry limit should be used for emergency transmissions?, Value: 3
+							840 text What retry interval and maximum retry limit should be used for emergency transmissions?
+						841 text Retry policy affects battery reserve, latency, and service reliability.
+						842 text Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+						843 button Answer
+						844 button Dismiss
+						845 button Mark not applicable
+					846 container What battery reserve must be maintained for emergency communication, such as a minimum state of charge or minimum number of SOS messages?
+						847 text High Open POWER
+						848 heading Value: 3, What battery reserve must be maintained for emergency communication, such as a minimum state of charge or minimum number of SOS messages?
+							849 text What battery reserve must be maintained for emergency communication, such as a minimum state of charge or minimum number of SOS messages?
+						850 text "Reserve sufficient battery energy" needs a measurable target.
+						851 text Reserve sufficient battery energy for emergency communication.
+						852 button Answer
+						853 button Dismiss
+						854 button Mark not applicable
+					855 container What charging time, charge current, and charger input power are required?
+						856 text High Open BATTERY
+						857 heading What charging time, charge current, and charger input power are required?, Value: 3
+							858 text What charging time, charge current, and charger input power are required?
+						859 text A charging interface is specified, but charging performance targets are not.
+						860 text Magnetic pogo-pin or equivalent compact charging interface.
+						861 button Answer
+						862 button Dismiss
+						863 button Mark not applicable
+					864 container If an interface equivalent to magnetic pogo-pin is acceptable, what alternatives are allowed and what are the pin-count/data/debug requirements?
+						865 text Medium Open INTERFACE
+						866 heading Value: 3, If an interface equivalent to magnetic pogo-pin is acceptable, what alternatives are allowed and what are the pin-count/data/debug requirements?
+							867 text If an interface equivalent to magnetic pogo-pin is acceptable, what alternatives are allowed and what are the pin-count/data/debug requirements?
+						868 text Equivalent compact charging interface is not constrained enough for connector selection.
+						869 text Magnetic pogo-pin or equivalent compact charging interface.
+						870 button Answer
+						871 button Dismiss
+						872 button Mark not applicable
+					873 container What maximum enclosure dimensions, mass, and wrist-strap size range are acceptable?
+						874 text High Open MECHANICAL
+						875 heading What maximum enclosure dimensions, mass, and wrist-strap size range are acceptable?, Value: 3
+							876 text What maximum enclosure dimensions, mass, and wrist-strap size range are acceptable?
+						877 text Form factor is central to the product, but no mechanical envelope is given.
+						878 text Compact wristband form factor.
+						879 button Answer
+						880 button Dismiss
+						881 button Mark not applicable
+					882 container What test levels or standards define required resistance to vibration, sweat, moisture, and mechanical impact?
+						883 text High Open ENVIRONMENTAL
+						884 heading Value: 3, What test levels or standards define required resistance to vibration, sweat, moisture, and mechanical impact?
+							885 text What test levels or standards define required resistance to vibration, sweat, moisture, and mechanical impact?
+						886 text Environmental resistance is stated qualitatively without pass/fail criteria.
+						887 text Resistance to vibration, sweat, moisture and mechanical impact.
+						888 button Answer
+						889 button Dismiss
+						890 button Mark not applicable
+					891 container Is the operating temperature target mandatory for all functions, including charging, GNSS, cellular, and satellite transmission?
+						892 text High Open THERMAL
+						893 heading Value: 3, Is the operating temperature target mandatory for all functions, including charging, GNSS, cellular, and satellite transmission?
+							894 text Is the operating temperature target mandatory for all functions, including charging, GNSS, cellular, and satellite transmission?
+						895 text Different subsystems may have different temperature limitations, especially charging.
+						896 text Industrial operating temperature target: -20°C to +60°C.
+						897 button Answer
+						898 button Dismiss
+						899 button Mark not applicable
+					900 container Are there any required security standards, certifications, customer IT policies, or data privacy regulations that the product must meet?
+						901 text High Open SECURITY
+						902 heading Value: 3, Are there any required security standards, certifications, customer IT policies, or data privacy regulations that the product must meet?
+							903 text Are there any required security standards, certifications, customer IT policies, or data privacy regulations that the product must meet?
+						904 text Security requirements are broad and need concrete compliance targets.
+						905 text Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+						906 button Answer
+						907 button Dismiss
+						908 button Mark not applicable
+					909 container What firmware update mechanism is required: OTA via cellular/satellite, wired local update, BLE-assisted update, or multiple methods?
+						910 text High Open FIRMWARE
+						911 heading Value: 3, What firmware update mechanism is required: OTA via cellular/satellite, wired local update, BLE-assisted update, or multiple methods?
+							912 text What firmware update mechanism is required: OTA via cellular/satellite, wired local update, BLE-assisted update, or multiple methods?
+						913 text Firmware update capability is required, but the delivery path is not defined.
+						914 text Include watchdog, RTC, secure boot and firmware update capability.
+						915 button Answer
+						916 button Dismiss
+						917 button Mark not applicable
+					918 container Is rollback protection and dual-image update support required for secure firmware updates?
+						919 text Medium Open FIRMWARE
+						920 heading Is rollback protection and dual-image update support required for secure firmware updates?, Value: 3
+							921 text Is rollback protection and dual-image update support required for secure firmware updates?
+						922 text Secure update requirements may imply additional flash and bootloader features.
+						923 text Secure firmware updates.
+						924 button Answer
+						925 button Dismiss
+						926 button Mark not applicable
+					927 container What nonvolatile retention period is required for emergency records and device logs?
+						928 text Medium Open STORAGE
+						929 heading What nonvolatile retention period is required for emergency records and device logs?, Value: 3
+							930 text What nonvolatile retention period is required for emergency records and device logs?
+						931 text Secure storage is required, but record lifetime is unspecified.
+						932 text Secure storage of emergency records.
+						933 button Answer
+						934 button Dismiss
+						935 button Mark not applicable
+					936 container Which satellite network or networks are acceptable for emergency SOS service?
+						937 text High Open RF
+						938 heading Which satellite network or networks are acceptable for emergency SOS service?, Value: 3
+							939 text Which satellite network or networks are acceptable for emergency SOS service?
+						940 text Satellite compatibility depends heavily on the chosen network and service model.
+						941 text Mandatory: Support emergency SOS communication through a commercially available satellite communication network.
+						942 button Answer
+						943 button Dismiss
+						944 button Mark not applicable
+					945 container Is satellite emergency messaging required outdoors only, and what user guidance or detection is needed for indoor/underground limitations?
+						946 text High Open RF
+						947 heading Value: 3, Is satellite emergency messaging required outdoors only, and what user guidance or detection is needed for indoor/underground limitations?
+							948 text Is satellite emergency messaging required outdoors only, and what user guidance or detection is needed for indoor/underground limitations?
+						949 text The text explicitly cautions against assuming indoor or underground availability, which needs product behavior definition.
+						950 text Do not assume satellite communication is available indoors or underground.
+						951 button Answer
+						952 button Dismiss
+						953 button Mark not applicable
+					954 container Which regulatory and certification regimes must be targeted, such as FCC, CE/RED, PTCRB/GCF, carrier approvals, safety, battery transport, or industrial certifications?
+						955 text High Open REGULATORY
+						956 heading Value: 3, Which regulatory and certification regimes must be targeted, such as FCC, CE/RED, PTCRB/GCF, carrier approvals, safety, battery transport, or industrial certifications?
+							957 text Which regulatory and certification regimes must be targeted, such as FCC, CE/RED, PTCRB/GCF, carrier approvals, safety, battery transport, or industrial certifications?
+						958 text Certification requirements are listed as a comparison factor but not defined as product constraints.
+						959 text Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+						960 button Answer
+						961 button Dismiss
+						962 button Mark not applicable
+					963 container What target BOM cost or maximum unit cost is acceptable?
+						964 text High Open COST
+						965 heading What target BOM cost or maximum unit cost is acceptable?, Value: 3
+							966 text What target BOM cost or maximum unit cost is acceptable?
+						967 text Cost is a comparison factor, but no target is supplied.
+						968 text Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+						969 button Answer
+						970 button Dismiss
+						971 button Mark not applicable
+					972 heading Ambiguities, Value: 2
+						973 text Ambiguities
+					974 text AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+					975 container What quantitative limits define "compact" for the wristband and PCB/enclosure size?
+						976 text High Open SYSTEM
+						977 heading What quantitative limits define "compact" for the wristband and PCB/enclosure size?, Value: 3
+							978 text What quantitative limits define "compact" for the wristband and PCB/enclosure size?
+						979 text "Compact" is qualitative and needs explicit size constraints for mechanical and PCB design.
+						980 text Design a compact, low-power, battery-operated industrial safety wristband
+						981 button Answer
+						982 button Dismiss
+						983 button Mark not applicable
+					984 container What quantitative limits define "low-power" operation, such as average current or energy budget in each operating mode?
+						985 text High Open POWER
+						986 heading Value: 3, What quantitative limits define "low-power" operation, such as average current or energy budget in each operating mode?
+							987 text What quantitative limits define "low-power" operation, such as average current or energy budget in each operating mode?
+						988 text "Low-power" is qualitative and needs measurable targets for architecture selection and verification.
+						989 text Design a compact, low-power, battery-operated industrial safety wristband
+						990 button Answer
+						991 button Dismiss
+						992 button Mark not applicable
+					993 container What positioning accuracy target is required for "accurate outdoor positioning"?
+						994 text High Open GNSS
+						995 heading What positioning accuracy target is required for "accurate outdoor positioning"?, Value: 3
+							996 text What positioning accuracy target is required for "accurate outdoor positioning"?
+						997 text Accuracy is stated qualitatively without a numeric requirement.
+						998 text GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+						999 button Answer
+						1000 button Dismiss
+						1001 button Mark not applicable
+					1002 container What criteria and policy should be used to determine the "most suitable positioning method" among location, signal availability, and power consumption?
+						1003 text High Open POWER
+						1004 heading Value: 3, What criteria and policy should be used to determine the "most suitable positioning method" among location, signal availability, and power consumption?
+							1005 text What criteria and policy should be used to determine the "most suitable positioning method" among location, signal availability, and power consumption?
+						1006 text Automatic selection is required, but the decision logic and priorities are not defined.
+						1007 text Automatically select the most suitable positioning method based on location, signal availability and power consumption.
+						1008 button Answer
+						1009 button Dismiss
+						1010 button Mark not applicable
+					1011 container What specific location tracking intervals must be supported and what configurability range is required?
+						1012 text High Open FUNCTIONAL
+						1013 heading Value: 3, What specific location tracking intervals must be supported and what configurability range is required?
+							1014 text What specific location tracking intervals must be supported and what configurability range is required?
+						1015 text The requirement says intervals must be configurable but provides no values or range.
+						1016 text Support configurable location tracking intervals.
+						1017 button Answer
+						1018 button Dismiss
+						1019 button Mark not applicable
+					1020 container Which cellular access technologies are mandatory versus optional among "4G LTE Cat-1 bis, LTE-M and/or NB-IoT"?
+						1021 text High Open CELLULAR
+						1022 heading Value: 3, Which cellular access technologies are mandatory versus optional among "4G LTE Cat-1 bis, LTE-M and/or NB-IoT"?
+							1023 text Which cellular access technologies are mandatory versus optional among "4G LTE Cat-1 bis, LTE-M and/or NB-IoT"?
+						1024 text The phrase uses "and/or" and does not define the minimum required set by region or product variant.
+						1025 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+						1026 button Answer
+						1027 button Dismiss
+						1028 button Mark not applicable
+					1029 container Under what usage profile must the 5–7 day battery target be met?
+						1030 text High Open BATTERY
+						1031 heading Under what usage profile must the 5–7 day battery target be met?, Value: 3
+							1032 text Under what usage profile must the 5–7 day battery target be met?
+						1033 text Battery life depends strongly on reporting interval, GNSS usage, indoor positioning usage, cellular/satellite activity, and standby behavior.
+						1034 text Target 5–7 days of normal operation, subject to power-budget verification.
+						1035 button Answer
+						1036 button Dismiss
+						1037 button Mark not applicable
+					1038 container Which RF technologies are mandatory versus optional for a production design among GNSS, cellular, NTN, BLE, Wi-Fi, LoRa, and UWB?
+						1039 text High Open RF
+						1040 heading Value: 3, Which RF technologies are mandatory versus optional for a production design among GNSS, cellular, NTN, BLE, Wi-Fi, LoRa, and UWB?
+							1041 text Which RF technologies are mandatory versus optional for a production design among GNSS, cellular, NTN, BLE, Wi-Fi, LoRa, and UWB?
+						1042 text Some items are stated as support requirements while others are framed as evaluation items, so the final RF scope is unclear.
+						1043 text Evaluate GNSS, cellular, NTN, BLE, Wi-Fi and optional LoRa/UWB antennas.
+						1044 button Answer
+						1045 button Dismiss
+						1046 button Mark not applicable
+					1047 container What ingress test standard, test duration, and charging-port sealing approach are required to meet IP67?
+						1048 text Medium Open MECHANICAL
+						1049 heading Value: 3, What ingress test standard, test duration, and charging-port sealing approach are required to meet IP67?
+							1050 text What ingress test standard, test duration, and charging-port sealing approach are required to meet IP67?
+						1051 text IP67 is targeted, but verification conditions and interface sealing details are not defined.
+						1052 text Target IP67 water and dust resistance.
+						1053 button Answer
+						1054 button Dismiss
+						1055 button Mark not applicable
+					1056 container What encryption, authentication, and secure-storage standards or threat model are required?
+						1057 text High Open SECURITY
+						1058 heading What encryption, authentication, and secure-storage standards or threat model are required?, Value: 3
+							1059 text What encryption, authentication, and secure-storage standards or threat model are required?
+						1060 text Security goals are stated, but no concrete protocols, key management approach, or compliance targets are defined.
+						1061 text Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+						1062 button Answer
+						1063 button Dismiss
+						1064 button Mark not applicable
+					1065 container What is the required acknowledgement source and protocol for emergency transmissions, and what constitutes a successful acknowledgement?
+						1066 text High Open FUNCTIONAL
+						1067 heading Value: 3, What is the required acknowledgement source and protocol for emergency transmissions, and what constitutes a successful acknowledgement?
+							1068 text What is the required acknowledgement source and protocol for emergency transmissions, and what constitutes a successful acknowledgement?
+						1069 text Retry behavior depends on how acknowledgement is defined and received.
+						1070 text Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+						1071 button Answer
+						1072 button Dismiss
+						1073 button Mark not applicable
+					1074 container What decision criteria and weighting should be used to determine the "most practical" final architecture?
+						1075 text Medium Open OTHER
+						1076 heading Value: 3, What decision criteria and weighting should be used to determine the "most practical" final architecture?
+							1077 text What decision criteria and weighting should be used to determine the "most practical" final architecture?
+						1078 text The final objective requires choosing an architecture, but no ranking method or acceptance thresholds are defined.
+						1079 text Final Objective: Identify the most practical, commercially manufacturable, low-power PCB architecture
+						1080 button Answer
+						1081 button Dismiss
+						1082 button Mark not applicable
+					1083 heading AI assumptions, Value: 2
+						1084 text AI assumptions
+					1085 text AI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.
+					1086 container Should evaluation-only technologies such as LoRa/LoRaWAN, UWB, and additional positioning methods remain optional unless later promoted to mandatory requirements?
+						1087 text Unresolved Open SYSTEM
+						1088 heading Value: 3, Should evaluation-only technologies such as LoRa/LoRaWAN, UWB, and additional positioning methods remain optional unless later promoted to mandatory requirements?
+							1089 text Should evaluation-only technologies such as LoRa/LoRaWAN, UWB, and additional positioning methods remain optional unless later promoted to mandatory requirements?
+						1090 text Several items are framed as "Evaluate" or "Investigate" rather than firm implementation requirements.
+						1091 text LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+						1092 button Accept as requirement / Edit
+						1093 button Reject assumption
+					1094 container Should regional product variants be allowed so that different cellular technologies can be used in different markets?
+						1095 text Unresolved Open CELLULAR
+						1096 heading Value: 3, Should regional product variants be allowed so that different cellular technologies can be used in different markets?
+							1097 text Should regional product variants be allowed so that different cellular technologies can be used in different markets?
+						1098 text Regional network availability is referenced, which may imply more than one hardware SKU or modem option.
+						1099 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+						1100 button Accept as requirement / Edit
+						1101 button Reject assumption
+					1102 container Should LED indicators and vibration motor be used only for emergency confirmation, or also for general status indications such as charging and connectivity?
+						1103 text Unresolved Open USER_INTERFACE
+						1104 heading Value: 3, Should LED indicators and vibration motor be used only for emergency confirmation, or also for general status indications such as charging and connectivity?
+							1105 text Should LED indicators and vibration motor be used only for emergency confirmation, or also for general status indications such as charging and connectivity?
+						1106 text The stated use is emergency confirmation, but additional UX functions are not specified.
+						1107 text Vibration motor and LED indicators for emergency confirmation.
+						1108 button Accept as requirement / Edit
+						1109 button Reject assumption
+					1110 container Should the 500–1000 mAh range be treated as an evaluation space rather than a fixed battery requirement?
+						1111 text Unresolved Open BATTERY
+						1112 heading Value: 3, Should the 500–1000 mAh range be treated as an evaluation space rather than a fixed battery requirement?
+							1113 text Should the 500–1000 mAh range be treated as an evaluation space rather than a fixed battery requirement?
+						1114 text The wording requests evaluation of capacities rather than mandating a specific final battery size.
+						1115 text Evaluate 500–1000 mAh battery capacities.
+						1116 button Accept as requirement / Edit
+						1117 button Reject assumption
+					1118 heading Requirement conflicts, Value: 2
+						1119 text Requirement conflicts
+					1120 text Rule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.
+					1121 text No obvious conflicts reported. This does not establish engineering feasibility.
+				1122 container Related engineering workspaces
+					1123 link Structured Requirements, Value: tauri://localhost#/engineering-requirements
+					1124 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					1125 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				1126 container
+					1127 text Local engineering services AI suggestions require evidence and engineer review.
+					1128 button About & Acknowledgements
+		1129 scroll bar (settable, float) 0.1203526
+	1130 close button
+	1131 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	1132 minimize button
+	1133 text PCB Architect AI
+1134 menu bar
+	1135 PCB Architect AI
+	1136 File
+	1137 Edit
+	1138 View
+	1139 Window
+	1140 Help
+
+The focused UI element is 39 container

@@ -1,0 +1,3753 @@
+[
+  {
+    "actual_result": {
+      "counts": [
+        4,
+        3
+      ],
+      "status": 200
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 2)",
+    "execution_ms": 22,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200; 4 drafts PENDING_REVIEW",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-01",
+    "test_steps": "",
+    "title": "Valid mocked extraction is saved as unapproved drafts"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "counts_after": [
+        4,
+        3
+      ],
+      "counts_before": [
+        4,
+        3
+      ],
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 4)",
+    "execution_ms": 31,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "502 INVALID_EXTRACTION; counts unchanged",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-02",
+    "test_steps": "",
+    "title": "AI_INFERRED battery capacity 500 mAh rejected atomically"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "counts_after": [
+        4,
+        3
+      ],
+      "counts_before": [
+        4,
+        3
+      ],
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 6)",
+    "execution_ms": 27,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "502 INVALID_EXTRACTION; counts unchanged",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-03",
+    "test_steps": "",
+    "title": "AI_INFERRED voltage 3.7 V rejected atomically"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "counts_after": [
+        4,
+        3
+      ],
+      "counts_before": [
+        4,
+        3
+      ],
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 8)",
+    "execution_ms": 27,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "502 INVALID_EXTRACTION; counts unchanged",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-04",
+    "test_steps": "",
+    "title": "AI_INFERRED dimensions 40x30x10 mm rejected atomically"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "counts_after": [
+        4,
+        3
+      ],
+      "counts_before": [
+        4,
+        3
+      ],
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 10)",
+    "execution_ms": 26,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "502 INVALID_EXTRACTION; counts unchanged",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-05",
+    "test_steps": "",
+    "title": "AI_INFERRED range 3.0–4.2 V rejected atomically"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "counts_after": [
+        4,
+        3
+      ],
+      "counts_before": [
+        4,
+        3
+      ],
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 12)",
+    "execution_ms": 33,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "502 INVALID_EXTRACTION; counts unchanged",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-06",
+    "test_steps": "",
+    "title": "AI_INFERRED minimum bound 24 h rejected atomically"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "saved_record": null,
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 15)",
+    "execution_ms": 53,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Rejected: the value is not supported by the user text",
+    "milestone": 2,
+    "notes": "Validation only checks that source_text is an excerpt; it does not check that numeric targets appear in that excerpt.",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-07",
+    "test_steps": "Mock returns origin USER_STATED, target 500 mAh, source_text='rechargeable BLE sensor' (present in input, no number)",
+    "title": "Unsupported number mislabelled USER_STATED with an excerpt that does not contain the number"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "saved": null,
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 19)",
+    "execution_ms": 51,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Rejected or explicitly flagged unsupported numeric",
+    "milestone": 2,
+    "notes": "Numeric guard matches only NUMBER/RANGE/DIMENSIONS targets and bounds.",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-08",
+    "test_steps": "Mock returns AI_INFERRED TEXT target '500 mAh'",
+    "title": "AI_INFERRED number encoded as TEXT target ('500 mAh', unit mAh)"
+  },
+  {
+    "actual_result": {
+      "status": 200
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 20)",
+    "execution_ms": 17,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200; USER_STATED",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-09",
+    "test_steps": "",
+    "title": "User-stated 500 mAh with matching excerpt is accepted"
+  },
+  {
+    "actual_result": {
+      "origin": "ENGINEER_ADDED",
+      "status": 201
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 21)",
+    "execution_ms": 6,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "201; origin ENGINEER_ADDED",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-10",
+    "test_steps": "",
+    "title": "Engineer manually entered 500 mAh is accepted as ENGINEER_ADDED"
+  },
+  {
+    "actual_result": {
+      "after_bypass_counts": [
+        0,
+        0
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 24)",
+    "execution_ms": 53,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no APPROVED AI drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-012",
+    "status": "PASS",
+    "test_id": "QA3-DEF012-11",
+    "test_steps": "",
+    "title": "No AI draft becomes an approved requirement without engineer action"
+  },
+  {
+    "actual_result": {
+      "run1": [
+        4,
+        3
+      ],
+      "run2": [
+        4,
+        3
+      ],
+      "run3": [
+        4,
+        3
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 28)",
+    "execution_ms": 26,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "counts constant (4 drafts, 3 issues)",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-01",
+    "test_steps": "",
+    "title": "Same input/provider/model analysed three times reuses untouched drafts and open issues"
+  },
+  {
+    "actual_result": {
+      "analyses": 1,
+      "fingerprints": [
+        [
+          "1b9c8139-66db-4d5b-b274-e0148e9e8f9c",
+          "ba94b5bace7eaea3"
+        ]
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 28)",
+    "execution_ms": 31,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "1 analysis, 1 fingerprint",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-02",
+    "test_steps": "",
+    "title": "Fingerprint persisted in migration-0014 table; one analysis row for repeated identical input"
+  },
+  {
+    "actual_result": {
+      "drafts_after": [
+        4,
+        3
+      ],
+      "provider_calls_made": 0,
+      "status": 200
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 29)",
+    "execution_ms": 5,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Cached analysis: no provider call",
+    "milestone": 2,
+    "notes": "Deduplication happens after the provider call: repeated analysis still incurs provider cost; the new response is not persisted or reported.",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-09",
+    "test_steps": "Same input/model; mock returns a different (3-draft) extraction",
+    "title": "Reuse path still issues a provider request and discards the new response"
+  },
+  {
+    "actual_result": {
+      "codes": [
+        null,
+        null,
+        null
+      ],
+      "counts": [
+        4,
+        3
+      ],
+      "statuses": [
+        200,
+        200,
+        200
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 33)",
+    "execution_ms": 19,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "4 drafts; extra requests busy or reused",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-03",
+    "test_steps": "",
+    "title": "Concurrent repeated analysis does not duplicate drafts"
+  },
+  {
+    "actual_result": {
+      "counts": [
+        4,
+        3
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 34)",
+    "execution_ms": 11,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "analysis history increases; unchanged draft count stays 4",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-04",
+    "test_steps": "",
+    "title": "Changed input creates a new analysis without duplicating unchanged records"
+  },
+  {
+    "actual_result": {
+      "after": [
+        4,
+        3
+      ],
+      "before": [
+        4,
+        3
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 36)",
+    "execution_ms": 31,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "analysis history increases; records preserved",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137783",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-05",
+    "test_steps": "",
+    "title": "Changed model invokes provider and records analysis without duplicating unchanged records"
+  },
+  {
+    "actual_result": {
+      "counts": [
+        4,
+        3
+      ],
+      "duplicate_untouched_drafts": 1,
+      "titles": [
+        "Bluetooth Low Energy communication",
+        "Temperature and humidity sensing",
+        "Single-cell Li-ion battery",
+        "USB-C charging"
+      ]
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 40)",
+    "execution_ms": 52,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Approved record history retained; still-untouched pending drafts not duplicated",
+    "milestone": 2,
+    "notes": "Remediation reuses an analysis only if ALL its drafts are untouched and ALL issues OPEN; one review re-creates every pending draft and question.",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-06",
+    "test_steps": "Analyze; approve REQ-001 only; analyze same text again",
+    "title": "Approving one draft then re-analysing identical input"
+  },
+  {
+    "actual_result": {
+      "counts_after": [
+        3,
+        3
+      ],
+      "delete": 200,
+      "edit": 200,
+      "edited_kept": true,
+      "reject": 200,
+      "rejected_kept": true
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 46)",
+    "execution_ms": 58,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "rejected and edited records still present",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-07",
+    "test_steps": "",
+    "title": "Rejected/deleted/edited drafts retain history after re-analysis"
+  },
+  {
+    "actual_result": {
+      "answer_body": {
+        "ambiguities": [
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "answer": null,
+            "category": "SENSOR",
+            "id": "AMB-164b84cd-4804-4b56-97a8-07870c1392e1",
+            "importance": "HIGH",
+            "kind": "AMBIGUITY",
+            "question": "What accuracy defines acceptable temperature and humidity sensing?",
+            "reason": "Accuracy is not quantified.",
+            "source_text": "temperature and humidity sensing",
+            "status": "OPEN"
+          }
+        ],
+        "analyses": [
+          {
+            "created_at": "2026-11-08T11:36:24.135Z",
+            "id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "model": "QA3-INPROCESS-MOCK",
+            "project_id": "4fe426ee-f8b7-448d-a0a3-5b690aecabf8",
+            "prompt_version": "requirements-v2-qa3",
+            "provider": "OPENAI_COMPATIBLE",
+            "source_text": "Design a rechargeable BLE sensor with temperature and humidity sensing, a single-cell Li-ion battery and USB-C charging.",
+            "summary": "QA3 MOCK extraction; numbers not stated are left for engineer input."
+          }
+        ],
+        "assumptions": [],
+        "conflicts": [],
+        "missing_information": [
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "answer": "QA3: capacity to be decided by engineer",
+            "category": "BATTERY",
+            "id": "MISS-d6e22e5c-d65b-4b10-a684-26789d3c9e1f",
+            "importance": "HIGH",
+            "kind": "MISSING_INFORMATION",
+            "question": "What battery capacity is required?",
+            "reason": "Capacity was not stated and must not be invented.",
+            "source_text": "",
+            "status": "ANSWERED"
+          },
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "answer": null,
+            "category": "POWER",
+            "id": "MISS-09e51666-051e-49c3-9140-e849d40ca36a",
+            "importance": "HIGH",
+            "kind": "MISSING_INFORMATION",
+            "question": "What runtime between charges is required?",
+            "reason": "Runtime was not stated.",
+            "source_text": "",
+            "status": "OPEN"
+          }
+        ],
+        "requirements": [
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "assumptions": [],
+            "confidence": "HIGH",
+            "content": {
+              "category": "BLE",
+              "description": "Bluetooth Low Energy communication. No numeric target was stated.",
+              "maximum": null,
+              "minimum": null,
+              "priority": "MANDATORY",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Bluetooth Low Energy communication"
+              },
+              "title": "Bluetooth Low Energy communication",
+              "tolerance": null,
+              "unit": null
+            },
+            "content_revision": 1,
+            "created_at": "2026-11-08T11:36:24.136Z",
+            "dependencies": [],
+            "id": "REQ-001",
+            "origin": "USER_STATED",
+            "project_id": "4fe426ee-f8b7-448d-a0a3-5b690aecabf8",
+            "rationale": "Directly stated in the submitted text",
+            "review_status": "PENDING_REVIEW",
+            "revision": 1,
+            "source_text": "rechargeable BLE sensor",
+            "updated_at": "2026-11-08T11:36:24.136Z",
+            "verification_status": "UNVERIFIED"
+          },
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "assumptions": [],
+            "confidence": "HIGH",
+            "content": {
+              "category": "SENSOR",
+              "description": "Temperature and humidity sensing. No numeric target was stated.",
+              "maximum": null,
+              "minimum": null,
+              "priority": "MANDATORY",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Temperature and humidity sensing"
+              },
+              "title": "Temperature and humidity sensing",
+              "tolerance": null,
+              "unit": null
+            },
+            "content_revision": 1,
+            "created_at": "2026-11-08T11:36:24.136Z",
+            "dependencies": [],
+            "id": "REQ-002",
+            "origin": "USER_STATED",
+            "project_id": "4fe426ee-f8b7-448d-a0a3-5b690aecabf8",
+            "rationale": "Directly stated in the submitted text",
+            "review_status": "PENDING_REVIEW",
+            "revision": 1,
+            "source_text": "temperature and humidity sensing",
+            "updated_at": "2026-11-08T11:36:24.136Z",
+            "verification_status": "UNVERIFIED"
+          },
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "assumptions": [],
+            "confidence": "HIGH",
+            "content": {
+              "category": "BATTERY",
+              "description": "Single-cell Li-ion battery. No numeric target was stated.",
+              "maximum": null,
+              "minimum": null,
+              "priority": "MANDATORY",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "Single-cell Li-ion battery"
+              },
+              "title": "Single-cell Li-ion battery",
+              "tolerance": null,
+              "unit": null
+            },
+            "content_revision": 1,
+            "created_at": "2026-11-08T11:36:24.137Z",
+            "dependencies": [],
+            "id": "REQ-003",
+            "origin": "USER_STATED",
+            "project_id": "4fe426ee-f8b7-448d-a0a3-5b690aecabf8",
+            "rationale": "Directly stated in the submitted text",
+            "review_status": "PENDING_REVIEW",
+            "revision": 1,
+            "source_text": "a single-cell Li-ion battery",
+            "updated_at": "2026-11-08T11:36:24.137Z",
+            "verification_status": "UNVERIFIED"
+          },
+          {
+            "analysis_id": "fa1efc32-07ac-4308-bf5e-d7d56213c71e",
+            "assumptions": [],
+            "confidence": "HIGH",
+            "content": {
+              "category": "CHARGING",
+              "description": "USB-C charging. No numeric target was stated.",
+              "maximum": null,
+              "minimum": null,
+              "priority": "MANDATORY",
+              "requirement_type": "TEXT",
+              "target": {
+                "kind": "TEXT",
+                "value": "USB-C charging"
+              },
+              "title": "USB-C charging",
+              "tolerance": null,
+              "unit": null
+            },
+            "content_revision": 1,
+            "created_at": "2026-11-08T11:36:24.137Z",
+            "dependencies": [],
+            "id": "REQ-004",
+            "origin": "USER_STATED",
+            "project_id": "4fe426ee-f8b7-448d-a0a3-5b690aecabf8",
+            "rationale": "Directly stated in the submitted text",
+            "review_status": "PENDING_REVIEW",
+            "revision": 1,
+            "source_text": "USB-C charging",
+            "updated_at": "2026-11-08T11:36:24.137Z",
+            "verification_status": "UNVERIFIED"
+          }
+        ]
+      },
+      "answer_status": 200,
+      "issues_after": 3,
+      "issues_before": 3,
+      "same_question_count": 1
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 50)",
+    "execution_ms": 61,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Question not duplicated; answered history kept",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-013",
+    "status": "PASS",
+    "test_id": "QA3-DEF013-08",
+    "test_steps": "Answer one question; analyze same text",
+    "title": "Repeated missing-information question after one issue is answered"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "drafts": 0,
+      "message": "The provider returned invalid or empty structured requirements. Nothing was saved. Review the input and structured-output settings, then retry.",
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 53)",
+    "execution_ms": 5,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "INVALID_EXTRACTION; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-01",
+    "test_steps": "",
+    "title": "Invalid JSON structured output: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "code": "INVALID_EXTRACTION",
+      "drafts": 0,
+      "message": "The provider returned invalid or empty structured requirements. Nothing was saved. Review the input and structured-output settings, then retry.",
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 55)",
+    "execution_ms": 3,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "INVALID_EXTRACTION; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-02",
+    "test_steps": "",
+    "title": "Schema-invalid structured output: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "code": "PROVIDER_TIMEOUT",
+      "drafts": 0,
+      "message": "Provider request timed out",
+      "status": 504
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 57)",
+    "execution_ms": 4,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "PROVIDER_TIMEOUT; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-03",
+    "test_steps": "",
+    "title": "Provider timeout: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "code": "PROVIDER_INSUFFICIENT_QUOTA",
+      "drafts": 0,
+      "message": "Provider credit is exhausted. Check provider billing and quota before retrying.",
+      "status": 503
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 59)",
+    "execution_ms": 3,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "PROVIDER_INSUFFICIENT_QUOTA; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-04",
+    "test_steps": "",
+    "title": "Provider quota exhausted: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "code": "PROVIDER_RATE_LIMITED",
+      "drafts": 0,
+      "message": "Provider rate limit reached",
+      "status": 503
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 61)",
+    "execution_ms": 3,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "PROVIDER_RATE_LIMITED; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-05",
+    "test_steps": "",
+    "title": "Provider rate limited: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "code": "PROVIDER_UNSUPPORTED_MODEL",
+      "drafts": 0,
+      "message": "Provider rejected the configured model. Check model availability and access.",
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 63)",
+    "execution_ms": 4,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "PROVIDER_UNSUPPORTED_MODEL; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-06",
+    "test_steps": "",
+    "title": "Unsupported model: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "code": "PROVIDER_AUTHENTICATION",
+      "drafts": 0,
+      "message": "Provider rejected the API key",
+      "status": 502
+    },
+    "category": "Mocked AI",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 65)",
+    "execution_ms": 4,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "PROVIDER_AUTHENTICATION; 0 drafts",
+    "milestone": 2,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-AI-07",
+    "test_steps": "",
+    "title": "Authentication failure: categorized error, nothing saved"
+  },
+  {
+    "actual_result": {
+      "full": [],
+      "one_gap": [
+        "REQ-007"
+      ],
+      "two_gaps": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-007"
+      ],
+      "unresolved_mentions_missing": 4
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 92)",
+    "execution_ms": 194,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "gap list: full=[], one=[debug], two=[debug,sensors x2]",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-005",
+    "status": "PASS",
+    "test_id": "QA3-DEF005-01",
+    "test_steps": "",
+    "title": "Missing mandatory capability is reported per requirement in comparison results"
+  },
+  {
+    "actual_result": {
+      "full": "INSUFFICIENT_EVIDENCE",
+      "one_gap": "INSUFFICIENT_EVIDENCE",
+      "two_gaps": "INSUFFICIENT_EVIDENCE"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 92)",
+    "execution_ms": 194,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "A mandatory gap is distinguishable from full coverage (distinct flag or eligibility)",
+    "milestone": 4,
+    "notes": "Distinguishable via per-requirement missing_capability + unresolved text even if eligibility label is equal.",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-005",
+    "status": "PASS",
+    "test_id": "QA3-DEF005-02",
+    "test_steps": "Compare eligibility fields",
+    "title": "Eligibility of full-coverage vs mandatory-gap candidates"
+  },
+  {
+    "actual_result": {
+      "generic": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Explicitly acknowledge missing mandatory capability REQ-002 before selecting"
+          }
+        }
+      ],
+      "partial": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Explicitly acknowledge missing mandatory capability REQ-003 before selecting"
+          }
+        }
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 96)",
+    "execution_ms": 54,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400 then 400 naming the remaining requirement",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-005",
+    "status": "PASS",
+    "test_id": "QA3-DEF005-03",
+    "test_steps": "",
+    "title": "Generic acknowledgment alone cannot select a candidate with mandatory gaps; partial per-gap acknowledgment also rejected"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "selection_id": "SEL-001"
+      },
+      "selection": {
+        "acknowledged": true,
+        "actor": "LOCAL_ENGINEER",
+        "architecture_id": "SYSARCH-003",
+        "architecture_revision": 1,
+        "baseline": {
+          "architecture_type": "ENGINEER_DEFINED",
+          "assumptions": [],
+          "capabilities": [
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "BLE + antenna; implementation under investigation",
+              "evidence_ids": [],
+              "id": "CAP-012",
+              "kind": "BLE",
+              "limitations": [],
+              "name": "BLE + antenna",
+              "requirement_ids": [
+                "REQ-001",
+                "REQ-008"
+              ]
+            },
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "Cell; implementation under investigation",
+              "evidence_ids": [],
+              "id": "CAP-013",
+              "kind": "BATTERY",
+              "limitations": [],
+              "name": "Cell",
+              "requirement_ids": [
+                "REQ-004"
+              ]
+            },
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "Charger; implementation under investigation",
+              "evidence_ids": [],
+              "id": "CAP-014",
+              "kind": "CHARGING",
+              "limitations": [],
+              "name": "Charger",
+              "requirement_ids": [
+                "REQ-005"
+              ]
+            },
+            {
+              "assumptions": [],
+              "coverage_status": "UNKNOWN",
+              "description": "Low power; implementation under investigation",
+              "evidence_ids": [],
+              "id": "CAP-015",
+              "kind": "POWER",
+              "limitations": [],
+              "name": "Low power",
+              "requirement_ids": [
+                "REQ-006"
+              ]
+            }
+          ],
+          "created_at": "2026-11-08T11:36:24.489Z",
+          "description": "QA3 conceptual BLE sensor architecture; integration unverified",
+          "id": "SYSARCH-003",
+          "integration_compatibility": "NOT_VERIFIED",
+          "limitations": [],
+          "name": "QA3 missing debug and sensors",
+          "origin": "ENGINEER_CREATED",
+          "project_id": "885552c3-21ac-4692-bb6e-f7d4302a4be1",
+          "reference_ids": [],
+          "revision": 1,
+          "status": "DRAFT",
+          "updated_at": "2026-11-08T11:36:24.489Z",
+          "verification_status": "UNVERIFIED"
+        },
+        "comparison_id": "CMP-001",
+        "evaluation_id": "EVAL-001",
+        "evidence_revisions": [],
+        "fingerprint": "cbbf9b618d4d4ddbb433b2a083756eb2ea61ea3a9e82dd5290c42cac1f3dc98e",
+        "id": "SEL-001",
+        "known_risks": [],
+        "rationale": "QA3 engineer selection for software testing; feasibility not verified",
+        "requirement_revisions": [
+          [
+            "REQ-001",
+            1
+          ],
+          [
+            "REQ-002",
+            1
+          ],
+          [
+            "REQ-003",
+            1
+          ],
+          [
+            "REQ-004",
+            1
+          ],
+          [
+            "REQ-005",
+            1
+          ],
+          [
+            "REQ-006",
+            1
+          ],
+          [
+            "REQ-007",
+            1
+          ],
+          [
+            "REQ-008",
+            1
+          ]
+        ],
+        "selected_at": "2026-11-08T11:36:24.648Z",
+        "status": "CURRENT",
+        "unverified_requirements": [
+          "REQ-002",
+          "REQ-003",
+          "REQ-007",
+          "REQ-001: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-002: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-003: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-004: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-005: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-006: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-007: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-008: Unknown; system technical verification NOT_PERFORMED",
+          "REQ-001: Unknown",
+          "REQ-002: MISSING MANDATORY CAPABILITY; implementation and evidence require investigation",
+          "REQ-003: MISSING MANDATORY CAPABILITY; implementation and evidence require investigation",
+          "REQ-004: Unknown",
+          "REQ-005: Unknown",
+          "REQ-006: Unknown",
+          "REQ-007: MISSING MANDATORY CAPABILITY; implementation and evidence require investigation",
+          "REQ-008: Unknown"
+        ]
+      },
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 99)",
+    "execution_ms": 48,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200; rationale and acknowledged IDs persisted",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-005",
+    "status": "PASS",
+    "test_id": "QA3-DEF005-04",
+    "test_steps": "",
+    "title": "Each gap acknowledged individually allows selection and preserves rationale"
+  },
+  {
+    "actual_result": {
+      "coverage": {
+        "architecture_id": "SYSARCH-002",
+        "architecture_revision": 1,
+        "coverage": [
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-001",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-002",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-003",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-004",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-005",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-006",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": true,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-007",
+            "status": "UNKNOWN"
+          },
+          {
+            "architecture_id": "SYSARCH-002",
+            "assessment_method": "EVIDENCE_BASED",
+            "evidence_ids": [],
+            "explanation": "No current approved supporting evidence linked to this capability",
+            "mandatory": true,
+            "missing_capability": false,
+            "missing_information": [
+              "Engineering investigation and architecture-specific evidence required"
+            ],
+            "requirement_id": "REQ-008",
+            "status": "UNKNOWN"
+          }
+        ],
+        "eligibility": "INSUFFICIENT_EVIDENCE",
+        "feasibility": "INSUFFICIENT_EVIDENCE",
+        "known_contribution": 0.0,
+        "risk_ids": [],
+        "score_completeness": 0.0,
+        "scores": [
+          {
+            "contribution": null,
+            "criterion_id": "COVERAGE",
+            "evidence_ids": [],
+            "method": "Deterministic",
+            "normalized": null,
+            "rationale": "No independent criterion assessment supplied",
+            "raw_value": null
+          },
+          {
+            "contribution": null,
+            "criterion_id": "POWER",
+            "evidence_ids": [],
+            "method": "EngineerRated",
+            "normalized": null,
+            "rationale": "No independent criterion assessment supplied",
+            "raw_value": null
+          },
+          {
+            "contribution": null,
+            "criterion_id": "RISK",
+            "evidence_ids": [],
+            "method": "EngineerRated",
+            "normalized": null,
+            "rationale": "No independent criterion assessment supplied",
+            "raw_value": null
+          },
+          {
+            "contribution": null,
+            "criterion_id": "COST",
+            "evidence_ids": [],
+            "method": "EngineerRated",
+            "normalized": null,
+            "rationale": "No independent criterion assessment supplied",
+            "raw_value": null
+          },
+          {
+            "contribution": null,
+            "criterion_id": "COMPLEXITY",
+            "evidence_ids": [],
+            "method": "EngineerRated",
+            "normalized": null,
+            "rationale": "No independent criterion assessment supplied",
+            "raw_value": null
+          },
+          {
+            "contribution": null,
+            "criterion_id": "SUPPLY",
+            "evidence_ids": [],
+            "method": "EngineerRated",
+            "normalized": null,
+            "rationale": "No independent criterion assessment supplied",
+            "raw_value": null
+          }
+        ],
+        "unresolved": [
+          "REQ-001: Unknown",
+          "REQ-002: Unknown",
+          "REQ-003: Unknown",
+          "REQ-004: Unknown",
+          "REQ-005: Unknown",
+          "REQ-006: Unknown",
+          "REQ-007: MISSING MANDATORY CAPABILITY; implementation and evidence require investigation",
+          "REQ-008: Unknown"
+        ],
+        "weighted_score": null
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 100)",
+    "execution_ms": 11,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no VERIFIED/SUPPORTED for the gap",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137784",
+    "related_qa2_defect": "DEF-005",
+    "status": "PASS",
+    "test_id": "QA3-DEF005-05",
+    "test_steps": "",
+    "title": "Unmapped mandatory capability is not presented as verified/supported"
+  },
+  {
+    "actual_result": {
+      "after": true,
+      "fingerprint_after": "2a91d75f2bba9894ec61c04d1b810b13cac12fd402c04f1d559e974434143f59",
+      "fingerprint_before": "2a91d75f2bba9894ec61c04d1b810b13cac12fd402c04f1d559e974434143f59",
+      "selection_current_before": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 146)",
+    "execution_ms": 495,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "fingerprint unchanged; selection_current=true",
+    "milestone": 3,
+    "notes": "",
+    "recorded_at": "1794137785",
+    "related_qa2_defect": "DEF-002",
+    "status": "PASS",
+    "test_id": "QA3-DEF002-01",
+    "test_steps": "",
+    "title": "Importing an unrelated manufacturer source leaves the architecture selection current"
+  },
+  {
+    "actual_result": {
+      "after": "2a91d75f2bba9894ec61c04d1b810b13cac12fd402c04f1d559e974434143f59",
+      "selection_current": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 152)",
+    "execution_ms": 69,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "fingerprint unchanged",
+    "milestone": 3,
+    "notes": "",
+    "recorded_at": "1794137785",
+    "related_qa2_defect": "DEF-002",
+    "status": "PASS",
+    "test_id": "QA3-DEF002-02",
+    "test_steps": "",
+    "title": "Approving the unrelated source/evidence does not invalidate the selection"
+  },
+  {
+    "actual_result": {
+      "a": "2a91d75f2bba9894ec61c04d1b810b13cac12fd402c04f1d559e974434143f59",
+      "b": "2a91d75f2bba9894ec61c04d1b810b13cac12fd402c04f1d559e974434143f59"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 153)",
+    "execution_ms": 23,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "identical",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137785",
+    "related_qa2_defect": "DEF-002",
+    "status": "PASS",
+    "test_id": "QA3-DEF002-03",
+    "test_steps": "",
+    "title": "Comparison fingerprint is deterministic across repeated reads"
+  },
+  {
+    "actual_result": {
+      "after": "8d35fea85311b780297d24766f703aea4121d2a4b5f3cd8cdc464ab6f1a6f460",
+      "selection_current": false,
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 157)",
+    "execution_ms": 58,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "fingerprint changes; selection_current=false",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137785",
+    "related_qa2_defect": "DEF-002",
+    "status": "PASS",
+    "test_id": "QA3-DEF002-04",
+    "test_steps": "",
+    "title": "Rejecting capability-linked evidence invalidates the selection"
+  },
+  {
+    "actual_result": {
+      "after": "d50d051f0e4525228cbedc8fa1bc96057a8daf06af37984e3258323f71073b3f",
+      "before": "8d35fea85311b780297d24766f703aea4121d2a4b5f3cd8cdc464ab6f1a6f460",
+      "reselect": 200,
+      "reselect_body": {
+        "selection_id": "SEL-002"
+      },
+      "risk_body": {
+        "id": "RISK-001"
+      },
+      "risk_status": 200,
+      "selection_current": false
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 165)",
+    "execution_ms": 256,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "fingerprint changes; selection_current=false",
+    "milestone": 4,
+    "notes": "BLOCKED only if the risk payload contract differs from QA3's assumption.",
+    "recorded_at": "1794137785",
+    "related_qa2_defect": "DEF-002",
+    "status": "PASS",
+    "test_id": "QA3-DEF002-05",
+    "test_steps": "Reselect; add risk via API; inspect fingerprint/selection_current",
+    "title": "Adding a risk to the selected candidate requires downstream review"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "FBASE-001"
+      },
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 240)",
+    "execution_ms": 1454,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137787",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-01",
+    "test_steps": "",
+    "title": "Setup: functional baseline approved for selected architecture A"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "PBASE-001"
+      },
+      "records": 9,
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 275)",
+    "execution_ms": 3490,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-02",
+    "test_steps": "",
+    "title": "Setup: power baseline approved (critical issues individually accepted)"
+  },
+  {
+    "actual_result": {
+      "edit": {
+        "saved": true
+      },
+      "edit_status": 200,
+      "selection_current": false
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 278)",
+    "execution_ms": 45,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "selection_current=false",
+    "milestone": 4,
+    "notes": "",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001/DEF-002",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-03",
+    "test_steps": "",
+    "title": "Editing capability-linked evidence invalidates the current selection"
+  },
+  {
+    "actual_result": {
+      "after": {
+        "allocations": 8,
+        "blocks": 6,
+        "dependencies": 2,
+        "interfaces": 2
+      },
+      "after_selection": "SEL-002",
+      "before": {
+        "allocations": 8,
+        "blocks": 6,
+        "dependencies": 2,
+        "interfaces": 2
+      },
+      "before_selection": "SEL-001",
+      "reselect": {
+        "selection_id": "SEL-002"
+      },
+      "reselect_status": 200,
+      "same_ids": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 283)",
+    "execution_ms": 393,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "same IDs and counts; new selection id",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-04",
+    "test_steps": "",
+    "title": "Reconfirming same architecture/revision carries blocks, allocations, dependencies and interfaces with stable IDs"
+  },
+  {
+    "actual_result": {
+      "block_statuses": [
+        [
+          "BLOCK-001",
+          "PENDING_REVIEW",
+          5
+        ],
+        [
+          "BLOCK-002",
+          "PENDING_REVIEW",
+          5
+        ],
+        [
+          "BLOCK-003",
+          "PENDING_REVIEW",
+          4
+        ],
+        [
+          "BLOCK-004",
+          "PENDING_REVIEW",
+          4
+        ],
+        [
+          "BLOCK-005",
+          "PENDING_REVIEW",
+          4
+        ],
+        [
+          "BLOCK-006",
+          "PENDING_REVIEW",
+          4
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 283)",
+    "execution_ms": 393,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no carried record remains APPROVED",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-05",
+    "test_steps": "",
+    "title": "Carried approved records require renewed review"
+  },
+  {
+    "actual_result": {
+      "get": 200,
+      "history_entries": 4,
+      "history_status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 285)",
+    "execution_ms": 485,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 and history length >= 2",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-06",
+    "test_steps": "",
+    "title": "Carried block accessible by ID and prior revisions archived in history"
+  },
+  {
+    "actual_result": {
+      "current_selection": "SEL-002",
+      "db_issue_reviews": [
+        {
+          "id": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+          "selection_id": "SEL-002",
+          "status": "ACCEPTED_RISK"
+        }
+      ],
+      "issue_after": {
+        "block_ids": [
+          "BLOCK-001",
+          "BLOCK-002"
+        ],
+        "category": "UNRESOLVED_INTERFACE",
+        "description": "IF-001: interface review/type/direction/parameters remain unresolved. Unknown electrical values remain UNKNOWN",
+        "evidence_ids": [],
+        "id": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+        "origin": "RULE_DETECTED",
+        "rationale": "QA3 explicit risk acceptance recorded before reconfirmation",
+        "requirement_ids": [],
+        "severity": "HIGH",
+        "status": "ACCEPTED_RISK",
+        "suggested_category": null,
+        "suggested_name": null
+      },
+      "review_before": {
+        "body": {
+          "saved": true
+        },
+        "issue": "FI-01e3a4658bac7c7daea951b7808916ca2e7562ec592d8705e48ea3cb7a2468a9",
+        "status": 200
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 285)",
+    "execution_ms": 492,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Prior decision visible (or explicit re-review prompt with history)",
+    "milestone": 5,
+    "notes": "functional_issue_reviews is selection-scoped and is not included in the remediation's carry-forward UPDATE list (code inspection: comparison/service.rs).",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-07",
+    "test_steps": "Reconfirm after an ACCEPTED_RISK functional issue review; inspect issue state",
+    "title": "Engineer functional-issue decision recorded before reconfirmation is retained or explicitly superseded"
+  },
+  {
+    "actual_result": {
+      "baseline_id": null,
+      "baseline_status": null,
+      "baselines": [
+        [
+          "FBASE-001",
+          "STALE_REVIEW_REQUIRED",
+          "SEL-001"
+        ]
+      ],
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 286)",
+    "execution_ms": 535,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Old baseline not CURRENT for new selection; snapshot unchanged",
+    "milestone": 5,
+    "notes": "Informational; see QA3-DEF001-10 for power side.",
+    "recorded_at": "1794137789",
+    "related_qa2_defect": "DEF-001",
+    "status": "INFO",
+    "test_id": "QA3-DEF001-08",
+    "test_steps": "GET functional baseline after reconfirm",
+    "title": "Previous functional baseline stays frozen (stale) after reconfirmation"
+  },
+  {
+    "actual_result": {
+      "fb2": "FBASE-002",
+      "functional_approve": 200,
+      "power_after": {
+        "arch": "PWR-001",
+        "fb": "FBASE-002",
+        "records": 9,
+        "status": "DRAFT"
+      },
+      "power_before": {
+        "arch": "PWR-001",
+        "fb": "FBASE-001",
+        "records": 9,
+        "status": "APPROVED"
+      },
+      "power_between": {
+        "arch": "PWR-001",
+        "records": 9
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 305)",
+    "execution_ms": 878,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "power architecture present; identical record IDs; DRAFT status",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137790",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-09",
+    "test_steps": "",
+    "title": "After functional reapproval the editable power plan is rebound with the same records"
+  },
+  {
+    "actual_result": {
+      "baselines": [
+        [
+          "PBASE-001",
+          "STALE"
+        ]
+      ],
+      "calculation_current": false
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 305)",
+    "execution_ms": 878,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "old PBASE not CURRENT/APPROVED-current",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137790",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-10",
+    "test_steps": "",
+    "title": "Frozen power baseline is not reused as current after rebinding"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "PBASE-002"
+      },
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 309)",
+    "execution_ms": 1240,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137791",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-11",
+    "test_steps": "",
+    "title": "Retained power plan can be recalculated, validated and re-approved"
+  },
+  {
+    "actual_result": {
+      "after": {
+        "allocations": 0,
+        "blocks": 0,
+        "dependencies": 0,
+        "interfaces": 0
+      },
+      "patch": {
+        "saved": true
+      },
+      "patch_status": 200,
+      "revision_after": 2,
+      "revision_before": 1,
+      "select": {
+        "selection_id": "SEL-003"
+      },
+      "select_status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 318)",
+    "execution_ms": 230,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "0 blocks in new selection workspace",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137791",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-12",
+    "test_steps": "",
+    "title": "Selecting a different revision of the architecture does not silently inherit the graph"
+  },
+  {
+    "actual_result": {
+      "after": {
+        "allocations": 0,
+        "blocks": 0,
+        "dependencies": 0,
+        "interfaces": 0
+      },
+      "body": {
+        "selection_id": "SEL-004"
+      },
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 323)",
+    "execution_ms": 183,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "0 blocks, 0 interfaces",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137791",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-13",
+    "test_steps": "",
+    "title": "Selecting a different architecture does not inherit unrelated engineering records"
+  },
+  {
+    "actual_result": {
+      "block_rows": [
+        {
+          "id": "BLOCK-001",
+          "selection_id": "SEL-002",
+          "status": "APPROVED"
+        },
+        {
+          "id": "BLOCK-002",
+          "selection_id": "SEL-002",
+          "status": "APPROVED"
+        },
+        {
+          "id": "BLOCK-003",
+          "selection_id": "SEL-002",
+          "status": "APPROVED"
+        },
+        {
+          "id": "BLOCK-004",
+          "selection_id": "SEL-002",
+          "status": "APPROVED"
+        },
+        {
+          "id": "BLOCK-005",
+          "selection_id": "SEL-002",
+          "status": "APPROVED"
+        },
+        {
+          "id": "BLOCK-006",
+          "selection_id": "SEL-002",
+          "status": "APPROVED"
+        }
+      ],
+      "fk": {
+        "sample": [],
+        "violations": 0
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 323)",
+    "execution_ms": 196,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "PRAGMA foreign_key_check empty",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137791",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-14",
+    "test_steps": "",
+    "title": "No foreign-key violations after reconfirm/reselection sequence"
+  },
+  {
+    "actual_result": {
+      "counts": {
+        "allocations": 0,
+        "blocks": 0,
+        "dependencies": 0,
+        "interfaces": 0
+      },
+      "selection": "SEL-004",
+      "selections": 4
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 325)",
+    "execution_ms": 122,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "same selection and counts",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137791",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-15",
+    "test_steps": "",
+    "title": "State persists across a backend restart (new pool on the same SQLite file)"
+  },
+  {
+    "actual_result": {
+      "after": {
+        "allocations": 0,
+        "blocks": 0,
+        "dependencies": 0,
+        "interfaces": 0
+      },
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 330)",
+    "execution_ms": 207,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Documented behaviour: not the immediately previous selection, so no carry-forward",
+    "milestone": 5,
+    "notes": "Claim scope is 'immediately previous architecture'; prior A graph remains only in history/frozen baselines.",
+    "recorded_at": "1794137791",
+    "related_qa2_defect": "DEF-001",
+    "status": "INFO",
+    "test_id": "QA3-DEF001-16",
+    "test_steps": "Reselect A after B",
+    "title": "Returning to architecture A after selecting B (A->B->A)"
+  },
+  {
+    "actual_result": {
+      "functional_approve": 200,
+      "functional_counts": {
+        "allocations": 8,
+        "blocks": 6,
+        "dependencies": 2,
+        "interfaces": 2
+      },
+      "power_after": 8,
+      "power_arch_after": {
+        "created_at": "1794137793 s since Unix epoch UTC",
+        "description": "Synthetic",
+        "functional_baseline_id": "FBASE-001",
+        "id": "PWR-001",
+        "name": "QA3 power plan",
+        "project_id": "6f8221f0-7d76-4c48-9f3d-0073ad8bb9bb",
+        "revision": 1,
+        "selected_architecture_id": "SYSARCH-001",
+        "status": "STALE",
+        "updated_at": "1794137793 s since Unix epoch UTC",
+        "warning_margin_percent": 20.0
+      },
+      "power_before": 8,
+      "reselect": [
+        200,
+        200
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 457)",
+    "execution_ms": 3706,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "same power record IDs after reapproval",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137795",
+    "related_qa2_defect": "DEF-001",
+    "status": "PASS",
+    "test_id": "QA3-DEF001-17",
+    "test_steps": "",
+    "title": "Two consecutive same-architecture reconfirmations before functional reapproval still retain the power plan"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "PBASE-001"
+      },
+      "critical": 0,
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 559)",
+    "execution_ms": 2954,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 when no CRITICAL issues",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137798",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-01",
+    "test_steps": "Validate complete synthetic topology; approve",
+    "title": "No critical issues: approval allowed"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Review each critical power issue and record its resolution or explicit risk acceptance, then recalculate and validate before approval"
+        }
+      },
+      "critical": [
+        [
+          "DUTY_CYCLE:scenarios:Approved scenario duties must total 100% within 1e-6; no duty renormalization is performed",
+          "DUTY_CYCLE",
+          "OPEN"
+        ]
+      ],
+      "status": 400
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 564)",
+    "execution_ms": 775,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137799",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-02",
+    "test_steps": "",
+    "title": "Open CRITICAL issue with generic acknowledgment only is refused"
+  },
+  {
+    "actual_result": {
+      "critical": 1
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 564)",
+    "execution_ms": 0,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400",
+    "milestone": 6,
+    "notes": "Only one critical issue produced by this topology",
+    "recorded_at": "1794137799",
+    "related_qa2_defect": "DEF-010",
+    "status": "NOT_APPLICABLE",
+    "test_id": "QA3-DEF010-03",
+    "test_steps": "",
+    "title": "Accepting only some critical issues is insufficient"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Text is empty, invalid or exceeds its limit"
+        }
+      },
+      "status": 400
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 565)",
+    "execution_ms": 56,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137799",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-04",
+    "test_steps": "",
+    "title": "Risk acceptance without rationale is rejected"
+  },
+  {
+    "actual_result": {
+      "accepted": 1,
+      "after_recalc": [
+        200,
+        {
+          "id": "PBASE-002"
+        }
+      ],
+      "before_recalc": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Calculate and validate the current inputs first"
+          }
+        }
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 571)",
+    "execution_ms": 444,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "first 400/409, then 200",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137800",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-05",
+    "test_steps": "",
+    "title": "Specific per-issue decisions then recalculation allow approval; approval before recalculation is refused"
+  },
+  {
+    "actual_result": {
+      "frozen": [
+        [
+          "DUTY_CYCLE:scenarios:Approved scenario duties must total 100% within 1e-6; no duty renormalization is performed",
+          "ACCEPTED_RISK"
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 572)",
+    "execution_ms": 38,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "critical issues frozen as ACCEPTED_RISK",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137800",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-06",
+    "test_steps": "",
+    "title": "Baseline snapshot records each critical issue decision"
+  },
+  {
+    "actual_result": {
+      "approve_body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Review each critical power issue and record its resolution or explicit risk acceptance, then recalculate and validate before approval"
+        }
+      },
+      "approve_status": 400,
+      "duty_issues": [
+        [
+          "DUTY_CYCLE:scenarios:Approved scenario duties must total 100% within 1e-6; no duty renormalization is performed",
+          "OPEN",
+          ""
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 580)",
+    "execution_ms": 502,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Issue returns to OPEN (or requires re-review) because its cause changed",
+    "milestone": 6,
+    "notes": "power_issue_reviews are keyed by deterministic issue ID (category:target:description) per power architecture, with no input fingerprint.",
+    "recorded_at": "1794137800",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-10",
+    "test_steps": "Accept DUTY_CYCLE (no scenario); add 40% scenario; validate; approve without new decision",
+    "title": "Stale acceptance: earlier ACCEPTED_RISK re-attaches when the same issue ID recurs for a different cause"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Repair invalid graph topology before approval"
+        }
+      },
+      "critical_now": [
+        [
+          "INVALID_REFERENCE:SCENARIO-002:Missing or invalid stage reference STAGE-001",
+          "INVALID_REFERENCE",
+          "OPEN"
+        ],
+        [
+          "DUTY_CYCLE:scenarios:Approved scenario duties must total 100% within 1e-6; no duty renormalization is performed",
+          "DUTY_CYCLE",
+          "OPEN"
+        ],
+        [
+          "DISCONNECTED_RAIL:RAIL-001:Rail has no conversion/source path",
+          "DISCONNECTED_RAIL",
+          "OPEN"
+        ]
+      ],
+      "status": 400
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 585)",
+    "execution_ms": 371,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137800",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-07",
+    "test_steps": "",
+    "title": "New critical issue after topology change needs its own decision"
+  },
+  {
+    "actual_result": {
+      "approve": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Repair invalid graph topology before approval"
+          }
+        }
+      ],
+      "invalid": [
+        [
+          "INVALID_MISSING_TOPOLOGY:LOAD:No approved LOAD records",
+          "INVALID_MISSING_TOPOLOGY"
+        ],
+        [
+          "INVALID_REFERENCE:PROFILE-001:Missing or invalid load reference LOAD-001",
+          "INVALID_REFERENCE"
+        ],
+        [
+          "INVALID_REFERENCE:SCENARIO-002:Missing or invalid load reference LOAD-001",
+          "INVALID_REFERENCE"
+        ],
+        [
+          "INVALID_REFERENCE:SCENARIO-002:Missing or invalid stage reference STAGE-001",
+          "INVALID_REFERENCE"
+        ]
+      ],
+      "seeded": 8,
+      "waiver_attempts": [
+        [
+          "INVALID_MISSING_TOPOLOGY:LOAD:No approved LOAD records",
+          200
+        ],
+        [
+          "INVALID_REFERENCE:PROFILE-001:Missing or invalid load reference LOAD-001",
+          200
+        ],
+        [
+          "INVALID_REFERENCE:SCENARIO-002:Missing or invalid load reference LOAD-001",
+          200
+        ],
+        [
+          "INVALID_REFERENCE:SCENARIO-002:Missing or invalid stage reference STAGE-001",
+          200
+        ],
+        [
+          "DUTY_CYCLE:scenarios:Approved scenario duties must total 100% within 1e-6; no duty renormalization is performed",
+          200
+        ],
+        [
+          "DISCONNECTED_RAIL:RAIL-001:Rail has no conversion/source path",
+          200
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 597)",
+    "execution_ms": 899,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Approval refused",
+    "milestone": 6,
+    "notes": "Waiver review itself is accepted (200); the guard is enforced at approval.",
+    "recorded_at": "1794137801",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-08",
+    "test_steps": "Reject LOAD; ACCEPTED_RISK all critical issues; approve",
+    "title": "Invalid topology cannot become approvable through a waiver"
+  },
+  {
+    "actual_result": {
+      "entries": 3,
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 598)",
+    "execution_ms": 960,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "history >= 2 entries",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137801",
+    "related_qa2_defect": "DEF-010",
+    "status": "PASS",
+    "test_id": "QA3-DEF010-09",
+    "test_steps": "",
+    "title": "Power record audit history retained"
+  },
+  {
+    "actual_result": {
+      "issues": [
+        [
+          "FI-790654585225aacc318dfdc7a57811260ba3d2776fb62c7494c828d4a9fe63ca",
+          "HIGH",
+          "IF-002 / Clock frequency: engineer-entered value has no supporting evidence; electrical compatibility is NOT VERIFIED"
+        ]
+      ],
+      "swd": [
+        "IF-002",
+        "APPROVED"
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 676)",
+    "execution_ms": 1509,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "issue present and interface APPROVED",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "PASS",
+    "test_id": "QA3-DEF011-01",
+    "test_steps": "",
+    "title": "SWD clock entered without evidence produces UNVERIFIED_INTERFACE_PARAMETER even after approval"
+  },
+  {
+    "actual_result": {
+      "flagged": false,
+      "id": "IF-003",
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 676)",
+    "execution_ms": 1509,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no issue for evidence-cited parameter",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "PASS",
+    "test_id": "QA3-DEF011-02",
+    "test_steps": "",
+    "title": "Evidence-cited parameter is not flagged unverified-for-provenance"
+  },
+  {
+    "actual_result": {
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 676)",
+    "execution_ms": 1509,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "PASS",
+    "test_id": "QA3-DEF011-03",
+    "test_steps": "",
+    "title": "Unknown (null) parameter accepted without fabricated value"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Use current approved evidence from this project"
+        }
+      },
+      "status": 400
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 676)",
+    "execution_ms": 1509,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "PASS",
+    "test_id": "QA3-DEF011-04",
+    "test_steps": "",
+    "title": "Parameter citing non-existent evidence is rejected"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "error": {
+          "code": "INVALID_REQUEST",
+          "message": "Text is empty, invalid or exceeds its limit"
+        }
+      },
+      "status": 400
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 676)",
+    "execution_ms": 1509,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Rejected or flagged",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "PASS",
+    "test_id": "QA3-DEF011-05",
+    "test_steps": "POST interface with empty name/value 'x'",
+    "title": "Invalid parameter (empty name, non-numeric value) handling"
+  },
+  {
+    "actual_result": {
+      "contains_not_verified": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 676)",
+    "execution_ms": 1512,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "issue text says NOT VERIFIED",
+    "milestone": 5,
+    "notes": "",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "PASS",
+    "test_id": "QA3-DEF011-06",
+    "test_steps": "",
+    "title": "Human approval is not presented as electrical verification"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "error": {
+          "code": "INVALID_PROVIDER_CONFIG",
+          "message": "This provider requires an adapter that is not implemented"
+        }
+      },
+      "status": 400
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 677)",
+    "execution_ms": 1540,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "AI values flagged as unverified",
+    "milestone": 5,
+    "notes": "QA3 in-process mock does not implement the functional-decomposition schema; repository test 'functional.rs mode 9' covers AI value '3.3'. Not independently executed.",
+    "recorded_at": "1794137803",
+    "related_qa2_defect": "DEF-011",
+    "status": "BLOCKED",
+    "test_id": "QA3-DEF011-07",
+    "test_steps": "POST functional-blocks/generate with QA3 mock",
+    "title": "AI-generated numerical interface value path"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "COMP-001"
+      },
+      "candidates": 1,
+      "components": 1,
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 791)",
+    "execution_ms": 4740,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200; 1 component, 1 candidate",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137808",
+    "related_qa2_defect": "DEF-006",
+    "status": "PASS",
+    "test_id": "QA3-DEF006-01",
+    "test_steps": "",
+    "title": "Normal component import succeeds"
+  },
+  {
+    "actual_result": {
+      "busy_import": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Component research is already running for this project"
+          }
+        }
+      ],
+      "components_after": 2,
+      "components_before": 2,
+      "held_import": [
+        200,
+        {
+          "id": "COMP-002"
+        }
+      ],
+      "leaked": false,
+      "plans_after": 1,
+      "plans_before": 1
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 795)",
+    "execution_ms": 389,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "400; no new component/candidate/plan",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137808",
+    "related_qa2_defect": "DEF-006",
+    "status": "PASS",
+    "test_id": "QA3-DEF006-02",
+    "test_steps": "",
+    "title": "Import while research active is rejected with nothing persisted"
+  },
+  {
+    "actual_result": {
+      "race_records": 0,
+      "statuses": [
+        400,
+        400,
+        400
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 799)",
+    "execution_ms": 55,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "all 400; 0 race records",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137808",
+    "related_qa2_defect": "DEF-006",
+    "status": "PASS",
+    "test_id": "QA3-DEF006-03",
+    "test_steps": "",
+    "title": "Concurrent imports during active research persist nothing"
+  },
+  {
+    "actual_result": {
+      "components": [
+        [
+          "COMP-001",
+          "QA3-BLESOC-R1",
+          "IDENTITY_CONFIRMED"
+        ],
+        [
+          "COMP-002",
+          "QA3-CHG-R1-held",
+          "IDENTITY_UNCONFIRMED"
+        ],
+        [
+          "COMP-003",
+          "QA3-failure-doc",
+          "DISCOVERED"
+        ]
+      ],
+      "sessions": [
+        [
+          "CSESSION-001",
+          "REVIEW_REQUIRED",
+          null
+        ],
+        [
+          "CSESSION-002",
+          "REVIEW_REQUIRED",
+          null
+        ],
+        [
+          "CSESSION-003",
+          "PARTIAL",
+          null
+        ]
+      ],
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 808)",
+    "execution_ms": 1087,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Error recorded; no confirmed component identity",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137809",
+    "related_qa2_defect": "DEF-006",
+    "status": "INFO",
+    "test_id": "QA3-DEF006-04",
+    "test_steps": "Import a URL whose fetch fails",
+    "title": "Failed import (fetch failure) outcome"
+  },
+  {
+    "actual_result": {
+      "after_hold": 2,
+      "body": {
+        "id": "COMP-004"
+      },
+      "components": 4,
+      "duplicates": 0,
+      "status": 200
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 819)",
+    "execution_ms": 1543,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200; no duplicate MPN rows",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137811",
+    "related_qa2_defect": "DEF-006",
+    "status": "PASS",
+    "test_id": "QA3-DEF006-05",
+    "test_steps": "",
+    "title": "Retry after rejection/failure imports normally without duplicates"
+  },
+  {
+    "actual_result": {
+      "project": "cc3b970c-134e-418c-930b-e9f2de22418c"
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 925)",
+    "execution_ms": 3355,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "power baseline present",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794137814",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M6-01",
+    "test_steps": "",
+    "title": "M1–M6 complete for QA3 BLE project (power baseline approved)"
+  },
+  {
+    "actual_result": {
+      "candidates": [
+        [
+          "CAND-001",
+          "COMP-001",
+          null
+        ],
+        [
+          "CAND-002",
+          "COMP-002",
+          null
+        ],
+        [
+          "CAND-003",
+          "COMP-003",
+          null
+        ],
+        [
+          "CAND-004",
+          "COMP-004",
+          null
+        ]
+      ],
+      "components": [
+        {
+          "id": "COMP-001",
+          "identity": "IDENTITY_CONFIRMED",
+          "mpn": "QA3-BLESOC-R1"
+        },
+        {
+          "id": "COMP-002",
+          "identity": "IDENTITY_CONFIRMED",
+          "mpn": "QA3-CHG-R1"
+        },
+        {
+          "id": "COMP-003",
+          "identity": "IDENTITY_UNCONFIRMED",
+          "mpn": "QA3FAKE-NOTFOUND"
+        },
+        {
+          "id": "COMP-004",
+          "identity": "IDENTITY_CONFIRMED",
+          "mpn": "QA3-THS-R1"
+        }
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 963)",
+    "execution_ms": 5460,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "4 components; fabricated MPN not IDENTITY_CONFIRMED",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137820",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-M7-01",
+    "test_steps": "",
+    "title": "Four exact-MPN imports (one fabricated MPN absent from its document)"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "CBASE-001"
+      },
+      "candidates": [
+        [
+          "CAND-001",
+          null,
+          null
+        ],
+        [
+          "CAND-002",
+          null,
+          null
+        ],
+        [
+          "CAND-003",
+          null,
+          null
+        ],
+        [
+          "CAND-004",
+          null,
+          null
+        ]
+      ],
+      "status": 200
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 978)",
+    "execution_ms": 6348,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794137821",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M7-02",
+    "test_steps": "",
+    "title": "Candidate baseline frozen; no candidate presented as ENGINEER_SELECTED in M7"
+  },
+  {
+    "actual_result": {
+      "charger": [
+        200,
+        {
+          "id": "SEL-003"
+        }
+      ],
+      "fake": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Component must have a confirmed exact manufacturer identity"
+          }
+        }
+      ],
+      "sensor_rejected": [
+        200,
+        {
+          "id": "SEL-004"
+        }
+      ],
+      "soc": [
+        200,
+        {
+          "id": "SEL-002"
+        }
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 989)",
+    "execution_ms": 1234,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200,200,200 and 4xx for fake",
+    "milestone": 8,
+    "notes": "",
+    "recorded_at": "1794137822",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-M8-01",
+    "test_steps": "",
+    "title": "Engineer selections: 2 SELECTED, 1 REJECTED; selecting the rejected/unconfirmed candidate is refused"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "COMPBASE-001"
+      },
+      "exceptions": 15,
+      "historical_selection": [
+        0,
+        0,
+        "historical selection = rejected PROPOSED->REJECTED record above"
+      ],
+      "m8_completeness": [
+        {
+          "block_id": "BLOCK-001",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [
+            "SEL-002"
+          ],
+          "status": "IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-002",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-003",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-004",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [
+            "SEL-002"
+          ],
+          "status": "IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-005",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-006",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [
+            "SEL-003"
+          ],
+          "status": "IMPLEMENTED"
+        }
+      ],
+      "status": 200,
+      "summary": {
+        "component_types": 2,
+        "critical_issues": 0,
+        "functional_blocks": 6,
+        "implemented": 3,
+        "not_implemented": 3,
+        "not_verified": 0,
+        "partial": 0,
+        "physical_components": 2,
+        "power_review_required": 2
+      }
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1031)",
+    "execution_ms": 5917,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 8,
+    "notes": "",
+    "recorded_at": "1794137827",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M8-02",
+    "test_steps": "",
+    "title": "Component baseline approved with explicit exceptions; sensor/debug/battery blocks left unallocated"
+  },
+  {
+    "actual_result": {
+      "generate": [
+        200,
+        null
+      ],
+      "result_statuses": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1036)",
+    "execution_ms": 913,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no PASS result built on UNKNOWN values",
+    "milestone": 9,
+    "notes": "",
+    "recorded_at": "1794137828",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M9-01",
+    "test_steps": "",
+    "title": "Verification run: UNKNOWN inputs never reported as PASS"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "VBASE-001"
+      },
+      "status": 200
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1054)",
+    "execution_ms": 4629,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 9,
+    "notes": "",
+    "recorded_at": "1794137831",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M9-02",
+    "test_steps": "",
+    "title": "Verification baseline approved only with explicit per-result exceptions"
+  },
+  {
+    "actual_result": {
+      "backend_metrics_include_unallocated_count": true,
+      "findings_for_unallocated_blocks": [
+        [
+          "FUNC:BLOCK-002",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ],
+        [
+          "FUNC:BLOCK-003",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ],
+        [
+          "FUNC:BLOCK-005",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ]
+      ],
+      "metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 23.076923076923077,
+        "implemented": 3,
+        "implemented_required_blocks": 3,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 10,
+        "not_verified": 10,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 13,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 3,
+        "unverified_dependencies": 18,
+        "unverified_implementation": 3
+      },
+      "status": null,
+      "unallocated_from_functions": [
+        [
+          "FUNC:BLOCK-002",
+          "Temperature/humidity sensor"
+        ],
+        [
+          "FUNC:BLOCK-003",
+          "SWD programming/debug access"
+        ],
+        [
+          "FUNC:BLOCK-005",
+          "Single-cell Li-ion battery"
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1057)",
+    "execution_ms": 1224,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Unallocated required functions clearly visible; metrics do not imply completeness",
+    "milestone": 10,
+    "notes": "Backend metrics have no unallocated count; the count exists only in the React dashboard (see browser evidence).",
+    "recorded_at": "1794137833",
+    "related_qa2_defect": "DEF-004",
+    "status": "PASS",
+    "test_id": "QA3-DEF004-01",
+    "test_steps": "M8 baseline leaves sensor, debug, battery unallocated; run completeness",
+    "title": "Required blocks with no component allocation are visible as unresolved gaps"
+  },
+  {
+    "actual_result": {
+      "antenna": []
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1057)",
+    "execution_ms": 1224,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no CONFIRMED_MISSING/LIKELY_MISSING for antenna block",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794137833",
+    "related_qa2_defect": "DEF-004",
+    "status": "PASS",
+    "test_id": "QA3-DEF004-02",
+    "test_steps": "",
+    "title": "Antenna function integrated into the selected SoC (M8 INTEGRATED_FUNCTION allocation) not marked missing"
+  },
+  {
+    "actual_result": {
+      "protection": [
+        [
+          "FUNC:BATTERY_PROTECTION",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1057)",
+    "execution_ms": 1224,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "FUNC:BATTERY_PROTECTION NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794137833",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-01",
+    "test_steps": "",
+    "title": "Rechargeable Li-ion design derives a battery-protection investigation"
+  },
+  {
+    "actual_result": {
+      "confirmed": [
+        [
+          "FUNC:BLOCK-003",
+          "MISSING_DEBUG_ACCESS"
+        ]
+      ],
+      "dependency": [
+        200,
+        {
+          "id": "HDEP-001"
+        }
+      ],
+      "evidence_used": "CEVID-002",
+      "metrics": {
+        "confirmed_missing": 1,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 23.076923076923077,
+        "implemented": 3,
+        "implemented_required_blocks": 3,
+        "likely_missing": 0,
+        "missing": 1,
+        "missing_evidence": 9,
+        "not_verified": 9,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 13,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INCOMPLETE",
+        "unallocated_required_blocks": 3,
+        "unverified_dependencies": 17,
+        "unverified_implementation": 3
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1061)",
+    "execution_ms": 1717,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "metrics.confirmed_missing >= 1",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794137834",
+    "related_qa2_defect": "DEF-004",
+    "status": "PASS",
+    "test_id": "QA3-DEF004-03",
+    "test_steps": "Record APPLICABLE + NOT_IMPLEMENTED dependency with cited evidence on the debug function; re-analyse",
+    "title": "Engine can count confirmed missing hardware in a supported case"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "HCBASE-001"
+      },
+      "status": 200
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1099)",
+    "execution_ms": 26145,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794137860",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M10-01",
+    "test_steps": "",
+    "title": "Completeness assessment approved after per-finding review"
+  },
+  {
+    "actual_result": {
+      "approve": [
+        200,
+        {
+          "id": "TRACEBASE-001"
+        }
+      ],
+      "forward": 200,
+      "forward_nodes": 0,
+      "matrix_rows": 8
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1135)",
+    "execution_ms": 16993,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "8 rows; 200; 200",
+    "milestone": 11,
+    "notes": "",
+    "recorded_at": "1794137877",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M11-01",
+    "test_steps": "",
+    "title": "Traceability matrix covers all 8 requirements; forward path resolves; approval succeeds"
+  },
+  {
+    "actual_result": {
+      "diagrams": [
+        [
+          "SYSTEM_OVERVIEW",
+          "DIAG-c618c4e2-b2ca-405c-afa0-3cc4c2a5aca2",
+          15
+        ],
+        [
+          "FUNCTIONAL_ARCHITECTURE",
+          "DIAG-d70df1d3-c5d5-4350-9c89-b3f99a7b3c31",
+          10
+        ],
+        [
+          "COMPONENT_ARCHITECTURE",
+          "DIAG-67a0c008-f8de-4797-920a-3f406ecfdce0",
+          13
+        ],
+        [
+          "POWER_DISTRIBUTION",
+          "DIAG-63b4f85d-84e4-4779-bc47-9078048a4992",
+          4
+        ],
+        [
+          "INTERFACE_ARCHITECTURE",
+          "DIAG-58b9f295-405d-48fb-815b-253cbcd457b2",
+          10
+        ]
+      ],
+      "finalize": [
+        200,
+        "APPROVED_WITH_EXCEPTIONS",
+        null
+      ],
+      "package": [
+        200,
+        "PKG-06ab3c3c-2cf4-4e5e-b8a1-c4acd26a7a7d"
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1175)",
+    "execution_ms": 42099,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "finalize 200; package 200",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137919",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-01",
+    "test_steps": "",
+    "title": "Five diagrams generated/reviewed/approved, architecture finalized, package generated"
+  },
+  {
+    "actual_result": {
+      "section_excerpt": "SELECTED COMPONENT SUMMARY\n\nArtifact ID | Description | Source status\n\nCALLOC-001 | QA3 explicit allocation; no coverage inference | CURRENT\n\nRecorded parameters:\n\n{\"allocation_type\":\"PRIMARY\",\"block_id\":\"BLOCK-001\",\"capability_description\":\"QA3 explicit\n\nallocation; no coverage inference\",\"evidence_ids\":[\"CEVID-002\"],\"rationale\":\"QA3 engineer\n\nmapping\",\"selection_id\":\"SEL-002\",\"status\":\"IMPLEMENTED\"}\n\nrevision: 1\n\nCALLOC-002 | QA3 explicit allocation; no coverage inference | CURRENT\n\nRecorded parameters:\n\n{\"allocation_type\":\"INTEGRATED_FUNCTION\",\"block_id\":\"BLOCK-004\",\"capability_description\":\"QA3\n\nexplicit allocation; no coverage inference\",\"evidence_ids\":[\"CEVID-002\"],\"rationale\":\"QA3 engineer\n\nmapping\",\"selection_id\":\"SEL-002\",\"status\":\"IMPLEMENTED\"}\n\nrevision: 1\n\nCALLOC-003 | QA3 explicit allocation; no coverage inference | CURRENT\n\nRecorded parameters:\n\n{\"allocation_type\":\"PRIMARY\",\"block_id\":\"BLOCK-006\",\"capability_description\":\"QA3 explicit\n\nallocation; no coverage inference\",\"evidence_ids\":[\"CEVID-004\"],\"rationale\":\"QA3 engineer\n\nmapping\",\"selection_id\":\"SEL-003\",\"status\":\"IMPLEMENTED\"}\n\nrevision: 1\n\nCOMP-001 | Texas Instruments QA3-BLESOC-R1 | CURRENT\n\nrevision: 3\n\ndescription: \"SYNTHETIC QA3 SOFTWARE TEST PART; not a real device specification\"\n\nCOMP-002 | Texas Instruments QA3-CHG-R1 | CURRENT\n\nrevision: 3\n\ndescription: \"SYNTHETIC QA3 SOFTWARE TEST PART; not a real device specification\"\n\nSEL-002 | Texas Instruments QA3-BLESOC-R1  x 1 | CURRENT\n\nRecorded parameters:"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1177)",
+    "execution_ms": 1377,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "contains BLESOC & CHG; excludes FAKE, THS (rejected/never-selected)",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137921",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-01",
+    "test_steps": "",
+    "title": "PDF SELECTED COMPONENT SUMMARY lists only the two SELECTED parts"
+  },
+  {
+    "actual_result": {
+      "csv": "id,version,title,source_record_json\r\n\"SEL-002\",\"1\",\"Texas Instruments QA3-BLESOC-R1 ×1\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794137821 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"SEL-002\"\",\"\"input\"\":{\"\"acknowledged_unknowns\"\":true,\"\"component_id\"\":\"\"COMP-001\"\",\"\"evidence_ids\"\":[\"\"CEVID-002\"\"],\"\"origin\"\":\"\"ENGINEER_SELECTED\"\",\"\"quantity\"\":1,\"\"rationale\"\":\"\"QA3 engineer decision; compatibility not verified\"\",\"\"reference_designators\"\":[\"\"U1\"\"],\"\"role\"\":\"\"PRIMARY\"\",\"\"status\"\":\"\"SELECTED\"\"},\"\"project_id\"\":\"\"cc3b970c-134e-418c-930b-e9f2de22418c\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794137821 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"0387458a8a4f24f8b1a6e4e586275a860e8e981f1b13a5a82224c63647495353\"\"}\"\r\n\"SEL-003\",\"1\",\"Texas Instruments QA3-CHG-R1 ×1\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794137821 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"SEL-003\"\",\"\"input\"\":{\"\"acknowledged_unknowns\"\":true,\"\"component_id\"\":\"\"COMP-002\"\",\"\"evidence_ids\"\":[\"\"CEVID-004\"\"],\"\"origin\"\":\"\"ENGINEER_SELECTED\"\",\"\"quantity\"\":1,\"\"rationale\"\":\"\"QA3 engineer decision; compatibility not verified\"\",\"\"reference_designators\"\":[\"\"U2\"\"],\"\"role\"\":\"\"PRIMARY\"\",\"\"status\"\":\"\"SELECTED\"\"},\"\"project_id\"\":\"\"cc3b970c-134e-418c-930b-e9f2de22418c\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794137821 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"0387458a8a4f24f8b1a6e4e586275a860e8e981f1b13a5a82224c63647495353\"\"}\"\r\n"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1177)",
+    "execution_ms": 1377,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "two SELECTED rows; no REJECTED/FAKE",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137921",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-02",
+    "test_steps": "",
+    "title": "selected_components.csv contains only active SELECTED records"
+  },
+  {
+    "actual_result": {
+      "csv": "id,version,title,source_record_json\r\n\"CALLOC-001\",\"1\",\"QA3 explicit allocation; no coverage inference\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794137822 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"CALLOC-001\"\",\"\"input\"\":{\"\"allocation_type\"\":\"\"PRIMARY\"\",\"\"block_id\"\":\"\"BLOCK-001\"\",\"\"capability_description\"\":\"\"QA3 explicit allocation; no coverage inference\"\",\"\"evidence_ids\"\":[\"\"CEVID-002\"\"],\"\"rationale\"\":\"\"QA3 engineer mapping\"\",\"\"selection_id\"\":\"\"SEL-002\"\",\"\"status\"\":\"\"IMPLEMENTED\"\"},\"\"project_id\"\":\"\"cc3b970c-134e-418c-930b-e9f2de22418c\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794137822 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"0387458a8a4f24f8b1a6e4e586275a860e8e981f1b13a5a82224c63647495353:SEL-002:1\"\"}\"\r\n\"CALLOC-002\",\"1\",\"QA3 explicit allocation; no coverage inference\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794137823 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"CALLOC-002\"\",\"\"input\"\":{\"\"allocation_type\"\":\"\"INTEGRATED_FUNCTION\"\",\"\"block_id\"\":\"\"BLOCK-004\"\",\"\"capability_description\"\":\"\"QA3 explicit allocation; no coverage inference\"\",\"\"evidence_ids\"\":[\"\"CEVID-002\"\"],\"\"rationale\"\":\"\"QA3 engineer mapping\"\",\"\"selection_id\"\":\"\"SEL-002\"\",\"\"status\"\":\"\"IMPLEMENTED\"\"},\"\"project_id\"\":\"\"cc3b970c-134e-418c-930b-e9f2de22418c\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794137823 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"0387458a8a4f24f8b1a6e4e586275a860e8e981f1b13a5a82224c63647495353:SEL-002:1\"\"}\"\r\n\"CALLOC-003\",\"1\",\"QA3 explicit allocation; no coverage inference\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794137823 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"CALLOC-003\"\",\"\"input\"\":{\"\"allocation_type\"\":\"\"PRIMARY\"\",\"\"block_id\"\":\"\"BLOCK-006\"\",\"\"capability_description\"\":\"\"QA3 explicit allocation; no coverage inference\"\",\"\"evidence_ids\"\":[\"\"CEVID-004\"\"],\"\"rationale\"\":\"\"QA3 engineer mapping\"\",\"\"selection_id\"\":\"\"SEL-003\"\",\"\"status\"\":\"\"IMPLEMENTED\"\"},\"\"project_id\"\":\"\"cc3b970c-134e-418c-930b-e9f2de22418c\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794137823 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"0387458a8a4f24f8b1a6e4e586275a860e8e981f1b13a5a82224c63647495353:SEL-003:1\"\"}\"\r\n"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1177)",
+    "execution_ms": 1377,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no allocation rows for rejected/deleted selections",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137921",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-03",
+    "test_steps": "",
+    "title": "Allocation CSV references only active selections"
+  },
+  {
+    "actual_result": {
+      "baseline_marker_present": true,
+      "fake_nodes": [
+        {
+          "artifact_id": "COMP-003",
+          "artifact_type": "COMPONENT_IDENTITY",
+          "keys": [
+            "artifact_id",
+            "artifact_type",
+            "artifact_version",
+            "data",
+            "id",
+            "lifecycle_status",
+            "project_id",
+            "source_baseline_id",
+            "summary",
+            "title"
+          ],
+          "lifecycle": "STALE",
+          "status": null
+        }
+      ],
+      "fake_present": true,
+      "files": {
+        "PCB_Architect_AI_Project/approvals/approval_summary.json": 5121,
+        "PCB_Architect_AI_Project/data/architecture.json": 560842,
+        "PCB_Architect_AI_Project/data/functional_allocations.csv": 2185,
+        "PCB_Architect_AI_Project/data/interfaces.csv": 898,
+        "PCB_Architect_AI_Project/data/open_engineering_items.csv": 36017,
+        "PCB_Architect_AI_Project/data/power_rails.csv": 1256,
+        "PCB_Architect_AI_Project/data/requirements_traceability.csv": 5797,
+        "PCB_Architect_AI_Project/data/selected_components.csv": 1454,
+        "PCB_Architect_AI_Project/data/verification_summary.csv": 21732,
+        "PCB_Architect_AI_Project/diagrams/component_architecture.svg": 5668,
+        "PCB_Architect_AI_Project/diagrams/functional_architecture.svg": 4875,
+        "PCB_Architect_AI_Project/diagrams/interface_architecture.svg": 4665,
+        "PCB_Architect_AI_Project/diagrams/power_distribution.svg": 2220,
+        "PCB_Architect_AI_Project/diagrams/system_overview.svg": 8319,
+        "PCB_Architect_AI_Project/evidence/evidence_index.json": 16502,
+        "PCB_Architect_AI_Project/manifest.json": 4943,
+        "PCB_Architect_AI_Project/reports/engineering_architecture.pdf": 112152
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1177)",
+    "execution_ms": 1406,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Rejected identity carries explicit status/baseline context; authoritative selected baseline identifiable",
+    "milestone": 12,
+    "notes": "Remaining ambiguity check per QA3 prompt §7 DEF-003 item 5–6.",
+    "recorded_at": "1794137921",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-04",
+    "test_steps": "Inspect architecture.json nodes for the rejected fabricated MPN",
+    "title": "architecture.json distinguishes historical/rejected identities from current selections"
+  },
+  {
+    "actual_result": {},
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1178)",
+    "execution_ms": 2217,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 each",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137922",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-05",
+    "test_steps": "",
+    "title": "Diagram export formats (svg/png/json/csv) for system overview"
+  },
+  {
+    "actual_result": {
+      "bytes": 8319
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1179)",
+    "execution_ms": 2790,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137922",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-svg",
+    "test_steps": "",
+    "title": "System overview export svg"
+  },
+  {
+    "actual_result": {
+      "bytes": 334358
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1180)",
+    "execution_ms": 4557,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137924",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-png",
+    "test_steps": "",
+    "title": "System overview export png"
+  },
+  {
+    "actual_result": {
+      "bytes": 42769
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1181)",
+    "execution_ms": 5353,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137925",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-json",
+    "test_steps": "",
+    "title": "System overview export json"
+  },
+  {
+    "actual_result": {
+      "bytes": 1415
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1182)",
+    "execution_ms": 5919,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137925",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-csv",
+    "test_steps": "",
+    "title": "System overview export csv"
+  },
+  {
+    "actual_result": {},
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1183)",
+    "execution_ms": 6324,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "both selection IDs present in graph",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137926",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-PKG-01",
+    "test_steps": "",
+    "title": "Package selected components consistent with traceability graph"
+  },
+  {
+    "actual_result": {
+      "after": [
+        "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      ],
+      "before": [
+        "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      ]
+    },
+    "category": "Remediation",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1198)",
+    "execution_ms": 4121,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Fingerprints unchanged",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137930",
+    "related_qa2_defect": "QA3-DEF-001",
+    "status": "PASS",
+    "test_id": "QA3R-DEPENDENCY-UNRELATED",
+    "test_steps": "",
+    "title": "Unrelated imported/approved source preserves M9-M12 fingerprints"
+  },
+  {
+    "actual_result": {
+      "persisted": [
+        "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      ]
+    },
+    "category": "Remediation",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1202)",
+    "execution_ms": 2229,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Unchanged after restart",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137932",
+    "related_qa2_defect": "QA3-DEF-001",
+    "status": "PASS",
+    "test_id": "QA3R-DEPENDENCY-RESTART",
+    "test_steps": "",
+    "title": "Scoped engineering fingerprints persist across restart"
+  },
+  {
+    "actual_result": {
+      "sample": [],
+      "violations": 0
+    },
+    "category": "Database",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1202)",
+    "execution_ms": 2241,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "0",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794137932",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-DB-01",
+    "test_steps": "",
+    "title": "No foreign-key violations in main workflow DB"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1388)",
+    "execution_ms": 18503,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "No rechargeable-battery protection investigation",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794137951",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-10",
+    "test_steps": "Requirement 'Operate from USB power only; the product has no battery.'; battery record chemistry None; full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: No battery (USB powered only)"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1583)",
+    "execution_ms": 33967,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "No rechargeable-battery protection investigation",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794137985",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-11",
+    "test_steps": "Requirement 'Operate from a non-rechargeable primary lithium coin cell.'; battery record chemistry Some(\"PRIMARY_LITHIUM\"); full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: Non-rechargeable primary lithium coin cell"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [
+        {
+          "description": "Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary",
+          "determination": "NOT_VERIFIED",
+          "function": "FUNC:BATTERY_PROTECTION",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "type": "UNVERIFIED_DEPENDENCY"
+        }
+      ],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1777)",
+    "execution_ms": 13607,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Protection investigation present as NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794137999",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-12",
+    "test_steps": "Requirement 'Use a protected Li-ion battery pack with integrated pack protection.'; battery record chemistry Some(\"LI_ION\"); full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: Protected Li-ion pack (pack-level protection stated)"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [
+        {
+          "description": "Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary",
+          "determination": "NOT_VERIFIED",
+          "function": "FUNC:BATTERY_PROTECTION",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "type": "UNVERIFIED_DEPENDENCY"
+        }
+      ],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 1971)",
+    "execution_ms": 21317,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Protection investigation present as NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794138020",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-13",
+    "test_steps": "Requirement 'Operate from a single Li-ion cell; protection status unknown.'; battery record chemistry Some(\"LI_ION\"); full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: Li-ion cell, protection status unknown"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [
+        {
+          "description": "Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary",
+          "determination": "NOT_VERIFIED",
+          "function": "FUNC:BATTERY_PROTECTION",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "type": "UNVERIFIED_DEPENDENCY"
+        }
+      ],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 2165)",
+    "execution_ms": 22943,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Protection investigation present as NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794138043",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-14",
+    "test_steps": "Requirement 'Operate from a Li-ion cell charged by a charger IC; no separate protection is specified.'; battery record chemistry Some(\"LI_ION\"); full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: Charger-only architecture, Li-ion cell"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [
+        {
+          "description": "Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary",
+          "determination": "NOT_VERIFIED",
+          "function": "FUNC:BATTERY_PROTECTION",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "type": "UNVERIFIED_DEPENDENCY"
+        }
+      ],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 2358)",
+    "execution_ms": 21942,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Protection investigation present as NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794138065",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-15",
+    "test_steps": "Requirement 'Operate from the battery defined in the power plan.'; battery record chemistry Some(\"LI_FE_PO4\"); full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: LiFePO4 battery record, neutral wording"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 2551)",
+    "execution_ms": 19724,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "No rechargeable-battery protection investigation",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794138084",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-16",
+    "test_steps": "Requirement 'Operate from a rechargeable NiMH battery pack.'; battery record chemistry Some(\"NIMH\"); full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: NiMH rechargeable battery record"
+  },
+  {
+    "actual_result": {
+      "completeness_metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 8.333333333333334,
+        "implemented": 1,
+        "implemented_required_blocks": 1,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 11,
+        "not_verified": 11,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 12,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 5,
+        "unverified_dependencies": 19,
+        "unverified_implementation": 5
+      },
+      "protection_findings": [
+        {
+          "description": "Confirm each applicable protection with evidence from a protected pack, integrated circuit or dedicated implementation. A charger alone is not proof of cell protection; no separate IC is presumed necessary",
+          "determination": "NOT_VERIFIED",
+          "function": "FUNC:BATTERY_PROTECTION",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "type": "UNVERIFIED_DEPENDENCY"
+        }
+      ],
+      "run_present": true
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 2738)",
+    "execution_ms": 31123,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Protection investigation present as NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "Executed end-to-end through the real completeness engine.",
+    "recorded_at": "1794138116",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-17",
+    "test_steps": "Requirement 'Operate from a LiPo cell.'; battery record chemistry None; full M2–M10 chain; completeness analyze",
+    "title": "Battery protection derivation: Li-Po wording only (no battery record)"
+  }
+]

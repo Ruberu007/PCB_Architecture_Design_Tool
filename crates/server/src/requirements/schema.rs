@@ -1,5 +1,58 @@
 //! Small validator for the checked-in closed JSON schema (no refs or vendor schema types).
 use serde_json::Value;
+/// A safe path uses only trusted schema property names and array indices.
+/// Never echo a provider-controlled key, value, or JSON parser message.
+pub(crate) fn failure(value: &Value, schema: &Value) -> Option<String> {
+    fn locate(value: &Value, schema: &Value, path: &str) -> Option<String> {
+        if valid(value, schema) {
+            return None;
+        }
+        if let Some(branches) = schema.get("anyOf").and_then(Value::as_array) {
+            // Choose only from checked-in discriminator names and enum values.
+            for tag in ["requirement_type", "kind"] {
+                if let Some(branch) = branches.iter().find(|branch| {
+                    branch
+                        .pointer(&format!("/properties/{tag}/enum"))
+                        .and_then(Value::as_array)
+                        .is_some_and(|options| value.get(tag).is_some_and(|v| options.contains(v)))
+                }) {
+                    return locate(value, branch, path);
+                }
+            }
+            return Some(format!("{path}: value does not match an allowed format"));
+        }
+        if let (Some(object), Some(properties)) = (
+            value.as_object(),
+            schema.get("properties").and_then(Value::as_object),
+        ) {
+            if let Some(required) = schema.get("required").and_then(Value::as_array) {
+                for key in required.iter().filter_map(Value::as_str) {
+                    if !object.contains_key(key) {
+                        return Some(format!("{path}.{key}: required field is missing"));
+                    }
+                }
+            }
+            if object.keys().any(|key| !properties.contains_key(key)) {
+                return Some(format!("{path}: unexpected fields are not permitted"));
+            }
+            for (key, descriptor) in properties {
+                if let Some(child) = object.get(key)
+                    && let Some(error) = locate(child, descriptor, &format!("{path}.{key}"))
+                {
+                    return Some(error);
+                }
+            }
+        } else if let Some(array) = value.as_array() {
+            for (index, child) in array.iter().enumerate() {
+                if let Some(error) = locate(child, &schema["items"], &format!("{path}[{index}]")) {
+                    return Some(error);
+                }
+            }
+        }
+        Some(format!("{path}: invalid type, supported value, or length"))
+    }
+    locate(value, schema, "extraction")
+}
 pub(crate) fn valid(value: &Value, schema: &Value) -> bool {
     let Some(descriptor) = schema.as_object() else {
         return false;

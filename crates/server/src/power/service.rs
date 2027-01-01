@@ -33,13 +33,9 @@ fn prerequisite(w: &FunctionalWorkspace) -> Result<&pcb_domain::functional::Base
         .find(|b| b.status == "CURRENT")
         .ok_or_else(|| bad("Approve a current functional architecture baseline first"))
 }
-pub async fn stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
+async fn technical_stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
     let mut bytes = fs::stamp(c, p).await?.into_bytes();
-    for t in [
-        "functional_baselines",
-        "power_records",
-        "power_issue_reviews",
-    ] {
+    for t in ["functional_baselines", "power_records"] {
         bytes.extend_from_slice(encoded(&fs::rows(c, p, t).await?).as_bytes());
     }
     // REAL columns need a typed query; the shared historical row reader handles integer/text only.
@@ -61,6 +57,24 @@ pub async fn stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError
         );
     }
     Ok(format!("{:x}", Sha256::digest(bytes)))
+}
+pub async fn stamp(c: &mut SqliteConnection, p: Uuid) -> Result<String, ApiError> {
+    let technical = technical_stamp(c, p).await?;
+    Ok(crate::verification::store::digest(&(
+        technical,
+        fs::rows(c, p, "power_issue_reviews").await?,
+    )))
+}
+fn issue_context(technical: &str, issue: &Issue) -> String {
+    crate::verification::store::digest(&(
+        technical,
+        &issue.category,
+        &issue.description,
+        &issue.severity,
+        &issue.related_ids,
+        &issue.requirement_ids,
+        &issue.evidence_ids,
+    ))
 }
 async fn guard(c: &mut SqliteConnection, p: Uuid, f: &str) -> Result<(), ApiError> {
     if stamp(c, p).await? != f {
@@ -531,24 +545,26 @@ pub async fn calculate(
     let mut tx = store.pool.begin().await?;
     guard(&mut tx, p, &w.fingerprint).await?;
     result.id = fs::next(&mut tx, p, "PBUDGET").await?;
-    let reviews=sqlx::query("SELECT id,status,rationale FROM power_issue_reviews WHERE project_id=? AND architecture_id=?").bind(p.to_string()).bind(&a.id).fetch_all(&mut *tx).await?;
+    let reviews=sqlx::query("SELECT id,status,rationale,context_fingerprint FROM power_issue_reviews WHERE project_id=? AND architecture_id=?").bind(p.to_string()).bind(&a.id).fetch_all(&mut *tx).await?;
+    let technical = technical_stamp(&mut tx, p).await?;
     for issue in &mut result.issues {
-        if let Some(r) = reviews
-            .iter()
-            .find(|r| r.get::<String, _>("id") == issue.id)
-        {
+        if let Some(r) = reviews.iter().find(|r| {
+            r.get::<String, _>("id") == issue.id
+                && r.get::<String, _>("context_fingerprint") == issue_context(&technical, issue)
+        }) {
             issue.status = serde_json::from_value(json!(r.get::<String, _>("status")))
                 .map_err(|_| bad("Invalid issue review"))?;
             issue.rationale = r.get("rationale");
         }
     }
-    sqlx::query("INSERT INTO power_calculations VALUES (?,?,?,?,?,?)")
+    sqlx::query("INSERT INTO power_calculations(project_id,architecture_id,id,fingerprint,snapshot,validated,technical_fingerprint) VALUES (?,?,?,?,?,?,?)")
         .bind(p.to_string())
         .bind(&a.id)
         .bind(&result.id)
         .bind(&w.fingerprint)
         .bind(encoded(&result))
         .bind(validated)
+        .bind(&technical)
         .execute(&mut *tx)
         .await?;
     tx.commit().await?;
@@ -659,7 +675,29 @@ pub async fn issue_review(
     pcb_domain::comparison::check_text(&input.rationale, 2000).map_err(|e| bad(e.0))?;
     let mut tx = store.pool.begin().await?;
     guard(&mut tx, p, &w.fingerprint).await?;
-    sqlx::query("INSERT INTO power_issue_reviews VALUES (?,?,?,?,?) ON CONFLICT(project_id,architecture_id,id) DO UPDATE SET status=excluded.status,rationale=excluded.rationale").bind(p.to_string()).bind(&a.id).bind(id).bind(fs::token(input.status)).bind(input.rationale).execute(&mut *tx).await?;
+    let issue = w
+        .calculations
+        .first()
+        .and_then(|c| c.issues.iter().find(|i| i.id == id))
+        .ok_or_else(|| bad("Recalculate current inputs before reviewing an issue"))?;
+    let technical = technical_stamp(&mut tx, p).await?;
+    let calculated: String = sqlx::query_scalar(
+        "SELECT technical_fingerprint FROM power_calculations WHERE project_id=? AND id=?",
+    )
+    .bind(p.to_string())
+    .bind(&w.calculations[0].id)
+    .fetch_one(&mut *tx)
+    .await?;
+    if calculated != technical {
+        return Err(bad(
+            "Recalculate changed technical inputs before reviewing an issue",
+        ));
+    }
+    let context = issue_context(&technical, issue);
+    sqlx::query("INSERT INTO power_issue_review_history(project_id,architecture_id,issue_id,snapshot) SELECT project_id,architecture_id,id,json_object('status',status,'rationale',rationale,'context_fingerprint',context_fingerprint) FROM power_issue_reviews WHERE project_id=? AND architecture_id=? AND id=?")
+        .bind(p.to_string()).bind(&a.id).bind(id).execute(&mut *tx).await?;
+    sqlx::query("INSERT INTO power_issue_reviews(project_id,architecture_id,id,status,rationale,context_fingerprint) VALUES (?,?,?,?,?,?) ON CONFLICT(project_id,architecture_id,id) DO UPDATE SET status=excluded.status,rationale=excluded.rationale,context_fingerprint=excluded.context_fingerprint")
+        .bind(p.to_string()).bind(&a.id).bind(id).bind(fs::token(input.status)).bind(input.rationale).bind(context).execute(&mut *tx).await?;
     tx.commit().await?;
     Ok(())
 }

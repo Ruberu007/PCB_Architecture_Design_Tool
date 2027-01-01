@@ -1,0 +1,322 @@
+[
+  {
+    "after_approval": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "after_import": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "before": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "case": "unrelated import and approval",
+    "status": "PASS"
+  },
+  {
+    "after": [
+      {
+        "fingerprint": "841006a64846ad5e9dc50c93759dafffc26a92d500cb9054997c219dc6ce5b27",
+        "path": "verification/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "fb31a5af2a416232beeac7d66a1f12982c47a5d9545d761f75d93b5061061ac8",
+        "path": "completeness/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "ef04eef8546d174239dfa8201bb55bf2a29175f2f2e04434b5d8682daeda20e6",
+        "path": "traceability/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "79b3282203c01ba62ed7338d450a5789f7bf8fc7a19ced709f8b7145675154ab",
+        "path": "diagrams",
+        "ready": false
+      }
+    ],
+    "before": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "case": "relevant_evidence",
+    "changed_rows": 1,
+    "execution": "Direct persisted engineering mutation isolates fingerprint dependencies; endpoint validation is covered by repository API tests.",
+    "status": "PASS"
+  },
+  {
+    "after": [
+      {
+        "fingerprint": "5eedca7590873487e3b8200d8a5527cc70e50e68c552f9906b3074555a8b26a1",
+        "path": "verification/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "8d017e6bb1f4a261a7b5fd570bc97157adcba376e6c8677f259568cbd6cb01a5",
+        "path": "completeness/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "f2667868a724eb8f8b000fcc6d63423f1966baeba2dd1d43bc3001eab7a8552e",
+        "path": "traceability/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "a1dfab62457f5e17861406016f96f47f66569a949550659d37736a44faa9d3b0",
+        "path": "diagrams",
+        "ready": false
+      }
+    ],
+    "before": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "case": "component_datasheet",
+    "changed_rows": 1,
+    "execution": "Direct persisted engineering mutation isolates fingerprint dependencies; endpoint validation is covered by repository API tests.",
+    "status": "PASS"
+  },
+  {
+    "after": [
+      {
+        "fingerprint": "8d3a8ab4781ac8c67d39259b739b55979d7a52fef0b4eba4ddbcd167cc0f7f81",
+        "path": "verification/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "397438f0f8c76f6fb5eb60571a1c5c0b37c511e98e95b6e1becaa8ce6b1fe3b4",
+        "path": "completeness/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "2089772b486501f4571b0a27ae07fb8bb4987f826e409dee99dcfdb4477fe371",
+        "path": "traceability/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "e540d8f91013212ca281d79de8ecc8b79fe80f5e7f17142651ce8c91d0ba8bb8",
+        "path": "diagrams",
+        "ready": false
+      }
+    ],
+    "before": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "case": "selected_component",
+    "changed_rows": 1,
+    "execution": "Direct persisted engineering mutation isolates fingerprint dependencies; endpoint validation is covered by repository API tests.",
+    "status": "PASS"
+  },
+  {
+    "after": [
+      {
+        "fingerprint": "0932b34561be9aec5ad588e145b457ff93b6b00140516dacecbd0e64e8d703ab",
+        "path": "verification/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "9c5d0858f25efa8cccf1e6c20a7720211cdf503bf2b366062991556370a8393e",
+        "path": "completeness/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "214a3dbe5ba7e9d63ddfd03f2bbc7f01c9c56280c5e109bf6fd5c7625b64b6bb",
+        "path": "traceability/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "878a9b77e04985f174702e1475d7c7b97f64474be93093497eb3633cc336c284",
+        "path": "diagrams",
+        "ready": false
+      }
+    ],
+    "before": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "case": "requirement",
+    "changed_rows": 1,
+    "execution": "Direct persisted engineering mutation isolates fingerprint dependencies; endpoint validation is covered by repository API tests.",
+    "status": "PASS"
+  },
+  {
+    "after": [
+      {
+        "fingerprint": "53aaa38ee2d3d279b47189770c169c9ceb5f9889bf0060ba72d0c017e2dd644d",
+        "path": "verification/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "bd0a3329316f589f4784b7edf9c0dbc445e781a9d9abfdce97d57b20e0dcd063",
+        "path": "completeness/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "ebbd12c1064e0f2384fc7f4078c3a7bbe931dd772d413fc9984676f238836e1b",
+        "path": "traceability/workspace",
+        "ready": false
+      },
+      {
+        "fingerprint": "4ee69b4d3a6f11869098a3ab0ef54e96f211a3ed52af2b1a783fcba4a49a09c5",
+        "path": "diagrams",
+        "ready": false
+      }
+    ],
+    "before": [
+      {
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+        "path": "verification/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+        "path": "completeness/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+        "path": "traceability/workspace",
+        "ready": true
+      },
+      {
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+        "path": "diagrams",
+        "ready": true
+      }
+    ],
+    "case": "architecture",
+    "changed_rows": 1,
+    "execution": "Direct persisted engineering mutation isolates fingerprint dependencies; endpoint validation is covered by repository API tests.",
+    "status": "PASS"
+  }
+]

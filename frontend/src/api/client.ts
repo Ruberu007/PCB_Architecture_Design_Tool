@@ -1,3 +1,4 @@
+import { desktopHeaders } from './desktop-session';
 import { runtime } from '../config';
 
 export class ApiError extends Error {
@@ -15,7 +16,7 @@ export class ApiError extends Error {
 export const SAVED_EVENT = 'pcb:saved';
 const READ_TIMEOUT = 35_000;
 /** Longer than the backend's 150 s limit for one AI answer. */
-const CHANGE_TIMEOUT = 170_000;
+const CHANGE_TIMEOUT = 610_000;
 
 /** Production transport only. Demo fixtures never intercept or synthesize an API success. */
 export async function apiRequest<T>(
@@ -35,7 +36,11 @@ export async function apiRequest<T>(
   try {
     response = await fetch(`${runtime.apiBaseUrl}/api${path}`, {
       method,
-      headers: { 'Content-Type': 'application/json', 'X-PCB-Client': 'desktop-v1' },
+      headers: {
+        ...desktopHeaders(),
+        'Content-Type': 'application/json',
+        'X-PCB-Client': 'desktop-v1',
+      },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal:
         options.signal || AbortSignal.timeout(method === 'GET' ? READ_TIMEOUT : CHANGE_TIMEOUT),

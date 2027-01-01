@@ -595,7 +595,7 @@ export function ComponentWorkbench({ projectId }: { projectId: string }) {
                     {source.publication_date || 'Unknown'}
                   </p>
                   <p>
-                    Retrieved {source.retrieved_at} · Hash {source.content_hash}
+                    Retrieved {when(source.retrieved_at)} · Hash {source.content_hash}
                   </p>
                   {w.identity_evidence
                     .filter(

@@ -1,0 +1,10 @@
+{
+  "archive": "PCB_Architect_AI_Release_Provider_Fix_2026-11-11.zip",
+  "crc_ok": true,
+  "manifest_files": 1176,
+  "hash_mismatches": [],
+  "credential_pattern_matches": [],
+  "source_commit": "d8bebd81a129d941c5354eafb1deff7d0b340289",
+  "includes_uncommitted_blank_key_guard": false,
+  "includes_new_startup_recovery_fix": false
+}

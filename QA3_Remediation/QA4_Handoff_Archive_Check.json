@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "zip": "PCB_Architect_AI_QA3_Remediation_QA4_Handoff.zip",
+  "sha256": "4e1b8b1922e960060e39e67d0ffc98ac98c51579c686717f391e8b36f013f0b8",
+  "bytes": 32433402,
+  "files": 163,
+  "manifest_hashes_verified": 162,
+  "protected_files_unchanged": 366,
+  "tested_source_files_equal": 305,
+  "crc_errors": 0,
+  "credential_pattern_matches": 0
+}

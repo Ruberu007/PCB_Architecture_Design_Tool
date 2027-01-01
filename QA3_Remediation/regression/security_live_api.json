@@ -1,0 +1,1016 @@
+{
+ "project_id": "a402ab05-d714-4d92-9b41-5e124460d8b5",
+ "results": [
+  {
+   "test_id": "QA3-M1-01",
+   "category": "Backend",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Backend health endpoint",
+   "expected_result": "200",
+   "actual_result": {
+    "milestone": 12,
+    "status": "ok"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 1)"
+  },
+  {
+   "test_id": "QA3-AI-10",
+   "category": "AI provider",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Provider discovery distinguishes implemented adapters",
+   "expected_result": "OPENAI_COMPATIBLE available; ANTHROPIC/GEMINI unavailable",
+   "actual_result": {
+    "OPENAI": true,
+    "ANTHROPIC": false,
+    "GOOGLE_GEMINI": false,
+    "OPENROUTER": true,
+    "OLLAMA": true,
+    "OPENAI_COMPATIBLE": true,
+    "CUSTOM": false
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 2)"
+  },
+  {
+   "test_id": "QA3-AI-11",
+   "category": "AI provider",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Unconfigured backend reports configured=false/has_api_key=false",
+   "expected_result": "unconfigured",
+   "actual_result": {
+    "configured": false,
+    "config": null,
+    "has_api_key": false,
+    "persistence": "session; restart restores PCB_CONFIG and PCB_AI_API_KEY"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 3)"
+  },
+  {
+   "test_id": "QA3-M1-02",
+   "category": "Projects",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Create project",
+   "expected_result": "201 + UUID",
+   "actual_result": {
+    "status": 201,
+    "id": "a402ab05-d714-4d92-9b41-5e124460d8b5"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 4)"
+  },
+  {
+   "test_id": "QA3-M1-03",
+   "category": "Projects",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Project listed",
+   "expected_result": "listed",
+   "actual_result": 1,
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 5)"
+  },
+  {
+   "test_id": "QA3-M1-04",
+   "category": "Projects",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Edit project identity preserves ID and intent",
+   "expected_result": "200 same id",
+   "actual_result": {
+    "status": 200,
+    "rev": 1
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 7)"
+  },
+  {
+   "test_id": "QA3-M1-05",
+   "category": "Projects",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Stale identity revision rejected",
+   "expected_result": "409",
+   "actual_result": {
+    "error": {
+     "code": "PROJECT_REVISION_CONFLICT",
+     "message": "Project changed. Reload before saving identity."
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 8)"
+  },
+  {
+   "test_id": "QA3-M1-06",
+   "category": "Validation",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Empty project name rejected",
+   "expected_result": "400",
+   "actual_result": {
+    "error": {
+     "code": "INVALID_REQUEST",
+     "message": "Project name must contain 1\u2013120 characters"
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 9)"
+  },
+  {
+   "test_id": "QA3-M1-07",
+   "category": "Validation",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Invalid UUID -> structured 400",
+   "expected_result": "400",
+   "actual_result": {
+    "error": {
+     "code": "INVALID_REQUEST",
+     "message": "Invalid project ID"
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 10)"
+  },
+  {
+   "test_id": "QA3-M1-08",
+   "category": "Validation",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Unknown project -> 404",
+   "expected_result": "404",
+   "actual_result": {
+    "error": {
+     "code": "PROJECT_NOT_FOUND",
+     "message": "Project not found"
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 11)"
+  },
+  {
+   "test_id": "QA3-SEC-01",
+   "category": "Security",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Project isolation: other project id cannot read workspace",
+   "expected_result": "404/400",
+   "actual_result": {
+    "status": 404,
+    "code": "PROJECT_NOT_FOUND"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 12)"
+  },
+  {
+   "test_id": "QA3-SEC-02",
+   "category": "Security",
+   "milestone": 0,
+   "related_qa2_defect": "",
+   "title": "Request without X-PCB-Client rejected",
+   "expected_result": "403",
+   "actual_result": {
+    "status": 403,
+    "code": "CLIENT_HEADER_REQUIRED"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 13)"
+  },
+  {
+   "test_id": "QA3-SEC-03",
+   "category": "Security",
+   "milestone": 0,
+   "related_qa2_defect": "",
+   "title": "Foreign Origin rejected",
+   "expected_result": "403",
+   "actual_result": {
+    "status": 403,
+    "code": "ORIGIN_REJECTED"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 14)"
+  },
+  {
+   "test_id": "QA3-SEC-04",
+   "category": "Security",
+   "milestone": 0,
+   "related_qa2_defect": "",
+   "title": "Non-loopback Host rejected (DNS rebinding)",
+   "expected_result": "4xx",
+   "actual_result": {
+    "status": 403,
+    "code": "LOCAL_ONLY"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 15)"
+  },
+  {
+   "test_id": "QA3-SEC-05",
+   "category": "Security",
+   "milestone": 3,
+   "related_qa2_defect": "",
+   "title": "Loopback/HTTP source URL rejected (SSRF)",
+   "expected_result": "400",
+   "actual_result": {
+    "status": 400,
+    "code": "INVALID_REQUEST"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 16)"
+  },
+  {
+   "test_id": "QA3-SEC-06",
+   "category": "Security",
+   "milestone": 2,
+   "related_qa2_defect": "",
+   "title": "Markup in requirement title stored as data (rendering checked in browser)",
+   "expected_result": "201 stored verbatim",
+   "actual_result": {
+    "status": 201
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 17)"
+  },
+  {
+   "test_id": "QA3-SEC-07",
+   "category": "Validation",
+   "milestone": 2,
+   "related_qa2_defect": "",
+   "title": "Client cannot inject review_status on create",
+   "expected_result": "4xx unknown field",
+   "actual_result": {
+    "status": 422,
+    "code": "INVALID_JSON"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 18)"
+  },
+  {
+   "test_id": "QA3-AI-12",
+   "category": "AI provider",
+   "milestone": 2,
+   "related_qa2_defect": "",
+   "title": "Analysis without provider fails safely",
+   "expected_result": "409 PROVIDER_NOT_CONFIGURED",
+   "actual_result": {
+    "status": 409,
+    "code": "PROVIDER_NOT_CONFIGURED"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 19)"
+  },
+  {
+   "test_id": "QA3-AI-13",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Config saved; API key write-only (never echoed)",
+   "expected_result": "has_api_key true; key absent",
+   "actual_result": {
+    "configured": true,
+    "config": {
+     "provider": "OPENAI_COMPATIBLE",
+     "base_url": "http://127.0.0.1:18094/v1",
+     "model": "qa3-ok",
+     "structured_output": "JSON_SCHEMA"
+    },
+    "has_api_key": true,
+    "persistence": "session; restart restores PCB_CONFIG and PCB_AI_API_KEY"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 20)"
+  },
+  {
+   "test_id": "QA3-AI-14",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "GET config never returns key",
+   "expected_result": "key absent",
+   "actual_result": {
+    "configured": true,
+    "config": {
+     "provider": "OPENAI_COMPATIBLE",
+     "base_url": "http://127.0.0.1:18094/v1",
+     "model": "qa3-ok",
+     "structured_output": "JSON_SCHEMA"
+    },
+    "has_api_key": true,
+    "persistence": "session; restart restores PCB_CONFIG and PCB_AI_API_KEY"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 21)"
+  },
+  {
+   "test_id": "QA3-AI-15",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Connection test via real adapter states it does not verify engineering",
+   "expected_result": "connected",
+   "actual_result": {
+    "connected": true,
+    "message": "The configured model accepted a test completion. This does not verify engineering information."
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 22)"
+  },
+  {
+   "test_id": "QA3-AI-16",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Token usage parsed from provider response",
+   "expected_result": "321/54/375; configured model",
+   "actual_result": {
+    "model": "qa3-ok",
+    "request_status": "SUCCEEDED",
+    "usage": {
+     "prompt_tokens": 321,
+     "completion_tokens": 54,
+     "total_tokens": 375
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 23)"
+  },
+  {
+   "test_id": "QA3-DEF013-20",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 2,
+   "related_qa2_defect": "DEF-013",
+   "title": "Live binary: identical repeated analysis does not duplicate drafts",
+   "expected_result": "equal counts",
+   "actual_result": {
+    "first": [
+     200,
+     5
+    ],
+    "second": [
+     200,
+     5
+    ]
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 25)"
+  },
+  {
+   "test_id": "QA3-AI-17",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "qa3-quota: categorized as PROVIDER_INSUFFICIENT_QUOTA; upstream detail not leaked",
+   "expected_result": "PROVIDER_INSUFFICIENT_QUOTA",
+   "actual_result": {
+    "status": 503,
+    "body": {
+     "error": {
+      "code": "PROVIDER_INSUFFICIENT_QUOTA",
+      "message": "Provider credit is exhausted. Check provider billing and quota before retrying."
+     }
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 27)"
+  },
+  {
+   "test_id": "QA3-AI-18",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "qa3-rate: categorized as PROVIDER_RATE_LIMITED; upstream detail not leaked",
+   "expected_result": "PROVIDER_RATE_LIMITED",
+   "actual_result": {
+    "status": 503,
+    "body": {
+     "error": {
+      "code": "PROVIDER_RATE_LIMITED",
+      "message": "Provider rate limit reached"
+     }
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 29)"
+  },
+  {
+   "test_id": "QA3-AI-19",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "qa3-auth: categorized as PROVIDER_AUTHENTICATION; upstream detail not leaked",
+   "expected_result": "PROVIDER_AUTHENTICATION",
+   "actual_result": {
+    "status": 502,
+    "body": {
+     "error": {
+      "code": "PROVIDER_AUTHENTICATION",
+      "message": "Provider rejected the API key"
+     }
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 31)"
+  },
+  {
+   "test_id": "QA3-AI-20",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "qa3-model: categorized as PROVIDER_UNSUPPORTED_MODEL; upstream detail not leaked",
+   "expected_result": "PROVIDER_UNSUPPORTED_MODEL",
+   "actual_result": {
+    "status": 502,
+    "body": {
+     "error": {
+      "code": "PROVIDER_UNSUPPORTED_MODEL",
+      "message": "Provider rejected the configured model. Check model availability and access."
+     }
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 33)"
+  },
+  {
+   "test_id": "QA3-AI-21",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "qa3-500: categorized as PROVIDER_ERROR; upstream detail not leaked",
+   "expected_result": "PROVIDER_ERROR",
+   "actual_result": {
+    "status": 502,
+    "body": {
+     "error": {
+      "code": "PROVIDER_ERROR",
+      "message": "Provider returned an unsuccessful HTTP status (500)"
+     }
+    }
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 35)"
+  },
+  {
+   "test_id": "QA3-AI-22",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 2,
+   "related_qa2_defect": "",
+   "title": "Invalid JSON from real adapter -> INVALID_EXTRACTION, nothing saved",
+   "expected_result": "502; unchanged",
+   "actual_result": {
+    "status": 502,
+    "code": "INVALID_EXTRACTION",
+    "before": 5,
+    "after": 5
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 39)"
+  },
+  {
+   "test_id": "QA3-SEC-08",
+   "category": "Security",
+   "milestone": 2,
+   "related_qa2_defect": "",
+   "title": "Provider echoing the credential is never returned or stored",
+   "expected_result": "key absent from response and workspace",
+   "actual_result": {
+    "status": 502,
+    "code": "INVALID_EXTRACTION"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 42)"
+  },
+  {
+   "test_id": "QA3-AI-23",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Missing usage block reported as null usage (not zero)",
+   "expected_result": "usage null",
+   "actual_result": {
+    "model": "qa3-nousage",
+    "request_status": "SUCCEEDED",
+    "usage": null
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 45)"
+  },
+  {
+   "test_id": "QA3-AI-24",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Upstream delay -> PROVIDER_TIMEOUT within bounded time",
+   "expected_result": "PROVIDER_TIMEOUT",
+   "actual_result": {
+    "status": 504,
+    "code": "PROVIDER_TIMEOUT",
+    "elapsed_s": 30.0
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 47)"
+  },
+  {
+   "test_id": "QA3-AI-25",
+   "category": "AI adapter (loopback mock)",
+   "milestone": 1,
+   "related_qa2_defect": "",
+   "title": "Empty key clears credential",
+   "expected_result": "has_api_key false",
+   "actual_result": {
+    "configured": true,
+    "config": {
+     "provider": "OPENAI_COMPATIBLE",
+     "base_url": "http://127.0.0.1:18094/v1",
+     "model": "qa3-ok",
+     "structured_output": "JSON_SCHEMA"
+    },
+    "has_api_key": false,
+    "persistence": "session; restart restores PCB_CONFIG and PCB_AI_API_KEY"
+   },
+   "status": "PASS",
+   "execution_type": "LIVE_BINARY_HTTP (real pcb-server process, disposable DB)",
+   "evidence": "QA3/backend/api_test_results.json (live seq <= 49)"
+  }
+ ],
+ "requests": [
+  {
+   "seq": 1,
+   "method": "GET",
+   "path": "/api/health",
+   "status": 200,
+   "ms": 33,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 2,
+   "method": "GET",
+   "path": "/api/ai/providers",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 3,
+   "method": "GET",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 4,
+   "method": "POST",
+   "path": "/api/projects",
+   "status": 201,
+   "ms": 4,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 5,
+   "method": "GET",
+   "path": "/api/projects",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 6,
+   "method": "GET",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 7,
+   "method": "PATCH",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5",
+   "status": 200,
+   "ms": 4,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 8,
+   "method": "PATCH",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5",
+   "status": 409,
+   "ms": 2,
+   "error_code": "PROJECT_REVISION_CONFLICT",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 9,
+   "method": "PATCH",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5",
+   "status": 400,
+   "ms": 2,
+   "error_code": "INVALID_REQUEST",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 10,
+   "method": "GET",
+   "path": "/api/projects/not-a-uuid",
+   "status": 400,
+   "ms": 2,
+   "error_code": "INVALID_REQUEST",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 11,
+   "method": "GET",
+   "path": "/api/projects/00000000-0000-4000-8000-000000000000",
+   "status": 404,
+   "ms": 2,
+   "error_code": "PROJECT_NOT_FOUND",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 12,
+   "method": "GET",
+   "path": "/api/projects/00000000-0000-4000-8000-000000000000/requirements",
+   "status": 404,
+   "ms": 2,
+   "error_code": "PROJECT_NOT_FOUND",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 13,
+   "method": "GET",
+   "path": "/api/projects",
+   "status": 403,
+   "ms": 2,
+   "error_code": "CLIENT_HEADER_REQUIRED",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 14,
+   "method": "GET",
+   "path": "/api/projects",
+   "status": 403,
+   "ms": 2,
+   "error_code": "ORIGIN_REJECTED",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 15,
+   "method": "GET",
+   "path": "/api/projects",
+   "status": 403,
+   "ms": 2,
+   "error_code": "LOCAL_ONLY",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 16,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/sources/import",
+   "status": 400,
+   "ms": 3,
+   "error_code": "INVALID_REQUEST",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 17,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements",
+   "status": 201,
+   "ms": 6,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 18,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements",
+   "status": 422,
+   "ms": 3,
+   "error_code": "INVALID_JSON",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 19,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements/analyze",
+   "status": 409,
+   "ms": 2,
+   "error_code": "PROVIDER_NOT_CONFIGURED",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 20,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 4,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 21,
+   "method": "GET",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 22,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 200,
+   "ms": 6,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 23,
+   "method": "GET",
+   "path": "/api/ai/usage",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 24,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements/analyze",
+   "status": 200,
+   "ms": 22,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 25,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements/analyze",
+   "status": 200,
+   "ms": 7,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 26,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 27,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 503,
+   "ms": 5,
+   "error_code": "PROVIDER_INSUFFICIENT_QUOTA",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 28,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 29,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 503,
+   "ms": 3,
+   "error_code": "PROVIDER_RATE_LIMITED",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 30,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 31,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 502,
+   "ms": 4,
+   "error_code": "PROVIDER_AUTHENTICATION",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 32,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 33,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 502,
+   "ms": 5,
+   "error_code": "PROVIDER_UNSUPPORTED_MODEL",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 34,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 3,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 35,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 502,
+   "ms": 4,
+   "error_code": "PROVIDER_ERROR",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 36,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 37,
+   "method": "GET",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements",
+   "status": 200,
+   "ms": 4,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 38,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements/analyze",
+   "status": 502,
+   "ms": 10,
+   "error_code": "INVALID_EXTRACTION",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 39,
+   "method": "GET",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements",
+   "status": 200,
+   "ms": 4,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 40,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 3,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 41,
+   "method": "POST",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements/analyze",
+   "status": 502,
+   "ms": 10,
+   "error_code": "INVALID_EXTRACTION",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 42,
+   "method": "GET",
+   "path": "/api/projects/a402ab05-d714-4d92-9b41-5e124460d8b5/requirements",
+   "status": 200,
+   "ms": 5,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 43,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 44,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 200,
+   "ms": 3,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 45,
+   "method": "GET",
+   "path": "/api/ai/usage",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 46,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 2,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 47,
+   "method": "POST",
+   "path": "/api/ai/test",
+   "status": 504,
+   "ms": 30004,
+   "error_code": "PROVIDER_TIMEOUT",
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 48,
+   "method": "PUT",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 5,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  },
+  {
+   "seq": 49,
+   "method": "GET",
+   "path": "/api/ai/config",
+   "status": 200,
+   "ms": 3,
+   "error_code": null,
+   "response_contains_dummy_key": false
+  }
+ ],
+ "any_response_contained_dummy_key": false
+}

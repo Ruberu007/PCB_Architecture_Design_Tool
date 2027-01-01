@@ -1,0 +1,53 @@
+{
+  "project": "Industrial Safety Wristband \u2014 Test",
+  "date": "2026-11-22",
+  "status": "REQUIREMENTS_EXTRACTED_AWAITING_REVIEW_AND_PRODUCT_INPUTS",
+  "screenshots": 77,
+  "live_extraction_attempts": 3,
+  "extraction_results": [
+    {
+      "input": "Original requirements (5767 characters)",
+      "result": "REJECTED: requirement 6 source quote was not an exact excerpt; no extracted requirements saved."
+    },
+    {
+      "input": "Same wording/numbers with Markdown headings and emphasis removed (5705 characters)",
+      "result": "REJECTED: requirement 38 unsupported numeric unit; no extracted requirements saved."
+    }
+  ],
+  "saved_architecture_concepts": [
+    "SYSARCH-001: integrated cellular/NTN with BLE and GNSS at system level",
+    "SYSARCH-002: Cat-1 bis plus dedicated satellite modem, GNSS and BLE MCU",
+    "SYSARCH-003: low-power MCU, cellular, LoRa/LR-FHSS and separate satellite-compatible path"
+  ],
+  "comparison": "CMP-001: evaluated and READY FOR REVIEW; UNKNOWN criteria and INSUFFICIENT EVIDENCE preserved. No candidate selected.",
+  "requirements": {
+    "saved": 63,
+    "approved": 0,
+    "verified": 0,
+    "runtime_correction": "REQ-038 description corrected from 5\u20137 hours to 5\u20137 days; structured target already 5..7 days; original provenance retained"
+  },
+  "latest_extraction_result": "SUCCEEDED: requirements-v4-typed-contract; 63 persisted draft requirements. Provider summary inaccurately says 59; register has 63.",
+  "product_inputs_needed": [
+    "Deployment countries and operators",
+    "Normal and emergency reporting intervals and battery usage profile",
+    "Acceptable satellite service/network",
+    "Maximum enclosure dimensions"
+  ],
+  "uncompleted_stages": [
+    "Requirements review and priority resolution",
+    "Approved manufacturer evidence",
+    "Architecture selection and functional baseline",
+    "Power baseline",
+    "Component research and human component selection",
+    "Requirement verification and hardware completeness",
+    "Current traceability and diagrams",
+    "Approved final engineering package"
+  ],
+  "corrections": {
+    "days_unit_support": "Added with exact unit conversion to seconds for provenance checks",
+    "typed_output_contract": "The schema now constrains requirement type, target kind and applicable scalar fields together",
+    "regressions": "20 requirements tests passed; strict workspace Clippy passed",
+    "app_update": "Built, signature-verified and installed; app opened, connection test HTTP 200, live extraction succeeded"
+  },
+  "approvals": "No requirement, architecture, component, verification, completeness, traceability, diagram or final-package approval was issued."
+}

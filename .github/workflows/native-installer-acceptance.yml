@@ -1,0 +1,109 @@
+name: Validate existing Windows and Linux installers
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Native installer build run to validate
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux
+            os: ubuntu-22.04
+          - platform: Windows
+            os: windows-2022
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      BUILD_RUN: ${{ inputs.build_run }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Wait for existing native packages and download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,time
+          run=os.environ['BUILD_RUN'];platform=os.environ['PLATFORM'];repo=os.environ['GITHUB_REPOSITORY'];name=f'PCB-Architect-AI-{platform}-x64-{run}'
+          for attempt in range(90):
+              data=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts'],text=True))
+              if any(a['name']==name for a in data['artifacts']):break
+              print('Waiting for existing',platform,'build artifact',flush=True);time.sleep(30)
+          else:raise SystemExit('Build artifact did not become available')
+          subprocess.run(['gh','run','download',run,'--repo',repo,'--name',name,'--dir','incoming'],check=True)
+          source=json.loads(subprocess.check_output(['gh','run','view',run,'--repo',repo,'--json','headSha,jobs,url'],text=True))
+          job=next(j for j in source['jobs'] if j['name']==f'{platform}-x64')
+          # The Linux server tests run in ci.yml.
+          tests=['Run cargo test --workspace --locked'] if platform=='Windows' else []
+          for required in tests+['Run npm run lint --prefix frontend','Run npm test --prefix frontend','Run npm run build:desktop --prefix frontend','Build unsigned native installers']:
+              assert any(s['name']==required and s['conclusion']=='success' for s in job['steps']),required
+          from pathlib import Path
+          Path('incoming/Build_Provenance.json').write_text(json.dumps({'build_run':run,'source_commit':source['headSha'],'source_url':source['url'],'platform':platform,'regression_and_packaging_steps':'PASS'},indent=2))
+          PY
+      - name: Install Linux dependencies and DEB
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb xdotool lsof dbus-x11
+          shopt -s nullglob
+          packages=(incoming/*.deb)
+          test "${#packages[@]}" -eq 1
+          sudo apt-get install -y "./${packages[0]}"
+          executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
+          printf 'Installed executable: %s\n' "$executable"
+          xvfb-run -a dbus-run-session -- python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
+      - name: Install Windows NSIS and validate
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem 'incoming/*-setup.exe')
+          if ($installer.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
+          $destination = Join-Path $env:RUNNER_TEMP 'pcb-installed'
+          $result = Start-Process -FilePath $installer[0].FullName -ArgumentList @('/S', "/D=$destination") -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Installer failed: $($result.ExitCode)" }
+          $exe = @(Get-ChildItem $destination -Filter '*.exe' | Where-Object { $_.Name -notmatch 'uninstall' })
+          if ($exe.Count -ne 1) { throw 'Expected exactly one installed app executable' }
+          python Release_Finalization/scripts/native_smoke.py --executable $exe[0].FullName --output native-validation/windows-smoke.json
+          if ($LASTEXITCODE -ne 0) { throw 'Installed application smoke check failed' }
+      - name: Prepare verified packages and manifest
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os,shutil
+          source=Path('incoming');out=Path('verified-packages');out.mkdir()
+          suffixes=['.exe','.msi'] if os.environ['PLATFORM']=='Windows' else ['.AppImage','.deb','.rpm']
+          for suffix in suffixes:
+              files=list(source.rglob('*'+suffix));assert len(files)==1,(suffix,files)
+              shutil.copy2(files[0],out/files[0].name)
+          shutil.copy2(source/'Build_Provenance.json',out/'Build_Provenance.json')
+          PY
+          python Release_Finalization/scripts/release_integrity.py --native verified-packages
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PCB-Architect-AI-${{ matrix.platform }}-x64-${{ github.run_id }}
+          path: verified-packages/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: native-validation-${{ matrix.platform }}-${{ github.run_id }}
+          path: native-validation/
+          if-no-files-found: warn
+          retention-days: 14

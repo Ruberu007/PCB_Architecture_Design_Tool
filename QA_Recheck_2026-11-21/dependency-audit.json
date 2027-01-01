@@ -1,0 +1,179 @@
+{
+  "status": "FINDINGS_REQUIRE_APPLICABILITY_REVIEW",
+  "date": "2026-11-21",
+  "packages_checked": 1074,
+  "scope": "Desktop Cargo graph and all frontend npm lockfile dependencies including development tools",
+  "findings": [
+    {
+      "ecosystem": "crates.io",
+      "package": "chrono",
+      "version": "0.4.45",
+      "advisories": [
+        "RUSTSEC-2026-0543"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "glib",
+      "version": "0.18.5",
+      "advisories": [
+        "GHSA-wrw7-89jp-8q8g",
+        "RUSTSEC-2024-0429"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "libsqlite3-sys",
+      "version": "0.30.1",
+      "advisories": [
+        "RUSTSEC-2026-0459"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "proc-macro-error",
+      "version": "1.0.4",
+      "advisories": [
+        "RUSTSEC-2024-0370"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "rsa",
+      "version": "0.9.10",
+      "advisories": [
+        "RUSTSEC-2023-0071"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "rustybuzz",
+      "version": "0.20.1",
+      "advisories": [
+        "RUSTSEC-2026-0206"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "ttf-parser",
+      "version": "0.25.1",
+      "advisories": [
+        "RUSTSEC-2026-0192"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zbus_names",
+      "version": "3.0.0",
+      "advisories": [
+        "RUSTSEC-2026-0371"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zbus_names",
+      "version": "4.3.5",
+      "advisories": [
+        "RUSTSEC-2026-0371"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zip",
+      "version": "4.6.1",
+      "advisories": [
+        "GHSA-8hxf-qr8p-62x4",
+        "GHSA-m665-v7pm-7grj",
+        "GHSA-q7v9-x93c-xqv3",
+        "RUSTSEC-2026-0367",
+        "RUSTSEC-2026-0368",
+        "RUSTSEC-2026-0369",
+        "RUSTSEC-2026-0429",
+        "RUSTSEC-2026-0545",
+        "RUSTSEC-2026-0548"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zvariant",
+      "version": "4.2.0",
+      "advisories": [
+        "RUSTSEC-2026-0370"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zvariant",
+      "version": "5.15.1",
+      "advisories": [
+        "RUSTSEC-2026-0370"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zvariant_derive",
+      "version": "4.2.0",
+      "advisories": [
+        "RUSTSEC-2026-0372"
+      ]
+    },
+    {
+      "ecosystem": "crates.io",
+      "package": "zvariant_derive",
+      "version": "5.15.1",
+      "advisories": [
+        "RUSTSEC-2026-0372"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@vitest/mocker",
+      "version": "3.2.7",
+      "advisories": [
+        "GHSA-82fw-gwwq-j7x9",
+        "GHSA-qxg6-89mg-rqv8"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "minimatch",
+      "version": "10.2.6",
+      "advisories": [
+        "GHSA-g3hv-75wg-m249"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "tinypool",
+      "version": "1.1.1",
+      "advisories": [
+        "GHSA-5gmw-xhrv-c9v3",
+        "GHSA-85c8-ppgw-ccpr"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite",
+      "version": "6.4.4",
+      "advisories": [
+        "GHSA-8g5g-mxqh-grgj"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vitest",
+      "version": "3.2.7",
+      "advisories": [
+        "GHSA-82fw-gwwq-j7x9"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "zod",
+      "version": "4.6.5",
+      "advisories": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
+    }
+  ]
+}

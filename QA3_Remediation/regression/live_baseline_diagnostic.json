@@ -1,0 +1,129 @@
+{
+  "comparison-workspace": {},
+  "functional-workspace": {
+    "fingerprint": "1765b569537c4f95a4f62d5c5a8731ba745de13650e908dfc4eb2f5e390018ed",
+    "selection_current": true,
+    "baselines": [
+      {
+        "id": "FBASE-001",
+        "status": "CURRENT",
+        "fingerprint": "1765b569537c4f95a4f62d5c5a8731ba745de13650e908dfc4eb2f5e390018ed"
+      }
+    ]
+  },
+  "power-workspace": {
+    "fingerprint": "64c1ac4606f0e802ba6d71f7be40d72c5e87af255c9a9a2e08107574d4804478",
+    "prerequisite_met": true,
+    "baselines": [
+      {
+        "id": "PBASE-001",
+        "status": "CURRENT",
+        "fingerprint": "64c1ac4606f0e802ba6d71f7be40d72c5e87af255c9a9a2e08107574d4804478"
+      }
+    ]
+  },
+  "component-selection/workspace": {
+    "fingerprint": "0121e3067bd9c2bc5b136608dca7992a445cc76f402044fe54ec0adbf2b8d33c",
+    "prerequisite_met": true,
+    "prerequisite_message": "Current reviewed candidates and approved engineering baselines loaded",
+    "baselines": [
+      {
+        "id": "COMPBASE-001",
+        "approval_status": "APPROVED_WITH_EXCEPTIONS",
+        "fingerprint": "0121e3067bd9c2bc5b136608dca7992a445cc76f402044fe54ec0adbf2b8d33c"
+      }
+    ]
+  },
+  "verification/workspace": {
+    "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c",
+    "prerequisite_met": true,
+    "prerequisite_message": "Current approved requirement/architecture/functional/power/component revisions loaded",
+    "baselines": [
+      {
+        "id": "VBASE-001",
+        "approval_status": "APPROVED_WITH_EXCEPTIONS",
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c"
+      }
+    ],
+    "runs": [
+      {
+        "id": "VRUN-001",
+        "status": "COMPLETED",
+        "fingerprint": "d9d1010167461f6d48c849a6d8b53c02e617f64655ca8574dd222afdab402f0c"
+      }
+    ]
+  },
+  "completeness/workspace": {
+    "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d",
+    "prerequisite_met": true,
+    "prerequisite_message": "Requires current approved M2\u2013M8 inputs and an approved M9 verification report; exceptions remain visible",
+    "baselines": [
+      {
+        "id": "HCBASE-001",
+        "approval_status": "APPROVED_WITH_EXCEPTIONS"
+      }
+    ],
+    "runs": [
+      {
+        "id": "HCRUN-001",
+        "status": "STALE",
+        "fingerprint": "4f55fe5bde17ca530c40054f772941c0533d91ad05fe5639105f11a407f33c91"
+      },
+      {
+        "id": "HCRUN-002",
+        "status": "COMPLETED",
+        "fingerprint": "6c8fccab1fa56c5c9d41d6e0fc4f237fabad4f4bd3954fe583ecc19a5f3ae48d"
+      }
+    ]
+  },
+  "traceability/workspace": {
+    "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2",
+    "prerequisite_met": true,
+    "prerequisite_message": "Approval requires mutually current M2\u2013M10 engineering baselines. Partial read-only traceability remains available with unresolved/stale context.",
+    "baselines": [
+      {
+        "id": "TRACEBASE-001",
+        "approval_status": "APPROVED_WITH_EXCEPTIONS",
+        "fingerprint": "9aa1cfb6cbbe93e4ba09905338e96ecf432d9c8e1d10203d73322edcb523d6b2"
+      }
+    ]
+  },
+  "diagrams": {
+    "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b",
+    "prerequisite_met": true,
+    "diagrams": [
+      {
+        "id": "DIAG-58b9f295-405d-48fb-815b-253cbcd457b2",
+        "lifecycle_status": "APPROVED",
+        "source_fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      },
+      {
+        "id": "DIAG-63b4f85d-84e4-4779-bc47-9078048a4992",
+        "lifecycle_status": "APPROVED",
+        "source_fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      },
+      {
+        "id": "DIAG-67a0c008-f8de-4797-920a-3f406ecfdce0",
+        "lifecycle_status": "APPROVED",
+        "source_fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      },
+      {
+        "id": "DIAG-c618c4e2-b2ca-405c-afa0-3cc4c2a5aca2",
+        "lifecycle_status": "APPROVED",
+        "source_fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      },
+      {
+        "id": "DIAG-d70df1d3-c5d5-4350-9c89-b3f99a7b3c31",
+        "lifecycle_status": "APPROVED",
+        "source_fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      }
+    ],
+    "final_baselines": [
+      {
+        "id": "FINAL-7f8fd2fd-a555-4d4d-8950-5a70b3deb8ea",
+        "approval_status": "APPROVED_WITH_EXCEPTIONS",
+        "fingerprint": "3ae22d9571ce8e47a4cf39270b772b78e79e45ab57a79df93401df5e8857c15b"
+      }
+    ]
+  }
+}

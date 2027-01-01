@@ -1,0 +1,112 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/functional-blocks
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 container (expanded) Secondary Actions: Collapse
+						22 summary 03. System Design, Value: on
+							23 text 03. System Design
+						24 link Functional Architecture, Value: tauri://localhost#/functional-blocks
+						25 link Power Architecture, Value: tauri://localhost#/power-architecture
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 03. System Design
+				43 text Functional Architecture
+				44 text 03. SYSTEM DESIGN
+				45 heading Functional blocks, Value: 1
+					46 text Functional blocks
+				47 text Define system functions independently from component choices.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 button Refresh functional architecture
+				54 button (disabled) Derive from approved requirements
+				55 button (disabled) AI functional decomposition
+				56 button (disabled) Add functional block
+				57 text FUNCTIONAL BLOCK ≠ PHYSICAL COMPONENT. AI SUGGESTED ≠ ENGINEER APPROVED. REQUIREMENT ALLOCATED ≠ REQUIREMENT VERIFIED. Functional interfaces are not electrically verified connections.
+				58 heading No system architecture has been selected., Value: 2
+					59 text No system architecture has been selected.
+				60 text Select a system architecture before generating or approving functional blocks.
+				61 link Open Architecture Comparison, Value: tauri://localhost#/architecture-comparison
+				62 text Total functional blocks
+				63 text 0
+				64 text Approved blocks
+				65 text 0
+				66 text Pending blocks
+				67 text 0
+				68 text Missing / incomplete allocations
+				69 text 0
+				70 text Unresolved critical issues
+				71 text 1
+				72 tab group (selectable) Functional architecture views
+					73 tab (selected) Overview
+					74 tab (selectable) Diagram
+					75 tab (selectable) Blocks
+					76 tab (selectable) Dependencies
+					77 tab (selectable) Interfaces
+					78 tab (selectable) Requirement allocation
+					79 tab (selectable) Missing functions
+					80 tab (selectable) Engineering issues
+					81 tab (selectable) Human review
+					82 tab (selectable) Baseline history
+				83 heading Functional architecture overview, Value: 2
+					84 text Functional architecture overview
+				85 text 0 current approved requirements · 0 approved evidence records · 0 logical dependencies · 0 interface concepts
+				86 text Allocation coverage: 0 / 0 fully allocated after human review. This is not compliance coverage.
+				87 button Open block diagram
+				88 button Review missing functions
+				89 text No functional blocks yet. Derive requirement drafts, request AI decomposition, or add a justified function manually.
+				90 container Related engineering workspaces
+					91 link Power Architecture, Value: tauri://localhost#/power-architecture
+					92 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					93 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				94 text Local engineering services
+				95 text AI suggestions require evidence and engineer review.
+				96 button About & Acknowledgements
+		97 scroll bar (settable, float) 0
+	98 close button
+	99 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	100 minimize button
+	101 text PCB Architect AI
+102 menu bar
+	103 PCB Architect AI
+	104 File
+	105 Edit
+	106 View
+	107 Window
+	108 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/functional-blocks

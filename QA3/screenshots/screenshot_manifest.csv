@@ -1,0 +1,270 @@
+Screenshot ID,Filename,Page,Route,Viewport,Test case,Result,Description
+SS3-001,001_main_startup_project_selected_1440x900.png,startup_project_selected,/,1440x900,UI3-main-START,PASS,main: startup_project_selected
+SS3-002,002_main_dashboard_1440x900.png,dashboard,/,1440x900,UI3-main-01,PASS,Project dashboard (populated QA3 project)
+SS3-003,003_main_requirements_1440x900.png,requirements,/requirements,1440x900,UI3-main-02,PASS,Product requirements (populated QA3 project)
+SS3-004,004_main_engineering-requirements_1440x900.png,engineering-requirements,/engineering-requirements,1440x900,UI3-main-03,PASS,Engineering requirements (populated QA3 project)
+SS3-005,005_main_reference-architectures_1440x900.png,reference-architectures,/reference-architectures,1440x900,UI3-main-04,PASS,Reference architectures (populated QA3 project)
+SS3-006,006_main_reference-architectures__tab-Sources-3_1440x900.png,reference-architectures__tab-Sources-3,/reference-architectures,1440x900,UI3-main-04-T1,PASS,Reference architectures — tab Sources 3
+SS3-007,007_main_reference-architectures__tab-Evidence-5_1440x900.png,reference-architectures__tab-Evidence-5,/reference-architectures,1440x900,UI3-main-04-T2,PASS,Reference architectures — tab Evidence 5
+SS3-008,008_main_reference-architectures__tab-Coverage_1440x900.png,reference-architectures__tab-Coverage,/reference-architectures,1440x900,UI3-main-04-T3,PASS,Reference architectures — tab Coverage
+SS3-009,009_main_reference-architectures__tab-Architectures-1_1440x900.png,reference-architectures__tab-Architectures-1,/reference-architectures,1440x900,UI3-main-04-T4,PASS,Reference architectures — tab Architectures 1
+SS3-010,010_main_reference-architectures__tab-History_1440x900.png,reference-architectures__tab-History,/reference-architectures,1440x900,UI3-main-04-T5,PASS,Reference architectures — tab History
+SS3-011,011_main_architecture-comparison_1440x900.png,architecture-comparison,/architecture-comparison,1440x900,UI3-main-05,PASS,Architecture comparison (populated QA3 project)
+SS3-012,012_main_architecture-comparison__tab-Candidates_1440x900.png,architecture-comparison__tab-Candidates,/architecture-comparison,1440x900,UI3-main-05-T1,PASS,Architecture comparison — tab Candidates
+SS3-013,013_main_architecture-comparison__tab-Coverage_1440x900.png,architecture-comparison__tab-Coverage,/architecture-comparison,1440x900,UI3-main-05-T2,PASS,Architecture comparison — tab Coverage
+SS3-014,014_main_architecture-comparison__tab-Decision-matrix_1440x900.png,architecture-comparison__tab-Decision-matrix,/architecture-comparison,1440x900,UI3-main-05-T3,PASS,Architecture comparison — tab Decision matrix
+SS3-015,015_main_architecture-comparison__tab-Criteria_1440x900.png,architecture-comparison__tab-Criteria,/architecture-comparison,1440x900,UI3-main-05-T4,PASS,Architecture comparison — tab Criteria
+SS3-016,016_main_architecture-comparison__tab-Risks_1440x900.png,architecture-comparison__tab-Risks,/architecture-comparison,1440x900,UI3-main-05-T5,PASS,Architecture comparison — tab Risks
+SS3-017,017_main_architecture-comparison__tab-AI-recommendation_1440x900.png,architecture-comparison__tab-AI-recommendation,/architecture-comparison,1440x900,UI3-main-05-T6,PASS,Architecture comparison — tab AI recommendation
+SS3-018,018_main_architecture-comparison__tab-Selection-history_1440x900.png,architecture-comparison__tab-Selection-history,/architecture-comparison,1440x900,UI3-main-05-T7,PASS,Architecture comparison — tab Selection history
+SS3-019,019_main_functional-blocks_1440x900.png,functional-blocks,/functional-blocks,1440x900,UI3-main-06,PASS,Functional blocks (populated QA3 project)
+SS3-020,020_main_functional-blocks__tab-Overview_1440x900.png,functional-blocks__tab-Overview,/functional-blocks,1440x900,UI3-main-06-T1,PASS,Functional blocks — tab Overview
+SS3-021,021_main_functional-blocks__tab-Diagram_1440x900.png,functional-blocks__tab-Diagram,/functional-blocks,1440x900,UI3-main-06-T2,PASS,Functional blocks — tab Diagram
+SS3-022,022_main_functional-blocks__tab-Blocks_1440x900.png,functional-blocks__tab-Blocks,/functional-blocks,1440x900,UI3-main-06-T3,PASS,Functional blocks — tab Blocks
+SS3-023,023_main_functional-blocks__tab-Dependencies_1440x900.png,functional-blocks__tab-Dependencies,/functional-blocks,1440x900,UI3-main-06-T4,PASS,Functional blocks — tab Dependencies
+SS3-024,024_main_functional-blocks__tab-Interfaces_1440x900.png,functional-blocks__tab-Interfaces,/functional-blocks,1440x900,UI3-main-06-T5,PASS,Functional blocks — tab Interfaces
+SS3-025,025_main_functional-blocks__tab-Requirement-allocation_1440x900.png,functional-blocks__tab-Requirement-allocation,/functional-blocks,1440x900,UI3-main-06-T6,PASS,Functional blocks — tab Requirement allocation
+SS3-026,026_main_functional-blocks__tab-Missing-functions_1440x900.png,functional-blocks__tab-Missing-functions,/functional-blocks,1440x900,UI3-main-06-T7,PASS,Functional blocks — tab Missing functions
+SS3-027,027_main_functional-blocks__tab-Engineering-issues_1440x900.png,functional-blocks__tab-Engineering-issues,/functional-blocks,1440x900,UI3-main-06-T8,PASS,Functional blocks — tab Engineering issues
+SS3-028,028_main_functional-blocks__tab-Human-review_1440x900.png,functional-blocks__tab-Human-review,/functional-blocks,1440x900,UI3-main-06-T9,PASS,Functional blocks — tab Human review
+SS3-029,029_main_functional-blocks__tab-Baseline-history_1440x900.png,functional-blocks__tab-Baseline-history,/functional-blocks,1440x900,UI3-main-06-T10,PASS,Functional blocks — tab Baseline history
+SS3-030,030_main_power-architecture_1440x900.png,power-architecture,/power-architecture,1440x900,UI3-main-07,PASS,Power architecture (populated QA3 project)
+SS3-031,031_main_components_1440x900.png,components,/components,1440x900,UI3-main-08,PASS,Component recommendations (populated QA3 project)
+SS3-032,032_main_component-selection_1440x900.png,component-selection,/component-selection,1440x900,UI3-main-09,PASS,Human component selection (populated QA3 project)
+SS3-033,033_main_verification_1440x900.png,verification,/verification,1440x900,UI3-main-10,PASS,Engineering verification (populated QA3 project)
+SS3-034,034_main_verification__tab-Requirement-Verification_1440x900.png,verification__tab-Requirement-Verification,/verification,1440x900,UI3-main-10-T1,PASS,Engineering verification — tab Requirement Verification
+SS3-035,035_main_verification__tab-Hardware-Completeness_1440x900.png,verification__tab-Hardware-Completeness,/verification,1440x900,UI3-main-10-T2,PASS,Engineering verification — tab Hardware Completeness
+SS3-036,036_main_traceability_1440x900.png,traceability,/traceability,1440x900,UI3-main-11,PASS,Engineering traceability (populated QA3 project)
+SS3-037,037_main_system-diagram_1440x900.png,system-diagram,/system-diagram,1440x900,UI3-main-12,PASS,System architecture diagram (populated QA3 project)
+SS3-038,038_main_ai-settings_1440x900.png,ai-settings,/ai-settings,1440x900,UI3-main-13,PASS,AI provider settings (populated QA3 project)
+SS3-039,039_main_project-settings_1440x900.png,project-settings,/project-settings,1440x900,UI3-main-14,PASS,Project settings (populated QA3 project)
+SS3-040,040_main_verification-view-completeness_1440x900.png,verification-view-completeness,/verification?view=completeness,1440x900,UI3-main-15,PASS,Hardware completeness (populated QA3 project)
+SS3-041,041_main_verification-view-completeness__tab-Requirement-Verification_1440x900.png,verification-view-completeness__tab-Requirement-Verification,/verification?view=completeness,1440x900,UI3-main-15-T1,PASS,Hardware completeness — tab Requirement Verification
+SS3-042,042_main_verification-view-completeness__tab-Hardware-Completeness_1440x900.png,verification-view-completeness__tab-Hardware-Completeness,/verification?view=completeness,1440x900,UI3-main-15-T2,PASS,Hardware completeness — tab Hardware Completeness
+SS3-043,043_main_final-engineering-package_1440x900.png,final-engineering-package,/final-engineering-package,1440x900,UI3-main-16,PASS,Final engineering package (populated QA3 project)
+SS3-044,044_main_diagram_SYSTEM_OVERVIEW_1440x900.png,diagram_SYSTEM_OVERVIEW,/system-diagram,1440x900,UI3-main-DIAG-SYSTEM_OVERVIEW,FAIL,System diagram SYSTEM_OVERVIEW: 0 nodes / 0 edges
+SS3-045,045_main_diagram_FUNCTIONAL_ARCHITECTURE_1440x900.png,diagram_FUNCTIONAL_ARCHITECTURE,/system-diagram,1440x900,UI3-main-DIAG-FUNCTIONAL_ARCHITECTURE,FAIL,System diagram FUNCTIONAL_ARCHITECTURE: 0 nodes / 0 edges
+SS3-046,046_main_diagram_COMPONENT_ARCHITECTURE_1440x900.png,diagram_COMPONENT_ARCHITECTURE,/system-diagram,1440x900,UI3-main-DIAG-COMPONENT_ARCHITECTURE,FAIL,System diagram COMPONENT_ARCHITECTURE: 0 nodes / 0 edges
+SS3-047,047_main_diagram_POWER_DISTRIBUTION_1440x900.png,diagram_POWER_DISTRIBUTION,/system-diagram,1440x900,UI3-main-DIAG-POWER_DISTRIBUTION,FAIL,System diagram POWER_DISTRIBUTION: 0 nodes / 0 edges
+SS3-048,048_main_diagram_INTERFACE_ARCHITECTURE_1440x900.png,diagram_INTERFACE_ARCHITECTURE,/system-diagram,1440x900,UI3-main-DIAG-INTERFACE_ARCHITECTURE,FAIL,System diagram INTERFACE_ARCHITECTURE: 0 nodes / 0 edges
+SS3-049,049_main_engineering-requirements_dialog_1440x900.png,engineering-requirements_dialog,/engineering-requirements,1440x900,UI3-main-DIALOG-engineering-requirements,PASS,Dialog/form opened on /engineering-requirements
+SS3-050,050_main_functional-blocks_dialog_1440x900.png,functional-blocks_dialog,/functional-blocks,1440x900,UI3-main-DIALOG-functional-blocks,PASS,Dialog/form opened on /functional-blocks
+SS3-051,051_main_power-architecture_dialog_1440x900.png,power-architecture_dialog,/power-architecture,1440x900,UI3-main-DIALOG-power-architecture,PASS,Dialog/form opened on /power-architecture
+SS3-052,052_main_component-selection_dialog_1440x900.png,component-selection_dialog,/component-selection,1440x900,UI3-main-DIALOG-component-selection,PASS,Dialog/form opened on /component-selection
+SS3-053,053_main_completeness_dashboard_metrics_1440x900.png,completeness_dashboard_metrics,/verification?view=completeness,1440x900,UI3-main-DEF004,PASS,Completeness dashboard: unallocated required blocks metric and explanatory note
+SS3-054,054_main_comparison_matrix_1440x900.png,comparison_matrix,/architecture-comparison,1440x900,UI3-main-DEF005,PASS,Architecture comparison matrix incl. mandatory gap text
+SS3-055,055_main_ai_settings_initial_1440x900.png,ai_settings_initial,/ai-settings,1440x900,UI3-main-SEC-AI,PASS,AI settings before save (no key)
+SS3-056,056_main_ai_settings_after_save_1440x900.png,ai_settings_after_save,/ai-settings,1440x900,UI3-main-SEC-AI,PASS,AI settings after saving dummy key (key must not be visible)
+SS3-057,057_main_responsive_dashboard_390x844.png,responsive_dashboard,/,390x844,RESP3-main-390-dashboard,PASS,Responsive 390x844 Project dashboard
+SS3-058,058_main_responsive_requirements_390x844.png,responsive_requirements,/requirements,390x844,RESP3-main-390-requirements,PASS,Responsive 390x844 Product requirements
+SS3-059,059_main_responsive_engineering-requirements_390x844.png,responsive_engineering-requirements,/engineering-requirements,390x844,RESP3-main-390-engineering-requirements,PASS,Responsive 390x844 Engineering requirements
+SS3-060,060_main_responsive_reference-architectures_390x844.png,responsive_reference-architectures,/reference-architectures,390x844,RESP3-main-390-reference-architectures,PASS,Responsive 390x844 Reference architectures
+SS3-061,061_main_responsive_architecture-comparison_390x844.png,responsive_architecture-comparison,/architecture-comparison,390x844,RESP3-main-390-architecture-comparison,PASS,Responsive 390x844 Architecture comparison
+SS3-062,062_main_responsive_functional-blocks_390x844.png,responsive_functional-blocks,/functional-blocks,390x844,RESP3-main-390-functional-blocks,PASS,Responsive 390x844 Functional blocks
+SS3-063,063_main_responsive_power-architecture_390x844.png,responsive_power-architecture,/power-architecture,390x844,RESP3-main-390-power-architecture,PASS,Responsive 390x844 Power architecture
+SS3-064,064_main_responsive_components_390x844.png,responsive_components,/components,390x844,RESP3-main-390-components,PASS,Responsive 390x844 Component recommendations
+SS3-065,065_main_responsive_component-selection_390x844.png,responsive_component-selection,/component-selection,390x844,RESP3-main-390-component-selection,PASS,Responsive 390x844 Human component selection
+SS3-066,066_main_responsive_verification_390x844.png,responsive_verification,/verification,390x844,RESP3-main-390-verification,PASS,Responsive 390x844 Engineering verification
+SS3-067,067_main_responsive_traceability_390x844.png,responsive_traceability,/traceability,390x844,RESP3-main-390-traceability,PASS,Responsive 390x844 Engineering traceability
+SS3-068,068_main_responsive_system-diagram_390x844.png,responsive_system-diagram,/system-diagram,390x844,RESP3-main-390-system-diagram,PASS,Responsive 390x844 System architecture diagram
+SS3-069,069_main_responsive_ai-settings_390x844.png,responsive_ai-settings,/ai-settings,390x844,RESP3-main-390-ai-settings,PASS,Responsive 390x844 AI provider settings
+SS3-070,070_main_responsive_project-settings_390x844.png,responsive_project-settings,/project-settings,390x844,RESP3-main-390-project-settings,PASS,Responsive 390x844 Project settings
+SS3-071,071_main_responsive_verification-view-completeness_390x844.png,responsive_verification-view-completeness,/verification?view=completeness,390x844,RESP3-main-390-verification-view-completeness,PASS,Responsive 390x844 Hardware completeness
+SS3-072,072_main_responsive_final-engineering-package_390x844.png,responsive_final-engineering-package,/final-engineering-package,390x844,RESP3-main-390-final-engineering-package,PASS,Responsive 390x844 Final engineering package
+SS3-073,073_main_responsive_dashboard_768x1024.png,responsive_dashboard,/,768x1024,RESP3-main-768-dashboard,PASS,Responsive 768x1024 Project dashboard
+SS3-074,074_main_responsive_requirements_768x1024.png,responsive_requirements,/requirements,768x1024,RESP3-main-768-requirements,PASS,Responsive 768x1024 Product requirements
+SS3-075,075_main_responsive_engineering-requirements_768x1024.png,responsive_engineering-requirements,/engineering-requirements,768x1024,RESP3-main-768-engineering-requirements,PASS,Responsive 768x1024 Engineering requirements
+SS3-076,076_main_responsive_reference-architectures_768x1024.png,responsive_reference-architectures,/reference-architectures,768x1024,RESP3-main-768-reference-architectures,PASS,Responsive 768x1024 Reference architectures
+SS3-077,077_main_responsive_architecture-comparison_768x1024.png,responsive_architecture-comparison,/architecture-comparison,768x1024,RESP3-main-768-architecture-comparison,PASS,Responsive 768x1024 Architecture comparison
+SS3-078,078_main_responsive_functional-blocks_768x1024.png,responsive_functional-blocks,/functional-blocks,768x1024,RESP3-main-768-functional-blocks,PASS,Responsive 768x1024 Functional blocks
+SS3-079,079_main_responsive_power-architecture_768x1024.png,responsive_power-architecture,/power-architecture,768x1024,RESP3-main-768-power-architecture,PASS,Responsive 768x1024 Power architecture
+SS3-080,080_main_responsive_components_768x1024.png,responsive_components,/components,768x1024,RESP3-main-768-components,PASS,Responsive 768x1024 Component recommendations
+SS3-081,081_main_responsive_component-selection_768x1024.png,responsive_component-selection,/component-selection,768x1024,RESP3-main-768-component-selection,PASS,Responsive 768x1024 Human component selection
+SS3-082,082_main_responsive_verification_768x1024.png,responsive_verification,/verification,768x1024,RESP3-main-768-verification,PASS,Responsive 768x1024 Engineering verification
+SS3-083,083_main_responsive_traceability_768x1024.png,responsive_traceability,/traceability,768x1024,RESP3-main-768-traceability,PASS,Responsive 768x1024 Engineering traceability
+SS3-084,084_main_responsive_system-diagram_768x1024.png,responsive_system-diagram,/system-diagram,768x1024,RESP3-main-768-system-diagram,PASS,Responsive 768x1024 System architecture diagram
+SS3-085,085_main_responsive_ai-settings_768x1024.png,responsive_ai-settings,/ai-settings,768x1024,RESP3-main-768-ai-settings,PASS,Responsive 768x1024 AI provider settings
+SS3-086,086_main_responsive_project-settings_768x1024.png,responsive_project-settings,/project-settings,768x1024,RESP3-main-768-project-settings,PASS,Responsive 768x1024 Project settings
+SS3-087,087_main_responsive_verification-view-completeness_768x1024.png,responsive_verification-view-completeness,/verification?view=completeness,768x1024,RESP3-main-768-verification-view-completeness,PASS,Responsive 768x1024 Hardware completeness
+SS3-088,088_main_responsive_final-engineering-package_768x1024.png,responsive_final-engineering-package,/final-engineering-package,768x1024,RESP3-main-768-final-engineering-package,PASS,Responsive 768x1024 Final engineering package
+SS3-089,089_main_responsive_dashboard_1280x800.png,responsive_dashboard,/,1280x800,RESP3-main-1280-dashboard,PASS,Responsive 1280x800 Project dashboard
+SS3-090,090_main_responsive_requirements_1280x800.png,responsive_requirements,/requirements,1280x800,RESP3-main-1280-requirements,PASS,Responsive 1280x800 Product requirements
+SS3-091,091_main_responsive_engineering-requirements_1280x800.png,responsive_engineering-requirements,/engineering-requirements,1280x800,RESP3-main-1280-engineering-requirements,PASS,Responsive 1280x800 Engineering requirements
+SS3-092,092_main_responsive_reference-architectures_1280x800.png,responsive_reference-architectures,/reference-architectures,1280x800,RESP3-main-1280-reference-architectures,PASS,Responsive 1280x800 Reference architectures
+SS3-093,093_main_responsive_architecture-comparison_1280x800.png,responsive_architecture-comparison,/architecture-comparison,1280x800,RESP3-main-1280-architecture-comparison,PASS,Responsive 1280x800 Architecture comparison
+SS3-094,094_main_responsive_functional-blocks_1280x800.png,responsive_functional-blocks,/functional-blocks,1280x800,RESP3-main-1280-functional-blocks,PASS,Responsive 1280x800 Functional blocks
+SS3-095,095_main_responsive_power-architecture_1280x800.png,responsive_power-architecture,/power-architecture,1280x800,RESP3-main-1280-power-architecture,PASS,Responsive 1280x800 Power architecture
+SS3-096,096_main_responsive_components_1280x800.png,responsive_components,/components,1280x800,RESP3-main-1280-components,FAIL,Responsive 1280x800 Component recommendations
+SS3-097,097_main_responsive_component-selection_1280x800.png,responsive_component-selection,/component-selection,1280x800,RESP3-main-1280-component-selection,PASS,Responsive 1280x800 Human component selection
+SS3-098,098_main_responsive_verification_1280x800.png,responsive_verification,/verification,1280x800,RESP3-main-1280-verification,PASS,Responsive 1280x800 Engineering verification
+SS3-099,099_main_responsive_traceability_1280x800.png,responsive_traceability,/traceability,1280x800,RESP3-main-1280-traceability,PASS,Responsive 1280x800 Engineering traceability
+SS3-100,100_main_responsive_system-diagram_1280x800.png,responsive_system-diagram,/system-diagram,1280x800,RESP3-main-1280-system-diagram,PASS,Responsive 1280x800 System architecture diagram
+SS3-101,101_main_responsive_ai-settings_1280x800.png,responsive_ai-settings,/ai-settings,1280x800,RESP3-main-1280-ai-settings,PASS,Responsive 1280x800 AI provider settings
+SS3-102,102_main_responsive_project-settings_1280x800.png,responsive_project-settings,/project-settings,1280x800,RESP3-main-1280-project-settings,PASS,Responsive 1280x800 Project settings
+SS3-103,103_main_responsive_verification-view-completeness_1280x800.png,responsive_verification-view-completeness,/verification?view=completeness,1280x800,RESP3-main-1280-verification-view-completeness,PASS,Responsive 1280x800 Hardware completeness
+SS3-104,104_main_responsive_final-engineering-package_1280x800.png,responsive_final-engineering-package,/final-engineering-package,1280x800,RESP3-main-1280-final-engineering-package,PASS,Responsive 1280x800 Final engineering package
+SS3-105,105_main_responsive_reference-architectures_1440x900.png,responsive_reference-architectures,/reference-architectures,1440x900,RESP3-main-1440-reference-architectures,PASS,Responsive 1440x900 Reference architectures
+SS3-106,106_main_responsive_dashboard_1920x1080.png,responsive_dashboard,/,1920x1080,RESP3-main-1920-dashboard,PASS,Responsive 1920x1080 Project dashboard
+SS3-107,107_main_responsive_requirements_1920x1080.png,responsive_requirements,/requirements,1920x1080,RESP3-main-1920-requirements,PASS,Responsive 1920x1080 Product requirements
+SS3-108,108_main_responsive_engineering-requirements_1920x1080.png,responsive_engineering-requirements,/engineering-requirements,1920x1080,RESP3-main-1920-engineering-requirements,PASS,Responsive 1920x1080 Engineering requirements
+SS3-109,109_main_responsive_reference-architectures_1920x1080.png,responsive_reference-architectures,/reference-architectures,1920x1080,RESP3-main-1920-reference-architectures,PASS,Responsive 1920x1080 Reference architectures
+SS3-110,110_main_responsive_architecture-comparison_1920x1080.png,responsive_architecture-comparison,/architecture-comparison,1920x1080,RESP3-main-1920-architecture-comparison,PASS,Responsive 1920x1080 Architecture comparison
+SS3-111,111_main_responsive_functional-blocks_1920x1080.png,responsive_functional-blocks,/functional-blocks,1920x1080,RESP3-main-1920-functional-blocks,PASS,Responsive 1920x1080 Functional blocks
+SS3-112,112_main_responsive_power-architecture_1920x1080.png,responsive_power-architecture,/power-architecture,1920x1080,RESP3-main-1920-power-architecture,PASS,Responsive 1920x1080 Power architecture
+SS3-113,113_main_responsive_components_1920x1080.png,responsive_components,/components,1920x1080,RESP3-main-1920-components,PASS,Responsive 1920x1080 Component recommendations
+SS3-114,114_main_responsive_component-selection_1920x1080.png,responsive_component-selection,/component-selection,1920x1080,RESP3-main-1920-component-selection,PASS,Responsive 1920x1080 Human component selection
+SS3-115,115_main_responsive_verification_1920x1080.png,responsive_verification,/verification,1920x1080,RESP3-main-1920-verification,PASS,Responsive 1920x1080 Engineering verification
+SS3-116,116_main_responsive_traceability_1920x1080.png,responsive_traceability,/traceability,1920x1080,RESP3-main-1920-traceability,PASS,Responsive 1920x1080 Engineering traceability
+SS3-117,117_main_responsive_system-diagram_1920x1080.png,responsive_system-diagram,/system-diagram,1920x1080,RESP3-main-1920-system-diagram,PASS,Responsive 1920x1080 System architecture diagram
+SS3-118,118_main_responsive_ai-settings_1920x1080.png,responsive_ai-settings,/ai-settings,1920x1080,RESP3-main-1920-ai-settings,PASS,Responsive 1920x1080 AI provider settings
+SS3-119,119_main_responsive_project-settings_1920x1080.png,responsive_project-settings,/project-settings,1920x1080,RESP3-main-1920-project-settings,PASS,Responsive 1920x1080 Project settings
+SS3-120,120_main_responsive_verification-view-completeness_1920x1080.png,responsive_verification-view-completeness,/verification?view=completeness,1920x1080,RESP3-main-1920-verification-view-completeness,PASS,Responsive 1920x1080 Hardware completeness
+SS3-121,121_main_responsive_final-engineering-package_1920x1080.png,responsive_final-engineering-package,/final-engineering-package,1920x1080,RESP3-main-1920-final-engineering-package,PASS,Responsive 1920x1080 Final engineering package
+SS3-122,122_main_def008_390_tab1_390x844.png,def008_390_tab1,/reference-architectures,390x844,UI3-main-DEF008-TAB1,PASS,Reference Architectures 390px tab 1
+SS3-123,123_main_def008_390_tab2_390x844.png,def008_390_tab2,/reference-architectures,390x844,UI3-main-DEF008-TAB2,PASS,Reference Architectures 390px tab 2
+SS3-124,124_main_def008_390_tab3_390x844.png,def008_390_tab3,/reference-architectures,390x844,UI3-main-DEF008-TAB3,PASS,Reference Architectures 390px tab 3
+SS3-125,125_main_def008_390_tab4_390x844.png,def008_390_tab4,/reference-architectures,390x844,UI3-main-DEF008-TAB4,PASS,Reference Architectures 390px tab 4
+SS3-126,126_def007_01_current_plus_stale_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-01,PASS,Stale approved SYSTEM_OVERVIEW + newly generated current overview
+SS3-127,127_def007_03_shuffled_reverse_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-03,PASS,Workspace response order intercepted: reverse
+SS3-128,128_def007_03_shuffled_stale_last_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-03,PASS,Workspace response order intercepted: stale_last
+SS3-129,129_def007_03_shuffled_stale_first_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-03,PASS,Workspace response order intercepted: stale_first
+SS3-130,130_def007_04_two_current_newest_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-04,FAIL,Two current overviews; newest expected
+SS3-131,131_def007_05_same_second_tie_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-05,FAIL,Four overviews generated back-to-back; last generated expected
+SS3-132,132_def007_06_no_current_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-06,PASS,FUNCTIONAL_ARCHITECTURE: only stale diagrams exist
+SS3-133,133_def007r2_01_current_plus_stale_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-01,PASS,Stale approved SYSTEM_OVERVIEW + newly generated current overview
+SS3-134,134_def007r2_03_shuffled_reverse_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-03,PASS,Workspace response order intercepted: reverse
+SS3-135,135_def007r2_03_shuffled_stale_last_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-03,PASS,Workspace response order intercepted: stale_last
+SS3-136,136_def007r2_03_shuffled_stale_first_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-03,PASS,Workspace response order intercepted: stale_first
+SS3-137,137_def007r2_04_two_current_newest_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-04,PASS,Two current overviews; newest expected
+SS3-138,138_def007r2_05_same_second_tie_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-05,PASS,Four overviews generated back-to-back; last generated expected
+SS3-139,139_def007r2_06_no_current_1440x900.png,System Diagram,/system-diagram,1440x900,QA3-DEF007-06,PASS,FUNCTIONAL_ARCHITECTURE: only stale diagrams exist
+SS3-140,140_final_startup_project_selected_1440x900.png,startup_project_selected,/,1440x900,UI3-final-START,PASS,final: startup_project_selected
+SS3-141,141_final_dashboard_1440x900.png,dashboard,/,1440x900,UI3-final-01,PASS,Project dashboard (populated QA3 project)
+SS3-142,142_final_requirements_1440x900.png,requirements,/requirements,1440x900,UI3-final-02,PASS,Product requirements (populated QA3 project)
+SS3-143,143_final_engineering-requirements_1440x900.png,engineering-requirements,/engineering-requirements,1440x900,UI3-final-03,PASS,Engineering requirements (populated QA3 project)
+SS3-144,144_final_reference-architectures_1440x900.png,reference-architectures,/reference-architectures,1440x900,UI3-final-04,PASS,Reference architectures (populated QA3 project)
+SS3-145,145_final_reference-architectures__tab-Sources-1_1440x900.png,reference-architectures__tab-Sources-1,/reference-architectures,1440x900,UI3-final-04-T1,PASS,Reference architectures — tab Sources 1
+SS3-146,146_final_reference-architectures__tab-Evidence-5_1440x900.png,reference-architectures__tab-Evidence-5,/reference-architectures,1440x900,UI3-final-04-T2,PASS,Reference architectures — tab Evidence 5
+SS3-147,147_final_reference-architectures__tab-Coverage_1440x900.png,reference-architectures__tab-Coverage,/reference-architectures,1440x900,UI3-final-04-T3,PASS,Reference architectures — tab Coverage
+SS3-148,148_final_reference-architectures__tab-Architectures-1_1440x900.png,reference-architectures__tab-Architectures-1,/reference-architectures,1440x900,UI3-final-04-T4,PASS,Reference architectures — tab Architectures 1
+SS3-149,149_final_reference-architectures__tab-History_1440x900.png,reference-architectures__tab-History,/reference-architectures,1440x900,UI3-final-04-T5,PASS,Reference architectures — tab History
+SS3-150,150_final_architecture-comparison_1440x900.png,architecture-comparison,/architecture-comparison,1440x900,UI3-final-05,PASS,Architecture comparison (populated QA3 project)
+SS3-151,151_final_architecture-comparison__tab-Candidates_1440x900.png,architecture-comparison__tab-Candidates,/architecture-comparison,1440x900,UI3-final-05-T1,PASS,Architecture comparison — tab Candidates
+SS3-152,152_final_architecture-comparison__tab-Coverage_1440x900.png,architecture-comparison__tab-Coverage,/architecture-comparison,1440x900,UI3-final-05-T2,PASS,Architecture comparison — tab Coverage
+SS3-153,153_final_architecture-comparison__tab-Decision-matrix_1440x900.png,architecture-comparison__tab-Decision-matrix,/architecture-comparison,1440x900,UI3-final-05-T3,PASS,Architecture comparison — tab Decision matrix
+SS3-154,154_final_architecture-comparison__tab-Criteria_1440x900.png,architecture-comparison__tab-Criteria,/architecture-comparison,1440x900,UI3-final-05-T4,PASS,Architecture comparison — tab Criteria
+SS3-155,155_final_architecture-comparison__tab-Risks_1440x900.png,architecture-comparison__tab-Risks,/architecture-comparison,1440x900,UI3-final-05-T5,PASS,Architecture comparison — tab Risks
+SS3-156,156_final_architecture-comparison__tab-AI-recommendation_1440x900.png,architecture-comparison__tab-AI-recommendation,/architecture-comparison,1440x900,UI3-final-05-T6,PASS,Architecture comparison — tab AI recommendation
+SS3-157,157_final_architecture-comparison__tab-Selection-history_1440x900.png,architecture-comparison__tab-Selection-history,/architecture-comparison,1440x900,UI3-final-05-T7,PASS,Architecture comparison — tab Selection history
+SS3-158,158_final_functional-blocks_1440x900.png,functional-blocks,/functional-blocks,1440x900,UI3-final-06,PASS,Functional blocks (populated QA3 project)
+SS3-159,159_final_functional-blocks__tab-Overview_1440x900.png,functional-blocks__tab-Overview,/functional-blocks,1440x900,UI3-final-06-T1,PASS,Functional blocks — tab Overview
+SS3-160,160_final_functional-blocks__tab-Diagram_1440x900.png,functional-blocks__tab-Diagram,/functional-blocks,1440x900,UI3-final-06-T2,PASS,Functional blocks — tab Diagram
+SS3-161,161_final_functional-blocks__tab-Blocks_1440x900.png,functional-blocks__tab-Blocks,/functional-blocks,1440x900,UI3-final-06-T3,PASS,Functional blocks — tab Blocks
+SS3-162,162_final_functional-blocks__tab-Dependencies_1440x900.png,functional-blocks__tab-Dependencies,/functional-blocks,1440x900,UI3-final-06-T4,PASS,Functional blocks — tab Dependencies
+SS3-163,163_final_functional-blocks__tab-Interfaces_1440x900.png,functional-blocks__tab-Interfaces,/functional-blocks,1440x900,UI3-final-06-T5,PASS,Functional blocks — tab Interfaces
+SS3-164,164_final_functional-blocks__tab-Requirement-allocation_1440x900.png,functional-blocks__tab-Requirement-allocation,/functional-blocks,1440x900,UI3-final-06-T6,PASS,Functional blocks — tab Requirement allocation
+SS3-165,165_final_functional-blocks__tab-Missing-functions_1440x900.png,functional-blocks__tab-Missing-functions,/functional-blocks,1440x900,UI3-final-06-T7,PASS,Functional blocks — tab Missing functions
+SS3-166,166_final_functional-blocks__tab-Engineering-issues_1440x900.png,functional-blocks__tab-Engineering-issues,/functional-blocks,1440x900,UI3-final-06-T8,PASS,Functional blocks — tab Engineering issues
+SS3-167,167_final_functional-blocks__tab-Human-review_1440x900.png,functional-blocks__tab-Human-review,/functional-blocks,1440x900,UI3-final-06-T9,PASS,Functional blocks — tab Human review
+SS3-168,168_final_functional-blocks__tab-Baseline-history_1440x900.png,functional-blocks__tab-Baseline-history,/functional-blocks,1440x900,UI3-final-06-T10,PASS,Functional blocks — tab Baseline history
+SS3-169,169_final_power-architecture_1440x900.png,power-architecture,/power-architecture,1440x900,UI3-final-07,PASS,Power architecture (populated QA3 project)
+SS3-170,170_final_components_1440x900.png,components,/components,1440x900,UI3-final-08,PASS,Component recommendations (populated QA3 project)
+SS3-171,171_final_component-selection_1440x900.png,component-selection,/component-selection,1440x900,UI3-final-09,PASS,Human component selection (populated QA3 project)
+SS3-172,172_final_verification_1440x900.png,verification,/verification,1440x900,UI3-final-10,PASS,Engineering verification (populated QA3 project)
+SS3-173,173_final_verification__tab-Requirement-Verification_1440x900.png,verification__tab-Requirement-Verification,/verification,1440x900,UI3-final-10-T1,PASS,Engineering verification — tab Requirement Verification
+SS3-174,174_final_verification__tab-Hardware-Completeness_1440x900.png,verification__tab-Hardware-Completeness,/verification,1440x900,UI3-final-10-T2,PASS,Engineering verification — tab Hardware Completeness
+SS3-175,175_final_traceability_1440x900.png,traceability,/traceability,1440x900,UI3-final-11,PASS,Engineering traceability (populated QA3 project)
+SS3-176,176_final_system-diagram_1440x900.png,system-diagram,/system-diagram,1440x900,UI3-final-12,PASS,System architecture diagram (populated QA3 project)
+SS3-177,177_final_ai-settings_1440x900.png,ai-settings,/ai-settings,1440x900,UI3-final-13,PASS,AI provider settings (populated QA3 project)
+SS3-178,178_final_project-settings_1440x900.png,project-settings,/project-settings,1440x900,UI3-final-14,PASS,Project settings (populated QA3 project)
+SS3-179,179_final_verification-view-completeness_1440x900.png,verification-view-completeness,/verification?view=completeness,1440x900,UI3-final-15,PASS,Hardware completeness (populated QA3 project)
+SS3-180,180_final_verification-view-completeness__tab-Requirement-Verification_1440x900.png,verification-view-completeness__tab-Requirement-Verification,/verification?view=completeness,1440x900,UI3-final-15-T1,PASS,Hardware completeness — tab Requirement Verification
+SS3-181,181_final_verification-view-completeness__tab-Hardware-Completeness_1440x900.png,verification-view-completeness__tab-Hardware-Completeness,/verification?view=completeness,1440x900,UI3-final-15-T2,PASS,Hardware completeness — tab Hardware Completeness
+SS3-182,182_final_final-engineering-package_1440x900.png,final-engineering-package,/final-engineering-package,1440x900,UI3-final-16,PASS,Final engineering package (populated QA3 project)
+SS3-183,183_final_diagram_SYSTEM_OVERVIEW_1440x900.png,diagram_SYSTEM_OVERVIEW,/system-diagram,1440x900,UI3-final-DIAG-SYSTEM_OVERVIEW,PASS,System diagram SYSTEM_OVERVIEW: 15 nodes / 18 edges
+SS3-184,184_final_diagram_SYSTEM_OVERVIEW_node_inspector_1440x900.png,diagram_SYSTEM_OVERVIEW_node_inspector,/system-diagram,1440x900,UI3-final-DIAG-SYSTEM_OVERVIEW-NODE,PASS,Node inspector SYSTEM_OVERVIEW
+SS3-185,185_final_diagram_FUNCTIONAL_ARCHITECTURE_1440x900.png,diagram_FUNCTIONAL_ARCHITECTURE,/system-diagram,1440x900,UI3-final-DIAG-FUNCTIONAL_ARCHITECTURE,PASS,System diagram FUNCTIONAL_ARCHITECTURE: 10 nodes / 8 edges
+SS3-186,186_final_diagram_FUNCTIONAL_ARCHITECTURE_node_inspector_1440x900.png,diagram_FUNCTIONAL_ARCHITECTURE_node_inspector,/system-diagram,1440x900,UI3-final-DIAG-FUNCTIONAL_ARCHITECTURE-NODE,PASS,Node inspector FUNCTIONAL_ARCHITECTURE
+SS3-187,187_final_diagram_COMPONENT_ARCHITECTURE_1440x900.png,diagram_COMPONENT_ARCHITECTURE,/system-diagram,1440x900,UI3-final-DIAG-COMPONENT_ARCHITECTURE,PASS,System diagram COMPONENT_ARCHITECTURE: 13 nodes / 7 edges
+SS3-188,188_final_diagram_COMPONENT_ARCHITECTURE_node_inspector_1440x900.png,diagram_COMPONENT_ARCHITECTURE_node_inspector,/system-diagram,1440x900,UI3-final-DIAG-COMPONENT_ARCHITECTURE-NODE,PASS,Node inspector COMPONENT_ARCHITECTURE
+SS3-189,189_final_diagram_POWER_DISTRIBUTION_1440x900.png,diagram_POWER_DISTRIBUTION,/system-diagram,1440x900,UI3-final-DIAG-POWER_DISTRIBUTION,PASS,System diagram POWER_DISTRIBUTION: 4 nodes / 3 edges
+SS3-190,190_final_diagram_POWER_DISTRIBUTION_node_inspector_1440x900.png,diagram_POWER_DISTRIBUTION_node_inspector,/system-diagram,1440x900,UI3-final-DIAG-POWER_DISTRIBUTION-NODE,PASS,Node inspector POWER_DISTRIBUTION
+SS3-191,191_final_diagram_INTERFACE_ARCHITECTURE_1440x900.png,diagram_INTERFACE_ARCHITECTURE,/system-diagram,1440x900,UI3-final-DIAG-INTERFACE_ARCHITECTURE,PASS,System diagram INTERFACE_ARCHITECTURE: 10 nodes / 7 edges
+SS3-192,192_final_diagram_INTERFACE_ARCHITECTURE_node_inspector_1440x900.png,diagram_INTERFACE_ARCHITECTURE_node_inspector,/system-diagram,1440x900,UI3-final-DIAG-INTERFACE_ARCHITECTURE-NODE,PASS,Node inspector INTERFACE_ARCHITECTURE
+SS3-193,193_final_engineering-requirements_dialog_1440x900.png,engineering-requirements_dialog,/engineering-requirements,1440x900,UI3-final-DIALOG-engineering-requirements,PASS,Dialog/form opened on /engineering-requirements
+SS3-194,194_final_functional-blocks_dialog_1440x900.png,functional-blocks_dialog,/functional-blocks,1440x900,UI3-final-DIALOG-functional-blocks,PASS,Dialog/form opened on /functional-blocks
+SS3-195,195_final_power-architecture_dialog_1440x900.png,power-architecture_dialog,/power-architecture,1440x900,UI3-final-DIALOG-power-architecture,PASS,Dialog/form opened on /power-architecture
+SS3-196,196_final_component-selection_dialog_1440x900.png,component-selection_dialog,/component-selection,1440x900,UI3-final-DIALOG-component-selection,PASS,Dialog/form opened on /component-selection
+SS3-197,197_final_completeness_dashboard_metrics_1440x900.png,completeness_dashboard_metrics,/verification?view=completeness,1440x900,UI3-final-DEF004,PASS,Completeness dashboard: unallocated required blocks metric and explanatory note
+SS3-198,198_final_comparison_matrix_1440x900.png,comparison_matrix,/architecture-comparison,1440x900,UI3-final-DEF005,PASS,Architecture comparison matrix incl. mandatory gap text
+SS3-199,199_final_ai_settings_initial_1440x900.png,ai_settings_initial,/ai-settings,1440x900,UI3-final-SEC-AI,PASS,AI settings before save (no key)
+SS3-200,200_final_ai_settings_after_save_1440x900.png,ai_settings_after_save,/ai-settings,1440x900,UI3-final-SEC-AI,PASS,AI settings after saving dummy key (key must not be visible)
+SS3-201,201_final_responsive_dashboard_390x844.png,responsive_dashboard,/,390x844,RESP3-final-390-dashboard,PASS,Responsive 390x844 Project dashboard
+SS3-202,202_final_responsive_requirements_390x844.png,responsive_requirements,/requirements,390x844,RESP3-final-390-requirements,PASS,Responsive 390x844 Product requirements
+SS3-203,203_final_responsive_engineering-requirements_390x844.png,responsive_engineering-requirements,/engineering-requirements,390x844,RESP3-final-390-engineering-requirements,PASS,Responsive 390x844 Engineering requirements
+SS3-204,204_final_responsive_reference-architectures_390x844.png,responsive_reference-architectures,/reference-architectures,390x844,RESP3-final-390-reference-architectures,PASS,Responsive 390x844 Reference architectures
+SS3-205,205_final_responsive_architecture-comparison_390x844.png,responsive_architecture-comparison,/architecture-comparison,390x844,RESP3-final-390-architecture-comparison,PASS,Responsive 390x844 Architecture comparison
+SS3-206,206_final_responsive_functional-blocks_390x844.png,responsive_functional-blocks,/functional-blocks,390x844,RESP3-final-390-functional-blocks,PASS,Responsive 390x844 Functional blocks
+SS3-207,207_final_responsive_power-architecture_390x844.png,responsive_power-architecture,/power-architecture,390x844,RESP3-final-390-power-architecture,PASS,Responsive 390x844 Power architecture
+SS3-208,208_final_responsive_components_390x844.png,responsive_components,/components,390x844,RESP3-final-390-components,PASS,Responsive 390x844 Component recommendations
+SS3-209,209_final_responsive_component-selection_390x844.png,responsive_component-selection,/component-selection,390x844,RESP3-final-390-component-selection,PASS,Responsive 390x844 Human component selection
+SS3-210,210_final_responsive_verification_390x844.png,responsive_verification,/verification,390x844,RESP3-final-390-verification,PASS,Responsive 390x844 Engineering verification
+SS3-211,211_final_responsive_traceability_390x844.png,responsive_traceability,/traceability,390x844,RESP3-final-390-traceability,PASS,Responsive 390x844 Engineering traceability
+SS3-212,212_final_responsive_system-diagram_390x844.png,responsive_system-diagram,/system-diagram,390x844,RESP3-final-390-system-diagram,PASS,Responsive 390x844 System architecture diagram
+SS3-213,213_final_responsive_ai-settings_390x844.png,responsive_ai-settings,/ai-settings,390x844,RESP3-final-390-ai-settings,PASS,Responsive 390x844 AI provider settings
+SS3-214,214_final_responsive_project-settings_390x844.png,responsive_project-settings,/project-settings,390x844,RESP3-final-390-project-settings,PASS,Responsive 390x844 Project settings
+SS3-215,215_final_responsive_verification-view-completeness_390x844.png,responsive_verification-view-completeness,/verification?view=completeness,390x844,RESP3-final-390-verification-view-completeness,PASS,Responsive 390x844 Hardware completeness
+SS3-216,216_final_responsive_final-engineering-package_390x844.png,responsive_final-engineering-package,/final-engineering-package,390x844,RESP3-final-390-final-engineering-package,PASS,Responsive 390x844 Final engineering package
+SS3-217,217_final_responsive_dashboard_768x1024.png,responsive_dashboard,/,768x1024,RESP3-final-768-dashboard,PASS,Responsive 768x1024 Project dashboard
+SS3-218,218_final_responsive_requirements_768x1024.png,responsive_requirements,/requirements,768x1024,RESP3-final-768-requirements,PASS,Responsive 768x1024 Product requirements
+SS3-219,219_final_responsive_engineering-requirements_768x1024.png,responsive_engineering-requirements,/engineering-requirements,768x1024,RESP3-final-768-engineering-requirements,PASS,Responsive 768x1024 Engineering requirements
+SS3-220,220_final_responsive_reference-architectures_768x1024.png,responsive_reference-architectures,/reference-architectures,768x1024,RESP3-final-768-reference-architectures,PASS,Responsive 768x1024 Reference architectures
+SS3-221,221_final_responsive_architecture-comparison_768x1024.png,responsive_architecture-comparison,/architecture-comparison,768x1024,RESP3-final-768-architecture-comparison,PASS,Responsive 768x1024 Architecture comparison
+SS3-222,222_final_responsive_functional-blocks_768x1024.png,responsive_functional-blocks,/functional-blocks,768x1024,RESP3-final-768-functional-blocks,PASS,Responsive 768x1024 Functional blocks
+SS3-223,223_final_responsive_power-architecture_768x1024.png,responsive_power-architecture,/power-architecture,768x1024,RESP3-final-768-power-architecture,PASS,Responsive 768x1024 Power architecture
+SS3-224,224_final_responsive_components_768x1024.png,responsive_components,/components,768x1024,RESP3-final-768-components,PASS,Responsive 768x1024 Component recommendations
+SS3-225,225_final_responsive_component-selection_768x1024.png,responsive_component-selection,/component-selection,768x1024,RESP3-final-768-component-selection,PASS,Responsive 768x1024 Human component selection
+SS3-226,226_final_responsive_verification_768x1024.png,responsive_verification,/verification,768x1024,RESP3-final-768-verification,PASS,Responsive 768x1024 Engineering verification
+SS3-227,227_final_responsive_traceability_768x1024.png,responsive_traceability,/traceability,768x1024,RESP3-final-768-traceability,PASS,Responsive 768x1024 Engineering traceability
+SS3-228,228_final_responsive_system-diagram_768x1024.png,responsive_system-diagram,/system-diagram,768x1024,RESP3-final-768-system-diagram,PASS,Responsive 768x1024 System architecture diagram
+SS3-229,229_final_responsive_ai-settings_768x1024.png,responsive_ai-settings,/ai-settings,768x1024,RESP3-final-768-ai-settings,PASS,Responsive 768x1024 AI provider settings
+SS3-230,230_final_responsive_project-settings_768x1024.png,responsive_project-settings,/project-settings,768x1024,RESP3-final-768-project-settings,PASS,Responsive 768x1024 Project settings
+SS3-231,231_final_responsive_verification-view-completeness_768x1024.png,responsive_verification-view-completeness,/verification?view=completeness,768x1024,RESP3-final-768-verification-view-completeness,PASS,Responsive 768x1024 Hardware completeness
+SS3-232,232_final_responsive_final-engineering-package_768x1024.png,responsive_final-engineering-package,/final-engineering-package,768x1024,RESP3-final-768-final-engineering-package,PASS,Responsive 768x1024 Final engineering package
+SS3-233,233_final_responsive_dashboard_1280x800.png,responsive_dashboard,/,1280x800,RESP3-final-1280-dashboard,PASS,Responsive 1280x800 Project dashboard
+SS3-234,234_final_responsive_requirements_1280x800.png,responsive_requirements,/requirements,1280x800,RESP3-final-1280-requirements,PASS,Responsive 1280x800 Product requirements
+SS3-235,235_final_responsive_engineering-requirements_1280x800.png,responsive_engineering-requirements,/engineering-requirements,1280x800,RESP3-final-1280-engineering-requirements,PASS,Responsive 1280x800 Engineering requirements
+SS3-236,236_final_responsive_reference-architectures_1280x800.png,responsive_reference-architectures,/reference-architectures,1280x800,RESP3-final-1280-reference-architectures,PASS,Responsive 1280x800 Reference architectures
+SS3-237,237_final_responsive_architecture-comparison_1280x800.png,responsive_architecture-comparison,/architecture-comparison,1280x800,RESP3-final-1280-architecture-comparison,PASS,Responsive 1280x800 Architecture comparison
+SS3-238,238_final_responsive_functional-blocks_1280x800.png,responsive_functional-blocks,/functional-blocks,1280x800,RESP3-final-1280-functional-blocks,PASS,Responsive 1280x800 Functional blocks
+SS3-239,239_final_responsive_power-architecture_1280x800.png,responsive_power-architecture,/power-architecture,1280x800,RESP3-final-1280-power-architecture,PASS,Responsive 1280x800 Power architecture
+SS3-240,240_final_responsive_components_1280x800.png,responsive_components,/components,1280x800,RESP3-final-1280-components,FAIL,Responsive 1280x800 Component recommendations
+SS3-241,241_final_responsive_component-selection_1280x800.png,responsive_component-selection,/component-selection,1280x800,RESP3-final-1280-component-selection,PASS,Responsive 1280x800 Human component selection
+SS3-242,242_final_responsive_verification_1280x800.png,responsive_verification,/verification,1280x800,RESP3-final-1280-verification,PASS,Responsive 1280x800 Engineering verification
+SS3-243,243_final_responsive_traceability_1280x800.png,responsive_traceability,/traceability,1280x800,RESP3-final-1280-traceability,PASS,Responsive 1280x800 Engineering traceability
+SS3-244,244_final_responsive_system-diagram_1280x800.png,responsive_system-diagram,/system-diagram,1280x800,RESP3-final-1280-system-diagram,PASS,Responsive 1280x800 System architecture diagram
+SS3-245,245_final_responsive_ai-settings_1280x800.png,responsive_ai-settings,/ai-settings,1280x800,RESP3-final-1280-ai-settings,PASS,Responsive 1280x800 AI provider settings
+SS3-246,246_final_responsive_project-settings_1280x800.png,responsive_project-settings,/project-settings,1280x800,RESP3-final-1280-project-settings,PASS,Responsive 1280x800 Project settings
+SS3-247,247_final_responsive_verification-view-completeness_1280x800.png,responsive_verification-view-completeness,/verification?view=completeness,1280x800,RESP3-final-1280-verification-view-completeness,PASS,Responsive 1280x800 Hardware completeness
+SS3-248,248_final_responsive_final-engineering-package_1280x800.png,responsive_final-engineering-package,/final-engineering-package,1280x800,RESP3-final-1280-final-engineering-package,PASS,Responsive 1280x800 Final engineering package
+SS3-249,249_final_responsive_reference-architectures_1440x900.png,responsive_reference-architectures,/reference-architectures,1440x900,RESP3-final-1440-reference-architectures,PASS,Responsive 1440x900 Reference architectures
+SS3-250,250_final_responsive_dashboard_1920x1080.png,responsive_dashboard,/,1920x1080,RESP3-final-1920-dashboard,PASS,Responsive 1920x1080 Project dashboard
+SS3-251,251_final_responsive_requirements_1920x1080.png,responsive_requirements,/requirements,1920x1080,RESP3-final-1920-requirements,PASS,Responsive 1920x1080 Product requirements
+SS3-252,252_final_responsive_engineering-requirements_1920x1080.png,responsive_engineering-requirements,/engineering-requirements,1920x1080,RESP3-final-1920-engineering-requirements,PASS,Responsive 1920x1080 Engineering requirements
+SS3-253,253_final_responsive_reference-architectures_1920x1080.png,responsive_reference-architectures,/reference-architectures,1920x1080,RESP3-final-1920-reference-architectures,PASS,Responsive 1920x1080 Reference architectures
+SS3-254,254_final_responsive_architecture-comparison_1920x1080.png,responsive_architecture-comparison,/architecture-comparison,1920x1080,RESP3-final-1920-architecture-comparison,PASS,Responsive 1920x1080 Architecture comparison
+SS3-255,255_final_responsive_functional-blocks_1920x1080.png,responsive_functional-blocks,/functional-blocks,1920x1080,RESP3-final-1920-functional-blocks,PASS,Responsive 1920x1080 Functional blocks
+SS3-256,256_final_responsive_power-architecture_1920x1080.png,responsive_power-architecture,/power-architecture,1920x1080,RESP3-final-1920-power-architecture,PASS,Responsive 1920x1080 Power architecture
+SS3-257,257_final_responsive_components_1920x1080.png,responsive_components,/components,1920x1080,RESP3-final-1920-components,PASS,Responsive 1920x1080 Component recommendations
+SS3-258,258_final_responsive_component-selection_1920x1080.png,responsive_component-selection,/component-selection,1920x1080,RESP3-final-1920-component-selection,PASS,Responsive 1920x1080 Human component selection
+SS3-259,259_final_responsive_verification_1920x1080.png,responsive_verification,/verification,1920x1080,RESP3-final-1920-verification,PASS,Responsive 1920x1080 Engineering verification
+SS3-260,260_final_responsive_traceability_1920x1080.png,responsive_traceability,/traceability,1920x1080,RESP3-final-1920-traceability,PASS,Responsive 1920x1080 Engineering traceability
+SS3-261,261_final_responsive_system-diagram_1920x1080.png,responsive_system-diagram,/system-diagram,1920x1080,RESP3-final-1920-system-diagram,PASS,Responsive 1920x1080 System architecture diagram
+SS3-262,262_final_responsive_ai-settings_1920x1080.png,responsive_ai-settings,/ai-settings,1920x1080,RESP3-final-1920-ai-settings,PASS,Responsive 1920x1080 AI provider settings
+SS3-263,263_final_responsive_project-settings_1920x1080.png,responsive_project-settings,/project-settings,1920x1080,RESP3-final-1920-project-settings,PASS,Responsive 1920x1080 Project settings
+SS3-264,264_final_responsive_verification-view-completeness_1920x1080.png,responsive_verification-view-completeness,/verification?view=completeness,1920x1080,RESP3-final-1920-verification-view-completeness,PASS,Responsive 1920x1080 Hardware completeness
+SS3-265,265_final_responsive_final-engineering-package_1920x1080.png,responsive_final-engineering-package,/final-engineering-package,1920x1080,RESP3-final-1920-final-engineering-package,PASS,Responsive 1920x1080 Final engineering package
+SS3-266,266_final_def008_390_tab1_390x844.png,def008_390_tab1,/reference-architectures,390x844,UI3-final-DEF008-TAB1,PASS,Reference Architectures 390px tab 1
+SS3-267,267_final_def008_390_tab2_390x844.png,def008_390_tab2,/reference-architectures,390x844,UI3-final-DEF008-TAB2,PASS,Reference Architectures 390px tab 2
+SS3-268,268_final_def008_390_tab3_390x844.png,def008_390_tab3,/reference-architectures,390x844,UI3-final-DEF008-TAB3,PASS,Reference Architectures 390px tab 3
+SS3-269,269_final_def008_390_tab4_390x844.png,def008_390_tab4,/reference-architectures,390x844,UI3-final-DEF008-TAB4,PASS,Reference Architectures 390px tab 4

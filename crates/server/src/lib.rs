@@ -7,6 +7,7 @@ pub mod diagrams;
 pub mod error;
 pub mod functional;
 pub mod power;
+pub mod release;
 mod requirement_store;
 pub mod requirements;
 pub mod research;
@@ -40,6 +41,14 @@ pub const ALLOWED_ORIGINS: [&str; 4] = [
     "http://tauri.localhost",
 ];
 
+/// Optional desktop-only secure persistence; standalone behavior remains session-only.
+pub trait CredentialPersistence: Send + Sync {
+    fn save(&self, config: &ProviderConfig, key: &str) -> Result<(), &'static str>;
+    fn clear(&self) -> Result<(), &'static str> {
+        Err("Credential deletion unavailable")
+    }
+}
+
 struct ActiveProvider {
     config: ProviderConfig,
     provider: Arc<dyn AiProvider>,
@@ -49,9 +58,11 @@ struct ActiveProvider {
 #[derive(Clone)]
 pub struct AppState {
     store: ProjectStore,
+    credentials: Option<Arc<dyn CredentialPersistence>>,
     ai: Arc<RwLock<Option<ActiveProvider>>>,
     probe_slots: Arc<Semaphore>,
     analysis_slots: Arc<Semaphore>,
+    requirement_analysis_lock: Arc<tokio::sync::Mutex<()>>,
     verification_slots: Arc<Semaphore>,
     diagram_slots: Arc<Semaphore>,
     research: Arc<research::ResearchRuntime>,
@@ -61,13 +72,20 @@ impl AppState {
     pub fn new(store: ProjectStore) -> Self {
         Self {
             store,
+            credentials: None,
             ai: Arc::new(RwLock::new(None)),
             probe_slots: Arc::new(Semaphore::new(1)),
             analysis_slots: Arc::new(Semaphore::new(1)),
+            requirement_analysis_lock: Arc::new(tokio::sync::Mutex::new(())),
             verification_slots: Arc::new(Semaphore::new(1)),
             diagram_slots: Arc::new(Semaphore::new(1)),
             research: Arc::new(research::ResearchRuntime::default()),
         }
+    }
+
+    pub fn with_credentials(mut self, storage: Arc<dyn CredentialPersistence>) -> Self {
+        self.credentials = Some(storage);
+        self
     }
 
     pub fn with_provider(
@@ -107,7 +125,18 @@ impl AppState {
 
     async fn activate(&self, config: ProviderConfig, key: ApiKey) -> Result<(), ApiError> {
         let provider = build_provider(&config, key.clone())?;
-        *self.ai.write().await = Some(ActiveProvider {
+        let mut active = self.ai.write().await;
+        if let Some(storage) = &self.credentials {
+            key.store_with(|secret| storage.save(&config, secret))
+                .map_err(|_| {
+                    ApiError(
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        "CREDENTIAL_STORAGE_FAILED",
+                        "Secure credential storage is unavailable; settings were not saved".into(),
+                    )
+                })?;
+        }
+        *active = Some(ActiveProvider {
             config,
             provider,
             key: (!key.is_empty()).then_some(key),
@@ -149,7 +178,10 @@ pub fn app(state: AppState) -> Router {
         .route("/api/projects", get(list_projects).post(create_project))
         .route("/api/projects/{id}", get(get_project).patch(update_project))
         .route("/api/ai/providers", get(providers))
-        .route("/api/ai/config", get(get_config).put(set_config))
+        .route(
+            "/api/ai/config",
+            get(get_config).put(set_config).delete(clear_config),
+        )
         .route("/api/ai/usage", get(get_usage))
         .route("/api/ai/test", post(test_provider))
         .route(
@@ -385,7 +417,11 @@ async fn get_config(State(state): State<AppState>) -> Json<ConfigView> {
         configured: ai.is_some(),
         config: ai.as_ref().map(|v| v.config.clone()),
         has_api_key: ai.as_ref().is_some_and(|v| v.key.is_some()),
-        persistence: "session; restart restores PCB_CONFIG and PCB_AI_API_KEY",
+        persistence: if state.credentials.is_some() {
+            "OS credential store; restored on desktop restart"
+        } else {
+            "session; restart restores PCB_CONFIG and PCB_AI_API_KEY"
+        },
     })
 }
 
@@ -413,6 +449,22 @@ async fn set_config(
     Ok(get_config(State(state)).await)
 }
 
+async fn clear_config(State(state): State<AppState>) -> Result<Json<ConfigView>, ApiError> {
+    let mut active = state.ai.write().await;
+    if let Some(storage) = &state.credentials {
+        storage.clear().map_err(|_| {
+            ApiError(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "CREDENTIAL_STORAGE_FAILED",
+                "Could not remove saved credentials; unlock your OS credential store".into(),
+            )
+        })?;
+    }
+    *active = None;
+    drop(active);
+    Ok(get_config(State(state)).await)
+}
+
 async fn get_usage(State(state): State<AppState>) -> Json<Option<ai_providers::UsageTelemetry>> {
     Json(
         state
@@ -426,7 +478,8 @@ async fn get_usage(State(state): State<AppState>) -> Json<Option<ai_providers::U
 
 async fn test_provider(
     State(state): State<AppState>,
-) -> Result<Json<ai_providers::ConnectionTest>, ApiError> {
+    body: axum::body::Bytes,
+) -> Result<Json<ai_providers::ProbeResult>, ApiError> {
     let _permit = state.probe_slots.try_acquire().map_err(|_| {
         ApiError(
             StatusCode::TOO_MANY_REQUESTS,
@@ -446,5 +499,17 @@ async fn test_provider(
             "Configure an AI provider first".into(),
         ))?;
     // No config lock is held across network I/O. Test is for this configuration snapshot.
-    Ok(Json(provider.test_connection().await?))
+    #[derive(Default, Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct ProbeRequest {
+        #[serde(default)]
+        kind: ai_providers::ProbeKind,
+    }
+    let input: ProbeRequest = if body.is_empty() {
+        ProbeRequest::default()
+    } else {
+        serde_json::from_slice(&body)
+            .map_err(|_| ApiError::bad_request("Invalid connection test options"))?
+    };
+    Ok(Json(provider.diagnose(input.kind).await?))
 }

@@ -740,6 +740,28 @@ export function FunctionalWorkbench({ projectId }: { projectId: string }) {
           )}
         </Panel>
       )}
+      {(view === 'Engineering issues' || view === 'Baseline history') &&
+        !!w.issue_review_history?.length && (
+          <Panel title="Functional issue decision history">
+            <p>
+              Historical and changed-context decisions remain visible. They do not waive a current
+              issue unless its condition still matches.
+            </p>
+            {w.issue_review_history.map((decision, index) => (
+              <article className="research-card" key={`${decision.issue_id}-${index}`}>
+                <strong>
+                  {decision.issue_id} · {decision.status} · {decision.selection_id}
+                </strong>
+                <p>{decision.rationale}</p>
+                <p>
+                  {decision.applicable
+                    ? 'Applicable to the current condition'
+                    : 'Historical decision; current condition requires review'}
+                </p>
+              </article>
+            ))}
+          </Panel>
+        )}
       {view === 'Human review' && (
         <Panel title="Functional architecture review">
           <p>

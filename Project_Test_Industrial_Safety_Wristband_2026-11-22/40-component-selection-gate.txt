@@ -1,0 +1,184 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/component-selection
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 container (expanded) Secondary Actions: Collapse
+						24 summary 04. Component Engineering, Value: on
+							25 text 04. Component Engineering
+						26 link Component Recommendations, Value: tauri://localhost#/components
+						27 link Human Component Selection, Value: tauri://localhost#/component-selection
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 04. Component Engineering
+				43 text Human Component Selection
+				44 text 04. COMPONENT ENGINEERING
+				45 heading Human component selection, Value: 1
+					46 text Human component selection
+				47 text Engineer decisions are separate from AI recommendations.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 text Current selected architecture, functional/power baselines and reviewed Milestone 7 candidate baseline are required. 
+				54 link Review component candidates, Value: tauri://localhost#/components
+				55 text  · 
+				56 link Power Architecture, Value: tauri://localhost#/power-architecture
+				57 text · 
+				58 link Functional Blocks, Value: tauri://localhost#/functional-blocks
+				59 text AI RECOMMENDED ≠ ENGINEER SELECTED · SELECTED ≠ ELECTRICALLY VERIFIED · APPROVED BASELINE ≠ PRODUCTION-READY BOM
+				60 heading Component selection, Value: 2
+					61 text Component selection
+				62 button Compare Candidates
+				63 button (disabled) Validate Component Architecture
+				64 button (disabled) Approve Component Architecture
+				65 text Architecture UNKNOWN · Functional UNKNOWN · Power UNKNOWN · Candidates UNKNOWN
+				66 text Status: DRAFT · Current validation: Required
+				67 text Functional blocks
+				68 text 0
+				69 text Deterministic current inputs
+				70 text Implemented blocks
+				71 text 0
+				72 text Deterministic current inputs
+				73 text Partially implemented
+				74 text 0
+				75 text Deterministic current inputs
+				76 text Not implemented
+				77 text 0
+				78 text Deterministic current inputs
+				79 text Not verified
+				80 text 0
+				81 text Deterministic current inputs
+				82 text Selected component types
+				83 text 0
+				84 text Deterministic current inputs
+				85 text Physical components
+				86 text 0
+				87 text Deterministic current inputs
+				88 text Power review required
+				89 text 0
+				90 text Deterministic current inputs
+				91 text Critical issues
+				92 text 1
+				93 text Deterministic current inputs
+				94 heading Functional block allocation, Value: 2
+					95 text Functional block allocation
+				96 text Many-to-many allocation. One physical selection may implement several functions; channel coverage requires reviewed evidence.
+				97 button (disabled) Allocate component
+				98 table
+					99 row (selectable) BLOCK
+IMPLEMENTATION
+SELECTED COMPONENTS / QUANTITY
+ACTION
+				100 heading Selected components, Value: 2
+					101 text Selected components
+				102 text Quantity is counted once per active selection, independently of the number of functional allocations.
+				103 button (disabled) Select reviewed candidate
+				104 text No human component selections recorded.
+				105 table
+					106 row (selectable) SELECTION / MPN
+QUANTITY / ROLE
+FUNCTIONAL BLOCKS
+COMPATIBILITY / POWER
+DECISION
+ACTIONS
+				107 heading Allocation records, Value: 2
+					108 text Allocation records
+				109 button (disabled) Add allocation records
+				110 text No allocation records recorded.
+				111 heading Engineering decisions, Value: 2
+					112 text Engineering decisions
+				113 button (disabled) Add engineering decisions
+				114 text No engineering decisions recorded.
+				115 heading Alternative components, Value: 2
+					116 text Alternative components
+				117 button (disabled) Add alternative components
+				118 text No alternative components recorded.
+				119 heading Integration dependencies, Value: 2
+					120 text Integration dependencies
+				121 text Derived from approved functional interfaces/dependencies and explicit engineer implementation records. Interface names alone do not establish compatibility.
+				122 heading Dependency reviews, Value: 2
+					123 text Dependency reviews
+				124 button (disabled) Add dependency reviews
+				125 text No dependency reviews recorded.
+				126 heading Power impact assessment, Value: 2
+					127 text Power impact assessment
+				128 text Compares current reviewed component parameters and physical quantity with frozen power assumptions. No approved power record is changed.
+				129 heading Engineering issues, Value: 2
+					130 text Engineering issues
+				131 text Original deterministic results persist. Review status cannot erase FAIL; controlled exceptions preserve risk and corrective action.
+				132 text CRITICAL
+				133 text  · 
+				134 text MISSING_EVIDENCE
+				135 text  · 
+				136 text OPEN
+				137 text Current selected architecture, functional/power baselines and reviewed candidate baseline are required
+				138 text PREREQUISITES · · Blocks approval
+				139 heading Issue reviews, Value: 2
+					140 text Issue reviews
+				141 button (disabled) Add issue reviews
+				142 text No issue reviews recorded.
+				143 heading Engineering exceptions, Value: 2
+					144 text Engineering exceptions
+				145 button (disabled) Add engineering exceptions
+				146 text No engineering exceptions recorded.
+				147 heading AI selection review, Value: 2
+					148 text AI selection review
+				149 text Advisory only; cannot select, approve, modify power architecture or override failures.
+				150 heading Baseline history, Value: 2
+					151 text Baseline history
+				152 text Approved alternatives and unresolved issues remain frozen with each revision. These are engineering planning baselines, not production BOMs.
+				153 button Load audit history
+				154 container Related engineering workspaces
+					155 link Component Recommendations, Value: tauri://localhost#/components
+					156 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					157 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				158 text Local engineering services
+				159 text AI suggestions require evidence and engineer review.
+				160 button About & Acknowledgements
+		161 scroll bar (settable, float) 0
+	162 close button
+	163 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	164 minimize button
+	165 text PCB Architect AI
+166 menu bar
+	167 PCB Architect AI
+	168 File
+	169 Edit
+	170 View
+	171 Window
+	172 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/component-selection
