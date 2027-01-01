@@ -294,6 +294,9 @@ async fn component_ready_at(ai: bool, url: &str) -> (Fixture, Arc<AtomicUsize>) 
                 base_url: "http://127.0.0.1:1/v1".into(),
                 model: "COMPONENT-TEST-MOCK".into(),
                 structured_output: Default::default(),
+                api_mode: Default::default(),
+                request_timeout_seconds: 180,
+                test_max_output_tokens: 4096,
             },
             Arc::new(ComponentAi(mode.clone())),
         )
@@ -719,6 +722,9 @@ async fn ai_advice_is_closed_scoped_and_cannot_override_outcomes() {
             base_url: "http://127.0.0.1:1/v1".into(),
             model: "MOCK-VERIFICATION-NO-PAID-CALLS".into(),
             structured_output: Default::default(),
+            api_mode: Default::default(),
+            request_timeout_seconds: 180,
+            test_max_output_tokens: 4096,
         },
         Arc::new(VerificationAi(mode.clone())),
     ));

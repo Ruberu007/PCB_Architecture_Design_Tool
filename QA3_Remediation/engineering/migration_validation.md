@@ -1,0 +1,3 @@
+# Migration Validation
+
+Migration 0015 adds technical-context keys, power/functional review history and extraction record identities. Existing migrations 0001-0014 were not rewritten. A populated reconstructed-0014 disposable database and a production COPY upgraded through 0015 with no original-column row changes, integrity_check=ok and zero FK violations. Restart persistence was exercised. Production data and QA3 source evidence hashes remain unchanged. Legacy review decisions without a valid key require renewed review; the functional history panel preserves their rationale without applying them.

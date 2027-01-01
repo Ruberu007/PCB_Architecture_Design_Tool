@@ -1,0 +1,54 @@
+[
+  {
+    "package": "libsqlite3-sys 0.30.1",
+    "assessment": "OPEN_SECURITY_GATE",
+    "evidence": "Desktop resolved features include bundled. Advisory describes crafted local database and WAL file pair. User projects use SQLite; dependency remediation/revalidation is required.",
+    "advisory": "RUSTSEC-2026-0459"
+  },
+  {
+    "package": "glib 0.18.5",
+    "assessment": "OPEN_LINUX_SECURITY_GATE",
+    "evidence": "Transitive GTK/WebKit Linux dependency. Variant iterator unsoundness; no reachability proof excludes it.",
+    "advisory": "RUSTSEC-2024-0429"
+  },
+  {
+    "package": "zip 4.6.1",
+    "assessment": "NO_AFFECTED_APPLICATION_CALL_FOUND_IN_REVIEW",
+    "evidence": "Application source uses ZipWriter for package export. No ZipArchive/ZipStreamReader/extract calls found in crates/server/src. Extraction and AES advisories do not establish exploitable export behavior; tool/test uses require separate care."
+  },
+  {
+    "package": "rsa 0.9.10",
+    "assessment": "UNUSED_BACKEND_IN_FULL_METADATA_GRAPH",
+    "evidence": "Dependency parent is sqlx-mysql, whereas application config selects SQLite. Full metadata contains other backend dependencies; no application RSA usage found."
+  },
+  {
+    "package": "Vite/Vitest/tinypool/minimatch/zod",
+    "assessment": "DEVELOPMENT_TOOL_ADVISORIES_REQUIRE_REVIEW",
+    "evidence": "All npm advisory matches are marked dev-only in the lockfile. Packaged desktop embeds static frontend assets. Development/tooling exposure remains; no assumption that a package match proves exploitability.",
+    "lockfile_dev_flags": {
+      "@vitest/mocker": [
+        true
+      ],
+      "minimatch": [
+        true
+      ],
+      "tinypool": [
+        true
+      ],
+      "vite": [
+        true
+      ],
+      "vitest": [
+        true
+      ],
+      "zod": [
+        true
+      ]
+    }
+  },
+  {
+    "package": "chrono/proc-macro-error/rustybuzz/ttf-parser/zbus_names/zvariant/zvariant_derive",
+    "assessment": "MAINTENANCE_NOTICES",
+    "evidence": "OSV details mark these entries unmaintained; do not count maintenance notices as proven vulnerabilities."
+  }
+]

@@ -54,7 +54,9 @@ Config response:
 
 Before configuration, `configured` and `has_api_key` are false and `config` is null. Provider identifiers: `OPENAI`, `ANTHROPIC`, `GOOGLE_GEMINI`, `OPENROUTER`, `OLLAMA`, `OPENAI_COMPATIBLE`, `CUSTOM`.
 
-Test response is `{"connected":true,"message":"..."}` on success. POST needs no body. Failures use the error envelope below; a simultaneous test receives `429 TEST_IN_PROGRESS`. Test results refer to the configuration snapshot at the start of the request.
+`POST /api/ai/test` accepts `{"kind":"MODELS"}`, `{"kind":"TEXT"}` or `{"kind":"STRUCTURED"}`. Empty body/`{}` remains a plain-text probe for older clients. MODELS sends GET to the saved base URL plus `/models`; the other kinds POST to the explicitly selected protocol endpoint. See [complete diagnostic contract](provider-protocols.md).
+
+Upstream and semantic probe failures return HTTP 200 **from the application API** with `connected:false`, the actual upstream `status_code` (or null for no HTTP response), `method`, `request_url`, `response_body`, `body_truncated`, and `error_code`. This preserves upstream HTTP bodies in the settings UI without changing generic engineering error responses. Credential echoes are redacted; error bodies are capped at 16 KiB. Application errors such as unconfigured provider, malformed probe options and concurrent tests still use the local error envelope; a simultaneous probe receives `429 TEST_IN_PROGRESS`. Test results refer to the saved configuration snapshot at request start.
 
 ```json
 {"error":{"code":"PROVIDER_NOT_CONFIGURED","message":"Configure an AI provider first"}}

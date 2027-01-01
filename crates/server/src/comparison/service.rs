@@ -820,6 +820,13 @@ impl ArchitectureSelectionService {
                 sqlx::query(&format!("UPDATE {table} SET selection_id=?, revision=revision+1, status=CASE WHEN status='APPROVED' THEN 'PENDING_REVIEW' ELSE status END WHERE project_id=? AND selection_id=?"))
                     .bind(&sid).bind(p.to_string()).bind(&old.id).execute(&mut *tx).await?;
             }
+            for issue in &w.issues {
+                let fp = fs::issue_fingerprint(issue, w);
+                sqlx::query("INSERT INTO functional_issue_review_history(project_id,issue_id,selection_id,snapshot) SELECT project_id,id,selection_id,json_object('status',status,'rationale',rationale,'issue_fingerprint',issue_fingerprint,'revision',revision) FROM functional_issue_reviews WHERE project_id=? AND id=? AND selection_id=? AND issue_fingerprint=?")
+                    .bind(p.to_string()).bind(&issue.id).bind(&old.id).bind(&fp).execute(&mut *tx).await?;
+                sqlx::query("UPDATE functional_issue_reviews SET selection_id=?,revision=revision+1 WHERE project_id=? AND id=? AND selection_id=? AND issue_fingerprint=?")
+                    .bind(&sid).bind(p.to_string()).bind(&issue.id).bind(&old.id).bind(fp).execute(&mut *tx).await?;
+            }
             sqlx::query("UPDATE functional_decompositions SET selection_id=? WHERE project_id=? AND selection_id=?")
                 .bind(&sid).bind(p.to_string()).bind(&old.id).execute(&mut *tx).await?;
         }

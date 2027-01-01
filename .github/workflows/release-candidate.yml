@@ -1,0 +1,154 @@
+name: Controlled release candidate (artifact upload only)
+on:
+  workflow_dispatch:
+    inputs:
+      sign_macos:
+        description: Use configured protected Apple certificate/notarization secrets
+        type: boolean
+        default: false
+      sign_windows:
+        description: Use a reviewed protected Windows signing service command
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: python3 Release_Finalization/scripts/release_integrity.py --check-version
+  rust-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --workspace --locked
+  frontend-tests:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+  desktop-packaging:
+    needs: [source-validation, rust-tests, frontend-tests]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            bundles: nsis,msi
+          - os: macos-15
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            bundles: app,dmg
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            bundles: appimage,deb,rpm
+    runs-on: ${{ matrix.os }}
+    environment: release-candidate
+    env:
+      APPLE_CERTIFICATE: ${{ inputs.sign_macos && startsWith(matrix.os, 'macos') && secrets.APPLE_CERTIFICATE || '' }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ inputs.sign_macos && startsWith(matrix.os, 'macos') && secrets.APPLE_CERTIFICATE_PASSWORD || '' }}
+      APPLE_SIGNING_IDENTITY: ${{ inputs.sign_macos && startsWith(matrix.os, 'macos') && secrets.APPLE_SIGNING_IDENTITY || '' }}
+      APPLE_ID: ${{ inputs.sign_macos && startsWith(matrix.os, 'macos') && secrets.APPLE_ID || '' }}
+      APPLE_PASSWORD: ${{ inputs.sign_macos && startsWith(matrix.os, 'macos') && secrets.APPLE_PASSWORD || '' }}
+      APPLE_TEAM_ID: ${{ inputs.sign_macos && startsWith(matrix.os, 'macos') && secrets.APPLE_TEAM_ID || '' }}
+      PCB_WINDOWS_SIGN_COMMAND: ${{ inputs.sign_windows && startsWith(matrix.os, 'windows') && secrets.PCB_WINDOWS_SIGN_COMMAND || '' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev librsvg2-dev patchelf libdbus-1-dev libsecret-1-dev rpm
+      - run: npm ci --prefix frontend
+      - run: npm run build:desktop --prefix frontend
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Native candidate (never publish)
+        run: python Release_Finalization/scripts/native_build.py --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} ${{ inputs.sign_macos && runner.os == 'macOS' && '--sign-macos' || '' }} ${{ inputs.sign_windows && runner.os == 'Windows' && '--sign-windows' || '' }}
+      - name: Hash actual native artifacts
+        run: python Release_Finalization/scripts/release_integrity.py --native desktop/target/${{ matrix.target }}/release/bundle
+      - uses: actions/upload-artifact@v6
+        with:
+          name: native-candidate-${{ matrix.target }}
+          path: desktop/target/${{ matrix.target }}/release/bundle/
+          if-no-files-found: error
+  web-build:
+    needs: [source-validation, rust-tests, frontend-tests]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix frontend
+        env:
+          VITE_API_BASE_URL: .
+          VITE_DEMO_MODE: 'false'
+      - run: docker compose -f PCB_Architect_AI_Release/Web/deployment/compose.yaml build
+        env:
+          PUBLIC_HOST: ci.example.invalid
+          PCB_AUTH_USER: ci-owner
+          PCB_AUTH_HASH: not-a-deployable-password-hash
+      - uses: actions/upload-artifact@v6
+        with:
+          name: web-assets-and-deployment
+          path: |
+            frontend/dist/
+            PCB_Architect_AI_Release/Web/
+  documentation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf
+      - run: python3 Release_Finalization/scripts/release_integrity.py --documents
+      - uses: actions/upload-artifact@v6
+        with:
+          name: illustrated-guides
+          path: PCB_Architect_AI_Release/Documentation/
+  release-manifest:
+    needs: [desktop-packaging, web-build, documentation]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
+        with:
+          path: candidate-artifacts
+      - run: python3 Release_Finalization/scripts/release_integrity.py --native candidate-artifacts
+      - uses: actions/upload-artifact@v6
+        with:
+          name: candidate-integrity-manifest
+          path: |
+            candidate-artifacts/SHA256SUMS.txt
+            candidate-artifacts/Artifact_Manifest.json

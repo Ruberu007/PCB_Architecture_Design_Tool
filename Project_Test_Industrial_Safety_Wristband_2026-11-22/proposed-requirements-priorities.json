@@ -1,0 +1,443 @@
+[
+  {
+    "id": "REQ-001",
+    "title": "Battery-Operated Industrial Safety Wristband",
+    "description": "The device shall be a battery-operated industrial safety wristband.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-002",
+    "title": "Multi-Constellation GNSS Support",
+    "description": "The device shall support GPS, Galileo, BeiDou, and GLONASS.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-003",
+    "title": "Cellular Positioning Support",
+    "description": "The device shall support 4G LTE cell-based positioning using available network information.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-004",
+    "title": "Wi-Fi Positioning Support",
+    "description": "The device shall support Wi-Fi scanning for indoor and urban location estimation.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-005",
+    "title": "BLE Indoor Positioning Support",
+    "description": "The device shall support indoor positioning using BLE beacons and gateways.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-006",
+    "title": "Evaluate LoRa/LoRaWAN Location Reporting",
+    "description": "The design shall evaluate low-power, long-range location reporting through industrial gateways using LoRa/LoRaWAN.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-007",
+    "title": "Evaluate UWB Positioning",
+    "description": "The design shall evaluate optional high-accuracy indoor positioning using UWB.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-008",
+    "title": "Investigate Additional Positioning Technologies",
+    "description": "The design shall investigate additional commercially available low-power positioning technologies.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-009",
+    "title": "Automatic Positioning Method Selection",
+    "description": "The device shall automatically select the most suitable positioning method based on location, signal availability, and power consumption.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-010",
+    "title": "Configurable Tracking Intervals",
+    "description": "The device shall support configurable location tracking intervals.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-011",
+    "title": "Cellular Access Technology Support",
+    "description": "The device shall support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-012",
+    "title": "Transmit Location and Status",
+    "description": "The device shall transmit location coordinates and device status to a remote monitoring platform.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-013",
+    "title": "SIM or eSIM Connectivity",
+    "description": "The device shall support SIM and/or eSIM connectivity.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-014",
+    "title": "Low-Power Cellular Modes",
+    "description": "The device shall support low-power operating modes including PSM and eDRX where available.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-015",
+    "title": "Automatic Cellular Reconnection",
+    "description": "The device shall automatically reconnect after network loss.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-016",
+    "title": "Evaluate Cellular Module Tradeoffs",
+    "description": "The design shall evaluate cellular module power consumption, network coverage, and commercial availability.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-017",
+    "title": "Satellite Emergency SOS Support",
+    "description": "The device shall support emergency SOS communication through a commercially available satellite communication network.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-018",
+    "title": "Evaluate Satellite IoT Technologies",
+    "description": "The design shall evaluate 3GPP Release 17 NB-NTN and alternative satellite IoT technologies.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-019",
+    "title": "Investigate Satellite-Compatible Modules",
+    "description": "The design shall investigate satellite-compatible communication modules, including Nordic nRF9151 and other suitable solutions.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-020",
+    "title": "Emergency Transmission Without Cellular",
+    "description": "The device shall support emergency transmission when cellular networks are unavailable.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-021",
+    "title": "Emergency Message Payload Fields",
+    "description": "Emergency transmissions shall include device ID, last known GNSS coordinates, location timestamp, battery status, and emergency information.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-022",
+    "title": "Evaluate Satellite System Tradeoffs",
+    "description": "The design shall evaluate satellite coverage, antenna requirements, transmission power, network compatibility, and subscription requirements.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-023",
+    "title": "No Indoor or Underground Satellite Assumption",
+    "description": "The design shall not assume satellite communication is available indoors or underground.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-024",
+    "title": "Dedicated SOS Button",
+    "description": "The device shall include a dedicated physical SOS emergency button.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-025",
+    "title": "Automatic Fall Detection",
+    "description": "The device shall support automatic fall detection using an accelerometer/IMU.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-026",
+    "title": "Optional Worker Inactivity Detection",
+    "description": "The design shall support optional worker inactivity detection.",
+    "proposed_priority": "OPTIONAL",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-027",
+    "title": "Emergency Confirmation Indicators",
+    "description": "The device shall include a vibration motor and LED indicators for emergency confirmation.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-028",
+    "title": "Outage Data Storage",
+    "description": "The device shall store location and emergency information during network outages.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-029",
+    "title": "Emergency Retry Behavior",
+    "description": "The device shall automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-030",
+    "title": "Emergency Communication Priority",
+    "description": "The device shall prioritize emergency communication over normal location reporting.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-031",
+    "title": "Ultra-Low-Power Wearable MCU",
+    "description": "The device shall use an ultra-low-power MCU suitable for wearable applications.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-032",
+    "title": "Evaluate Candidate Processing/Communication Devices",
+    "description": "The design shall evaluate Nordic nRF54L15, nRF9151, and other suitable commercial devices.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-033",
+    "title": "Communication and Positioning Module Support",
+    "description": "The device shall support GNSS, cellular, satellite, BLE, and optional additional communication modules.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-034",
+    "title": "Core Firmware and Platform Features",
+    "description": "The device shall include watchdog, RTC, secure boot, and firmware update capability.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-035",
+    "title": "Minimize Size, Count, and Power",
+    "description": "The design shall minimize PCB size, component count, and power consumption.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-036",
+    "title": "Rechargeable Single-Cell Battery Chemistry",
+    "description": "The device shall use a rechargeable single-cell Li-ion or LiPo battery.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-037",
+    "title": "Evaluate Battery Capacity Range",
+    "description": "The design shall evaluate battery capacities from 500 mAh to 1000 mAh.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-038",
+    "title": "Target Normal Operation Battery Life",
+    "description": "The target battery life for normal operation shall be 5\u20137 days, subject to power-budget verification.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-039",
+    "title": "Power Management Features",
+    "description": "The device shall support deep sleep, periodic wake-up, and automatic peripheral power control.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-040",
+    "title": "Battery Management Features",
+    "description": "The device shall include battery charging, protection, fuel gauge, and temperature monitoring.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-041",
+    "title": "Emergency Energy Reserve",
+    "description": "The design shall reserve sufficient battery energy for emergency communication.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-042",
+    "title": "Evaluate Peak Transmission Current",
+    "description": "The design shall evaluate peak current requirements for cellular and satellite transmissions.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-043",
+    "title": "Compact Wrist-Worn Antennas",
+    "description": "The device shall use compact antennas suitable for wrist-worn devices.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-044",
+    "title": "Evaluate Antenna Technologies",
+    "description": "The design shall evaluate GNSS, cellular, NTN, BLE, Wi-Fi, and optional LoRa/UWB antennas.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-045",
+    "title": "RF Wearable Integration Considerations",
+    "description": "The design shall consider human-body absorption, antenna detuning, RF interference, and isolation.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-046",
+    "title": "Impedance Matching and RF Test Provisions",
+    "description": "The design shall include impedance matching and RF testing provisions where required.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-047",
+    "title": "Prefer Supported Antenna References",
+    "description": "The design shall prioritize manufacturer-supported antenna designs and reference layouts.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-048",
+    "title": "Compact Wristband Form Factor",
+    "description": "The device shall use a compact wristband form factor.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-049",
+    "title": "Ingress Protection Target",
+    "description": "The device shall target IP67 water and dust resistance.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-050",
+    "title": "Operating Temperature Range Target",
+    "description": "The industrial operating temperature target shall be from -20\u00b0C to +60\u00b0C.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-051",
+    "title": "Environmental Resistance",
+    "description": "The device shall provide resistance to vibration, sweat, moisture, and mechanical impact.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-052",
+    "title": "Compact Charging Interface",
+    "description": "The device shall use a magnetic pogo-pin or equivalent compact charging interface.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-053",
+    "title": "Secure Durable Wrist Strap",
+    "description": "The device shall include a secure and durable wrist strap.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-054",
+    "title": "Secure Identification and Authentication",
+    "description": "The device shall provide secure device identification and authentication.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-055",
+    "title": "Encrypted Communication",
+    "description": "The device shall support encrypted communication.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-056",
+    "title": "Secure Firmware Updates",
+    "description": "The device shall support secure firmware updates.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-057",
+    "title": "Location Data Protection",
+    "description": "The device shall protect sensitive location information.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-058",
+    "title": "Secure Emergency Record Storage",
+    "description": "The device shall support secure storage of emergency records.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-059",
+    "title": "Evaluate Multiple Hardware Architectures",
+    "description": "The design shall evaluate multiple hardware architectures, including integrated LTE-M/NB-IoT/NTN modem with BLE and GNSS, LTE Cat-1 bis modem plus dedicated satellite modem plus GNSS plus BLE MCU, low-power MCU plus cellular plus LoRa/LR-FHSS plus satellite-compatible communication, and alternative manufacturer-supported architectures offering lower power, cost, or PCB area.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-060",
+    "title": "Architecture Comparison Criteria",
+    "description": "Architecture options shall be compared based on power consumption and estimated battery life, GNSS and indoor positioning capability, cellular and satellite connectivity, antenna complexity, PCB dimensions, estimated BOM cost, commercial component availability, certification requirements, and development risks.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-061",
+    "title": "Final Architecture Objective",
+    "description": "The final objective shall be to identify the most practical, commercially manufacturable, low-power PCB architecture for an industrial wearable wristband supporting multi-technology location tracking, reliable terrestrial communication, and satellite-based emergency messaging.",
+    "proposed_priority": "HIGH",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-062",
+    "title": "Use Verifiable Manufacturer Components",
+    "description": "Only real manufacturer components with verifiable datasheets and reference designs shall be recommended.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  },
+  {
+    "id": "REQ-063",
+    "title": "Identify Gaps and Limitations",
+    "description": "Unsupported requirements, technical limitations, and missing hardware blocks shall be clearly identified.",
+    "proposed_priority": "MANDATORY",
+    "decision": "PENDING_USER_REVIEW"
+  }
+]

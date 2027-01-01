@@ -1,0 +1,59 @@
+[
+  {
+    "name": "tsc",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-b",
+      "--force"
+    ],
+    "exit_code": 0,
+    "seconds": 13.55,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace"
+  },
+  {
+    "name": "eslint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      ".",
+      "--max-warnings",
+      "0"
+    ],
+    "exit_code": 0,
+    "seconds": 18.57,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace"
+  },
+  {
+    "name": "test",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run"
+    ],
+    "exit_code": 0,
+    "seconds": 73.62,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace",
+    "summary": [
+      "Test Files  17 passed | 8 skipped (25)",
+      "Tests  97 passed | 12 skipped (109)"
+    ]
+  },
+  {
+    "name": "build",
+    "command": [
+      "node",
+      "node_modules/vite/bin/vite.js",
+      "build",
+      "--outDir",
+      "/private/tmp/qa3-remediation-dist"
+    ],
+    "exit_code": 0,
+    "seconds": 7.63,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace"
+  }
+]

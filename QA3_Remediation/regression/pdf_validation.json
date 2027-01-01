@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "pages": 4,
+  "text_bounds_violations": [],
+  "rendered_pages": 4,
+  "preview_files": [
+    "regression/report_preview_1.png"
+  ],
+  "visual_inspection": "PASS: all four rendered pages inspected; no clipping or orphan headings"
+}

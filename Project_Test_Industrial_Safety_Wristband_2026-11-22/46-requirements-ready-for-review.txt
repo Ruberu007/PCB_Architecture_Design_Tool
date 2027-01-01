@@ -1,0 +1,560 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/engineering-requirements
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 container (expanded) Secondary Actions: Collapse
+						18 summary 01. Requirements, Value: on
+							19 text 01. Requirements
+						20 link Natural Language Input, Value: tauri://localhost#/requirements
+						21 link Structured Requirements, Value: tauri://localhost#/engineering-requirements
+					22 summary 02. Architecture Research, Value: off
+						23 text 02. Architecture Research
+					24 summary 03. System Design, Value: off
+						25 text 03. System Design
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 01. Requirements
+				43 text Structured Requirements
+				44 text 01. REQUIREMENTS
+				45 heading Engineering requirements, Value: 1
+					46 text Engineering requirements
+				47 text Review measurable targets, uncertainty, and provenance.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 text ENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.
+				54 text Project requirements
+				55 text 63
+				56 text Engineer approved
+				57 text 0
+				58 text Awaiting decision
+				59 text 63
+				60 text Engineering verified
+				61 text 0
+				62 heading Project requirements register, Value: 2
+					63 text Project requirements register
+				64 text Edit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.
+				65 button Add requirement
+				66 checkbox Approved baseline only, Value: 1
+				67 text Approved baseline only
+				68 button Reload
+				69 text 0 approved · persisted in this project
+				70 text field (settable) Search project requirements…
+				71 pop up button (collapsed) Filter by Category, Value: All category, Secondary Actions: Expand
+				72 pop up button (collapsed) Filter by Priority, Value: All priority, Secondary Actions: Expand
+				73 pop up button (collapsed) Filter by Origin, Value: All origin, Secondary Actions: Expand
+				74 pop up button (collapsed) Filter by Review, Value: All review, Secondary Actions: Expand
+				75 text 0 results
+				76 text Sort requirements
+				77 pop up button (collapsed) Sort requirements, Value: Requirement ID, Secondary Actions: Expand
+				78 table Persisted project engineering requirements
+					79 text Persisted project engineering requirements
+					80 row (selectable) ID
+CATEGORY
+REQUIREMENT
+TARGET / TYPE
+UNIT
+PRIORITY
+ORIGIN / CONFIDENCE
+HUMAN REVIEW
+VERIFICATION
+ACTIONS
+					81 row (selectable)
+						82 cell (selectable) Columns: 0-9, Value: No engineer-approved requirements yet. Turn off the baseline filter to review drafts.
+				83 heading Missing engineering information, Value: 2
+					84 text Missing engineering information
+				85 text AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+				86 container Which features are required in the production product versus only evaluated during architecture tradeoff: LoRa/LoRaWAN, UWB, Wi-Fi positioning, BLE indoor positioning, and additional positioning technologies?
+					87 text Mandatory Open SYSTEM
+					88 heading Value: 3, Which features are required in the production product versus only evaluated during architecture tradeoff: LoRa/LoRaWAN, UWB, Wi-Fi positioning, BLE indoor positioning, and additional positioning technologies?
+						89 text Which features are required in the production product versus only evaluated during architecture tradeoff: LoRa/LoRaWAN, UWB, Wi-Fi positioning, BLE indoor positioning, and additional positioning technologies?
+					90 text The implementation scope is not fully defined, which affects hardware architecture, power, RF, and cost.
+					91 text - LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+					92 button Answer
+					93 button Dismiss
+					94 button Mark not applicable
+				95 container What location tracking interval values or range must be supported for normal operation, emergency mode, and motion/no-motion conditions?
+					96 text Mandatory Open FUNCTIONAL
+					97 heading Value: 3, What location tracking interval values or range must be supported for normal operation, emergency mode, and motion/no-motion conditions?
+						98 text What location tracking interval values or range must be supported for normal operation, emergency mode, and motion/no-motion conditions?
+					99 text Tracking interval directly drives battery life, data cost, and processor scheduling.
+					100 text Support configurable location tracking intervals.
+					101 button Answer
+					102 button Dismiss
+					103 button Mark not applicable
+				104 container What remote monitoring platform interface is required, including protocol, data format, and cloud/backend ownership?
+					105 text High Open FUNCTIONAL
+					106 heading Value: 3, What remote monitoring platform interface is required, including protocol, data format, and cloud/backend ownership?
+						107 text What remote monitoring platform interface is required, including protocol, data format, and cloud/backend ownership?
+					108 text The device must transmit to a remote platform, but the interface contract is unspecified.
+					109 text Transmit location coordinates and device status to a remote monitoring platform.
+					110 button Answer
+					111 button Dismiss
+					112 button Mark not applicable
+				113 container Which geographic regions and mobile operators must be supported?
+					114 text High Open CELLULAR
+					115 heading Which geographic regions and mobile operators must be supported?, Value: 3
+						116 text Which geographic regions and mobile operators must be supported?
+					117 text Regional deployment determines modem bands, certifications, and whether Cat-1 bis, LTE-M, or NB-IoT are viable.
+					118 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+					119 button Answer
+					120 button Dismiss
+					121 button Mark not applicable
+				122 container Is a physical SIM, eSIM, or both required in the final design?
+					123 text High Open CELLULAR
+					124 heading Is a physical SIM, eSIM, or both required in the final design?, Value: 3
+						125 text Is a physical SIM, eSIM, or both required in the final design?
+					126 text The electrical, mechanical, provisioning, and manufacturing implications differ significantly.
+					127 text Support SIM/eSIM connectivity.
+					128 button Answer
+					129 button Dismiss
+					130 button Mark not applicable
+				131 container What network-loss reconnection timing and retry behavior are required?
+					132 text High Open CELLULAR
+					133 heading What network-loss reconnection timing and retry behavior are required?, Value: 3
+						134 text What network-loss reconnection timing and retry behavior are required?
+					135 text "Automatically reconnect" needs measurable behavior for firmware and power budgeting.
+					136 text Automatically reconnect after network loss.
+					137 button Answer
+					138 button Dismiss
+					139 button Mark not applicable
+				140 container Must the device support voice or only packet data/SMS-style messaging for emergency use?
+					141 text High Open CELLULAR
+					142 heading Must the device support voice or only packet data/SMS-style messaging for emergency use?, Value: 3
+						143 text Must the device support voice or only packet data/SMS-style messaging for emergency use?
+					144 text Emergency communication scope affects modem selection and power consumption.
+					145 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+					146 button Answer
+					147 button Dismiss
+					148 button Mark not applicable
+				149 container Which cellular positioning methods are required, such as serving-cell only, neighboring cells, OTDOA, or vendor cloud-assisted methods?
+					150 text High Open CELLULAR
+					151 heading Value: 3, Which cellular positioning methods are required, such as serving-cell only, neighboring cells, OTDOA, or vendor cloud-assisted methods?
+						152 text Which cellular positioning methods are required, such as serving-cell only, neighboring cells, OTDOA, or vendor cloud-assisted methods?
+					153 text "4G LTE cell-based positioning" can mean multiple different technical approaches with different support requirements.
+					154 text Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+					155 button Answer
+					156 button Dismiss
+					157 button Mark not applicable
+				158 container Is Wi-Fi positioning based on passive scan results only, or must the device also associate to Wi-Fi networks?
+					159 text High Open WIFI
+					160 heading Value: 3, Is Wi-Fi positioning based on passive scan results only, or must the device also associate to Wi-Fi networks?
+						161 text Is Wi-Fi positioning based on passive scan results only, or must the device also associate to Wi-Fi networks?
+					162 text Power, security, and certification implications differ between scanning-only and full connectivity.
+					163 text Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+					164 button Answer
+					165 button Dismiss
+					166 button Mark not applicable
+				167 container What BLE positioning ecosystem is intended, including beacon formats, gateway behavior, and required accuracy/latency?
+					168 text High Open BLE
+					169 heading Value: 3, What BLE positioning ecosystem is intended, including beacon formats, gateway behavior, and required accuracy/latency?
+						170 text What BLE positioning ecosystem is intended, including beacon formats, gateway behavior, and required accuracy/latency?
+					171 text BLE indoor positioning can be implemented in multiple incompatible ways.
+					172 text Bluetooth Low Energy (BLE): Support indoor positioning using BLE beacons and gateways.
+					173 button Answer
+					174 button Dismiss
+					175 button Mark not applicable
+				176 container What outdoor positioning performance targets are required for accuracy, time to first fix, and update latency?
+					177 text High Open GNSS
+					178 heading Value: 3, What outdoor positioning performance targets are required for accuracy, time to first fix, and update latency?
+						179 text What outdoor positioning performance targets are required for accuracy, time to first fix, and update latency?
+					180 text GNSS support is specified, but measurable performance criteria are missing.
+					181 text GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+					182 button Answer
+					183 button Dismiss
+					184 button Mark not applicable
+				185 container What fall detection sensitivity, detection algorithm behavior, false alarm tolerance, and user cancellation flow are required?
+					186 text High Open SENSOR
+					187 heading Value: 3, What fall detection sensitivity, detection algorithm behavior, false alarm tolerance, and user cancellation flow are required?
+						188 text What fall detection sensitivity, detection algorithm behavior, false alarm tolerance, and user cancellation flow are required?
+					189 text Automatic fall detection needs clear performance and UX criteria.
+					190 text Automatic fall detection using an accelerometer/IMU.
+					191 button Answer
+					192 button Dismiss
+					193 button Mark not applicable
+				194 container Under what conditions is worker inactivity detection required, and what inactivity timeout should be used?
+					195 text Medium Open SENSOR
+					196 heading Value: 3, Under what conditions is worker inactivity detection required, and what inactivity timeout should be used?
+						197 text Under what conditions is worker inactivity detection required, and what inactivity timeout should be used?
+					198 text The feature is marked optional and lacks detection criteria.
+					199 text Optional worker inactivity detection.
+					200 button Answer
+					201 button Dismiss
+					202 button Mark not applicable
+				203 container How many unsent location/emergency records must be stored during network outages, and for how long?
+					204 text High Open FUNCTIONAL
+					205 heading How many unsent location/emergency records must be stored during network outages, and for how long?, Value: 3
+						206 text How many unsent location/emergency records must be stored during network outages, and for how long?
+					207 text Storage depth and retention affect memory sizing and data model design.
+					208 text Store location and emergency information during network outages.
+					209 button Answer
+					210 button Dismiss
+					211 button Mark not applicable
+				212 container What retry interval and maximum retry limit should be used for emergency transmissions?
+					213 text High Open FUNCTIONAL
+					214 heading What retry interval and maximum retry limit should be used for emergency transmissions?, Value: 3
+						215 text What retry interval and maximum retry limit should be used for emergency transmissions?
+					216 text Retry policy affects battery reserve, latency, and service reliability.
+					217 text Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+					218 button Answer
+					219 button Dismiss
+					220 button Mark not applicable
+				221 container What battery reserve must be maintained for emergency communication, such as a minimum state of charge or minimum number of SOS messages?
+					222 text High Open POWER
+					223 heading Value: 3, What battery reserve must be maintained for emergency communication, such as a minimum state of charge or minimum number of SOS messages?
+						224 text What battery reserve must be maintained for emergency communication, such as a minimum state of charge or minimum number of SOS messages?
+					225 text "Reserve sufficient battery energy" needs a measurable target.
+					226 text Reserve sufficient battery energy for emergency communication.
+					227 button Answer
+					228 button Dismiss
+					229 button Mark not applicable
+				230 container What charging time, charge current, and charger input power are required?
+					231 text High Open BATTERY
+					232 heading What charging time, charge current, and charger input power are required?, Value: 3
+						233 text What charging time, charge current, and charger input power are required?
+					234 text A charging interface is specified, but charging performance targets are not.
+					235 text Magnetic pogo-pin or equivalent compact charging interface.
+					236 button Answer
+					237 button Dismiss
+					238 button Mark not applicable
+				239 container If an interface equivalent to magnetic pogo-pin is acceptable, what alternatives are allowed and what are the pin-count/data/debug requirements?
+					240 text Medium Open INTERFACE
+					241 heading Value: 3, If an interface equivalent to magnetic pogo-pin is acceptable, what alternatives are allowed and what are the pin-count/data/debug requirements?
+						242 text If an interface equivalent to magnetic pogo-pin is acceptable, what alternatives are allowed and what are the pin-count/data/debug requirements?
+					243 text Equivalent compact charging interface is not constrained enough for connector selection.
+					244 text Magnetic pogo-pin or equivalent compact charging interface.
+					245 button Answer
+					246 button Dismiss
+					247 button Mark not applicable
+				248 container What maximum enclosure dimensions, mass, and wrist-strap size range are acceptable?
+					249 text High Open MECHANICAL
+					250 heading What maximum enclosure dimensions, mass, and wrist-strap size range are acceptable?, Value: 3
+						251 text What maximum enclosure dimensions, mass, and wrist-strap size range are acceptable?
+					252 text Form factor is central to the product, but no mechanical envelope is given.
+					253 text Compact wristband form factor.
+					254 button Answer
+					255 button Dismiss
+					256 button Mark not applicable
+				257 container What test levels or standards define required resistance to vibration, sweat, moisture, and mechanical impact?
+					258 text High Open ENVIRONMENTAL
+					259 heading Value: 3, What test levels or standards define required resistance to vibration, sweat, moisture, and mechanical impact?
+						260 text What test levels or standards define required resistance to vibration, sweat, moisture, and mechanical impact?
+					261 text Environmental resistance is stated qualitatively without pass/fail criteria.
+					262 text Resistance to vibration, sweat, moisture and mechanical impact.
+					263 button Answer
+					264 button Dismiss
+					265 button Mark not applicable
+				266 container Is the operating temperature target mandatory for all functions, including charging, GNSS, cellular, and satellite transmission?
+					267 text High Open THERMAL
+					268 heading Value: 3, Is the operating temperature target mandatory for all functions, including charging, GNSS, cellular, and satellite transmission?
+						269 text Is the operating temperature target mandatory for all functions, including charging, GNSS, cellular, and satellite transmission?
+					270 text Different subsystems may have different temperature limitations, especially charging.
+					271 text Industrial operating temperature target: -20°C to +60°C.
+					272 button Answer
+					273 button Dismiss
+					274 button Mark not applicable
+				275 container Are there any required security standards, certifications, customer IT policies, or data privacy regulations that the product must meet?
+					276 text High Open SECURITY
+					277 heading Value: 3, Are there any required security standards, certifications, customer IT policies, or data privacy regulations that the product must meet?
+						278 text Are there any required security standards, certifications, customer IT policies, or data privacy regulations that the product must meet?
+					279 text Security requirements are broad and need concrete compliance targets.
+					280 text Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+					281 button Answer
+					282 button Dismiss
+					283 button Mark not applicable
+				284 container What firmware update mechanism is required: OTA via cellular/satellite, wired local update, BLE-assisted update, or multiple methods?
+					285 text High Open FIRMWARE
+					286 heading Value: 3, What firmware update mechanism is required: OTA via cellular/satellite, wired local update, BLE-assisted update, or multiple methods?
+						287 text What firmware update mechanism is required: OTA via cellular/satellite, wired local update, BLE-assisted update, or multiple methods?
+					288 text Firmware update capability is required, but the delivery path is not defined.
+					289 text Include watchdog, RTC, secure boot and firmware update capability.
+					290 button Answer
+					291 button Dismiss
+					292 button Mark not applicable
+				293 container Is rollback protection and dual-image update support required for secure firmware updates?
+					294 text Medium Open FIRMWARE
+					295 heading Is rollback protection and dual-image update support required for secure firmware updates?, Value: 3
+						296 text Is rollback protection and dual-image update support required for secure firmware updates?
+					297 text Secure update requirements may imply additional flash and bootloader features.
+					298 text Secure firmware updates.
+					299 button Answer
+					300 button Dismiss
+					301 button Mark not applicable
+				302 container What nonvolatile retention period is required for emergency records and device logs?
+					303 text Medium Open STORAGE
+					304 heading What nonvolatile retention period is required for emergency records and device logs?, Value: 3
+						305 text What nonvolatile retention period is required for emergency records and device logs?
+					306 text Secure storage is required, but record lifetime is unspecified.
+					307 text Secure storage of emergency records.
+					308 button Answer
+					309 button Dismiss
+					310 button Mark not applicable
+				311 container Which satellite network or networks are acceptable for emergency SOS service?
+					312 text High Open RF
+					313 heading Which satellite network or networks are acceptable for emergency SOS service?, Value: 3
+						314 text Which satellite network or networks are acceptable for emergency SOS service?
+					315 text Satellite compatibility depends heavily on the chosen network and service model.
+					316 text Mandatory: Support emergency SOS communication through a commercially available satellite communication network.
+					317 button Answer
+					318 button Dismiss
+					319 button Mark not applicable
+				320 container Is satellite emergency messaging required outdoors only, and what user guidance or detection is needed for indoor/underground limitations?
+					321 text High Open RF
+					322 heading Value: 3, Is satellite emergency messaging required outdoors only, and what user guidance or detection is needed for indoor/underground limitations?
+						323 text Is satellite emergency messaging required outdoors only, and what user guidance or detection is needed for indoor/underground limitations?
+					324 text The text explicitly cautions against assuming indoor or underground availability, which needs product behavior definition.
+					325 text Do not assume satellite communication is available indoors or underground.
+					326 button Answer
+					327 button Dismiss
+					328 button Mark not applicable
+				329 container Which regulatory and certification regimes must be targeted, such as FCC, CE/RED, PTCRB/GCF, carrier approvals, safety, battery transport, or industrial certifications?
+					330 text High Open REGULATORY
+					331 heading Value: 3, Which regulatory and certification regimes must be targeted, such as FCC, CE/RED, PTCRB/GCF, carrier approvals, safety, battery transport, or industrial certifications?
+						332 text Which regulatory and certification regimes must be targeted, such as FCC, CE/RED, PTCRB/GCF, carrier approvals, safety, battery transport, or industrial certifications?
+					333 text Certification requirements are listed as a comparison factor but not defined as product constraints.
+					334 text Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+					335 button Answer
+					336 button Dismiss
+					337 button Mark not applicable
+				338 container What target BOM cost or maximum unit cost is acceptable?
+					339 text High Open COST
+					340 heading What target BOM cost or maximum unit cost is acceptable?, Value: 3
+						341 text What target BOM cost or maximum unit cost is acceptable?
+					342 text Cost is a comparison factor, but no target is supplied.
+					343 text Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+					344 button Answer
+					345 button Dismiss
+					346 button Mark not applicable
+				347 heading Ambiguities, Value: 2
+					348 text Ambiguities
+				349 text AI-identified questions and gaps. Answers are persisted and may be explicitly re-analyzed.
+				350 container What quantitative limits define "compact" for the wristband and PCB/enclosure size?
+					351 text High Open SYSTEM
+					352 heading What quantitative limits define "compact" for the wristband and PCB/enclosure size?, Value: 3
+						353 text What quantitative limits define "compact" for the wristband and PCB/enclosure size?
+					354 text "Compact" is qualitative and needs explicit size constraints for mechanical and PCB design.
+					355 text Design a compact, low-power, battery-operated industrial safety wristband
+					356 button Answer
+					357 button Dismiss
+					358 button Mark not applicable
+				359 container What quantitative limits define "low-power" operation, such as average current or energy budget in each operating mode?
+					360 text High Open POWER
+					361 heading Value: 3, What quantitative limits define "low-power" operation, such as average current or energy budget in each operating mode?
+						362 text What quantitative limits define "low-power" operation, such as average current or energy budget in each operating mode?
+					363 text "Low-power" is qualitative and needs measurable targets for architecture selection and verification.
+					364 text Design a compact, low-power, battery-operated industrial safety wristband
+					365 button Answer
+					366 button Dismiss
+					367 button Mark not applicable
+				368 container What positioning accuracy target is required for "accurate outdoor positioning"?
+					369 text High Open GNSS
+					370 heading What positioning accuracy target is required for "accurate outdoor positioning"?, Value: 3
+						371 text What positioning accuracy target is required for "accurate outdoor positioning"?
+					372 text Accuracy is stated qualitatively without a numeric requirement.
+					373 text GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+					374 button Answer
+					375 button Dismiss
+					376 button Mark not applicable
+				377 container What criteria and policy should be used to determine the "most suitable positioning method" among location, signal availability, and power consumption?
+					378 text High Open POWER
+					379 heading Value: 3, What criteria and policy should be used to determine the "most suitable positioning method" among location, signal availability, and power consumption?
+						380 text What criteria and policy should be used to determine the "most suitable positioning method" among location, signal availability, and power consumption?
+					381 text Automatic selection is required, but the decision logic and priorities are not defined.
+					382 text Automatically select the most suitable positioning method based on location, signal availability and power consumption.
+					383 button Answer
+					384 button Dismiss
+					385 button Mark not applicable
+				386 container What specific location tracking intervals must be supported and what configurability range is required?
+					387 text High Open FUNCTIONAL
+					388 heading Value: 3, What specific location tracking intervals must be supported and what configurability range is required?
+						389 text What specific location tracking intervals must be supported and what configurability range is required?
+					390 text The requirement says intervals must be configurable but provides no values or range.
+					391 text Support configurable location tracking intervals.
+					392 button Answer
+					393 button Dismiss
+					394 button Mark not applicable
+				395 container Which cellular access technologies are mandatory versus optional among "4G LTE Cat-1 bis, LTE-M and/or NB-IoT"?
+					396 text High Open CELLULAR
+					397 heading Value: 3, Which cellular access technologies are mandatory versus optional among "4G LTE Cat-1 bis, LTE-M and/or NB-IoT"?
+						398 text Which cellular access technologies are mandatory versus optional among "4G LTE Cat-1 bis, LTE-M and/or NB-IoT"?
+					399 text The phrase uses "and/or" and does not define the minimum required set by region or product variant.
+					400 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+					401 button Answer
+					402 button Dismiss
+					403 button Mark not applicable
+				404 container Under what usage profile must the 5–7 day battery target be met?
+					405 text High Open BATTERY
+					406 heading Under what usage profile must the 5–7 day battery target be met?, Value: 3
+						407 text Under what usage profile must the 5–7 day battery target be met?
+					408 text Battery life depends strongly on reporting interval, GNSS usage, indoor positioning usage, cellular/satellite activity, and standby behavior.
+					409 text Target 5–7 days of normal operation, subject to power-budget verification.
+					410 button Answer
+					411 button Dismiss
+					412 button Mark not applicable
+				413 container Which RF technologies are mandatory versus optional for a production design among GNSS, cellular, NTN, BLE, Wi-Fi, LoRa, and UWB?
+					414 text High Open RF
+					415 heading Value: 3, Which RF technologies are mandatory versus optional for a production design among GNSS, cellular, NTN, BLE, Wi-Fi, LoRa, and UWB?
+						416 text Which RF technologies are mandatory versus optional for a production design among GNSS, cellular, NTN, BLE, Wi-Fi, LoRa, and UWB?
+					417 text Some items are stated as support requirements while others are framed as evaluation items, so the final RF scope is unclear.
+					418 text Evaluate GNSS, cellular, NTN, BLE, Wi-Fi and optional LoRa/UWB antennas.
+					419 button Answer
+					420 button Dismiss
+					421 button Mark not applicable
+				422 container What ingress test standard, test duration, and charging-port sealing approach are required to meet IP67?
+					423 text Medium Open MECHANICAL
+					424 heading Value: 3, What ingress test standard, test duration, and charging-port sealing approach are required to meet IP67?
+						425 text What ingress test standard, test duration, and charging-port sealing approach are required to meet IP67?
+					426 text IP67 is targeted, but verification conditions and interface sealing details are not defined.
+					427 text Target IP67 water and dust resistance.
+					428 button Answer
+					429 button Dismiss
+					430 button Mark not applicable
+				431 container What encryption, authentication, and secure-storage standards or threat model are required?
+					432 text High Open SECURITY
+					433 heading What encryption, authentication, and secure-storage standards or threat model are required?, Value: 3
+						434 text What encryption, authentication, and secure-storage standards or threat model are required?
+					435 text Security goals are stated, but no concrete protocols, key management approach, or compliance targets are defined.
+					436 text Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+					437 button Answer
+					438 button Dismiss
+					439 button Mark not applicable
+				440 container What is the required acknowledgement source and protocol for emergency transmissions, and what constitutes a successful acknowledgement?
+					441 text High Open FUNCTIONAL
+					442 heading Value: 3, What is the required acknowledgement source and protocol for emergency transmissions, and what constitutes a successful acknowledgement?
+						443 text What is the required acknowledgement source and protocol for emergency transmissions, and what constitutes a successful acknowledgement?
+					444 text Retry behavior depends on how acknowledgement is defined and received.
+					445 text Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+					446 button Answer
+					447 button Dismiss
+					448 button Mark not applicable
+				449 container What decision criteria and weighting should be used to determine the "most practical" final architecture?
+					450 text Medium Open OTHER
+					451 heading Value: 3, What decision criteria and weighting should be used to determine the "most practical" final architecture?
+						452 text What decision criteria and weighting should be used to determine the "most practical" final architecture?
+					453 text The final objective requires choosing an architecture, but no ranking method or acceptance thresholds are defined.
+					454 text Final Objective: Identify the most practical, commercially manufacturable, low-power PCB architecture
+					455 button Answer
+					456 button Dismiss
+					457 button Mark not applicable
+				458 heading AI assumptions, Value: 2
+					459 text AI assumptions
+				460 text AI interpretations require an explicit engineer decision. Accepting opens a requirement draft; approval remains separate.
+				461 container Should evaluation-only technologies such as LoRa/LoRaWAN, UWB, and additional positioning methods remain optional unless later promoted to mandatory requirements?
+					462 text Unresolved Open SYSTEM
+					463 heading Value: 3, Should evaluation-only technologies such as LoRa/LoRaWAN, UWB, and additional positioning methods remain optional unless later promoted to mandatory requirements?
+						464 text Should evaluation-only technologies such as LoRa/LoRaWAN, UWB, and additional positioning methods remain optional unless later promoted to mandatory requirements?
+					465 text Several items are framed as "Evaluate" or "Investigate" rather than firm implementation requirements.
+					466 text LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+					467 button Accept as requirement / Edit
+					468 button Reject assumption
+				469 container Should regional product variants be allowed so that different cellular technologies can be used in different markets?
+					470 text Unresolved Open CELLULAR
+					471 heading Value: 3, Should regional product variants be allowed so that different cellular technologies can be used in different markets?
+						472 text Should regional product variants be allowed so that different cellular technologies can be used in different markets?
+					473 text Regional network availability is referenced, which may imply more than one hardware SKU or modem option.
+					474 text Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+					475 button Accept as requirement / Edit
+					476 button Reject assumption
+				477 container Should LED indicators and vibration motor be used only for emergency confirmation, or also for general status indications such as charging and connectivity?
+					478 text Unresolved Open USER_INTERFACE
+					479 heading Value: 3, Should LED indicators and vibration motor be used only for emergency confirmation, or also for general status indications such as charging and connectivity?
+						480 text Should LED indicators and vibration motor be used only for emergency confirmation, or also for general status indications such as charging and connectivity?
+					481 text The stated use is emergency confirmation, but additional UX functions are not specified.
+					482 text Vibration motor and LED indicators for emergency confirmation.
+					483 button Accept as requirement / Edit
+					484 button Reject assumption
+				485 container Should the 500–1000 mAh range be treated as an evaluation space rather than a fixed battery requirement?
+					486 text Unresolved Open BATTERY
+					487 heading Value: 3, Should the 500–1000 mAh range be treated as an evaluation space rather than a fixed battery requirement?
+						488 text Should the 500–1000 mAh range be treated as an evaluation space rather than a fixed battery requirement?
+					489 text The wording requests evaluation of capacities rather than mandating a specific final battery size.
+					490 text Evaluate 500–1000 mAh battery capacities.
+					491 button Accept as requirement / Edit
+					492 button Reject assumption
+				493 heading Requirement conflicts, Value: 2
+					494 text Requirement conflicts
+				495 text Rule-detected scalar contradictions and AI suggestions are distinct. Edit or reject a requirement to resolve a conflict; no automatic winner is chosen.
+				496 text No obvious conflicts reported. This does not establish engineering feasibility.
+				497 container Related engineering workspaces
+					498 link Natural Language Input, Value: tauri://localhost#/requirements
+					499 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					500 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				501 text Local engineering services
+				502 text AI suggestions require evidence and engineer review.
+				503 button About & Acknowledgements
+		504 scroll bar (settable, float) 0
+	505 close button
+	506 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	507 minimize button
+	508 text PCB Architect AI
+509 menu bar
+	510 PCB Architect AI
+	511 File
+	512 Edit
+	513 View
+	514 Window
+	515 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/engineering-requirements

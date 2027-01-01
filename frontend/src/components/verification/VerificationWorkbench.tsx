@@ -498,7 +498,7 @@ export function VerificationWorkbench({ projectId }: { projectId: string }) {
                 </summary>
                 <p>
                   Output: {parameterText(x.result)} {x.unit} · version {x.calculation_version} ·{' '}
-                  {x.calculated_at}
+                  {when(x.calculated_at)}
                 </p>
                 {x.inputs.map((input, index) => (
                   <p key={index}>

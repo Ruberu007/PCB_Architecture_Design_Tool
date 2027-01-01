@@ -1,0 +1,35 @@
+{
+  "status": "PRELIMINARY_SOURCE_REVIEW_NOT_IMPORTED_OR_APPROVED_IN_APP",
+  "sources": [
+    {
+      "title": "nRF9151 Product Specification \u2014 key features",
+      "url": "https://docs.nordicsemi.com/r/bundle/ps_nrf9151/page/nrf9151_html5_keyfeatures.html",
+      "findings": [
+        "Manufacturer lists LTE-M, NB-IoT and Release 17 IoT NTN.",
+        "GNSS features list GPS L1 C/A and QZSS L1 C/A; Galileo, BeiDou and GLONASS requirements are not established by this reference.",
+        "Current consumption and RF figures depend on operating conditions; no runtime or peak-current pass assigned."
+      ]
+    },
+    {
+      "title": "nRF54L15 manufacturer product page",
+      "url": "https://www.nordicsemi.com/Products/nRF54L15",
+      "findings": [
+        "Manufacturer identifies Bluetooth LE support.",
+        "Wi-Fi functionality uses companion ICs; standalone Wi-Fi scanning is not assumed."
+      ]
+    }
+  ],
+  "unresolved_project_inputs": [
+    "Operating countries and supported cellular/satellite operators",
+    "Reporting intervals and motion/activity duty cycles",
+    "SOS acknowledgement latency, retry limits and reserved emergency energy",
+    "Required positioning accuracy and indoor infrastructure availability",
+    "Maximum PCB dimensions, thickness, device mass and battery model",
+    "Antenna/body-worn performance, charging/environmental constraints and certification scope"
+  ],
+  "ideal_average_current_budget_mA": {
+    "500mAh_7days": 2.976,
+    "1000mAh_5days": 8.333,
+    "interpretation": "Arithmetic ceiling from user targets only; excludes losses, usable-capacity derating and emergency reserve. Not measured consumption or a runtime verification."
+  }
+}

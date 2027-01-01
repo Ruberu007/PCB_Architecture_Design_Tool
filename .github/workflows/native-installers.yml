@@ -1,0 +1,142 @@
+name: Installers for macOS, Windows and Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ci/native-installers-*']
+permissions:
+  contents: read
+concurrency:
+  group: native-installers-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    if: ${{ !contains(github.event.head_commit.message, '[acceptance-only]') }}
+    name: ${{ matrix.label }}
+    env:
+      CARGO_INCREMENTAL: '0'
+      # Debug information of the test build filled the disk of the Linux runner.
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            label: Windows-x64
+            os: windows-2022
+            target: x86_64-pc-windows-msvc
+            bundles: nsis,msi
+          - platform: macOS
+            label: macOS-Apple-chip
+            os: macos-15
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+          - platform: macOS
+            label: macOS-Intel
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            bundles: app,dmg
+          - platform: Linux
+            label: Linux-x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            bundles: appimage,deb,rpm
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Free disk space on Linux
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
+      - name: Linux native build and smoke dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev librsvg2-dev patchelf libdbus-1-dev libsecret-1-dev rpm xvfb xdotool lsof dbus-x11 imagemagick
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            desktop -> target
+          key: native-${{ matrix.target }}
+          cache-on-failure: true
+      - run: python Release_Finalization/scripts/release_integrity.py --check-version
+      - run: npm ci --prefix frontend
+      - run: npm run lint --prefix frontend
+      - run: npm test --prefix frontend
+      # The Linux tests already run in ci.yml.
+      - run: cargo test --workspace --locked
+        if: runner.os != 'Linux'
+      - run: npm run build:desktop --prefix frontend
+      - name: Build unsigned native installers
+        run: python Release_Finalization/scripts/native_build.py --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+      - name: Install Windows NSIS candidate and test lifecycle
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem 'desktop/target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe')
+          if ($installer.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
+          $destination = Join-Path $env:RUNNER_TEMP 'pcb-installed'
+          $result = Start-Process -FilePath $installer[0].FullName -ArgumentList @('/S', "/D=$destination") -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Installer failed: $($result.ExitCode)" }
+          $exe = @(Get-ChildItem $destination -Filter '*.exe' | Where-Object { $_.Name -notmatch 'uninstall' })
+          if ($exe.Count -ne 1) { throw 'Expected exactly one installed app executable' }
+          python Release_Finalization/scripts/native_smoke.py --executable $exe[0].FullName --output native-validation/windows-smoke.json
+          if ($LASTEXITCODE -ne 0) { throw 'Installed application smoke check failed' }
+      - name: Install the macOS app from the DMG and test lifecycle
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          images=(desktop/target/${{ matrix.target }}/release/bundle/dmg/*.dmg)
+          test "${#images[@]}" -eq 1
+          hdiutil attach "${images[0]}" -nobrowse -readonly -mountpoint "$RUNNER_TEMP/pcb-dmg"
+          ditto "$RUNNER_TEMP/pcb-dmg/PCB Architect AI.app" "/Applications/PCB Architect AI.app"
+          hdiutil detach "$RUNNER_TEMP/pcb-dmg"
+          codesign --verify --deep --strict --verbose=2 "/Applications/PCB Architect AI.app"
+          executable="/Applications/PCB Architect AI.app/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "/Applications/PCB Architect AI.app/Contents/Info.plist")"
+          test "$(lipo -archs "$executable")" = "${{ matrix.platform == 'macOS' && (startsWith(matrix.target, 'aarch64') && 'arm64' || 'x86_64') || '' }}"
+          python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/macos-smoke.json
+      - name: Install Linux DEB candidate and test lifecycle
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packages=(desktop/target/${{ matrix.target }}/release/bundle/deb/*.deb)
+          test "${#packages[@]}" -eq 1
+          dpkg-deb --info "${packages[0]}"
+          sudo apt-get install -y "./${packages[0]}"
+          executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
+          test -x "$executable"
+          xvfb-run -a dbus-run-session -- python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
+      - name: Select built installer files
+        if: always()
+        run: python Release_Finalization/scripts/prepare_native_artifacts.py --bundle-root desktop/target/${{ matrix.target }}/release/bundle --platform ${{ matrix.platform }} --output native-packages
+      - name: Validate package metadata and checksums
+        run: python Release_Finalization/scripts/release_integrity.py --native native-packages
+      - name: Upload actual installers
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: PCB-Architect-AI-${{ matrix.label }}
+          path: native-packages/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Upload smoke evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: native-validation-${{ matrix.label }}
+          path: native-validation/
+          if-no-files-found: warn
+          retention-days: 14

@@ -170,19 +170,15 @@ impl DocumentParser for TechnicalDocumentParser {
                 .get(b"Info")
                 .and_then(|o| o.as_reference())
                 .and_then(|id| pdf.get_dictionary(id))
+                && let Ok(bytes) = info.get(b"Title").and_then(|v| v.as_str())
             {
-                {
-                    let (key, slot) = (b"Title".as_slice(), &mut result.title);
-                    if let Ok(bytes) = info.get(key).and_then(|v| v.as_str()) {
-                        let text = String::from_utf8_lossy(bytes)
-                            .trim()
-                            .chars()
-                            .take(200)
-                            .collect::<String>();
-                        if !text.is_empty() {
-                            *slot = Some(text);
-                        }
-                    }
+                let text = String::from_utf8_lossy(bytes)
+                    .trim()
+                    .chars()
+                    .take(200)
+                    .collect::<String>();
+                if !text.is_empty() {
+                    result.title = Some(text);
                 }
             }
             for page in pages.keys() {

@@ -1,0 +1,65 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 1.44,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace"
+  },
+  {
+    "name": "check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "seconds": 6.32,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 14.85,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace"
+  },
+  {
+    "name": "test",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "seconds": 232.97,
+    "status": "PASS",
+    "source_copy": "305 source/config files verified byte-identical to the workspace",
+    "passed": 206,
+    "failed": 0,
+    "ignored": 5
+  }
+]

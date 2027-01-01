@@ -1,3 +1,6 @@
+#[path = "support/temp_database.rs"]
+#[allow(dead_code)]
+mod temp_database;
 use axum::{
     Router,
     body::{Body, to_bytes},
@@ -98,6 +101,24 @@ async fn configuration_is_write_only_and_failed_updates_are_atomic() {
 }
 
 #[tokio::test]
+async fn blank_key_cannot_replace_saved_generic_openai_credentials() {
+    let app = application().await;
+    let mut input = json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"https://api.openai.com/v1","model":"gpt-5.5-pro","api_mode":"RESPONSES"},"api_key":"fixture-key"});
+    let (status, saved) = request(&app, "PUT", "/api/ai/config", input.clone()).await;
+    assert_eq!(status, StatusCode::OK);
+    for blank in ["", "   "] {
+        input["api_key"] = blank.into();
+        let (status, error) = request(&app, "PUT", "/api/ai/config", input.clone()).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(error.to_string().contains("re-enter"));
+        assert_eq!(
+            request(&app, "GET", "/api/ai/config", Value::Null).await.1,
+            saved
+        );
+    }
+}
+
+#[tokio::test]
 async fn malformed_config_errors_do_not_echo_credentials() {
     let app = application().await;
     let (status, response) = request(&app, "PUT", "/api/ai/config", json!({
@@ -157,7 +178,7 @@ async fn rejects_untrusted_origins_hosts_and_simple_browser_requests() {
 #[tokio::test]
 async fn sqlite_projects_survive_reopening() {
     let path = std::env::temp_dir().join(format!("pcb-test-{}.db", uuid::Uuid::new_v4()));
-    let url = format!("sqlite://{}", path.display());
+    let url = format!("sqlite://{}", path.to_string_lossy().replace('\\', "/"));
     let project = pcb_domain::Project::new(pcb_domain::CreateProject {
         name: "Persistence".into(),
         description: String::new(),
@@ -179,7 +200,7 @@ async fn sqlite_projects_survive_reopening() {
         "Keep requirements"
     );
     drop(store);
-    std::fs::remove_file(path).unwrap();
+    temp_database::remove(path).await;
 }
 
 #[tokio::test]
@@ -318,4 +339,87 @@ async fn project_text_is_saved_in_place_without_touching_requirements() {
             .1,
         before
     );
+}
+
+#[tokio::test]
+async fn desktop_persistence_failure_leaves_provider_unconfigured_and_hides_secrets() {
+    struct Failing;
+    impl pcb_server::CredentialPersistence for Failing {
+        fn save(&self, _: &ai_providers::ProviderConfig, _: &str) -> Result<(), &'static str> {
+            Err("private credential implementation details")
+        }
+    }
+    let state = AppState::new(ProjectStore::connect("sqlite::memory:").await.unwrap())
+        .with_credentials(std::sync::Arc::new(Failing));
+    let app = app(state);
+    let (status, response)=request(&app,"PUT","/api/ai/config",json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"http://127.0.0.1:11434/v1","model":"test-model"},"api_key":"private-test-credential"})).await;
+    assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+    assert!(!response.to_string().contains("private"));
+    let (_, config) = request(&app, "GET", "/api/ai/config", Value::Null).await;
+    assert_eq!(config["configured"], false);
+    assert_eq!(config["has_api_key"], false);
+}
+
+#[tokio::test]
+async fn removing_provider_clears_only_configuration_and_keeps_projects() {
+    let app = application().await;
+    let (_,project)=request(&app,"POST","/api/projects",json!({"name":"Kept project","description":"","natural_language_requirements":"Manual work"})).await;
+    assert!(project["id"].is_string());
+    let (status,_)=request(&app,"PUT","/api/ai/config",json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":"http://127.0.0.1:11434/v1","model":"test-model"},"api_key":"private-test-credential"})).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, config) = request(&app, "DELETE", "/api/ai/config", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(config["configured"], false);
+    assert_eq!(config["has_api_key"], false);
+    assert_eq!(
+        request(&app, "GET", "/api/projects", Value::Null)
+            .await
+            .1
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+}
+
+#[tokio::test]
+async fn provider_probe_returns_exact_url_status_and_redacted_body_separately_from_catalog() {
+    use axum::{
+        Json,
+        routing::{get, post},
+    };
+    let upstream = Router::new()
+        .route("/gateway/v1/models", get(|| async { Json(json!({"data":[{"id":"gpt-5.5-pro"}]})) }))
+        .route("/gateway/v1/responses", post(|| async { (StatusCode::NOT_FOUND, r#"{"error":{"code":"model_not_found","message":"Use Responses. fixture\u002dprobe-key"}}"#) }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}/gateway/v1", listener.local_addr().unwrap());
+    let task = tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
+    let app = application().await;
+    let (status, _) = request(&app, "PUT", "/api/ai/config", json!({"config":{"provider":"OPENAI_COMPATIBLE","base_url":base,"model":"gpt-5.5-pro","api_mode":"RESPONSES"},"api_key":"fixture-probe-key"})).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, catalog) = request(&app, "POST", "/api/ai/test", json!({"kind":"MODELS"})).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(catalog["model_available"], true);
+    assert_eq!(catalog["request_url"], format!("{base}/models"));
+    let (status, test) = request(&app, "POST", "/api/ai/test", json!({"kind":"TEXT"})).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(test["connected"], false);
+    assert_eq!(test["status_code"], 404);
+    assert_eq!(test["request_url"], format!("{base}/responses"));
+    assert_eq!(test["method"], "POST");
+    assert!(
+        test["response_body"]
+            .as_str()
+            .unwrap()
+            .contains("Use Responses")
+    );
+    assert!(!test.to_string().contains("fixture-probe-key"));
+    assert!(test.to_string().contains("[REDACTED]"));
+    assert_eq!(
+        request(&app, "POST", "/api/ai/test", json!({"kind":"INVALID"}))
+            .await
+            .0,
+        StatusCode::BAD_REQUEST
+    );
+    task.abort();
 }

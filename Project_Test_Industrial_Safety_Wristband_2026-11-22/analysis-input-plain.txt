@@ -1,0 +1,110 @@
+Design a compact, low-power, battery-operated industrial safety wristband capable of tracking workers/ travelers and transmitting emergency alerts through terrestrial and satellite communication networks.
+
+1. Location Tracking Requirements
+
+- GNSS: Support GPS, Galileo, BeiDou and GLONASS for accurate outdoor positioning.
+- Cellular positioning: Support 4G LTE cell-based positioning using available network information.
+- Wi-Fi positioning: Support Wi-Fi scanning for indoor and urban location estimation.
+- Bluetooth Low Energy (BLE): Support indoor positioning using BLE beacons and gateways.
+- LoRa/LoRaWAN: Evaluate low-power, long-range location reporting through industrial gateways.
+- UWB: Evaluate optional high-accuracy indoor positioning.
+- Investigate additional commercially available low-power positioning technologies.
+- Automatically select the most suitable positioning method based on location, signal availability and power consumption.
+- Support configurable location tracking intervals.
+
+2. Cellular Communication Requirements
+
+- Support 4G LTE Cat-1 bis, LTE-M and/or NB-IoT based on regional network availability.
+- Transmit location coordinates and device status to a remote monitoring platform.
+- Support SIM/eSIM connectivity.
+- Support low-power operating modes, including PSM and eDRX where available.
+- Automatically reconnect after network loss.
+- Evaluate cellular module power consumption, network coverage and commercial availability.
+
+3. Satellite Communication Requirements
+
+- Mandatory: Support emergency SOS communication through a commercially available satellite communication network.
+- Evaluate 3GPP Release 17 NB-NTN and alternative satellite IoT technologies.
+- Investigate satellite-compatible communication modules, including Nordic nRF9151 and other suitable solutions.
+- Support emergency transmission when cellular networks are unavailable.
+- Transmit device ID, last known GNSS coordinates, location timestamp, battery status and emergency information.
+- Evaluate satellite coverage, antenna requirements, transmission power, network compatibility and subscription requirements.
+- Do not assume satellite communication is available indoors or underground.
+
+4. Emergency and Safety Requirements
+
+- Dedicated physical SOS emergency button.
+- Automatic fall detection using an accelerometer/IMU.
+- Optional worker inactivity detection.
+- Vibration motor and LED indicators for emergency confirmation.
+- Store location and emergency information during network outages.
+- Automatically retry emergency transmissions until successful acknowledgement or a configured retry limit.
+- Prioritize emergency communication over normal location reporting.
+
+5. Processing and Hardware Requirements
+
+- Use an ultra-low-power MCU suitable for wearable applications.
+- Evaluate Nordic nRF54L15, nRF9151 and other suitable commercial devices.
+- Support GNSS, cellular, satellite, BLE and optional additional communication modules.
+- Include watchdog, RTC, secure boot and firmware update capability.
+- Minimize PCB size, component count and power consumption.
+
+6. Battery and Power Requirements
+
+- Rechargeable single-cell Li-ion/LiPo battery.
+- Evaluate 500–1000 mAh battery capacities.
+- Target 5–7 days of normal operation, subject to power-budget verification.
+- Support deep sleep, periodic wake-up and automatic peripheral power control.
+- Include battery charging, protection, fuel gauge and temperature monitoring.
+- Reserve sufficient battery energy for emergency communication.
+- Evaluate peak current requirements for cellular and satellite transmissions.
+
+7. RF and Antenna Requirements
+
+- Use compact antennas suitable for wrist-worn devices.
+- Evaluate GNSS, cellular, NTN, BLE, Wi-Fi and optional LoRa/UWB antennas.
+- Consider human-body absorption, antenna detuning, RF interference and isolation.
+- Include impedance matching and RF testing provisions where required.
+- Prioritize manufacturer-supported antenna designs and reference layouts.
+
+8. Industrial and Mechanical Requirements
+
+- Compact wristband form factor.
+- Target IP67 water and dust resistance.
+- Industrial operating temperature target: -20°C to +60°C.
+- Resistance to vibration, sweat, moisture and mechanical impact.
+- Magnetic pogo-pin or equivalent compact charging interface.
+- Secure and durable wrist strap.
+
+9. Security Requirements
+
+- Secure device identification and authentication.
+- Encrypted communication.
+- Secure firmware updates.
+- Protection of sensitive location information.
+- Secure storage of emergency records.
+
+10. Architecture and Component Selection
+
+Evaluate multiple hardware architectures:
+
+1. Integrated LTE-M/NB-IoT/NTN modem with BLE and GNSS.
+2. LTE Cat-1 bis modem + dedicated satellite modem + GNSS + BLE MCU.
+3. Low-power MCU + cellular + LoRa/LR-FHSS + satellite-compatible communication.
+4. Alternative manufacturer-supported architectures offering lower power, cost or PCB area.
+
+Compare architecture options based on:
+
+- Power consumption and estimated battery life.
+- GNSS and indoor positioning capability.
+- Cellular and satellite connectivity.
+- Antenna complexity.
+- PCB dimensions.
+- Estimated BOM cost.
+- Commercial component availability.
+- Certification requirements.
+- Development risks.
+
+Final Objective: Identify the most practical, commercially manufacturable, low-power PCB architecture for an industrial wearable wristband supporting multi-technology location tracking, reliable terrestrial communication and satellite-based emergency messaging.
+
+Recommend only real manufacturer components with verifiable datasheets and reference designs. Clearly identify unsupported requirements, technical limitations and missing hardware blocks.

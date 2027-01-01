@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "Build_Provenance.json",
+      "bytes": 264,
+      "sha256": "86a8c81daf2fb68302bc771cb519baa0cb09a4d1321f36c36f8acbf28077c3a2"
+    },
+    {
+      "path": "PCB Architect AI-0.1.0-1.x86_64.rpm",
+      "bytes": 19366761,
+      "sha256": "a8a4b775d93947779a6f1d3ccfd009b05f85400d3a9c5565e3f9ac8028b353b5"
+    },
+    {
+      "path": "PCB Architect AI_0.1.0_amd64.AppImage",
+      "bytes": 95521272,
+      "sha256": "2125e14bdd464aa725b65236fefc2a4cf4bd0475c0e7513de10ad9caff84805a"
+    },
+    {
+      "path": "PCB Architect AI_0.1.0_amd64.deb",
+      "bytes": 19257252,
+      "sha256": "cf5b462de64316d9e117bd46f5fd40122217cc99d068ab76f27ce5b5bf81f05b"
+    }
+  ]
+}

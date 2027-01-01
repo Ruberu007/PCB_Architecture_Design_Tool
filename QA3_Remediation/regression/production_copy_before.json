@@ -1,0 +1,620 @@
+{
+  "projects": {
+    "columns": [
+      "id",
+      "name",
+      "description",
+      "natural_language_requirements",
+      "verification_state",
+      "created_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_counters": {
+    "columns": [
+      "project_id",
+      "next_sequence"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_analyses": {
+    "columns": [
+      "id",
+      "project_id",
+      "source_text",
+      "provider",
+      "model",
+      "prompt_version",
+      "summary",
+      "created_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "engineering_requirements": {
+    "columns": [
+      "project_id",
+      "id",
+      "sequence",
+      "analysis_id",
+      "category",
+      "title",
+      "description",
+      "requirement_type",
+      "target_json",
+      "unit",
+      "tolerance",
+      "minimum",
+      "maximum",
+      "priority",
+      "origin",
+      "confidence",
+      "verification_status",
+      "review_status",
+      "rationale",
+      "source_text",
+      "revision",
+      "content_revision",
+      "deleted_at",
+      "created_at",
+      "updated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_assumptions": {
+    "columns": [
+      "project_id",
+      "requirement_id",
+      "position",
+      "text"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_dependencies": {
+    "columns": [
+      "project_id",
+      "requirement_id",
+      "dependency_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_issues": {
+    "columns": [
+      "id",
+      "project_id",
+      "analysis_id",
+      "kind",
+      "category",
+      "source_text",
+      "question",
+      "reason",
+      "importance",
+      "status",
+      "answer",
+      "accepted_requirement_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_ai_conflicts": {
+    "columns": [
+      "id",
+      "project_id",
+      "analysis_id",
+      "reason"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_ai_conflict_members": {
+    "columns": [
+      "conflict_id",
+      "project_id",
+      "requirement_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "research_counters": {
+    "columns": [
+      "project_id",
+      "kind",
+      "next_sequence"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "research_sessions": {
+    "columns": [
+      "project_id",
+      "id",
+      "status",
+      "search_provider",
+      "provider",
+      "model",
+      "started_at",
+      "completed_at",
+      "query_count",
+      "sources_discovered",
+      "sources_accepted",
+      "extraction_calls",
+      "error_summary"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "research_session_requirements": {
+    "columns": [
+      "project_id",
+      "session_id",
+      "requirement_id",
+      "content_revision",
+      "content_snapshot"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "research_queries": {
+    "columns": [
+      "project_id",
+      "session_id",
+      "id",
+      "topic",
+      "query",
+      "preferred_domains",
+      "source_types",
+      "status",
+      "result_count",
+      "error_summary"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "research_query_requirements": {
+    "columns": [
+      "project_id",
+      "query_id",
+      "requirement_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "engineering_sources": {
+    "columns": [
+      "project_id",
+      "id",
+      "title",
+      "publisher",
+      "manufacturer",
+      "url",
+      "canonical_url",
+      "domain",
+      "source_type",
+      "trust_tier",
+      "document_number",
+      "document_revision",
+      "publication_date",
+      "retrieved_at",
+      "content_hash",
+      "status",
+      "error_summary",
+      "revision",
+      "created_at",
+      "updated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "research_session_sources": {
+    "columns": [
+      "project_id",
+      "session_id",
+      "source_id",
+      "discovery_url"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "source_requirement_links": {
+    "columns": [
+      "project_id",
+      "source_id",
+      "requirement_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "source_chunks": {
+    "columns": [
+      "project_id",
+      "source_id",
+      "chunk_index",
+      "text",
+      "locator"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "source_extraction_runs": {
+    "columns": [
+      "project_id",
+      "source_id",
+      "requirement_fingerprint",
+      "provider",
+      "model",
+      "prompt_version",
+      "status",
+      "unsupported",
+      "conflicts",
+      "notes"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "engineering_evidence": {
+    "columns": [
+      "project_id",
+      "id",
+      "source_id",
+      "claim",
+      "claim_type",
+      "support_level",
+      "extracted_value",
+      "unit",
+      "evidence_text",
+      "locator",
+      "extraction_method",
+      "confidence",
+      "review_status",
+      "source_hash",
+      "source_chunk_index",
+      "revision",
+      "created_at",
+      "updated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "requirement_evidence_links": {
+    "columns": [
+      "project_id",
+      "evidence_id",
+      "requirement_id",
+      "content_revision"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "reference_architectures": {
+    "columns": [
+      "project_id",
+      "id",
+      "name",
+      "manufacturer",
+      "description",
+      "functional_blocks",
+      "architecture_type",
+      "status",
+      "confidence",
+      "revision",
+      "created_at",
+      "updated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "reference_architecture_sources": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "source_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "reference_architecture_requirements": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "requirement_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "reference_architecture_evidence": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "evidence_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "system_architectures": {
+    "columns": [
+      "project_id",
+      "id",
+      "name",
+      "description",
+      "architecture_type",
+      "origin",
+      "status",
+      "revision",
+      "created_at",
+      "updated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "system_reference_links": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "reference_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "system_capabilities": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "id",
+      "kind",
+      "name",
+      "description",
+      "assumptions",
+      "limitations"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "capability_requirements": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "capability_id",
+      "requirement_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "capability_evidence": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "capability_id",
+      "evidence_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "system_notes": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "id",
+      "kind",
+      "text",
+      "status"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "architecture_risks": {
+    "columns": [
+      "project_id",
+      "architecture_id",
+      "id",
+      "category",
+      "description",
+      "likelihood",
+      "impact",
+      "mitigation",
+      "origin",
+      "status",
+      "revision",
+      "updated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "risk_evidence": {
+    "columns": [
+      "project_id",
+      "risk_id",
+      "evidence_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "risk_settings": {
+    "columns": [
+      "project_id",
+      "medium",
+      "high",
+      "critical",
+      "revision"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_sessions": {
+    "columns": [
+      "project_id",
+      "id",
+      "name",
+      "status",
+      "revision",
+      "created_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_members": {
+    "columns": [
+      "project_id",
+      "comparison_id",
+      "architecture_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_criteria": {
+    "columns": [
+      "project_id",
+      "comparison_id",
+      "id",
+      "name",
+      "category",
+      "description",
+      "weight",
+      "direction",
+      "evaluation_method",
+      "enabled",
+      "normalization",
+      "minimum",
+      "maximum",
+      "target",
+      "unit"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_ratings": {
+    "columns": [
+      "project_id",
+      "comparison_id",
+      "architecture_id",
+      "criterion_id",
+      "value",
+      "rationale",
+      "actor",
+      "timestamp"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "rating_evidence": {
+    "columns": [
+      "project_id",
+      "comparison_id",
+      "architecture_id",
+      "criterion_id",
+      "evidence_id"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_evaluations": {
+    "columns": [
+      "project_id",
+      "comparison_id",
+      "id",
+      "fingerprint",
+      "inputs",
+      "evaluated_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_results": {
+    "columns": [
+      "project_id",
+      "evaluation_id",
+      "architecture_id",
+      "result"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "architecture_coverage": {
+    "columns": [
+      "project_id",
+      "evaluation_id",
+      "architecture_id",
+      "requirement_id",
+      "status",
+      "explanation",
+      "missing_information",
+      "assessment_method"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_scores": {
+    "columns": [
+      "project_id",
+      "evaluation_id",
+      "architecture_id",
+      "criterion_id",
+      "normalized",
+      "raw_value",
+      "contribution",
+      "method"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "architecture_recommendations": {
+    "columns": [
+      "project_id",
+      "comparison_id",
+      "evaluation_id",
+      "id",
+      "provider",
+      "model",
+      "result",
+      "review_status",
+      "created_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "architecture_selections": {
+    "columns": [
+      "project_id",
+      "id",
+      "architecture_id",
+      "architecture_revision",
+      "comparison_id",
+      "evaluation_id",
+      "fingerprint",
+      "rationale",
+      "actor",
+      "acknowledged",
+      "known_risks",
+      "unverified_requirements",
+      "baseline",
+      "status",
+      "selected_at"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "selection_requirements": {
+    "columns": [
+      "project_id",
+      "selection_id",
+      "requirement_id",
+      "content_revision"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "selection_evidence": {
+    "columns": [
+      "project_id",
+      "selection_id",
+      "evidence_id",
+      "revision"
+    ],
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

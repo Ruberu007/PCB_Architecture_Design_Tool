@@ -49,6 +49,11 @@ export interface CompletenessFinding {
 }
 export interface CompletenessMetrics {
   required_functions: number;
+  required_functional_blocks?: number;
+  implemented_required_blocks?: number;
+  unallocated_required_blocks?: number;
+  unverified_implementation?: number;
+  missing_evidence?: number;
   implemented: number;
   partially_implemented: number;
   missing: number;

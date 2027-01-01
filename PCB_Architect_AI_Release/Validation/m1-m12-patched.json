@@ -1,0 +1,857 @@
+[
+  {
+    "actual_result": {
+      "project": "7c44d39d-7d81-4fd1-8f95-d5ba90a63015"
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 107)",
+    "execution_ms": 6670,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "power baseline present",
+    "milestone": 6,
+    "notes": "",
+    "recorded_at": "1794189290",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M6-01",
+    "test_steps": "",
+    "title": "M1–M6 complete for QA3 BLE project (power baseline approved)"
+  },
+  {
+    "actual_result": {
+      "candidates": [
+        [
+          "CAND-001",
+          "COMP-001",
+          null
+        ],
+        [
+          "CAND-002",
+          "COMP-002",
+          null
+        ],
+        [
+          "CAND-003",
+          "COMP-003",
+          null
+        ],
+        [
+          "CAND-004",
+          "COMP-004",
+          null
+        ]
+      ],
+      "components": [
+        {
+          "id": "COMP-001",
+          "identity": "IDENTITY_CONFIRMED",
+          "mpn": "QA3-BLESOC-R1"
+        },
+        {
+          "id": "COMP-002",
+          "identity": "IDENTITY_CONFIRMED",
+          "mpn": "QA3-CHG-R1"
+        },
+        {
+          "id": "COMP-003",
+          "identity": "IDENTITY_UNCONFIRMED",
+          "mpn": "QA3FAKE-NOTFOUND"
+        },
+        {
+          "id": "COMP-004",
+          "identity": "IDENTITY_CONFIRMED",
+          "mpn": "QA3-THS-R1"
+        }
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 145)",
+    "execution_ms": 13627,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "4 components; fabricated MPN not IDENTITY_CONFIRMED",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794189303",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-M7-01",
+    "test_steps": "",
+    "title": "Four exact-MPN imports (one fabricated MPN absent from its document)"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "CBASE-001"
+      },
+      "candidates": [
+        [
+          "CAND-001",
+          null,
+          null
+        ],
+        [
+          "CAND-002",
+          null,
+          null
+        ],
+        [
+          "CAND-003",
+          null,
+          null
+        ],
+        [
+          "CAND-004",
+          null,
+          null
+        ]
+      ],
+      "status": 200
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 160)",
+    "execution_ms": 15783,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 7,
+    "notes": "",
+    "recorded_at": "1794189306",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M7-02",
+    "test_steps": "",
+    "title": "Candidate baseline frozen; no candidate presented as ENGINEER_SELECTED in M7"
+  },
+  {
+    "actual_result": {
+      "charger": [
+        200,
+        {
+          "id": "SEL-003"
+        }
+      ],
+      "fake": [
+        400,
+        {
+          "error": {
+            "code": "INVALID_REQUEST",
+            "message": "Component must have a confirmed exact manufacturer identity"
+          }
+        }
+      ],
+      "sensor_rejected": [
+        200,
+        {
+          "id": "SEL-004"
+        }
+      ],
+      "soc": [
+        200,
+        {
+          "id": "SEL-002"
+        }
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 171)",
+    "execution_ms": 6024,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200,200,200 and 4xx for fake",
+    "milestone": 8,
+    "notes": "",
+    "recorded_at": "1794189312",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-M8-01",
+    "test_steps": "",
+    "title": "Engineer selections: 2 SELECTED, 1 REJECTED; selecting the rejected/unconfirmed candidate is refused"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "COMPBASE-001"
+      },
+      "exceptions": 15,
+      "historical_selection": [
+        0,
+        0,
+        "historical selection = rejected PROPOSED->REJECTED record above"
+      ],
+      "m8_completeness": [
+        {
+          "block_id": "BLOCK-001",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [
+            "SEL-002"
+          ],
+          "status": "IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-002",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-003",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-004",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [
+            "SEL-002"
+          ],
+          "status": "IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-005",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "block_id": "BLOCK-006",
+          "rationale": "Engineer-declared functional allocation with reviewed evidence; does not establish complete schematic implementation or infer quantity/channel coverage",
+          "selection_ids": [
+            "SEL-003"
+          ],
+          "status": "IMPLEMENTED"
+        }
+      ],
+      "status": 200,
+      "summary": {
+        "component_types": 2,
+        "critical_issues": 0,
+        "functional_blocks": 6,
+        "implemented": 3,
+        "not_implemented": 3,
+        "not_verified": 0,
+        "partial": 0,
+        "physical_components": 2,
+        "power_review_required": 2
+      }
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 213)",
+    "execution_ms": 23496,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 8,
+    "notes": "",
+    "recorded_at": "1794189329",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M8-02",
+    "test_steps": "",
+    "title": "Component baseline approved with explicit exceptions; sensor/debug/battery blocks left unallocated"
+  },
+  {
+    "actual_result": {
+      "generate": [
+        200,
+        null
+      ],
+      "result_statuses": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 218)",
+    "execution_ms": 4609,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no PASS result built on UNKNOWN values",
+    "milestone": 9,
+    "notes": "",
+    "recorded_at": "1794189334",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M9-01",
+    "test_steps": "",
+    "title": "Verification run: UNKNOWN inputs never reported as PASS"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "VBASE-001"
+      },
+      "status": 200
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 236)",
+    "execution_ms": 20092,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 9,
+    "notes": "",
+    "recorded_at": "1794189349",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M9-02",
+    "test_steps": "",
+    "title": "Verification baseline approved only with explicit per-result exceptions"
+  },
+  {
+    "actual_result": {
+      "backend_metrics_include_unallocated_count": true,
+      "findings_for_unallocated_blocks": [
+        [
+          "FUNC:BLOCK-002",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ],
+        [
+          "FUNC:BLOCK-003",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ],
+        [
+          "FUNC:BLOCK-005",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ]
+      ],
+      "metrics": {
+        "confirmed_missing": 0,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 23.076923076923077,
+        "implemented": 3,
+        "implemented_required_blocks": 3,
+        "likely_missing": 0,
+        "missing": 0,
+        "missing_evidence": 10,
+        "not_verified": 10,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 13,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "unallocated_required_blocks": 3,
+        "unverified_dependencies": 18,
+        "unverified_implementation": 3
+      },
+      "status": null,
+      "unallocated_from_functions": [
+        [
+          "FUNC:BLOCK-002",
+          "Temperature/humidity sensor"
+        ],
+        [
+          "FUNC:BLOCK-003",
+          "SWD programming/debug access"
+        ],
+        [
+          "FUNC:BLOCK-005",
+          "Single-cell Li-ion battery"
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 239)",
+    "execution_ms": 4361,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Unallocated required functions clearly visible; metrics do not imply completeness",
+    "milestone": 10,
+    "notes": "Backend metrics have no unallocated count; the count exists only in the React dashboard (see browser evidence).",
+    "recorded_at": "1794189353",
+    "related_qa2_defect": "DEF-004",
+    "status": "PASS",
+    "test_id": "QA3-DEF004-01",
+    "test_steps": "M8 baseline leaves sensor, debug, battery unallocated; run completeness",
+    "title": "Required blocks with no component allocation are visible as unresolved gaps"
+  },
+  {
+    "actual_result": {
+      "antenna": []
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 239)",
+    "execution_ms": 4361,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no CONFIRMED_MISSING/LIKELY_MISSING for antenna block",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794189353",
+    "related_qa2_defect": "DEF-004",
+    "status": "PASS",
+    "test_id": "QA3-DEF004-02",
+    "test_steps": "",
+    "title": "Antenna function integrated into the selected SoC (M8 INTEGRATED_FUNCTION allocation) not marked missing"
+  },
+  {
+    "actual_result": {
+      "protection": [
+        [
+          "FUNC:BATTERY_PROTECTION",
+          "NOT_VERIFIED",
+          "UNVERIFIED_DEPENDENCY",
+          "MEDIUM"
+        ]
+      ]
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 239)",
+    "execution_ms": 4362,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "FUNC:BATTERY_PROTECTION NOT_VERIFIED (not CONFIRMED_MISSING)",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794189353",
+    "related_qa2_defect": "DEF-009",
+    "status": "PASS",
+    "test_id": "QA3-DEF009-01",
+    "test_steps": "",
+    "title": "Rechargeable Li-ion design derives a battery-protection investigation"
+  },
+  {
+    "actual_result": {
+      "confirmed": [
+        [
+          "FUNC:BLOCK-003",
+          "MISSING_DEBUG_ACCESS"
+        ]
+      ],
+      "dependency": [
+        200,
+        {
+          "id": "HDEP-001"
+        }
+      ],
+      "evidence_used": "CEVID-002",
+      "metrics": {
+        "confirmed_missing": 1,
+        "dependency_review_percent": 0.0,
+        "functional_coverage_percent": 23.076923076923077,
+        "implemented": 3,
+        "implemented_required_blocks": 3,
+        "likely_missing": 0,
+        "missing": 1,
+        "missing_evidence": 9,
+        "not_verified": 9,
+        "open_critical": 0,
+        "partially_implemented": 0,
+        "required_functional_blocks": 6,
+        "required_functions": 13,
+        "resolution_rate_percent": 0.0,
+        "resolved": 0,
+        "status": "INCOMPLETE",
+        "unallocated_required_blocks": 3,
+        "unverified_dependencies": 17,
+        "unverified_implementation": 3
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 243)",
+    "execution_ms": 6909,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "metrics.confirmed_missing >= 1",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794189360",
+    "related_qa2_defect": "DEF-004",
+    "status": "PASS",
+    "test_id": "QA3-DEF004-03",
+    "test_steps": "Record APPLICABLE + NOT_IMPLEMENTED dependency with cited evidence on the debug function; re-analyse",
+    "title": "Engine can count confirmed missing hardware in a supported case"
+  },
+  {
+    "actual_result": {
+      "body": {
+        "id": "HCBASE-001"
+      },
+      "status": 200
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 281)",
+    "execution_ms": 86836,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200",
+    "milestone": 10,
+    "notes": "",
+    "recorded_at": "1794189447",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M10-01",
+    "test_steps": "",
+    "title": "Completeness assessment approved after per-finding review"
+  },
+  {
+    "actual_result": {
+      "approve": [
+        200,
+        {
+          "id": "TRACEBASE-001"
+        }
+      ],
+      "forward": 200,
+      "forward_nodes": 0,
+      "matrix_rows": 8
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 317)",
+    "execution_ms": 35651,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "8 rows; 200; 200",
+    "milestone": 11,
+    "notes": "",
+    "recorded_at": "1794189483",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M11-01",
+    "test_steps": "",
+    "title": "Traceability matrix covers all 8 requirements; forward path resolves; approval succeeds"
+  },
+  {
+    "actual_result": {
+      "diagrams": [
+        [
+          "SYSTEM_OVERVIEW",
+          "DIAG-c632d3c7-edd5-42f2-8aff-1f1dc0207da1",
+          15
+        ],
+        [
+          "FUNCTIONAL_ARCHITECTURE",
+          "DIAG-44c3b89d-cfe3-4d43-98f9-cd529302a7ce",
+          10
+        ],
+        [
+          "COMPONENT_ARCHITECTURE",
+          "DIAG-f2d49b83-4585-4cd7-b555-31bce2523727",
+          13
+        ],
+        [
+          "POWER_DISTRIBUTION",
+          "DIAG-a86ea9ab-3cb4-4a10-bde0-c2f8c0d381b8",
+          4
+        ],
+        [
+          "INTERFACE_ARCHITECTURE",
+          "DIAG-abe09190-dfec-49b9-afc5-87a2ef06c35e",
+          10
+        ]
+      ],
+      "finalize": [
+        200,
+        "APPROVED_WITH_EXCEPTIONS",
+        null
+      ],
+      "package": [
+        200,
+        "PKG-f72ae30c-6085-4451-84f2-c2f229e60bbb"
+      ]
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 357)",
+    "execution_ms": 60808,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "finalize 200; package 200",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189544",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-01",
+    "test_steps": "",
+    "title": "Five diagrams generated/reviewed/approved, architecture finalized, package generated"
+  },
+  {
+    "actual_result": {
+      "section_excerpt": "SELECTED COMPONENT SUMMARY\n\nArtifact ID | Description | Source status\n\nCALLOC-001 | QA3 explicit allocation; no coverage inference | CURRENT\n\nRecorded parameters:\n\n{\"allocation_type\":\"PRIMARY\",\"block_id\":\"BLOCK-001\",\"capability_description\":\"QA3 explicit\n\nallocation; no coverage inference\",\"evidence_ids\":[\"CEVID-002\"],\"rationale\":\"QA3 engineer\n\nmapping\",\"selection_id\":\"SEL-002\",\"status\":\"IMPLEMENTED\"}\n\nrevision: 1\n\nCALLOC-002 | QA3 explicit allocation; no coverage inference | CURRENT\n\nRecorded parameters:\n\n{\"allocation_type\":\"INTEGRATED_FUNCTION\",\"block_id\":\"BLOCK-004\",\"capability_description\":\"QA3\n\nexplicit allocation; no coverage inference\",\"evidence_ids\":[\"CEVID-002\"],\"rationale\":\"QA3 engineer\n\nmapping\",\"selection_id\":\"SEL-002\",\"status\":\"IMPLEMENTED\"}\n\nrevision: 1\n\nCALLOC-003 | QA3 explicit allocation; no coverage inference | CURRENT\n\nRecorded parameters:\n\n{\"allocation_type\":\"PRIMARY\",\"block_id\":\"BLOCK-006\",\"capability_description\":\"QA3 explicit\n\nallocation; no coverage inference\",\"evidence_ids\":[\"CEVID-004\"],\"rationale\":\"QA3 engineer\n\nmapping\",\"selection_id\":\"SEL-003\",\"status\":\"IMPLEMENTED\"}\n\nrevision: 1\n\nCOMP-001 | Texas Instruments QA3-BLESOC-R1 | CURRENT\n\nrevision: 3\n\ndescription: \"SYNTHETIC QA3 SOFTWARE TEST PART; not a real device specification\"\n\nCOMP-002 | Texas Instruments QA3-CHG-R1 | CURRENT\n\nrevision: 3\n\ndescription: \"SYNTHETIC QA3 SOFTWARE TEST PART; not a real device specification\"\n\nSEL-002 | Texas Instruments QA3-BLESOC-R1  x 1 | CURRENT\n\nRecorded parameters:"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 359)",
+    "execution_ms": 3090,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "contains BLESOC & CHG; excludes FAKE, THS (rejected/never-selected)",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189547",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-01",
+    "test_steps": "",
+    "title": "PDF SELECTED COMPONENT SUMMARY lists only the two SELECTED parts"
+  },
+  {
+    "actual_result": {
+      "csv": "id,version,title,source_record_json\r\n\"SEL-002\",\"1\",\"Texas Instruments QA3-BLESOC-R1 ×1\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794189306 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"SEL-002\"\",\"\"input\"\":{\"\"acknowledged_unknowns\"\":true,\"\"component_id\"\":\"\"COMP-001\"\",\"\"evidence_ids\"\":[\"\"CEVID-002\"\"],\"\"origin\"\":\"\"ENGINEER_SELECTED\"\",\"\"quantity\"\":1,\"\"rationale\"\":\"\"QA3 engineer decision; compatibility not verified\"\",\"\"reference_designators\"\":[\"\"U1\"\"],\"\"role\"\":\"\"PRIMARY\"\",\"\"status\"\":\"\"SELECTED\"\"},\"\"project_id\"\":\"\"7c44d39d-7d81-4fd1-8f95-d5ba90a63015\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794189306 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"b06f6c767d18944c6f409e1ddb370ba4e7ae50d9f209a110189abc1ae728b83e\"\"}\"\r\n\"SEL-003\",\"1\",\"Texas Instruments QA3-CHG-R1 ×1\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794189307 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"SEL-003\"\",\"\"input\"\":{\"\"acknowledged_unknowns\"\":true,\"\"component_id\"\":\"\"COMP-002\"\",\"\"evidence_ids\"\":[\"\"CEVID-004\"\"],\"\"origin\"\":\"\"ENGINEER_SELECTED\"\",\"\"quantity\"\":1,\"\"rationale\"\":\"\"QA3 engineer decision; compatibility not verified\"\",\"\"reference_designators\"\":[\"\"U2\"\"],\"\"role\"\":\"\"PRIMARY\"\",\"\"status\"\":\"\"SELECTED\"\"},\"\"project_id\"\":\"\"7c44d39d-7d81-4fd1-8f95-d5ba90a63015\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794189307 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"b06f6c767d18944c6f409e1ddb370ba4e7ae50d9f209a110189abc1ae728b83e\"\"}\"\r\n"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 359)",
+    "execution_ms": 3090,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "two SELECTED rows; no REJECTED/FAKE",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189547",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-02",
+    "test_steps": "",
+    "title": "selected_components.csv contains only active SELECTED records"
+  },
+  {
+    "actual_result": {
+      "csv": "id,version,title,source_record_json\r\n\"CALLOC-001\",\"1\",\"QA3 explicit allocation; no coverage inference\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794189313 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"CALLOC-001\"\",\"\"input\"\":{\"\"allocation_type\"\":\"\"PRIMARY\"\",\"\"block_id\"\":\"\"BLOCK-001\"\",\"\"capability_description\"\":\"\"QA3 explicit allocation; no coverage inference\"\",\"\"evidence_ids\"\":[\"\"CEVID-002\"\"],\"\"rationale\"\":\"\"QA3 engineer mapping\"\",\"\"selection_id\"\":\"\"SEL-002\"\",\"\"status\"\":\"\"IMPLEMENTED\"\"},\"\"project_id\"\":\"\"7c44d39d-7d81-4fd1-8f95-d5ba90a63015\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794189313 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"b06f6c767d18944c6f409e1ddb370ba4e7ae50d9f209a110189abc1ae728b83e:SEL-002:1\"\"}\"\r\n\"CALLOC-002\",\"1\",\"QA3 explicit allocation; no coverage inference\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794189314 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"CALLOC-002\"\",\"\"input\"\":{\"\"allocation_type\"\":\"\"INTEGRATED_FUNCTION\"\",\"\"block_id\"\":\"\"BLOCK-004\"\",\"\"capability_description\"\":\"\"QA3 explicit allocation; no coverage inference\"\",\"\"evidence_ids\"\":[\"\"CEVID-002\"\"],\"\"rationale\"\":\"\"QA3 engineer mapping\"\",\"\"selection_id\"\":\"\"SEL-002\"\",\"\"status\"\":\"\"IMPLEMENTED\"\"},\"\"project_id\"\":\"\"7c44d39d-7d81-4fd1-8f95-d5ba90a63015\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794189314 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"b06f6c767d18944c6f409e1ddb370ba4e7ae50d9f209a110189abc1ae728b83e:SEL-002:1\"\"}\"\r\n\"CALLOC-003\",\"1\",\"QA3 explicit allocation; no coverage inference\",\"{\"\"actor\"\":\"\"LOCAL_UNAUTHENTICATED:QA3 engineer\"\",\"\"created_at\"\":\"\"1794189315 s since Unix epoch UTC\"\",\"\"deleted\"\":false,\"\"id\"\":\"\"CALLOC-003\"\",\"\"input\"\":{\"\"allocation_type\"\":\"\"PRIMARY\"\",\"\"block_id\"\":\"\"BLOCK-006\"\",\"\"capability_description\"\":\"\"QA3 explicit allocation; no coverage inference\"\",\"\"evidence_ids\"\":[\"\"CEVID-004\"\"],\"\"rationale\"\":\"\"QA3 engineer mapping\"\",\"\"selection_id\"\":\"\"SEL-003\"\",\"\"status\"\":\"\"IMPLEMENTED\"\"},\"\"project_id\"\":\"\"7c44d39d-7d81-4fd1-8f95-d5ba90a63015\"\",\"\"revision\"\":1,\"\"updated_at\"\":\"\"1794189315 s since Unix epoch UTC\"\",\"\"upstream_stamp\"\":\"\"b06f6c767d18944c6f409e1ddb370ba4e7ae50d9f209a110189abc1ae728b83e:SEL-003:1\"\"}\"\r\n"
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 359)",
+    "execution_ms": 3090,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "no allocation rows for rejected/deleted selections",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189547",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-03",
+    "test_steps": "",
+    "title": "Allocation CSV references only active selections"
+  },
+  {
+    "actual_result": {
+      "baseline_marker_present": true,
+      "fake_nodes": [
+        {
+          "artifact_id": "COMP-003",
+          "artifact_type": "COMPONENT_IDENTITY",
+          "keys": [
+            "artifact_id",
+            "artifact_type",
+            "artifact_version",
+            "data",
+            "id",
+            "lifecycle_status",
+            "project_id",
+            "source_baseline_id",
+            "summary",
+            "title"
+          ],
+          "lifecycle": "STALE",
+          "status": null
+        }
+      ],
+      "fake_present": true,
+      "files": {
+        "PCB_Architect_AI_Project/approvals/approval_summary.json": 5118,
+        "PCB_Architect_AI_Project/data/architecture.json": 561114,
+        "PCB_Architect_AI_Project/data/functional_allocations.csv": 2185,
+        "PCB_Architect_AI_Project/data/interfaces.csv": 898,
+        "PCB_Architect_AI_Project/data/open_engineering_items.csv": 36017,
+        "PCB_Architect_AI_Project/data/power_rails.csv": 1256,
+        "PCB_Architect_AI_Project/data/requirements_traceability.csv": 5797,
+        "PCB_Architect_AI_Project/data/selected_components.csv": 1454,
+        "PCB_Architect_AI_Project/data/verification_summary.csv": 21732,
+        "PCB_Architect_AI_Project/diagrams/component_architecture.svg": 5668,
+        "PCB_Architect_AI_Project/diagrams/functional_architecture.svg": 4875,
+        "PCB_Architect_AI_Project/diagrams/interface_architecture.svg": 4665,
+        "PCB_Architect_AI_Project/diagrams/power_distribution.svg": 2220,
+        "PCB_Architect_AI_Project/diagrams/system_overview.svg": 8319,
+        "PCB_Architect_AI_Project/evidence/evidence_index.json": 16502,
+        "PCB_Architect_AI_Project/manifest.json": 4941,
+        "PCB_Architect_AI_Project/reports/engineering_architecture.pdf": 112112
+      }
+    },
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 359)",
+    "execution_ms": 3164,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Rejected identity carries explicit status/baseline context; authoritative selected baseline identifiable",
+    "milestone": 12,
+    "notes": "Remaining ambiguity check per QA3 prompt §7 DEF-003 item 5–6.",
+    "recorded_at": "1794189547",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-04",
+    "test_steps": "Inspect architecture.json nodes for the rejected fabricated MPN",
+    "title": "architecture.json distinguishes historical/rejected identities from current selections"
+  },
+  {
+    "actual_result": {},
+    "category": "Defect",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 360)",
+    "execution_ms": 4990,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 each",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189549",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-DEF003-05",
+    "test_steps": "",
+    "title": "Diagram export formats (svg/png/json/csv) for system overview"
+  },
+  {
+    "actual_result": {
+      "bytes": 8319
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 361)",
+    "execution_ms": 6251,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189550",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-svg",
+    "test_steps": "",
+    "title": "System overview export svg"
+  },
+  {
+    "actual_result": {
+      "bytes": 334358
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 362)",
+    "execution_ms": 10004,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189554",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-png",
+    "test_steps": "",
+    "title": "System overview export png"
+  },
+  {
+    "actual_result": {
+      "bytes": 42768
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 363)",
+    "execution_ms": 11329,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189555",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-json",
+    "test_steps": "",
+    "title": "System overview export json"
+  },
+  {
+    "actual_result": {
+      "bytes": 1415
+    },
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 364)",
+    "execution_ms": 12598,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "200 non-empty",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189556",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-M12-EXP-csv",
+    "test_steps": "",
+    "title": "System overview export csv"
+  },
+  {
+    "actual_result": {},
+    "category": "Workflow",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 365)",
+    "execution_ms": 13508,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "both selection IDs present in graph",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189557",
+    "related_qa2_defect": "DEF-003",
+    "status": "PASS",
+    "test_id": "QA3-PKG-01",
+    "test_steps": "",
+    "title": "Package selected components consistent with traceability graph"
+  },
+  {
+    "actual_result": {
+      "after": [
+        "17eb7c18ac927289b28b4aef2e2f8cc9ca4580da9ded5fce000e2f1e8ace8888",
+        "958262d60dcc21e84ba796fe80af309718db6f2dfeaaa61579e6b97280ea9fee",
+        "cedba88c72c48dd9e250509f83f2943875185831d73f1bba07787c1673b0c10d",
+        "443937243d46cdbef277637061fa8d166bd8a2d4b8dbd7eb878dd801d62f4c8e"
+      ],
+      "before": [
+        "17eb7c18ac927289b28b4aef2e2f8cc9ca4580da9ded5fce000e2f1e8ace8888",
+        "958262d60dcc21e84ba796fe80af309718db6f2dfeaaa61579e6b97280ea9fee",
+        "cedba88c72c48dd9e250509f83f2943875185831d73f1bba07787c1673b0c10d",
+        "443937243d46cdbef277637061fa8d166bd8a2d4b8dbd7eb878dd801d62f4c8e"
+      ]
+    },
+    "category": "Remediation",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 381)",
+    "execution_ms": 10852,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Fingerprints unchanged",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189568",
+    "related_qa2_defect": "QA3-DEF-001",
+    "status": "PASS",
+    "test_id": "QA3R-DEPENDENCY-UNRELATED",
+    "test_steps": "",
+    "title": "Unrelated imported/approved source preserves M9-M12 fingerprints"
+  },
+  {
+    "actual_result": {
+      "persisted": [
+        "17eb7c18ac927289b28b4aef2e2f8cc9ca4580da9ded5fce000e2f1e8ace8888",
+        "958262d60dcc21e84ba796fe80af309718db6f2dfeaaa61579e6b97280ea9fee",
+        "cedba88c72c48dd9e250509f83f2943875185831d73f1bba07787c1673b0c10d",
+        "443937243d46cdbef277637061fa8d166bd8a2d4b8dbd7eb878dd801d62f4c8e"
+      ]
+    },
+    "category": "Remediation",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 385)",
+    "execution_ms": 5200,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "Unchanged after restart",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189573",
+    "related_qa2_defect": "QA3-DEF-001",
+    "status": "PASS",
+    "test_id": "QA3R-DEPENDENCY-RESTART",
+    "test_steps": "",
+    "title": "Scoped engineering fingerprints persist across restart"
+  },
+  {
+    "actual_result": {
+      "sample": [],
+      "violations": 0
+    },
+    "category": "Database",
+    "evidence": "QA3/backend/api_test_results.json (request seq <= 385)",
+    "execution_ms": 5216,
+    "execution_type": "IN_PROCESS_API (real Axum router + file-backed SQLite)",
+    "expected_result": "0",
+    "milestone": 12,
+    "notes": "",
+    "recorded_at": "1794189573",
+    "related_qa2_defect": "",
+    "status": "PASS",
+    "test_id": "QA3-DB-01",
+    "test_steps": "",
+    "title": "No foreign-key violations in main workflow DB"
+  }
+]

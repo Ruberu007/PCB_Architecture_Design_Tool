@@ -88,6 +88,50 @@ pub async fn guard(conn: &mut SqliteConnection, p: Uuid, expected: &str) -> Resu
     }
     Ok(())
 }
+pub fn issue_fingerprint(i: &Issue, w: &FunctionalWorkspace) -> String {
+    let blocks = w
+        .blocks
+        .iter()
+        .filter(|b| i.block_ids.contains(&b.id))
+        .map(|b| &b.input)
+        .collect::<Vec<_>>();
+    let interfaces = w
+        .interfaces
+        .iter()
+        .filter(|v| {
+            i.block_ids.contains(&v.input.source_block_id)
+                || i.block_ids.contains(&v.input.target_block_id)
+        })
+        .map(|v| &v.input)
+        .collect::<Vec<_>>();
+    let dependencies = w
+        .dependencies
+        .iter()
+        .filter(|v| {
+            i.block_ids.contains(&v.input.source_block_id)
+                || i.block_ids.contains(&v.input.target_block_id)
+        })
+        .map(|v| &v.input)
+        .collect::<Vec<_>>();
+    let requirements = w
+        .approved_requirements
+        .iter()
+        .filter(|r| i.requirement_ids.contains(&r.id))
+        .map(|r| (&r.id, &r.content))
+        .collect::<Vec<_>>();
+    crate::verification::store::digest(&(
+        &i.category,
+        &i.description,
+        &i.severity,
+        &i.block_ids,
+        &i.requirement_ids,
+        &i.evidence_ids,
+        blocks,
+        interfaces,
+        dependencies,
+        requirements,
+    ))
+}
 pub async fn archive<T: Serialize>(
     tx: &mut SqliteConnection,
     p: Uuid,
@@ -355,13 +399,18 @@ pub async fn load(
             .collect(),
         sources: c.research.sources.clone(),
         decomposition_runs,
+        issue_review_history: vec![],
     };
     service::FunctionalValidationService::derive(&mut w);
+    let contexts = w
+        .issues
+        .iter()
+        .map(|i| (i.id.clone(), issue_fingerprint(i, &w)))
+        .collect::<std::collections::BTreeMap<_, _>>();
     for i in &mut w.issues {
-        if let Some(v) = tables["functional_issue_reviews"]
-            .iter()
-            .find(|v| v["id"] == i.id && v["selection_id"] == sid)
-        {
+        if let Some(v) = tables["functional_issue_reviews"].iter().find(|v| {
+            v["id"] == i.id && v["selection_id"] == sid && v["issue_fingerprint"] == contexts[&i.id]
+        }) {
             let state: IssueStatus = read(v["status"].clone())?;
             i.status = if state == IssueStatus::Resolved && i.origin == IssueOrigin::RuleDetected {
                 IssueStatus::Open
@@ -370,6 +419,36 @@ pub async fn load(
             };
             i.rationale = field(v, "rationale");
         }
+    }
+    // Legacy or changed-context decisions remain visible without waiving current issues.
+    for row in &tables["functional_issue_reviews"] {
+        w.issue_review_history.push(IssueDecisionHistory {
+            issue_id: field(row, "id"),
+            selection_id: field(row, "selection_id"),
+            status: read(row["status"].clone())?,
+            rationale: field(row, "rationale"),
+            applicable: row["selection_id"] == sid
+                && contexts
+                    .get(&field(row, "id"))
+                    .is_some_and(|fp| row["issue_fingerprint"] == *fp),
+        });
+    }
+    for row in rows(
+        &mut *store.pool.acquire().await?,
+        p,
+        "functional_issue_review_history",
+    )
+    .await?
+    {
+        let decision: Value = serde_json::from_str(row["snapshot"].as_str().unwrap_or("{}"))
+            .map_err(|_| ApiError::bad_request("Invalid functional decision history"))?;
+        w.issue_review_history.push(IssueDecisionHistory {
+            issue_id: field(&row, "issue_id"),
+            selection_id: field(&row, "selection_id"),
+            status: read(decision["status"].clone())?,
+            rationale: field(&decision, "rationale"),
+            applicable: false,
+        });
     }
     Ok(w)
 }

@@ -1,0 +1,141 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/verification
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 summary 04. Component Engineering, Value: off
+						24 text 04. Component Engineering
+					25 container (expanded) Secondary Actions: Collapse
+						26 summary 05. Engineering Validation, Value: on
+							27 text 05. Engineering Validation
+						28 link Requirement Verification, Value: tauri://localhost#/verification
+						29 link Hardware Completeness, Value: tauri://localhost#/verification?view=completeness
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 05. Engineering Validation
+				43 text Requirement Verification
+				44 text 05. ENGINEERING VALIDATION
+				45 heading Engineering verification, Value: 1
+					46 text Engineering verification
+				47 text Review explained results, dependencies, and evidence gaps.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 tab group (selectable) Verification workflows
+					54 tab (selected) Requirement Verification
+					55 tab (selectable) Hardware Completeness
+				56 heading Requirement verification, Value: 2
+					57 text Requirement verification
+				58 text A current human-approved component architecture and matching approved upstream baselines are required to run verification. Planning and historical inspection remain available
+				59 button Refresh
+				60 text Engineer name
+				61 text field (settable) Engineer name, Placeholder: Required for audited changes
+				62 text Local engineer attribution is unauthenticated.
+				63 button (disabled) Generate plans
+				64 button (disabled) Run verification
+				65 button (disabled) Run selected requirements
+				66 button (disabled) Reverify affected requirements
+				67 button (disabled) Approve verification report
+				68 text Analytical PASS does not establish a physical test or certification. Report approval preserves unresolved outcomes.
+				69 link Review component architecture, Value: tauri://localhost#/component-selection
+				70 text Total requirements
+				71 text 0
+				72 text All approved requirements
+				73 text Evaluated
+				74 text 0
+				75 text 0.0% of 0; stale / not run excluded
+				76 text PASS
+				77 text 0
+				78 text 0% of all approved requirements
+				79 text FAIL
+				80 text 0
+				81 text 0% of all approved requirements
+				82 text WARNING
+				83 text 0
+				84 text 0% of all approved requirements
+				85 text NOT VERIFIED
+				86 text 0
+				87 text 0% of all approved requirements
+				88 heading Verification coverage, Value: 2
+					89 text Verification coverage
+				90 text Planning: 0/0 (0.0%). Evidence linked: 0/0. Stale: 0. PASS among evaluated: 0/0 (0.0%). Evidence presence alone does not establish a pass.
+				91 heading Requirement verification matrix, Value: 2
+					92 text Requirement verification matrix
+				93 text Select a requirement to inspect its plan, mappings, checks, evidence and calculations.
+				94 text Search requirements
+				95 text field (settable) Search requirements
+				96 text Result filter
+				97 pop up button (collapsed) Result filter, Value: All results, Secondary Actions: Expand
+				98 table Requirement verification matrix
+					99 text Requirement verification matrix
+					100 row (selectable) RUN SELECTION
+REQUIREMENT
+IMPLEMENTATION
+PLAN
+RESULT
+EXECUTION
+REVIEW
+					101 row (selectable)
+						102 cell (selectable) Columns: 0-6, Value: No requirements match.
+				103 heading Manual evidence records, Value: 2
+					104 text Manual evidence records
+				105 text Metadata-only external records need separate review and an affected verification run.
+				106 text No manual evidence recorded.
+				107 heading Engineering issues, Value: 2
+					108 text Engineering issues
+				109 text No current run issues. This does not imply verification has run.
+				110 heading Run and baseline history, Value: 2
+					111 text Run and baseline history
+				112 button Load audit history
+				113 container Related engineering workspaces
+					114 link Hardware Completeness, Value: tauri://localhost#/verification?view=completeness
+					115 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					116 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				117 text Local engineering services
+				118 text AI suggestions require evidence and engineer review.
+				119 button About & Acknowledgements
+		120 scroll bar (settable, float) 0
+	121 close button
+	122 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	123 minimize button
+	124 text PCB Architect AI
+125 menu bar
+	126 PCB Architect AI
+	127 File
+	128 Edit
+	129 View
+	130 Window
+	131 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/verification

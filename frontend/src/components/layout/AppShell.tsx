@@ -1,4 +1,7 @@
 import { AssistantBar } from '../../assistant/AssistantPanel';
+import { version } from '../../../package.json';
+import { FirstRunSetup } from './FirstRunSetup';
+import { AboutAcknowledgements } from './AboutAcknowledgements';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -73,6 +76,7 @@ export function AppShell() {
   );
   return (
     <div className={`app-shell ${collapsed ? 'shell-collapsed' : ''}`}>
+      <FirstRunSetup />
       <a
         className="skip-link"
         href="#workspace-main"
@@ -89,7 +93,7 @@ export function AppShell() {
           <span>
             PCB Architect <b>AI</b>
           </span>
-          <span className="version-label">v0.1</span>
+          <span className="version-label">v{version}</span>
         </div>
         <Button
           className="mobile-menu"
@@ -320,6 +324,7 @@ export function AppShell() {
               : 'Your projects are stored on this computer.'}
           </span>
           <span>AI suggestions are drafts. An engineer must review them.</span>
+          <AboutAcknowledgements />
         </footer>
       </main>
     </div>

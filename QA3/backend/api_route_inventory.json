@@ -1,0 +1,957 @@
+[
+ {
+  "path": "/api/projects/{p}/comparison-workspace",
+  "methods": "GET",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures",
+  "methods": "GET,POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/from-references",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/generate",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/selected",
+  "methods": "GET",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}",
+  "methods": "GET,PATCH",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/status",
+  "methods": "PATCH",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/coverage",
+  "methods": "GET",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/risks",
+  "methods": "GET,POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/risks/{rid}",
+  "methods": "PATCH",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/risks/{rid}/review",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/assumptions/{aid}",
+  "methods": "PATCH",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/system-architectures/{id}/select",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparison-risk-bands",
+  "methods": "PUT",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons",
+  "methods": "GET,POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}",
+  "methods": "GET",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}/criteria",
+  "methods": "PUT",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}/ratings",
+  "methods": "PUT",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}/evaluate",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}/ai-analysis",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}/recommendations/{rid}/risks",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/comparisons/{id}/recommendations/{rid}/review",
+  "methods": "POST",
+  "module": "comparison/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/dependencies/{id}",
+  "methods": "PATCH",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/analyze",
+  "methods": "POST",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/dependencies",
+  "methods": "GET,POST",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/findings/{id}/review",
+  "methods": "POST",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/findings/{id}/resolution",
+  "methods": "POST",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/approve",
+  "methods": "POST",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/analyze-ai",
+  "methods": "POST",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/runs/{id}",
+  "methods": "GET",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/completeness/findings/{id}",
+  "methods": "GET",
+  "module": "completeness/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-workspace",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-search-plans",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-research",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-research/{id}",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-research/{id}/cancel",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/import",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/{id}",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/{id}/parameters",
+  "methods": "GET,POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/{id}/parameters/{parameter_id}",
+  "methods": "PATCH",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-parameters/{id}/review",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/{id}/evidence",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-sources/{id}/chunks",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/{id}/compatibility",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/components/{id}/evaluate",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-candidates",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-candidates/{id}/review",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-comparison",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-ranking",
+  "methods": "PUT",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-recommendations",
+  "methods": "GET",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-recommendations/generate",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-candidate-baselines",
+  "methods": "POST",
+  "module": "components/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/generate",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/history",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/layout",
+  "methods": "PATCH",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/auto-layout",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/presentation-ai",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/validate",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/review",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/approve",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/diagrams/{id}/export",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/architecture/finalize",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/architecture/final-baseline",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/engineering-package",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/engineering-package/generate",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/engineering-package/{id}",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/engineering-package/{id}/cancel",
+  "methods": "POST",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/engineering-package/{id}/download",
+  "methods": "GET",
+  "module": "diagrams/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-workspace",
+  "methods": "GET",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks",
+  "methods": "GET,POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/generate",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/derive",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/{id}",
+  "methods": "GET,PATCH,DELETE",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/{id}/approve",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/{id}/reject",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/{id}/review",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-blocks/{id}/history",
+  "methods": "GET",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-dependencies",
+  "methods": "GET,POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-dependencies/{id}",
+  "methods": "PATCH",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-dependencies/{id}/review",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-interfaces",
+  "methods": "GET,POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-interfaces/{id}",
+  "methods": "PATCH",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-interfaces/{id}/review",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-allocations",
+  "methods": "GET,PUT",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-allocations/{id}/review",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-issues",
+  "methods": "GET",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-issues/{id}/review",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-architecture/validate",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-architecture/approve",
+  "methods": "POST",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/functional-architecture/baseline",
+  "methods": "GET",
+  "module": "functional/mod.rs"
+ },
+ {
+  "path": "/api/health",
+  "methods": "GET",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects",
+  "methods": "GET,POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}",
+  "methods": "GET,PATCH",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/ai/providers",
+  "methods": "GET",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/ai/config",
+  "methods": "GET,PUT",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/ai/usage",
+  "methods": "GET",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/ai/test",
+  "methods": "POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements",
+  "methods": "GET,POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements/analyze",
+  "methods": "POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements/baseline",
+  "methods": "GET",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements/{rid}",
+  "methods": "PATCH,DELETE",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements/{rid}/approve",
+  "methods": "POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements/{rid}/reject",
+  "methods": "POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirements/{rid}/review",
+  "methods": "POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirement-issues/{iid}",
+  "methods": "PATCH",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{id}/requirement-issues/{iid}/accept",
+  "methods": "POST",
+  "module": "lib.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-workspace",
+  "methods": "GET",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture",
+  "methods": "GET,POST,PATCH",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-records",
+  "methods": "GET,POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-records/{id}",
+  "methods": "PATCH,DELETE",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-records/{id}/review",
+  "methods": "POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-records/{id}/history",
+  "methods": "GET",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/calculate",
+  "methods": "POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/validate",
+  "methods": "POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/approve",
+  "methods": "POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/suggest",
+  "methods": "POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/budget",
+  "methods": "GET",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/battery-runtime",
+  "methods": "GET",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/issues",
+  "methods": "GET",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/issues/{id}/review",
+  "methods": "POST",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/power-architecture/baseline",
+  "methods": "GET",
+  "module": "power/mod.rs"
+ },
+ {
+  "path": "/api/research/config",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/research",
+  "methods": "GET,POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/research/{sid}",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/sources",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/sources/import",
+  "methods": "POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/sources/{rid}",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/sources/{rid}/review",
+  "methods": "POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/evidence",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/evidence/{rid}",
+  "methods": "GET,PATCH",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/evidence/{rid}/approve",
+  "methods": "POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/evidence/{rid}/reject",
+  "methods": "POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/architectures",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/architectures/{rid}",
+  "methods": "GET",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/architectures/{rid}/approve",
+  "methods": "POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{id}/architectures/{rid}/reject",
+  "methods": "POST",
+  "module": "research/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/workspace",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/records/{kind}",
+  "methods": "POST",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/records/{kind}/{id}",
+  "methods": "PATCH,DELETE",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/replace/{id}",
+  "methods": "POST",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/validate",
+  "methods": "POST",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/approve",
+  "methods": "POST",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/baseline",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/history",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/issues",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/completeness",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/power-impact",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selection/review-ai",
+  "methods": "POST",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/component-selections",
+  "methods": "GET",
+  "module": "selection/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/relationships",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/relationships/{id}",
+  "methods": "PATCH",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/relationships/{id}/review",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/issues/review",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/impact/analyze",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/impact/{id}/review",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/artifacts/{kind}/{id}",
+  "methods": "GET",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/forward/{kind}/{id}",
+  "methods": "GET",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/backward/{kind}/{id}",
+  "methods": "GET",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/rebuild",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/analyze-ai",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/approve",
+  "methods": "POST",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/traceability/export",
+  "methods": "GET",
+  "module": "traceability/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/workspace",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/plans",
+  "methods": "GET,POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/plans/generate",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/plans/{id}",
+  "methods": "PATCH",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/links",
+  "methods": "GET,POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/links/{id}",
+  "methods": "PATCH",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/checks",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/run",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/runs",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/runs/{id}",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/runs/{id}/cancel",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/runs/{id}/inputs",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/results",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/results/{id}",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/coverage",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/issues",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/evidence",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/evidence/{id}",
+  "methods": "PATCH",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/evidence/{id}/review",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/assumptions",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/assumptions/{id}",
+  "methods": "PATCH",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/review",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/approve",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/baseline",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/history",
+  "methods": "GET",
+  "module": "verification/mod.rs"
+ },
+ {
+  "path": "/api/projects/{p}/verification/analyze-ai",
+  "methods": "POST",
+  "module": "verification/mod.rs"
+ }
+]

@@ -2492,6 +2492,9 @@ textarea {
     flex-wrap: wrap;
     gap: 10px;
   }
+  .panel-heading > div:first-child {
+    flex: 1 0 100%;
+  }
   .app-topbar > .button {
     flex-shrink: 0;
   }
@@ -3259,4 +3262,44 @@ td strong,
 }
 .draft-review h2:focus {
   outline: none;
+}
+/* Candidate actions must stay inside the grid card at intermediate widths. */
+.component-candidate-grid,
+.component-candidate-grid > article {
+  min-width: 0;
+  max-width: 100%;
+}
+.component-candidate-grid .graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 8px;
+}
+.component-candidate-grid .button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Informational footer dialog; engineering workspace styles stay unchanged. */
+.about-acknowledgements {
+  display: grid;
+  gap: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.about-acknowledgements h3 {
+  margin: 0;
+}
+.workspace-footer > .button {
+  white-space: normal;
+  text-align: left;
+}
+.test-answer {
+  max-height: 24rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }

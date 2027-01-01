@@ -9,6 +9,9 @@ fn config(base_url: String) -> ProviderConfig {
         base_url,
         model: "test-model".into(),
         structured_output: Default::default(),
+        api_mode: Default::default(),
+        request_timeout_seconds: 180,
+        test_max_output_tokens: 4096,
     }
 }
 
@@ -28,12 +31,16 @@ async fn compatible_adapter_preserves_model_and_marks_response_unverified() {
                 assert_eq!(headers["authorization"], "Bearer test-secret-value");
                 assert_eq!(body["model"], "test-model");
                 assert_eq!(body["stream"], false);
-                assert!(
-                    body["messages"][0]["content"]
-                        .as_str()
-                        .unwrap()
-                        .contains("UNVERIFIED")
-                );
+                if body["messages"][1]["content"] == "Draft a response" {
+                    assert!(
+                        body["messages"][0]["content"]
+                            .as_str()
+                            .unwrap()
+                            .contains("UNVERIFIED")
+                    );
+                } else {
+                    assert!(body.get("response_format").is_none());
+                }
                 Json(json!({"choices":[{"message":{"content":"A suggestion test-secret-value"}}]}))
             },
         ),
@@ -338,24 +345,12 @@ fn provider_of(kind: ProviderKind, base: &str) -> std::sync::Arc<dyn ai_provider
 }
 
 #[tokio::test]
-async fn connection_probe_uses_the_token_field_each_provider_accepts() {
-    for (kind, used, unused) in [
-        (ProviderKind::OpenAi, "max_completion_tokens", "max_tokens"),
-        (
-            ProviderKind::Anthropic,
-            "max_tokens",
-            "max_completion_tokens",
-        ),
-        (
-            ProviderKind::GoogleGemini,
-            "max_tokens",
-            "max_completion_tokens",
-        ),
-        (
-            ProviderKind::OpenAiCompatible,
-            "max_tokens",
-            "max_completion_tokens",
-        ),
+async fn chat_probe_sends_no_token_limit_that_a_provider_could_refuse() {
+    for kind in [
+        ProviderKind::OpenAi,
+        ProviderKind::Anthropic,
+        ProviderKind::GoogleGemini,
+        ProviderKind::OpenAiCompatible,
     ] {
         let (base, bodies, task) = recording(ok_reply).await;
         assert!(
@@ -367,54 +362,25 @@ async fn connection_probe_uses_the_token_field_each_provider_accepts() {
         );
         let bodies = bodies.lock().unwrap();
         assert_eq!(bodies.len(), 1);
-        assert!(bodies[0][used].as_u64().unwrap() > 0, "{kind:?}");
-        assert!(bodies[0].get(unused).is_none(), "{kind:?}");
+        for field in ["max_tokens", "max_completion_tokens", "max_output_tokens"] {
+            assert!(bodies[0].get(field).is_none(), "{kind:?} {field}");
+        }
         task.abort();
     }
 }
 
 #[tokio::test]
-async fn connection_probe_retries_once_when_only_the_token_field_is_refused() {
-    let (base, bodies, task) = recording(|body| {
-        if body.get("max_tokens").is_some() {
-            (400, json!({"error":{"code":"unsupported_parameter","param":"max_tokens","message":"private"}}))
-        } else {
-            ok_reply(body)
-        }
-    })
-    .await;
-    let provider = provider_of(ProviderKind::OpenAiCompatible, &base);
-    assert!(provider.test_connection().await.unwrap().connected);
-    assert_eq!(bodies.lock().unwrap().len(), 2);
-    task.abort();
-
-    let (base, bodies, task) = recording(|_| (400, json!({"error":{"code":"other"}}))).await;
-    let provider = provider_of(ProviderKind::OpenAiCompatible, &base);
-    assert!(provider.test_connection().await.is_err());
-    assert_eq!(
-        bodies.lock().unwrap().len(),
-        1,
-        "other errors never repeat a request"
-    );
-    task.abort();
-}
-
-#[tokio::test]
-async fn reasoning_model_that_spends_the_probe_limit_is_connected_but_not_a_valid_answer() {
-    let (base, _, task) = recording(|_| {
-        (
-            200,
-            json!({"choices":[{"finish_reason":"length","message":{"content":""}}]}),
-        )
-    })
-    .await;
-    let provider = provider_of(ProviderKind::OpenAi, &base);
-    assert!(provider.test_connection().await.unwrap().connected);
-    assert!(matches!(
-        provider.complete("test").await,
-        Err(ProviderError::InvalidResponse)
-    ));
-    task.abort();
+async fn claude_and_gemini_always_use_chat_completions() {
+    for kind in [ProviderKind::Anthropic, ProviderKind::GoogleGemini] {
+        let (base, bodies, task) = recording(ok_reply).await;
+        let mut value = config(base);
+        value.provider = kind;
+        value.api_mode = ai_providers::ApiMode::Responses;
+        let provider = build_provider(&value, ApiKey::new("test-key".into()).unwrap()).unwrap();
+        assert!(provider.test_connection().await.unwrap().connected);
+        assert_eq!(bodies.lock().unwrap().len(), 1, "{kind:?}");
+        task.abort();
+    }
 }
 
 #[tokio::test]
@@ -506,16 +472,5 @@ async fn structured_requests_explain_a_refused_format_and_accept_fenced_json() {
             .iter()
             .all(|b| b.get("max_tokens").is_none() && b.get("max_completion_tokens").is_none())
     );
-    task.abort();
-}
-
-#[tokio::test]
-async fn a_pasted_full_endpoint_address_is_accepted() {
-    let (base, bodies, task) = recording(ok_reply).await;
-    for suffix in ["/chat/completions", "/chat/completions/", "/"] {
-        let provider = provider_of(ProviderKind::OpenAiCompatible, &format!("{base}{suffix}"));
-        assert!(provider.test_connection().await.unwrap().connected);
-    }
-    assert_eq!(bodies.lock().unwrap().len(), 3);
     task.abort();
 }

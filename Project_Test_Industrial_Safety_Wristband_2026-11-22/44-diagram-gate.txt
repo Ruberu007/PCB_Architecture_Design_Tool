@@ -1,0 +1,91 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/system-diagram
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 summary 04. Component Engineering, Value: off
+						24 text 04. Component Engineering
+					25 summary 05. Engineering Validation, Value: off
+						26 text 05. Engineering Validation
+					27 summary 06. Traceability, Value: off
+						28 text 06. Traceability
+					29 container (expanded) Secondary Actions: Collapse
+						30 summary 07. System Diagrams, Value: on
+							31 text 07. System Diagrams
+						32 link System Diagram, Value: tauri://localhost#/system-diagram
+					33 summary 08. Final Engineering Package, Value: off
+						34 text 08. Final Engineering Package
+					35 summary Settings, Value: off
+						36 text Settings
+				37 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			38 container
+				39 link Project, Value: tauri://localhost#/
+				40 text Industrial Safety Wristband — Test
+				41 text 07. System Diagrams
+				42 text System Diagram
+				43 text 07. SYSTEM DIAGRAMS
+				44 heading System architecture diagram, Value: 1
+					45 text System architecture diagram
+				46 text Explore power paths and communication interfaces.
+				47 text The configured model accepted the test. Engineering information remains unverified.
+				48 button Dismiss notification
+				49 container Engineering context
+					50 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					51 link Project actions, Value: tauri://localhost#/project-settings
+				52 heading System diagram workspace, Value: 2
+					53 text System diagram workspace
+				54 text Industrial Safety Wristband — Test · REVIEW REQUIRED
+				55 text Architecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.
+				56 text Current mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.
+				57 text Engineer label
+				58 text field (settable) Engineer label
+				59 text Diagram type
+				60 pop up button (collapsed) Diagram type, Value: SYSTEM_OVERVIEW, Secondary Actions: Expand
+				61 button (disabled) Generate Diagram
+				62 button Refresh architecture and package status
+				63 heading Final Architecture Package, Value: 2
+					64 text Final Architecture Package
+				65 text Five current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.
+				66 button (disabled) Approve Final Architecture Baseline
+				67 button (disabled) Generate Engineering Package
+				68 text []
+				69 summary Review history, Value: off
+					70 text Review history
+				71 container Related engineering workspaces
+					72 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+				73 text Local engineering services
+				74 text AI suggestions require evidence and engineer review.
+				75 button About & Acknowledgements
+		76 scroll bar (settable, float) 0
+	77 close button
+	78 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	79 minimize button
+	80 text PCB Architect AI
+81 menu bar
+	82 PCB Architect AI
+	83 File
+	84 Edit
+	85 View
+	86 Window
+	87 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/system-diagram

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "platform": "win32",
+  "executable": "D:\\a\\_temp\\pcb-installed\\pcb-architect-desktop.exe",
+  "checks": [
+    {
+      "cycle": 1,
+      "visible_window": "PASS",
+      "unauthenticated_api_denied": "PASS",
+      "window_close_shutdown": "PASS",
+      "database_integrity": "PASS"
+    },
+    {
+      "cycle": 2,
+      "visible_window": "PASS",
+      "unauthenticated_api_denied": "PASS",
+      "window_close_shutdown": "PASS",
+      "database_integrity": "PASS"
+    }
+  ],
+  "limits": [
+    "Automated window/process/HTTP smoke checks; not a visual or engineering acceptance test",
+    "No provider/key persistence or real manufacturer verification performed"
+  ]
+}

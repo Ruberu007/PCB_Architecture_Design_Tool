@@ -1,0 +1,1566 @@
+{
+ "label": "main",
+ "app": "http://127.0.0.1:5173/",
+ "generated_at": "2026-11-08T10:47:11.886Z",
+ "results": [
+  {
+   "id": "UI3-main-01",
+   "route": "/",
+   "title": "Project dashboard",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\nProject\nDashboard\nPROJECT OVERVIEW\nProject dashboard\n\nEngineering readiness, decisions, and coverage at a glance.\n\nReview requirements\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nEngineering health\n\nCurrent backend records. Counts describe stored results, not physical hardware validation.\n\nTotal requirements\n8\nApproved requirements\n8\nSelected component types\n2\nVerification failures\n0\nApproved functional blocks\n6\nVerification PASS\n0\nVerification NOT_VERIFIED\n0\nTraceable / approved requirements\n0/8\nCritical hardware gaps\n0\nNext recommended action\n\nGuidance from available prerequisites; this does not approve engineering decisions.\n\nReview functional baseline\n\nAn approved functional baseline is required by downstream engineering.\n\nOpen engineering workspace\n\nPending requirement decisions: 0\n\nRecent activity\n\nPersisted identity and functional-block updates only.\n\nFunctional block BLOCK-006 updated · 11/8/2026, 3:43:58 PM\n\nFunctional block BLOCK-005 updated · 11/8/2026, 3:43:58 PM\n\nFunctional block BLOCK-004 updated · 11/8/2026, 3:43:58 PM\n\nFunctional block BLOCK-003 updated · 11/8/2026, 3:43:58 PM\n\nFunctional block BLOCK-002 updated · 11/8/2026, 3:43:58 PM\n\nFinal architecture and handoff\n\nDiagrams: 5 · Final architecture: STALE · Latest package: 1\n\nHandoff readiness: REVIEW_REQUIRED\n\nOpen final engineering package\nPROJECT / 5AE62050\nQA3 — Battery-Powered BLE Environmental Monitor\n\nDisposable QA3 project in an isolated database. SYNTHETIC software-test data; not production hardware.\n\nRequirements review required\nUnverified\nCURRENT ENGINEERING STAGE\n05 · Functional architecture\nReview each stage in its workspace\nFunctional allocations, review decisions and unreso",
+   "duration_ms": 1012
+  },
+  {
+   "id": "UI3-main-02",
+   "route": "/requirements",
+   "title": "Product requirements",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n01. Requirements\nNatural Language Input\n01. REQUIREMENTS\nProduct requirements\n\nCapture product intent before making engineering decisions.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nProduct intent\n\nFunctions, constraints, operating conditions, and unknowns.\n\nUnverified\nProject name\nProject description\nNatural-language requirements\nPlain text · engineer-authored intent\n120 / 30,000\nSave as new project\nAnalyze requirements\nClear\nAnalyze edited input within this project to preserve its requirements baseline. Save as new project creates an independent workspace; edit project identity in Project Settings.\n\nAnalysis idle. Select a saved project and configure an AI provider to begin.\n\nAnalysis creates unapproved, unverified drafts for this saved project. Review results below before continuing.\nAnalysis readiness\n\nReview product intent before requesting extraction.\n\nProvider\nNOT_CONFIGURED\nModel\nNOT_AVAILABLE\nConnection\nDisconnected\nInput length\n120 / 30,000 characters\n\nInclude functions, constraints, operating conditions, and known uncertainties. Extraction remains unverified until reviewed.\n\nConfigure provider · Open structured requirements · Edit project identity\nRequirement history\n\nVersions captured during this session\n\nNo versions captured this session.\n\nThe current saved text is loaded. Persistent version metadata is not provided by the API.\nWriting useful requirements\nState required functions and interfaces.\nInclude known electrical and environmental limits.\nSeparate mandatory constraints from preferences.\nCall out unknown values and uncertainties.\nKeep source documents for evidence review.\nENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction ",
+   "duration_ms": 1054
+  },
+  {
+   "id": "UI3-main-03",
+   "route": "/engineering-requirements",
+   "title": "Engineering requirements",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n01. Requirements\nStructured Requirements\n01. REQUIREMENTS\nEngineering requirements\n\nReview measurable targets, uncertainty, and provenance.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nENGINEER APPROVED ≠ ENGINEERING VERIFIED. Origin and extraction confidence describe provenance, not technical correctness.\nProject requirements\n8\nEngineer approved\n8\nAwaiting decision\n0\nEngineering verified\n0\nProject requirements register\n\nEdit, approve, reject, or request clarification. Approval requires a resolved priority and no detected scalar contradiction.\n\nAdd requirement\nApproved baseline only\nReload\n8 approved · persisted in this project\nAll category\nSYSTEM\nFUNCTIONAL\nPROCESSING\nPOWER\nBATTERY\nCHARGING\nCELLULAR\nGNSS\nBLE\nWIFI\nRF\nINTERFACE\nSENSOR\nSTORAGE\nSECURITY\nMECHANICAL\nENVIRONMENTAL\nTHERMAL\nREGULATORY\nMANUFACTURING\nCOST\nFIRMWARE\nUSER INTERFACE\nRELIABILITY\nTEST\nOTHER\nAll priority\nMANDATORY\nHIGH\nMEDIUM\nLOW\nOPTIONAL\nUNRESOLVED\nAll origin\nUSER STATED\nAI INFERRED\nENGINEER ADDED\nAll review\nPENDING REVIEW\nAPPROVED\nREJECTED\nNEEDS CLARIFICATION\nMODIFIED BY ENGINEER\n8 results\nSort requirements\nRequirement ID\nTitle\nReview status\nPersisted project engineering requirements\nID\tCATEGORY\tREQUIREMENT\tTARGET / TYPE\tUNIT\tPRIORITY\tORIGIN / CONFIDENCE\tHUMAN REVIEW\tVERIFICATION\tACTIONS\nREQ-001\tBLE\t\nBluetooth Low Energy communication\nCommunicate over Bluetooth Low Energy. No range or throughput specified.\n\tBluetooth Low Energy communication\nTEXT\n\t—\t\nMandatory\t\nEngineer added\nManual entry\n\t\nApproved\t\nUnverified\t\nApprove REQ-001\nReject REQ-001\nNeeds clarification\n\nREQ-002\tSENSOR\t\nTemperature sensing\nMeasure ambient temperature. No accuracy, resolution or range specified.\n\tTemperature sens",
+   "duration_ms": 963
+  },
+  {
+   "id": "UI3-main-04",
+   "route": "/reference-architectures",
+   "title": "Reference architectures",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [
+    {
+     "name": "Sources 3",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Evidence 5",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Coverage",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Architectures 1",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "History",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    }
+   ],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n02. Architecture Research\nManufacturer References\n02. ARCHITECTURE RESEARCH\nReference architectures\n\nManufacturer-first research with explicit source trust and evidence.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nResearch workspace\n\nDiscover technical sources, review quoted evidence, and identify manufacturer reference architectures.\n\nRefresh research\n\nResearch coverage is not engineering verification. Approved for comparison does not select an architecture. AI summaries require source review.\n\nResearch from the approved baseline\n\n8 approved requirements · MANUAL_URLS · AI configured separately in Settings.\n\nAutomatic search needs PCB_SEARCH_API_KEY for Brave Search on the server. Public document URL import is available below.\n\nSelect all approved\nClear selection\nREQ-001 · Bluetooth Low Energy communication\nREQ-002 · Temperature sensing\nREQ-003 · Humidity sensing\nREQ-004 · Single-cell rechargeable Li-ion battery\nREQ-005 · USB-C charging\nREQ-006 · Low-power operation\nREQ-007 · Programming/debug interface\nREQ-008 · Suitable antenna implementation\nStart research (0)\nUp to 6 queries, 8 sources, 4 AI calls per session.\nPublic source URLs, one per line\nImport and research URLs\nSources 3\nEvidence 5\nCoverage\nArchitectures 1\nHistory\nFilter research\nTrust tier\nAll tiers\nTier 1 · Manufacturer\nTier 2 · Authorized distributor\nTier 3 · Engineering authority\nTier 4 · Community\nUnknown trust\nReview status\nAll statuses\nDISCOVERED\nREVIEW_REQUIRED\nPENDING_REVIEW\nAPPROVED\nREJECTED\nUNAVAILABLE\nSTALE\nAI_IDENTIFIED\nENGINEER_APPROVED\nENGINEER_REJECTED\nNEEDS_CLARIFICATION\nSource library\nSRC-001 · SYNTHETIC QA3 BLE sensor reference designAPPROVED\n\nTier 1 · Manufacturer · Texas In",
+   "duration_ms": 4648
+  },
+  {
+   "id": "UI3-main-05",
+   "route": "/architecture-comparison",
+   "title": "Architecture comparison",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [
+    {
+     "name": "Candidates",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Coverage",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Decision matrix",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Criteria",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Risks",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "AI recommendation",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Selection history",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    }
+   ],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n02. Architecture Research\nArchitecture Comparison\n02. ARCHITECTURE RESEARCH\nArchitecture comparison\n\nCompare tradeoffs. The final decision belongs to the engineer.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRefresh comparison\nCreate architecture manually\nAI suggest candidate\n\nAI recommended ≠ engineer selected. Reference architecture ≠ complete system. UNKNOWN ≠ PASS. High score never overrides mandatory failure. All system integration remains NOT VERIFIED.\n\nSELECTED BY ENGINEER\nSYSARCH-001 · QA3 Architecture A — integrated BLE SoC\n\nQA3 engineer selection for software testing; feasibility not verified\n\nLOCAL_ENGINEER · 2026-11-08T10:13:58.073Z · version 1 · UNVERIFIED\n\nCandidates\nCoverage\nDecision matrix\nCriteria\nRisks\nAI recommendation\nSelection history\nDerive from approved manufacturer references\nProposed system name\nARCH-001 · SYNTHETIC QA3 BLE sensor reference pattern\nCreate from reference\n\nCombining references preserves patterns and adds an unverified integration risk.\n\nSYSARCH-001 · QA3 Architecture A — integrated BLE SoC\nENGINEER CREATEDSELECTED BY ENGINEER\n\nQA3 conceptual BLE sensor architecture; integration unverified\n\nContributing references: None · proposed concept\n\nCoverage: 0 supported / 8 approved requirements · Evidence: 3\n\nMandatory eligibility: INSUFFICIENT EVIDENCE · Preliminary feasibility: INSUFFICIENT EVIDENCE\n\n0 open risks · 8 unresolved issues · Missing capability mappings: None\n\nAdd SYSARCH-001 to comparison\nView details SYSARCH-001\nEdit SYSARCH-001\nReject SYSARCH-001\nAdd risk for SYSARCH-001\nSYSARCH-002 · QA3 Architecture B — module, no debug mapping\nENGINEER CREATEDDRAFT\n\nQA3 conceptual BLE sensor architecture; integration unver",
+   "duration_ms": 5747
+  },
+  {
+   "id": "UI3-main-06",
+   "route": "/functional-blocks",
+   "title": "Functional blocks",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [
+    {
+     "name": "Overview",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Diagram",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Blocks",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Dependencies",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Interfaces",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Requirement allocation",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Missing functions",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Engineering issues",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Human review",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Baseline history",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    }
+   ],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n03. System Design\nFunctional Architecture\n03. SYSTEM DESIGN\nFunctional blocks\n\nDefine system functions independently from component choices.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRefresh functional architecture\nDerive from approved requirements\nAI functional decomposition\nAdd functional block\n\nFUNCTIONAL BLOCK ≠ PHYSICAL COMPONENT. AI SUGGESTED ≠ ENGINEER APPROVED. REQUIREMENT ALLOCATED ≠ REQUIREMENT VERIFIED. Functional interfaces are not electrically verified connections.\n\nSelected system architecture\n\nSYSARCH-001 · QA3 Architecture A — integrated BLE SoC · selection SEL-001 · revision 1 · CURRENT\n\nFunctional architecture: ENGINEER APPROVED · NOT ELECTRICALLY VERIFIED\n\nTotal functional blocks\n6\nApproved blocks\n6\nPending blocks\n0\nMissing / incomplete allocations\n0\nUnresolved critical issues\n0\nOverview\nDiagram\nBlocks\nDependencies\nInterfaces\nRequirement allocation\nMissing functions\nEngineering issues\nHuman review\nBaseline history\nFunctional architecture overview\n\n8 current approved requirements · 5 approved evidence records · 2 logical dependencies · 2 interface concepts\n\nAllocation coverage: 8 / 8 fully allocated after human review. This is not compliance coverage.\n\nOpen block diagramReview missing functions\nPower Architecture\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+   "duration_ms": 7287
+  },
+  {
+   "id": "UI3-main-07",
+   "route": "/power-architecture",
+   "title": "Power architecture",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n03. System Design\nPower Architecture\n03. SYSTEM DESIGN\nPower architecture\n\nInspect source paths, supply rails, loads, and unresolved limits.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nPower architecture\nPWR-001\nAPPROVED\nAverage source power\nUNKNOWN\nCURRENT\nPeak source power\nUNKNOWN\nScenario concurrency governs peaks\nPower warnings\n20\nINSUFFICIENT_EVIDENCE\nAI suggestion ≠ verified electrical value. Calculated estimate ≠ measured result. Average current ≠ peak current. Approved architecture ≠ verified hardware.\nPower architecture overview\n\nQA3 power plan · Selected SYSARCH-001 · Functional baseline FBASE-001 · Warning margin 20%\n\nSuggest power architecture\nCalculate power budget\nValidate power architecture\nPower architecture settings\n\nChanging the configured warning margin invalidates prior calculations and approval.\n\nArchitecture name\nArchitecture description\nWarning margin %\nUpdate power settings\nPower distribution tree\n\nBackend graph · select a node or edge to inspect and edit. Layout is presentation only.\n\nShow loads\nShow conversion stages\ninput\nconversion\nload\nSOURCE-001 · USB-C input (QA3)\nSOURCE · APPROVED\nRAIL-001 · 3V3 system rail (QA3)\nRAIL · APPROVED\nSTAGE-001 · 3V3 regulator (QA3)\nSTAGE · APPROVED\nLOAD-001 · BLE SoC load (QA3)\nLOAD · APPROVED\nReact Flow\nEngineering inputs\n\nEvery numeric input preserves unit, origin, evidence and rationale. Empty values mean UNKNOWN.\n\nPower sources\nVoltage rails\nConversion stages\nFunctional loads\nOperating modes\nLoad current profiles\nOperating scenarios\nSource selection\nPower sequencing\nBattery parameters\nCharging requirements\nPower sources\nAdd source\nPower sources register\nID / NAME\tELECTRICAL INPUTS / RELATION",
+   "duration_ms": 1938
+  },
+  {
+   "id": "UI3-main-08",
+   "route": "/components",
+   "title": "Component recommendations",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n04. Component Engineering\nComponent Recommendations\n04. COMPONENT ENGINEERING\nComponent recommendations\n\nEvaluate candidates against requirements and evidence.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nCandidate components\n4\nResearch candidates; no final selection\nConfirmed identities\n3\nExistence does not establish suitability\nReviewed candidates\n3\nHuman candidate review\nCompatibility failures\n0\nMandatory failures remain visible\nAI RECOMMENDED ≠ ENGINEER SELECTED · UNKNOWN ≠ PASS · ABSOLUTE MAXIMUM ≠ RECOMMENDED OPERATING CONDITION\nComponent recommendations\n\nSearch: MANUAL_URLS · Distributor availability: NOT_CONFIGURED · Functional FBASE-001 · Power PBASE-001\n\nSearch Components\nManual Import\nCompare Candidates\nFunctional blocks\n\nResearch applies to the current approved functional baseline. Integrated/support functions may need a host component rather than an additional IC.\n\nBLOCK-001 · BLE SoC (MCU + radio)\n\nBLE · UNDECIDED · REQUIRED\n\nSearch BLE SoC (MCU + radio)\n2 candidates\nBLOCK-002 · Temperature/humidity sensor\n\nSENSOR · UNDECIDED · REQUIRED\n\nSearch Temperature/humidity sensor\n1 candidates\nBLOCK-003 · SWD programming/debug access\n\nDEBUG · UNDECIDED · REQUIRED\n\nSearch SWD programming/debug access\n0 candidates\nBLOCK-004 · BLE antenna\n\nRF · UNDECIDED · REQUIRED\n\nSearch BLE antenna\n0 candidates\nBLOCK-005 · Single-cell Li-ion battery\n\nBATTERY · UNDECIDED · REQUIRED\n\nSearch Single-cell Li-ion battery\n0 candidates\nBLOCK-006 · USB-C charging\n\nCHARGING · UNDECIDED · REQUIRED\n\nSearch USB-C charging\n1 candidates\nSelected block: BLE SoC (MCU + radio)\n\nBLOCK-001 · BLE SoC (MCU + radio); functional concept, no IC selected\n\nAllocated from approved QA3 requiremen",
+   "duration_ms": 1788
+  },
+  {
+   "id": "UI3-main-09",
+   "route": "/component-selection",
+   "title": "Human component selection",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n04. Component Engineering\nHuman Component Selection\n04. COMPONENT ENGINEERING\nHuman component selection\n\nEngineer decisions are separate from AI recommendations.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nAI RECOMMENDED ≠ ENGINEER SELECTED · SELECTED ≠ ELECTRICALLY VERIFIED · APPROVED BASELINE ≠ PRODUCTION-READY BOM\nComponent selection\nCompare Candidates\nValidate Component Architecture\nApprove Component Architecture\n\nArchitecture SYSARCH-001 · Functional FBASE-001 · Power PBASE-001 · Candidates CBASE-001\n\nStatus: APPROVED_WITH_EXCEPTIONS · Current validation: SVAL-001\n\nFunctional blocks\n6\nDeterministic current inputs\nImplemented blocks\n3\nDeterministic current inputs\nPartially implemented\n0\nDeterministic current inputs\nNot implemented\n3\nDeterministic current inputs\nNot verified\n0\nDeterministic current inputs\nSelected component types\n2\nDeterministic current inputs\nPhysical components\n2\nDeterministic current inputs\nPower review required\n2\nDeterministic current inputs\nCritical issues\n0\nDeterministic current inputs\nFunctional block allocation\n\nMany-to-many allocation. One physical selection may implement several functions; channel coverage requires reviewed evidence.\n\nAllocate component\nBLOCK\tIMPLEMENTATION\tSELECTED COMPONENTS / QUANTITY\tACTION\nBLOCK-001 · BLE SOC (MCU + RADIO)\tIMPLEMENTED\t\n\nSEL-002 · QA3-BLESOC-R1 · quantity 1\n\n\tSelect component\nBLOCK-002 · TEMPERATURE/HUMIDITY SENSOR\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-003 · SWD PROGRAMMING/DEBUG ACCESS\tNOT_IMPLEMENTED\tNo component allocated\tSelect component\nBLOCK-004 · BLE ANTENNA\tIMPLEMENTED\t\n\nSEL-002 · QA3-BLESOC-R1 · quantity 1\n\n\tSelect component\nBLOCK-005 · SINGLE-CELL LI-ION ",
+   "duration_ms": 2134
+  },
+  {
+   "id": "UI3-main-10",
+   "route": "/verification",
+   "title": "Engineering verification",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [
+    {
+     "name": "Requirement Verification",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Hardware Completeness",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    }
+   ],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n05. Engineering Validation\nRequirement Verification\n05. ENGINEERING VALIDATION\nEngineering verification\n\nReview explained results, dependencies, and evidence gaps.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRequirement Verification\nHardware Completeness\nRequirement verification\n\nCurrent approved requirement/architecture/functional/power/component revisions loaded\n\nRefresh\nEngineer name\nLocal engineer attribution is unauthenticated.\nGenerate plans\nRun verification\nRun selected requirements\nReverify affected requirements\nApprove verification report\n\nSYSARCH-001 · FBASE-001 · PBASE-001 · COMPBASE-001@1\n\nAnalytical PASS does not establish a physical test or certification. Report approval preserves unresolved outcomes.\n\nReview component architecture\nTotal requirements\n8\nAll approved requirements\nEvaluated\n0\n0.0% of 8; stale / not run excluded\nPASS\n0\n0.0% of all approved requirements\nFAIL\n0\n0.0% of all approved requirements\nWARNING\n0\n0.0% of all approved requirements\nNOT VERIFIED\n0\n0.0% of all approved requirements\nVerification coverage\n\nPlanning: 8/8 (100.0%). Evidence linked: 0/8. Stale: 8. PASS among evaluated: 0/0 (0.0%). Evidence presence alone does not establish a pass.\n\nRequirement verification matrix\n\nSelect a requirement to inspect its plan, mappings, checks, evidence and calculations.\n\nSearch requirements\nResult filter\nAll results\nPASS\nFAIL\nWARNING\nNOT_VERIFIED\nNOT_RUN\nSTALE\nRequirement verification matrix\nRUN SELECTION\tREQUIREMENT\tIMPLEMENTATION\tPLAN\tRESULT\tEXECUTION\tREVIEW\n\t\nREQ-001 · Bluetooth Low Energy communication\n\tBLOCK-001, SEL-002\tANALYSIS\nDRAFT\n\t\nNot verified\tSTALE\tREVIEWED\n\t\nREQ-002 · Temperature sensing\n\tBLOCK-002\tANALYSIS\nDRAFT\n\t\nNot ve",
+   "duration_ms": 3037
+  },
+  {
+   "id": "UI3-main-11",
+   "route": "/traceability",
+   "title": "Engineering traceability",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n06. Traceability\nTraceability\n06. TRACEABILITY\nEngineering traceability\n\nFollow requirements through blocks, selections, evidence, and verification.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nEngineering Traceability\n\nTraceability links preserve engineering associations. Coverage and approval do not establish electrical correctness, physical validation or production readiness.\n\nOverview\nMatrix\nGraph\nPaths\nComponents\nEvidence\nVerification\nCompleteness\nChange Impact\nIssues\nReview\nHistory\nExport\nEngineer name\nGenerate Traceability Graph\nRefresh\nStale\n\nApproval requires mutually current M2–M10 engineering baselines. Partial read-only traceability remains available with unresolved/stale context.\n\nTraceability Overview\nApproved Requirements\n8\nTraceable Requirements\n0\nPartially Traceable\n0\nUntraceable\n0\nReview Required\n0\nStale Requirements\n8\nOrphan Components\n0\nBroken Relationships\n2\nStale Relationships\n98\nOpen Traceability Issues\n121\n\nAllocation: 8/8 (100.0%) · Implementation: 4/8 (50.0%) · Evidence: 7/8 (87.5%) · Verification links: 8/8 (100.0%)\n\nCurrent traceability: 0/8 (0.0%). Current verification associations: 0/8. These are relationship metrics, not a correctness score.\n\nLatest baseline: TRACEBASE-001@1 · STALE\n\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+   "duration_ms": 1661
+  },
+  {
+   "id": "UI3-main-12",
+   "route": "/system-diagram",
+   "title": "System architecture diagram",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n07. System Diagrams\nSystem Diagram\n07. SYSTEM DIAGRAMS\nSystem architecture diagram\n\nExplore power paths and communication interfaces.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nSystem diagram workspace\n\nQA3 — Battery-Powered BLE Environmental Monitor · REVIEW REQUIRED\n\nArchitecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.\n\nCurrent mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.\n\nEngineer label\nDiagram type\nSYSTEM_OVERVIEW\nFUNCTIONAL_ARCHITECTURE\nCOMPONENT_ARCHITECTURE\nPOWER_DISTRIBUTION\nINTERFACE_ARCHITECTURE\nGenerate Diagram\nRefresh architecture and package status\nFinal Architecture Package\n\nFive current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.\n\nApprove Final Architecture BaselineGenerate Engineering Package\n[\n  {\n    \"id\": \"FINAL-35e2a044-50b0-4877-9984-5f044ab068e6\",\n    \"version\": 1,\n    \"status\": \"STALE\",\n    \"handoff\": \"REVIEW_REQUIRED\"\n  }\n]\nPackage 1: COMPLETED Export PDFExport ZIPExport JSON\nReview history\nInspect traceability relationships\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+   "duration_ms": 1665
+  },
+  {
+   "id": "UI3-main-13",
+   "route": "/ai-settings",
+   "title": "AI provider settings",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\nSettings\nAI Provider Settings\nWORKSPACE CONFIGURATION\nAI provider settings\n\nConfigure and test the existing provider abstraction.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nProvider configuration\n\nReuse the existing backend provider abstraction. Credentials are write-only.\n\nDisconnected\nProvider\nOpenAI\nAnthropic — adapter planned\nGoogle Gemini — adapter planned\nOpenRouter\nOllama\nOpenAI-compatible\nCustom adapter — adapter planned\nAPI base URL\nRemote providers require HTTPS. Local providers can use loopback HTTP.\nModel name\nStructured extraction output\nStrict JSON schema (preferred)\nJSON object (for providers without schema support)\nUnavailable\nUse the strongest mode supported by your endpoint. Both modes are validated by the backend; unsupported responses fail without saving.\nAPI key\nStored key: not set. Saving with a blank key clears it.\nSave configuration\nTest connection\nsession; restart restores PCB_CONFIG and PCB_AI_API_KEY\nLatest provider request\nRefresh usage\nModel\nNOT_AVAILABLE\nRequest status\nNOT_AVAILABLE\nInput tokens\nNOT_AVAILABLE\nOutput tokens\nNOT_AVAILABLE\nTotal tokens\nNOT_AVAILABLE\n\nLatest request in this provider session; concurrent requests may finish out of order. Token counts are provider-reported. Cost and billing charges are not calculated.\n\nCredential handling\nAPI keys are password-masked and write-only.\nKeys are not returned by the backend.\nNo key is stored in browser storage.\nRe-enter the key whenever saving. A blank value clears it.\nProvider settings remain in backend memory for this session.\nProvider compatibility\n\nOpenAI, OpenRouter, Ollama and custom OpenAI-compatible endpoints share the current Chat Completions adapter.\n\nAnthropi",
+   "duration_ms": 1680
+  },
+  {
+   "id": "UI3-main-14",
+   "route": "/project-settings",
+   "title": "Project settings",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\nSettings\nProject Settings\nWORKSPACE CONFIGURATION\nProject settings\n\nProject identity and engineering metadata.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nProject identity\n\nUpdate project identity while preserving all engineering artifact IDs.\n\nProject name\nIdentity revision 0 · conflict-checked persistence\nProject description\nSave project identity\nSession metadata\nProject version\nProject status\nDRAFT\nACTIVE\nREVIEW\nCOMPLETED\nTarget application\nTarget market\nTarget region\nSave session metadata\nMetadata is not persisted by the backend. Setting “Completed” here does not complete workflow stages or verify engineering data.\nEngineering metadata\nProject ID\n5ae62050-7642-4ca9-bd0e-f5a4fe2ca536\nCreated date\nNot provided by backend\nLast modified\nNot provided by backend\nProject status\nDRAFT · UI metadata\nEngineering verification\nUnverified\nPersistence boundary\n\nThe backend persists project identity, its revision, natural-language requirements and verification state. Version, region, market and status fields are frontend preparation for later integration.\n\nAI Provider Settings\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+   "duration_ms": 1661
+  },
+  {
+   "id": "UI3-main-15",
+   "route": "/verification?view=completeness",
+   "title": "Hardware completeness",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [
+    {
+     "name": "Requirement Verification",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    },
+    {
+     "name": "Hardware Completeness",
+     "status": "PASS",
+     "overflow": false,
+     "page_errors": 0
+    }
+   ],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n05. Engineering Validation\nHardware Completeness\n05. ENGINEERING VALIDATION\nHardware completeness\n\nReview findings, dependencies, and explicit human resolution decisions.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nRequirement Verification\nHardware Completeness\nHardware Completeness\n\nArchitecture assessment using available evidence. Approval records review of the assessment; it does not establish production readiness.\n\nEngineer name\nRun Analysis\nRe-run Affected Analysis\nReview Findings\nAI Investigation\nRefresh\n\nRequires current approved M2–M8 inputs and an approved M9 verification report; exceptions remain visible\n\nStale\n\nLatest analysis: HCRUN-002 · STALE · 1794132857 s since Unix epoch UTC\n\nRequired Functions\n13\nImplemented\n3\nPartially Implemented\n0\nMissing\n1\nUnallocated Required Blocks\n3\nNot Verified\n9\nConfirmed Missing Findings\n1\nLikely Missing Findings\n0\nUnverified Dependencies\n17\nOpen Critical Findings\n0\nResolved Findings\n0\n\nUnallocated required blocks are gaps in the recorded implementation. Confirm integrated, external or non-component implementation before making a missing-hardware determination. A zero missing count does not establish hardware completeness.\n\nFunctional coverage: 23.1% · Dependency review coverage: 100.0% · Finding resolution rate: 0.0%\n\nFindings\nFunction Coverage\nDependencies\nPower\nInterfaces\nRF\nManufacturer Evidence\nVerification Gaps\nHistory\nApproval\nMissing Hardware Findings\ncategory\nAll\nSENSOR\nDEBUG\nBATTERY\nCOMMUNICATES_WITH\nSUPPLIES\nINTERFACE\nPROTECTION\nPOWER\nVERIFICATION\nseverity\nAll\nMEDIUM\nHIGH\ndetermination\nAll\nNOT_VERIFIED\nCONFIRMED_MISSING\norigin\nAll\nRULE_DETECTED\nVERIFICATION_DERIVED\nreview status\nAll\nCONFIRMED_BY_ENGI",
+   "duration_ms": 2386
+  },
+  {
+   "id": "UI3-main-16",
+   "route": "/final-engineering-package",
+   "title": "Final engineering package",
+   "viewport": "1440x900",
+   "status": "PASS",
+   "loaded": true,
+   "metrics": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "overflow": false,
+    "clipped": []
+   },
+   "page_errors": 0,
+   "server_errors": [],
+   "http_4xx": [],
+   "tabs": [],
+   "text_excerpt": "Project\nQA3 — Battery-Powered BLE Environmental Monitor\n08. Final Engineering Package\nFinal Engineering Package\n08. FINAL ENGINEERING PACKAGE\nFinal engineering package\n\nReview frozen architecture baselines and export supported engineering outputs.\n\nProject verification: \nUnverified\nBaseline approval: inspect the recorded stage review.\nProject actions\nEngineering handoff workspace\n\nQA3 — Battery-Powered BLE Environmental Monitor · REVIEW REQUIRED\n\nArchitecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.\n\nCurrent mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.\n\nEngineer label\nRefresh architecture and package status\nFinal Architecture Package\nEngineering rationale\nI acknowledge architecture approval is not manufacturing readiness.\n\nComplete diagram reviews in System Diagrams before final approval.\n\nFive current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.\n\nApprove Final Architecture BaselineGenerate Engineering Package\n[\n  {\n    \"id\": \"FINAL-35e2a044-50b0-4877-9984-5f044ab068e6\",\n    \"version\": 1,\n    \"status\": \"STALE\",\n    \"handoff\": \"REVIEW_REQUIRED\"\n  }\n]\nPackage 1: COMPLETED Export PDFExport ZIPExport JSON\nReview history\nInspect traceability relationships\nInspect system diagrams\nLocal engineering services\nAI suggestions require evidence and engineer review.",
+   "duration_ms": 878
+  },
+  {
+   "id": "UI3-main-DIAG-SYSTEM_OVERVIEW",
+   "route": "/system-diagram",
+   "status": "FAIL",
+   "open_button": null,
+   "revision_header": null,
+   "nodes_rendered": 0,
+   "edges_rendered": 0
+  },
+  {
+   "id": "UI3-main-DIAG-FUNCTIONAL_ARCHITECTURE",
+   "route": "/system-diagram",
+   "status": "FAIL",
+   "open_button": null,
+   "revision_header": null,
+   "nodes_rendered": 0,
+   "edges_rendered": 0
+  },
+  {
+   "id": "UI3-main-DIAG-COMPONENT_ARCHITECTURE",
+   "route": "/system-diagram",
+   "status": "FAIL",
+   "open_button": null,
+   "revision_header": null,
+   "nodes_rendered": 0,
+   "edges_rendered": 0
+  },
+  {
+   "id": "UI3-main-DIAG-POWER_DISTRIBUTION",
+   "route": "/system-diagram",
+   "status": "FAIL",
+   "open_button": null,
+   "revision_header": null,
+   "nodes_rendered": 0,
+   "edges_rendered": 0
+  },
+  {
+   "id": "UI3-main-DIAG-INTERFACE_ARCHITECTURE",
+   "route": "/system-diagram",
+   "status": "FAIL",
+   "open_button": null,
+   "revision_header": null,
+   "nodes_rendered": 0,
+   "edges_rendered": 0
+  },
+  {
+   "id": "UI3-main-DIALOG-engineering-requirements",
+   "route": "/engineering-requirements",
+   "status": "PASS",
+   "dialog": true,
+   "note": "Opened then dismissed with Escape; nothing submitted"
+  },
+  {
+   "id": "UI3-main-DIALOG-functional-blocks",
+   "route": "/functional-blocks",
+   "status": "PASS",
+   "dialog": true,
+   "note": "Opened then dismissed with Escape; nothing submitted"
+  },
+  {
+   "id": "UI3-main-DIALOG-power-architecture",
+   "route": "/power-architecture",
+   "status": "PASS",
+   "dialog": true,
+   "note": "Opened then dismissed with Escape; nothing submitted"
+  },
+  {
+   "id": "UI3-main-DIALOG-component-selection",
+   "route": "/component-selection",
+   "status": "PASS",
+   "dialog": true,
+   "note": "Opened then dismissed with Escape; nothing submitted"
+  },
+  {
+   "id": "UI3-main-DEF004",
+   "route": "/verification?view=completeness",
+   "status": "PASS",
+   "unallocated_metric": 3,
+   "note_present": true
+  },
+  {
+   "id": "UI3-main-DEF005",
+   "route": "/architecture-comparison",
+   "status": "INFO",
+   "mentions_missing_mandatory": false
+  },
+  {
+   "id": "UI3-main-SEC-AI",
+   "route": "/ai-settings",
+   "status": "PASS",
+   "saved": true,
+   "local": false,
+   "session": false,
+   "dom": false,
+   "password_field_value_cleared": true
+  },
+  {
+   "id": "UI3-main-DEF008-CONTROLS",
+   "route": "/reference-architectures",
+   "viewport": "390x844",
+   "status": "PASS",
+   "tabs": [
+    {
+     "name": "Sources 3",
+     "visible": true,
+     "within_viewport": true,
+     "overflow_after_click": false
+    },
+    {
+     "name": "Evidence 5",
+     "visible": true,
+     "within_viewport": true,
+     "overflow_after_click": false
+    },
+    {
+     "name": "Coverage",
+     "visible": true,
+     "within_viewport": true,
+     "overflow_after_click": false
+    },
+    {
+     "name": "Architectures 1",
+     "visible": true,
+     "within_viewport": true,
+     "overflow_after_click": false
+    },
+    {
+     "name": "History",
+     "visible": true,
+     "within_viewport": true
+    }
+   ],
+   "filter_selects": 2
+  }
+ ],
+ "responsive": [
+  {
+   "id": "RESP3-main-390-dashboard",
+   "route": "/",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-requirements",
+   "route": "/requirements",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-engineering-requirements",
+   "route": "/engineering-requirements",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-reference-architectures",
+   "route": "/reference-architectures",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-architecture-comparison",
+   "route": "/architecture-comparison",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-functional-blocks",
+   "route": "/functional-blocks",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-power-architecture",
+   "route": "/power-architecture",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-components",
+   "route": "/components",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-component-selection",
+   "route": "/component-selection",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-verification",
+   "route": "/verification",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-traceability",
+   "route": "/traceability",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-system-diagram",
+   "route": "/system-diagram",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-ai-settings",
+   "route": "/ai-settings",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-project-settings",
+   "route": "/project-settings",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-verification-view-completeness",
+   "route": "/verification?view=completeness",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-390-final-engineering-package",
+   "route": "/final-engineering-package",
+   "viewport": 390,
+   "status": "PASS",
+   "document_width": 390,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-dashboard",
+   "route": "/",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-requirements",
+   "route": "/requirements",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-engineering-requirements",
+   "route": "/engineering-requirements",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-reference-architectures",
+   "route": "/reference-architectures",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-architecture-comparison",
+   "route": "/architecture-comparison",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-functional-blocks",
+   "route": "/functional-blocks",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-power-architecture",
+   "route": "/power-architecture",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-components",
+   "route": "/components",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-component-selection",
+   "route": "/component-selection",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-verification",
+   "route": "/verification",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-traceability",
+   "route": "/traceability",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-system-diagram",
+   "route": "/system-diagram",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-ai-settings",
+   "route": "/ai-settings",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-project-settings",
+   "route": "/project-settings",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-verification-view-completeness",
+   "route": "/verification?view=completeness",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-768-final-engineering-package",
+   "route": "/final-engineering-package",
+   "viewport": 768,
+   "status": "PASS",
+   "document_width": 768,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-dashboard",
+   "route": "/",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-requirements",
+   "route": "/requirements",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-engineering-requirements",
+   "route": "/engineering-requirements",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-reference-architectures",
+   "route": "/reference-architectures",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-architecture-comparison",
+   "route": "/architecture-comparison",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-functional-blocks",
+   "route": "/functional-blocks",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-power-architecture",
+   "route": "/power-architecture",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-components",
+   "route": "/components",
+   "viewport": 1280,
+   "status": "FAIL",
+   "document_width": 1320,
+   "overflow": true,
+   "clipped": [
+    "Evaluate COMP-003"
+   ]
+  },
+  {
+   "id": "RESP3-main-1280-component-selection",
+   "route": "/component-selection",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-verification",
+   "route": "/verification",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-traceability",
+   "route": "/traceability",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-system-diagram",
+   "route": "/system-diagram",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-ai-settings",
+   "route": "/ai-settings",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-project-settings",
+   "route": "/project-settings",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-verification-view-completeness",
+   "route": "/verification?view=completeness",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1280-final-engineering-package",
+   "route": "/final-engineering-package",
+   "viewport": 1280,
+   "status": "PASS",
+   "document_width": 1280,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-dashboard",
+   "route": "/",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-requirements",
+   "route": "/requirements",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-engineering-requirements",
+   "route": "/engineering-requirements",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-reference-architectures",
+   "route": "/reference-architectures",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-architecture-comparison",
+   "route": "/architecture-comparison",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-functional-blocks",
+   "route": "/functional-blocks",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-power-architecture",
+   "route": "/power-architecture",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-components",
+   "route": "/components",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-component-selection",
+   "route": "/component-selection",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-verification",
+   "route": "/verification",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-traceability",
+   "route": "/traceability",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-system-diagram",
+   "route": "/system-diagram",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-ai-settings",
+   "route": "/ai-settings",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-project-settings",
+   "route": "/project-settings",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-verification-view-completeness",
+   "route": "/verification?view=completeness",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1440-final-engineering-package",
+   "route": "/final-engineering-package",
+   "viewport": 1440,
+   "status": "PASS",
+   "document_width": 1440,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-dashboard",
+   "route": "/",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-requirements",
+   "route": "/requirements",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-engineering-requirements",
+   "route": "/engineering-requirements",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-reference-architectures",
+   "route": "/reference-architectures",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-architecture-comparison",
+   "route": "/architecture-comparison",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-functional-blocks",
+   "route": "/functional-blocks",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-power-architecture",
+   "route": "/power-architecture",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-components",
+   "route": "/components",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-component-selection",
+   "route": "/component-selection",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-verification",
+   "route": "/verification",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-traceability",
+   "route": "/traceability",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-system-diagram",
+   "route": "/system-diagram",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-ai-settings",
+   "route": "/ai-settings",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-project-settings",
+   "route": "/project-settings",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-verification-view-completeness",
+   "route": "/verification?view=completeness",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  },
+  {
+   "id": "RESP3-main-1920-final-engineering-package",
+   "route": "/final-engineering-package",
+   "viewport": 1920,
+   "status": "PASS",
+   "document_width": 1920,
+   "overflow": false,
+   "clipped": []
+  }
+ ],
+ "console": [],
+ "network": [
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-selection/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/diagrams",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/traceability/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/completeness/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/verification/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-selection/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/diagrams",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/traceability/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/completeness/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/verification/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-selection/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/diagrams",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/traceability/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/completeness/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/verification/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/ai-settings",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/diagrams",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-selection/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/diagrams",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/traceability/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/completeness/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/verification/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-selection/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/component-workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/diagrams",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/traceability/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/completeness/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  },
+  {
+   "label": "main",
+   "route": "/requirements",
+   "url": "http://127.0.0.1:3031/api/projects/{project}/verification/workspace",
+   "failure": "net::ERR_ABORTED",
+   "expected_cancellation": true
+  }
+ ]
+}

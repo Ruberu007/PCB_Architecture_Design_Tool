@@ -1,0 +1,119 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/traceability
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 summary 04. Component Engineering, Value: off
+						24 text 04. Component Engineering
+					25 summary 05. Engineering Validation, Value: off
+						26 text 05. Engineering Validation
+					27 container (expanded) Secondary Actions: Collapse
+						28 summary 06. Traceability, Value: on
+							29 text 06. Traceability
+						30 link Traceability, Value: tauri://localhost#/traceability
+					31 summary 07. System Diagrams, Value: off
+						32 text 07. System Diagrams
+					33 summary 08. Final Engineering Package, Value: off
+						34 text 08. Final Engineering Package
+					35 summary Settings, Value: off
+						36 text Settings
+				37 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			38 container
+				39 link Project, Value: tauri://localhost#/
+				40 text Industrial Safety Wristband — Test
+				41 text 06. Traceability
+				42 text Traceability
+				43 text 06. TRACEABILITY
+				44 heading Engineering traceability, Value: 1
+					45 text Engineering traceability
+				46 text Follow requirements through blocks, selections, evidence, and verification.
+				47 text The configured model accepted the test. Engineering information remains unverified.
+				48 button Dismiss notification
+				49 container Engineering context
+					50 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					51 link Project actions, Value: tauri://localhost#/project-settings
+				52 heading Engineering Traceability, Value: 2
+					53 text Engineering Traceability
+				54 text Traceability links preserve engineering associations. Coverage and approval do not establish electrical correctness, physical validation or production readiness.
+				55 toggle button Overview, Value: on
+				56 toggle button Matrix, Value: off
+				57 toggle button Graph, Value: off
+				58 toggle button Paths, Value: off
+				59 toggle button Components, Value: off
+				60 toggle button Evidence, Value: off
+				61 toggle button Verification, Value: off
+				62 toggle button Completeness, Value: off
+				63 toggle button Change Impact, Value: off
+				64 toggle button Issues, Value: off
+				65 toggle button Review, Value: off
+				66 toggle button History, Value: off
+				67 toggle button Export, Value: off
+				68 text Engineer name
+				69 text field (settable) Engineer name
+				70 button Generate Traceability Graph
+				71 button Refresh
+				72 text Review required
+				73 text Approval requires mutually current M2–M10 engineering baselines. Partial read-only traceability remains available with unresolved/stale context.
+				74 heading Traceability Overview, Value: 2
+					75 text Traceability Overview
+				76 text Approved Requirements
+				77 text 0
+				78 text Traceable Requirements
+				79 text 0
+				80 text Partially Traceable
+				81 text 0
+				82 text Untraceable
+				83 text 0
+				84 text Review Required
+				85 text 0
+				86 text Stale Requirements
+				87 text 0
+				88 text Orphan Components
+				89 text 0
+				90 text Broken Relationships
+				91 text 0
+				92 text Stale Relationships
+				93 text 0
+				94 text Open Traceability Issues
+				95 text 0
+				96 text Allocation: 0/0 (—%) · Implementation: 0/0 (—%) · Evidence: 0/0 (—%) · Verification links: 0/0 (—%)
+				97 text Current traceability: 0/0 (—%). Current verification associations: 0/0. These are relationship metrics, not a correctness score.
+				98 text Latest baseline: Not approved
+				99 container Related engineering workspaces
+					100 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				101 text Local engineering services
+				102 text AI suggestions require evidence and engineer review.
+				103 button About & Acknowledgements
+		104 scroll bar (settable, float) 0
+	105 close button
+	106 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	107 minimize button
+	108 text PCB Architect AI
+109 menu bar
+	110 PCB Architect AI
+	111 File
+	112 Edit
+	113 View
+	114 Window
+	115 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/traceability

@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "Build_Provenance.json",
+      "bytes": 272,
+      "sha256": "c43dfa77b6647db2abde67401c282559e3aabb06c7f4eb5690eb88806006277a"
+    },
+    {
+      "path": "PCB Architect AI_0.1.0_x64-setup.exe",
+      "bytes": 11019169,
+      "sha256": "6ebfe0088164b1669d10d1de34cb0fa7542d522c2aee6dbe82762fc889215219"
+    },
+    {
+      "path": "PCB Architect AI_0.1.0_x64_en-US.msi",
+      "bytes": 17047962,
+      "sha256": "75e40f4012f965299f8518420c196e76c73792cda3984d990ad1dd496158aa73"
+    }
+  ]
+}

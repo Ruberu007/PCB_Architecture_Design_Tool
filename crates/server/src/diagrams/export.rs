@@ -256,6 +256,7 @@ pub(super) fn report(b: &Value) -> Result<Vec<u8>, ApiError> {
         }
     }
     sections.push(("DOCUMENT CONTROL AND SOURCE BASELINES".into(), context));
+    sections.push(("HARDWARE IMPLEMENTATION COVERAGE".into(),vec![encode(&b["assessment"]["graph"]["baseline_context"]["completeness"]["metrics"]),"Unallocated implementation, missing evidence and confirmed missing hardware are distinct determinations.".into()]));
     // Identity history remains in architecture.json. The selected summary only
     // describes parts actually selected in this frozen engineering snapshot.
     let selections = nodes
@@ -664,7 +665,15 @@ pub(super) fn package_files(b: &Value) -> Result<BTreeMap<String, Vec<u8>>, ApiE
         files.insert(format!("diagrams/{name}.svg"), svg(&d).into_bytes());
     }
     files.insert("reports/engineering_architecture.pdf".into(), report(b)?);
-    files.insert("data/architecture.json".into(), encode(b).into_bytes());
+    let mut architecture = b.clone();
+    architecture["export_schema_version"] = json!("engineering-architecture-v2");
+    architecture["selected_component_baseline"] = json!({"authoritative":true,"context":b["source_baseline_context"],"selections":b["assessment"]["graph"]["nodes"].as_array().into_iter().flatten().filter(|n|n["artifact_type"]=="COMPONENT_SELECTION" && n["data"]["deleted"]!=true && n["data"]["input"]["status"]=="SELECTED").map(|n|n["data"].clone()).collect::<Vec<_>>()});
+    architecture["hardware_completeness_metrics"] =
+        b["assessment"]["graph"]["baseline_context"]["completeness"]["metrics"].clone();
+    files.insert(
+        "data/architecture.json".into(),
+        encode(&architecture).into_bytes(),
+    );
     files.insert(
         "approvals/approval_summary.json".into(),
         encode(&b["reviews"]).into_bytes(),
@@ -749,7 +758,7 @@ pub(super) fn package_files(b: &Value) -> Result<BTreeMap<String, Vec<u8>>, ApiE
     Ok(files)
 }
 pub(super) fn manifest(b: &Value, files: &BTreeMap<String, Vec<u8>>, version: usize) -> Value {
-    json!({"schema_version":"engineering-package-v1","project_id":b["project_id"],"project_name":b["project_name"],"package_version":version,"generation_timestamp":b["approved_at"],"timestamp_basis":"Package job generation time; final approval time is frozen in architecture.json","source_baseline_context":b["source_baseline_context"],"final_architecture_baseline_id":b["id"],"software_version":env!("CARGO_PKG_VERSION"),"diagram_projection_version":"diagram-v1","diagram_revisions":b["diagrams"].as_array().map(|ds|ds.iter().map(|d|json!({"id":d["id"],"revision":d["revision"],"diagram_type":d["diagram_type"]})).collect::<Vec<_>>()),"export_settings":{"diagram_format":"svg","pdf_diagram_scale":0.77,"text_encoding":"PDF core Helvetica ASCII; complete Unicode source preserved in JSON"},"approval_status":b["approval_status"],"files":files.iter().map(|(name,bytes)|json!({"path":name,"bytes":bytes.len(),"sha256":format!("{:x}",Sha256::digest(bytes))})).collect::<Vec<_>>(),"known_limitations":["Architecture complete does not mean schematic complete or production ready.","Source evidence is indexed; remote documents are not bundled.","Physical validation remains required."]})
+    json!({"schema_version":"engineering-package-v2","project_id":b["project_id"],"project_name":b["project_name"],"package_version":version,"generation_timestamp":b["approved_at"],"timestamp_basis":"Package job generation time; final approval time is frozen in architecture.json","source_baseline_context":b["source_baseline_context"],"final_architecture_baseline_id":b["id"],"software_version":env!("CARGO_PKG_VERSION"),"diagram_projection_version":"diagram-v1","diagram_revisions":b["diagrams"].as_array().map(|ds|ds.iter().map(|d|json!({"id":d["id"],"revision":d["revision"],"diagram_type":d["diagram_type"]})).collect::<Vec<_>>()),"export_settings":{"diagram_format":"svg","pdf_diagram_scale":0.77,"text_encoding":"PDF core Helvetica ASCII; complete Unicode source preserved in JSON"},"approval_status":b["approval_status"],"files":files.iter().map(|(name,bytes)|json!({"path":name,"bytes":bytes.len(),"sha256":format!("{:x}",Sha256::digest(bytes))})).collect::<Vec<_>>(),"known_limitations":["Architecture complete does not mean schematic complete or production ready.","Source evidence is indexed; remote documents are not bundled.","Physical validation remains required."]})
 }
 pub(super) fn zip_files(
     mut files: BTreeMap<String, Vec<u8>>,

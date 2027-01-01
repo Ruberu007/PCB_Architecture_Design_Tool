@@ -1,0 +1,2692 @@
+[
+ {
+  "id": "SS3-001",
+  "file": "screenshots/001_main_startup_project_selected_1440x900.png",
+  "page": "startup_project_selected",
+  "route": "/",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-START",
+  "result": "PASS",
+  "description": "main: startup_project_selected"
+ },
+ {
+  "id": "SS3-002",
+  "file": "screenshots/002_main_dashboard_1440x900.png",
+  "page": "dashboard",
+  "route": "/",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-01",
+  "result": "PASS",
+  "description": "Project dashboard (populated QA3 project)"
+ },
+ {
+  "id": "SS3-003",
+  "file": "screenshots/003_main_requirements_1440x900.png",
+  "page": "requirements",
+  "route": "/requirements",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-02",
+  "result": "PASS",
+  "description": "Product requirements (populated QA3 project)"
+ },
+ {
+  "id": "SS3-004",
+  "file": "screenshots/004_main_engineering-requirements_1440x900.png",
+  "page": "engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-03",
+  "result": "PASS",
+  "description": "Engineering requirements (populated QA3 project)"
+ },
+ {
+  "id": "SS3-005",
+  "file": "screenshots/005_main_reference-architectures_1440x900.png",
+  "page": "reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-04",
+  "result": "PASS",
+  "description": "Reference architectures (populated QA3 project)"
+ },
+ {
+  "id": "SS3-006",
+  "file": "screenshots/006_main_reference-architectures__tab-Sources-3_1440x900.png",
+  "page": "reference-architectures__tab-Sources-3",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-04-T1",
+  "result": "PASS",
+  "description": "Reference architectures — tab Sources 3"
+ },
+ {
+  "id": "SS3-007",
+  "file": "screenshots/007_main_reference-architectures__tab-Evidence-5_1440x900.png",
+  "page": "reference-architectures__tab-Evidence-5",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-04-T2",
+  "result": "PASS",
+  "description": "Reference architectures — tab Evidence 5"
+ },
+ {
+  "id": "SS3-008",
+  "file": "screenshots/008_main_reference-architectures__tab-Coverage_1440x900.png",
+  "page": "reference-architectures__tab-Coverage",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-04-T3",
+  "result": "PASS",
+  "description": "Reference architectures — tab Coverage"
+ },
+ {
+  "id": "SS3-009",
+  "file": "screenshots/009_main_reference-architectures__tab-Architectures-1_1440x900.png",
+  "page": "reference-architectures__tab-Architectures-1",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-04-T4",
+  "result": "PASS",
+  "description": "Reference architectures — tab Architectures 1"
+ },
+ {
+  "id": "SS3-010",
+  "file": "screenshots/010_main_reference-architectures__tab-History_1440x900.png",
+  "page": "reference-architectures__tab-History",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-04-T5",
+  "result": "PASS",
+  "description": "Reference architectures — tab History"
+ },
+ {
+  "id": "SS3-011",
+  "file": "screenshots/011_main_architecture-comparison_1440x900.png",
+  "page": "architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05",
+  "result": "PASS",
+  "description": "Architecture comparison (populated QA3 project)"
+ },
+ {
+  "id": "SS3-012",
+  "file": "screenshots/012_main_architecture-comparison__tab-Candidates_1440x900.png",
+  "page": "architecture-comparison__tab-Candidates",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T1",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Candidates"
+ },
+ {
+  "id": "SS3-013",
+  "file": "screenshots/013_main_architecture-comparison__tab-Coverage_1440x900.png",
+  "page": "architecture-comparison__tab-Coverage",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T2",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Coverage"
+ },
+ {
+  "id": "SS3-014",
+  "file": "screenshots/014_main_architecture-comparison__tab-Decision-matrix_1440x900.png",
+  "page": "architecture-comparison__tab-Decision-matrix",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T3",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Decision matrix"
+ },
+ {
+  "id": "SS3-015",
+  "file": "screenshots/015_main_architecture-comparison__tab-Criteria_1440x900.png",
+  "page": "architecture-comparison__tab-Criteria",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T4",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Criteria"
+ },
+ {
+  "id": "SS3-016",
+  "file": "screenshots/016_main_architecture-comparison__tab-Risks_1440x900.png",
+  "page": "architecture-comparison__tab-Risks",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T5",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Risks"
+ },
+ {
+  "id": "SS3-017",
+  "file": "screenshots/017_main_architecture-comparison__tab-AI-recommendation_1440x900.png",
+  "page": "architecture-comparison__tab-AI-recommendation",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T6",
+  "result": "PASS",
+  "description": "Architecture comparison — tab AI recommendation"
+ },
+ {
+  "id": "SS3-018",
+  "file": "screenshots/018_main_architecture-comparison__tab-Selection-history_1440x900.png",
+  "page": "architecture-comparison__tab-Selection-history",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-05-T7",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Selection history"
+ },
+ {
+  "id": "SS3-019",
+  "file": "screenshots/019_main_functional-blocks_1440x900.png",
+  "page": "functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06",
+  "result": "PASS",
+  "description": "Functional blocks (populated QA3 project)"
+ },
+ {
+  "id": "SS3-020",
+  "file": "screenshots/020_main_functional-blocks__tab-Overview_1440x900.png",
+  "page": "functional-blocks__tab-Overview",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T1",
+  "result": "PASS",
+  "description": "Functional blocks — tab Overview"
+ },
+ {
+  "id": "SS3-021",
+  "file": "screenshots/021_main_functional-blocks__tab-Diagram_1440x900.png",
+  "page": "functional-blocks__tab-Diagram",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T2",
+  "result": "PASS",
+  "description": "Functional blocks — tab Diagram"
+ },
+ {
+  "id": "SS3-022",
+  "file": "screenshots/022_main_functional-blocks__tab-Blocks_1440x900.png",
+  "page": "functional-blocks__tab-Blocks",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T3",
+  "result": "PASS",
+  "description": "Functional blocks — tab Blocks"
+ },
+ {
+  "id": "SS3-023",
+  "file": "screenshots/023_main_functional-blocks__tab-Dependencies_1440x900.png",
+  "page": "functional-blocks__tab-Dependencies",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T4",
+  "result": "PASS",
+  "description": "Functional blocks — tab Dependencies"
+ },
+ {
+  "id": "SS3-024",
+  "file": "screenshots/024_main_functional-blocks__tab-Interfaces_1440x900.png",
+  "page": "functional-blocks__tab-Interfaces",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T5",
+  "result": "PASS",
+  "description": "Functional blocks — tab Interfaces"
+ },
+ {
+  "id": "SS3-025",
+  "file": "screenshots/025_main_functional-blocks__tab-Requirement-allocation_1440x900.png",
+  "page": "functional-blocks__tab-Requirement-allocation",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T6",
+  "result": "PASS",
+  "description": "Functional blocks — tab Requirement allocation"
+ },
+ {
+  "id": "SS3-026",
+  "file": "screenshots/026_main_functional-blocks__tab-Missing-functions_1440x900.png",
+  "page": "functional-blocks__tab-Missing-functions",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T7",
+  "result": "PASS",
+  "description": "Functional blocks — tab Missing functions"
+ },
+ {
+  "id": "SS3-027",
+  "file": "screenshots/027_main_functional-blocks__tab-Engineering-issues_1440x900.png",
+  "page": "functional-blocks__tab-Engineering-issues",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T8",
+  "result": "PASS",
+  "description": "Functional blocks — tab Engineering issues"
+ },
+ {
+  "id": "SS3-028",
+  "file": "screenshots/028_main_functional-blocks__tab-Human-review_1440x900.png",
+  "page": "functional-blocks__tab-Human-review",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T9",
+  "result": "PASS",
+  "description": "Functional blocks — tab Human review"
+ },
+ {
+  "id": "SS3-029",
+  "file": "screenshots/029_main_functional-blocks__tab-Baseline-history_1440x900.png",
+  "page": "functional-blocks__tab-Baseline-history",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-06-T10",
+  "result": "PASS",
+  "description": "Functional blocks — tab Baseline history"
+ },
+ {
+  "id": "SS3-030",
+  "file": "screenshots/030_main_power-architecture_1440x900.png",
+  "page": "power-architecture",
+  "route": "/power-architecture",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-07",
+  "result": "PASS",
+  "description": "Power architecture (populated QA3 project)"
+ },
+ {
+  "id": "SS3-031",
+  "file": "screenshots/031_main_components_1440x900.png",
+  "page": "components",
+  "route": "/components",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-08",
+  "result": "PASS",
+  "description": "Component recommendations (populated QA3 project)"
+ },
+ {
+  "id": "SS3-032",
+  "file": "screenshots/032_main_component-selection_1440x900.png",
+  "page": "component-selection",
+  "route": "/component-selection",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-09",
+  "result": "PASS",
+  "description": "Human component selection (populated QA3 project)"
+ },
+ {
+  "id": "SS3-033",
+  "file": "screenshots/033_main_verification_1440x900.png",
+  "page": "verification",
+  "route": "/verification",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-10",
+  "result": "PASS",
+  "description": "Engineering verification (populated QA3 project)"
+ },
+ {
+  "id": "SS3-034",
+  "file": "screenshots/034_main_verification__tab-Requirement-Verification_1440x900.png",
+  "page": "verification__tab-Requirement-Verification",
+  "route": "/verification",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-10-T1",
+  "result": "PASS",
+  "description": "Engineering verification — tab Requirement Verification"
+ },
+ {
+  "id": "SS3-035",
+  "file": "screenshots/035_main_verification__tab-Hardware-Completeness_1440x900.png",
+  "page": "verification__tab-Hardware-Completeness",
+  "route": "/verification",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-10-T2",
+  "result": "PASS",
+  "description": "Engineering verification — tab Hardware Completeness"
+ },
+ {
+  "id": "SS3-036",
+  "file": "screenshots/036_main_traceability_1440x900.png",
+  "page": "traceability",
+  "route": "/traceability",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-11",
+  "result": "PASS",
+  "description": "Engineering traceability (populated QA3 project)"
+ },
+ {
+  "id": "SS3-037",
+  "file": "screenshots/037_main_system-diagram_1440x900.png",
+  "page": "system-diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-12",
+  "result": "PASS",
+  "description": "System architecture diagram (populated QA3 project)"
+ },
+ {
+  "id": "SS3-038",
+  "file": "screenshots/038_main_ai-settings_1440x900.png",
+  "page": "ai-settings",
+  "route": "/ai-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-13",
+  "result": "PASS",
+  "description": "AI provider settings (populated QA3 project)"
+ },
+ {
+  "id": "SS3-039",
+  "file": "screenshots/039_main_project-settings_1440x900.png",
+  "page": "project-settings",
+  "route": "/project-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-14",
+  "result": "PASS",
+  "description": "Project settings (populated QA3 project)"
+ },
+ {
+  "id": "SS3-040",
+  "file": "screenshots/040_main_verification-view-completeness_1440x900.png",
+  "page": "verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-15",
+  "result": "PASS",
+  "description": "Hardware completeness (populated QA3 project)"
+ },
+ {
+  "id": "SS3-041",
+  "file": "screenshots/041_main_verification-view-completeness__tab-Requirement-Verification_1440x900.png",
+  "page": "verification-view-completeness__tab-Requirement-Verification",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-15-T1",
+  "result": "PASS",
+  "description": "Hardware completeness — tab Requirement Verification"
+ },
+ {
+  "id": "SS3-042",
+  "file": "screenshots/042_main_verification-view-completeness__tab-Hardware-Completeness_1440x900.png",
+  "page": "verification-view-completeness__tab-Hardware-Completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-15-T2",
+  "result": "PASS",
+  "description": "Hardware completeness — tab Hardware Completeness"
+ },
+ {
+  "id": "SS3-043",
+  "file": "screenshots/043_main_final-engineering-package_1440x900.png",
+  "page": "final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-16",
+  "result": "PASS",
+  "description": "Final engineering package (populated QA3 project)"
+ },
+ {
+  "id": "SS3-044",
+  "file": "screenshots/044_main_diagram_SYSTEM_OVERVIEW_1440x900.png",
+  "page": "diagram_SYSTEM_OVERVIEW",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIAG-SYSTEM_OVERVIEW",
+  "result": "FAIL",
+  "description": "System diagram SYSTEM_OVERVIEW: 0 nodes / 0 edges"
+ },
+ {
+  "id": "SS3-045",
+  "file": "screenshots/045_main_diagram_FUNCTIONAL_ARCHITECTURE_1440x900.png",
+  "page": "diagram_FUNCTIONAL_ARCHITECTURE",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIAG-FUNCTIONAL_ARCHITECTURE",
+  "result": "FAIL",
+  "description": "System diagram FUNCTIONAL_ARCHITECTURE: 0 nodes / 0 edges"
+ },
+ {
+  "id": "SS3-046",
+  "file": "screenshots/046_main_diagram_COMPONENT_ARCHITECTURE_1440x900.png",
+  "page": "diagram_COMPONENT_ARCHITECTURE",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIAG-COMPONENT_ARCHITECTURE",
+  "result": "FAIL",
+  "description": "System diagram COMPONENT_ARCHITECTURE: 0 nodes / 0 edges"
+ },
+ {
+  "id": "SS3-047",
+  "file": "screenshots/047_main_diagram_POWER_DISTRIBUTION_1440x900.png",
+  "page": "diagram_POWER_DISTRIBUTION",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIAG-POWER_DISTRIBUTION",
+  "result": "FAIL",
+  "description": "System diagram POWER_DISTRIBUTION: 0 nodes / 0 edges"
+ },
+ {
+  "id": "SS3-048",
+  "file": "screenshots/048_main_diagram_INTERFACE_ARCHITECTURE_1440x900.png",
+  "page": "diagram_INTERFACE_ARCHITECTURE",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIAG-INTERFACE_ARCHITECTURE",
+  "result": "FAIL",
+  "description": "System diagram INTERFACE_ARCHITECTURE: 0 nodes / 0 edges"
+ },
+ {
+  "id": "SS3-049",
+  "file": "screenshots/049_main_engineering-requirements_dialog_1440x900.png",
+  "page": "engineering-requirements_dialog",
+  "route": "/engineering-requirements",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIALOG-engineering-requirements",
+  "result": "PASS",
+  "description": "Dialog/form opened on /engineering-requirements"
+ },
+ {
+  "id": "SS3-050",
+  "file": "screenshots/050_main_functional-blocks_dialog_1440x900.png",
+  "page": "functional-blocks_dialog",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIALOG-functional-blocks",
+  "result": "PASS",
+  "description": "Dialog/form opened on /functional-blocks"
+ },
+ {
+  "id": "SS3-051",
+  "file": "screenshots/051_main_power-architecture_dialog_1440x900.png",
+  "page": "power-architecture_dialog",
+  "route": "/power-architecture",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIALOG-power-architecture",
+  "result": "PASS",
+  "description": "Dialog/form opened on /power-architecture"
+ },
+ {
+  "id": "SS3-052",
+  "file": "screenshots/052_main_component-selection_dialog_1440x900.png",
+  "page": "component-selection_dialog",
+  "route": "/component-selection",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DIALOG-component-selection",
+  "result": "PASS",
+  "description": "Dialog/form opened on /component-selection"
+ },
+ {
+  "id": "SS3-053",
+  "file": "screenshots/053_main_completeness_dashboard_metrics_1440x900.png",
+  "page": "completeness_dashboard_metrics",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DEF004",
+  "result": "PASS",
+  "description": "Completeness dashboard: unallocated required blocks metric and explanatory note"
+ },
+ {
+  "id": "SS3-054",
+  "file": "screenshots/054_main_comparison_matrix_1440x900.png",
+  "page": "comparison_matrix",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-DEF005",
+  "result": "PASS",
+  "description": "Architecture comparison matrix incl. mandatory gap text"
+ },
+ {
+  "id": "SS3-055",
+  "file": "screenshots/055_main_ai_settings_initial_1440x900.png",
+  "page": "ai_settings_initial",
+  "route": "/ai-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-SEC-AI",
+  "result": "PASS",
+  "description": "AI settings before save (no key)"
+ },
+ {
+  "id": "SS3-056",
+  "file": "screenshots/056_main_ai_settings_after_save_1440x900.png",
+  "page": "ai_settings_after_save",
+  "route": "/ai-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-main-SEC-AI",
+  "result": "PASS",
+  "description": "AI settings after saving dummy key (key must not be visible)"
+ },
+ {
+  "id": "SS3-057",
+  "file": "screenshots/057_main_responsive_dashboard_390x844.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-dashboard",
+  "result": "PASS",
+  "description": "Responsive 390x844 Project dashboard"
+ },
+ {
+  "id": "SS3-058",
+  "file": "screenshots/058_main_responsive_requirements_390x844.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-requirements",
+  "result": "PASS",
+  "description": "Responsive 390x844 Product requirements"
+ },
+ {
+  "id": "SS3-059",
+  "file": "screenshots/059_main_responsive_engineering-requirements_390x844.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 390x844 Engineering requirements"
+ },
+ {
+  "id": "SS3-060",
+  "file": "screenshots/060_main_responsive_reference-architectures_390x844.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 390x844 Reference architectures"
+ },
+ {
+  "id": "SS3-061",
+  "file": "screenshots/061_main_responsive_architecture-comparison_390x844.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 390x844 Architecture comparison"
+ },
+ {
+  "id": "SS3-062",
+  "file": "screenshots/062_main_responsive_functional-blocks_390x844.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 390x844 Functional blocks"
+ },
+ {
+  "id": "SS3-063",
+  "file": "screenshots/063_main_responsive_power-architecture_390x844.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 390x844 Power architecture"
+ },
+ {
+  "id": "SS3-064",
+  "file": "screenshots/064_main_responsive_components_390x844.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-components",
+  "result": "PASS",
+  "description": "Responsive 390x844 Component recommendations"
+ },
+ {
+  "id": "SS3-065",
+  "file": "screenshots/065_main_responsive_component-selection_390x844.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-component-selection",
+  "result": "PASS",
+  "description": "Responsive 390x844 Human component selection"
+ },
+ {
+  "id": "SS3-066",
+  "file": "screenshots/066_main_responsive_verification_390x844.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-verification",
+  "result": "PASS",
+  "description": "Responsive 390x844 Engineering verification"
+ },
+ {
+  "id": "SS3-067",
+  "file": "screenshots/067_main_responsive_traceability_390x844.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-traceability",
+  "result": "PASS",
+  "description": "Responsive 390x844 Engineering traceability"
+ },
+ {
+  "id": "SS3-068",
+  "file": "screenshots/068_main_responsive_system-diagram_390x844.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 390x844 System architecture diagram"
+ },
+ {
+  "id": "SS3-069",
+  "file": "screenshots/069_main_responsive_ai-settings_390x844.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 390x844 AI provider settings"
+ },
+ {
+  "id": "SS3-070",
+  "file": "screenshots/070_main_responsive_project-settings_390x844.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-project-settings",
+  "result": "PASS",
+  "description": "Responsive 390x844 Project settings"
+ },
+ {
+  "id": "SS3-071",
+  "file": "screenshots/071_main_responsive_verification-view-completeness_390x844.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 390x844 Hardware completeness"
+ },
+ {
+  "id": "SS3-072",
+  "file": "screenshots/072_main_responsive_final-engineering-package_390x844.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "390x844",
+  "test_case": "RESP3-main-390-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 390x844 Final engineering package"
+ },
+ {
+  "id": "SS3-073",
+  "file": "screenshots/073_main_responsive_dashboard_768x1024.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-dashboard",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Project dashboard"
+ },
+ {
+  "id": "SS3-074",
+  "file": "screenshots/074_main_responsive_requirements_768x1024.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-requirements",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Product requirements"
+ },
+ {
+  "id": "SS3-075",
+  "file": "screenshots/075_main_responsive_engineering-requirements_768x1024.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Engineering requirements"
+ },
+ {
+  "id": "SS3-076",
+  "file": "screenshots/076_main_responsive_reference-architectures_768x1024.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Reference architectures"
+ },
+ {
+  "id": "SS3-077",
+  "file": "screenshots/077_main_responsive_architecture-comparison_768x1024.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Architecture comparison"
+ },
+ {
+  "id": "SS3-078",
+  "file": "screenshots/078_main_responsive_functional-blocks_768x1024.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Functional blocks"
+ },
+ {
+  "id": "SS3-079",
+  "file": "screenshots/079_main_responsive_power-architecture_768x1024.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Power architecture"
+ },
+ {
+  "id": "SS3-080",
+  "file": "screenshots/080_main_responsive_components_768x1024.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-components",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Component recommendations"
+ },
+ {
+  "id": "SS3-081",
+  "file": "screenshots/081_main_responsive_component-selection_768x1024.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-component-selection",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Human component selection"
+ },
+ {
+  "id": "SS3-082",
+  "file": "screenshots/082_main_responsive_verification_768x1024.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-verification",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Engineering verification"
+ },
+ {
+  "id": "SS3-083",
+  "file": "screenshots/083_main_responsive_traceability_768x1024.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-traceability",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Engineering traceability"
+ },
+ {
+  "id": "SS3-084",
+  "file": "screenshots/084_main_responsive_system-diagram_768x1024.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 768x1024 System architecture diagram"
+ },
+ {
+  "id": "SS3-085",
+  "file": "screenshots/085_main_responsive_ai-settings_768x1024.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 768x1024 AI provider settings"
+ },
+ {
+  "id": "SS3-086",
+  "file": "screenshots/086_main_responsive_project-settings_768x1024.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-project-settings",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Project settings"
+ },
+ {
+  "id": "SS3-087",
+  "file": "screenshots/087_main_responsive_verification-view-completeness_768x1024.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Hardware completeness"
+ },
+ {
+  "id": "SS3-088",
+  "file": "screenshots/088_main_responsive_final-engineering-package_768x1024.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "768x1024",
+  "test_case": "RESP3-main-768-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Final engineering package"
+ },
+ {
+  "id": "SS3-089",
+  "file": "screenshots/089_main_responsive_dashboard_1280x800.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-dashboard",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Project dashboard"
+ },
+ {
+  "id": "SS3-090",
+  "file": "screenshots/090_main_responsive_requirements_1280x800.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-requirements",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Product requirements"
+ },
+ {
+  "id": "SS3-091",
+  "file": "screenshots/091_main_responsive_engineering-requirements_1280x800.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Engineering requirements"
+ },
+ {
+  "id": "SS3-092",
+  "file": "screenshots/092_main_responsive_reference-architectures_1280x800.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Reference architectures"
+ },
+ {
+  "id": "SS3-093",
+  "file": "screenshots/093_main_responsive_architecture-comparison_1280x800.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Architecture comparison"
+ },
+ {
+  "id": "SS3-094",
+  "file": "screenshots/094_main_responsive_functional-blocks_1280x800.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Functional blocks"
+ },
+ {
+  "id": "SS3-095",
+  "file": "screenshots/095_main_responsive_power-architecture_1280x800.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Power architecture"
+ },
+ {
+  "id": "SS3-096",
+  "file": "screenshots/096_main_responsive_components_1280x800.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-components",
+  "result": "FAIL",
+  "description": "Responsive 1280x800 Component recommendations"
+ },
+ {
+  "id": "SS3-097",
+  "file": "screenshots/097_main_responsive_component-selection_1280x800.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-component-selection",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Human component selection"
+ },
+ {
+  "id": "SS3-098",
+  "file": "screenshots/098_main_responsive_verification_1280x800.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-verification",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Engineering verification"
+ },
+ {
+  "id": "SS3-099",
+  "file": "screenshots/099_main_responsive_traceability_1280x800.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-traceability",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Engineering traceability"
+ },
+ {
+  "id": "SS3-100",
+  "file": "screenshots/100_main_responsive_system-diagram_1280x800.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 1280x800 System architecture diagram"
+ },
+ {
+  "id": "SS3-101",
+  "file": "screenshots/101_main_responsive_ai-settings_1280x800.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 1280x800 AI provider settings"
+ },
+ {
+  "id": "SS3-102",
+  "file": "screenshots/102_main_responsive_project-settings_1280x800.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-project-settings",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Project settings"
+ },
+ {
+  "id": "SS3-103",
+  "file": "screenshots/103_main_responsive_verification-view-completeness_1280x800.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Hardware completeness"
+ },
+ {
+  "id": "SS3-104",
+  "file": "screenshots/104_main_responsive_final-engineering-package_1280x800.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "1280x800",
+  "test_case": "RESP3-main-1280-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Final engineering package"
+ },
+ {
+  "id": "SS3-105",
+  "file": "screenshots/105_main_responsive_reference-architectures_1440x900.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "RESP3-main-1440-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 1440x900 Reference architectures"
+ },
+ {
+  "id": "SS3-106",
+  "file": "screenshots/106_main_responsive_dashboard_1920x1080.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-dashboard",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Project dashboard"
+ },
+ {
+  "id": "SS3-107",
+  "file": "screenshots/107_main_responsive_requirements_1920x1080.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-requirements",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Product requirements"
+ },
+ {
+  "id": "SS3-108",
+  "file": "screenshots/108_main_responsive_engineering-requirements_1920x1080.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Engineering requirements"
+ },
+ {
+  "id": "SS3-109",
+  "file": "screenshots/109_main_responsive_reference-architectures_1920x1080.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Reference architectures"
+ },
+ {
+  "id": "SS3-110",
+  "file": "screenshots/110_main_responsive_architecture-comparison_1920x1080.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Architecture comparison"
+ },
+ {
+  "id": "SS3-111",
+  "file": "screenshots/111_main_responsive_functional-blocks_1920x1080.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Functional blocks"
+ },
+ {
+  "id": "SS3-112",
+  "file": "screenshots/112_main_responsive_power-architecture_1920x1080.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Power architecture"
+ },
+ {
+  "id": "SS3-113",
+  "file": "screenshots/113_main_responsive_components_1920x1080.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-components",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Component recommendations"
+ },
+ {
+  "id": "SS3-114",
+  "file": "screenshots/114_main_responsive_component-selection_1920x1080.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-component-selection",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Human component selection"
+ },
+ {
+  "id": "SS3-115",
+  "file": "screenshots/115_main_responsive_verification_1920x1080.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-verification",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Engineering verification"
+ },
+ {
+  "id": "SS3-116",
+  "file": "screenshots/116_main_responsive_traceability_1920x1080.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-traceability",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Engineering traceability"
+ },
+ {
+  "id": "SS3-117",
+  "file": "screenshots/117_main_responsive_system-diagram_1920x1080.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 System architecture diagram"
+ },
+ {
+  "id": "SS3-118",
+  "file": "screenshots/118_main_responsive_ai-settings_1920x1080.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 AI provider settings"
+ },
+ {
+  "id": "SS3-119",
+  "file": "screenshots/119_main_responsive_project-settings_1920x1080.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-project-settings",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Project settings"
+ },
+ {
+  "id": "SS3-120",
+  "file": "screenshots/120_main_responsive_verification-view-completeness_1920x1080.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Hardware completeness"
+ },
+ {
+  "id": "SS3-121",
+  "file": "screenshots/121_main_responsive_final-engineering-package_1920x1080.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-main-1920-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Final engineering package"
+ },
+ {
+  "id": "SS3-122",
+  "file": "screenshots/122_main_def008_390_tab1_390x844.png",
+  "page": "def008_390_tab1",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-main-DEF008-TAB1",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 1"
+ },
+ {
+  "id": "SS3-123",
+  "file": "screenshots/123_main_def008_390_tab2_390x844.png",
+  "page": "def008_390_tab2",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-main-DEF008-TAB2",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 2"
+ },
+ {
+  "id": "SS3-124",
+  "file": "screenshots/124_main_def008_390_tab3_390x844.png",
+  "page": "def008_390_tab3",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-main-DEF008-TAB3",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 3"
+ },
+ {
+  "id": "SS3-125",
+  "file": "screenshots/125_main_def008_390_tab4_390x844.png",
+  "page": "def008_390_tab4",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-main-DEF008-TAB4",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 4"
+ },
+ {
+  "id": "SS3-126",
+  "file": "screenshots/126_def007_01_current_plus_stale_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-01",
+  "result": "PASS",
+  "description": "Stale approved SYSTEM_OVERVIEW + newly generated current overview"
+ },
+ {
+  "id": "SS3-127",
+  "file": "screenshots/127_def007_03_shuffled_reverse_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-03",
+  "result": "PASS",
+  "description": "Workspace response order intercepted: reverse"
+ },
+ {
+  "id": "SS3-128",
+  "file": "screenshots/128_def007_03_shuffled_stale_last_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-03",
+  "result": "PASS",
+  "description": "Workspace response order intercepted: stale_last"
+ },
+ {
+  "id": "SS3-129",
+  "file": "screenshots/129_def007_03_shuffled_stale_first_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-03",
+  "result": "PASS",
+  "description": "Workspace response order intercepted: stale_first"
+ },
+ {
+  "id": "SS3-130",
+  "file": "screenshots/130_def007_04_two_current_newest_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-04",
+  "result": "FAIL",
+  "description": "Two current overviews; newest expected"
+ },
+ {
+  "id": "SS3-131",
+  "file": "screenshots/131_def007_05_same_second_tie_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-05",
+  "result": "FAIL",
+  "description": "Four overviews generated back-to-back; last generated expected"
+ },
+ {
+  "id": "SS3-132",
+  "file": "screenshots/132_def007_06_no_current_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-06",
+  "result": "PASS",
+  "description": "FUNCTIONAL_ARCHITECTURE: only stale diagrams exist"
+ },
+ {
+  "id": "SS3-133",
+  "file": "screenshots/133_def007r2_01_current_plus_stale_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-01",
+  "result": "PASS",
+  "description": "Stale approved SYSTEM_OVERVIEW + newly generated current overview"
+ },
+ {
+  "id": "SS3-134",
+  "file": "screenshots/134_def007r2_03_shuffled_reverse_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-03",
+  "result": "PASS",
+  "description": "Workspace response order intercepted: reverse"
+ },
+ {
+  "id": "SS3-135",
+  "file": "screenshots/135_def007r2_03_shuffled_stale_last_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-03",
+  "result": "PASS",
+  "description": "Workspace response order intercepted: stale_last"
+ },
+ {
+  "id": "SS3-136",
+  "file": "screenshots/136_def007r2_03_shuffled_stale_first_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-03",
+  "result": "PASS",
+  "description": "Workspace response order intercepted: stale_first"
+ },
+ {
+  "id": "SS3-137",
+  "file": "screenshots/137_def007r2_04_two_current_newest_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-04",
+  "result": "PASS",
+  "description": "Two current overviews; newest expected"
+ },
+ {
+  "id": "SS3-138",
+  "file": "screenshots/138_def007r2_05_same_second_tie_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-05",
+  "result": "PASS",
+  "description": "Four overviews generated back-to-back; last generated expected"
+ },
+ {
+  "id": "SS3-139",
+  "file": "screenshots/139_def007r2_06_no_current_1440x900.png",
+  "page": "System Diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "QA3-DEF007-06",
+  "result": "PASS",
+  "description": "FUNCTIONAL_ARCHITECTURE: only stale diagrams exist"
+ },
+ {
+  "id": "SS3-140",
+  "file": "screenshots/140_final_startup_project_selected_1440x900.png",
+  "page": "startup_project_selected",
+  "route": "/",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-START",
+  "result": "PASS",
+  "description": "final: startup_project_selected"
+ },
+ {
+  "id": "SS3-141",
+  "file": "screenshots/141_final_dashboard_1440x900.png",
+  "page": "dashboard",
+  "route": "/",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-01",
+  "result": "PASS",
+  "description": "Project dashboard (populated QA3 project)"
+ },
+ {
+  "id": "SS3-142",
+  "file": "screenshots/142_final_requirements_1440x900.png",
+  "page": "requirements",
+  "route": "/requirements",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-02",
+  "result": "PASS",
+  "description": "Product requirements (populated QA3 project)"
+ },
+ {
+  "id": "SS3-143",
+  "file": "screenshots/143_final_engineering-requirements_1440x900.png",
+  "page": "engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-03",
+  "result": "PASS",
+  "description": "Engineering requirements (populated QA3 project)"
+ },
+ {
+  "id": "SS3-144",
+  "file": "screenshots/144_final_reference-architectures_1440x900.png",
+  "page": "reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-04",
+  "result": "PASS",
+  "description": "Reference architectures (populated QA3 project)"
+ },
+ {
+  "id": "SS3-145",
+  "file": "screenshots/145_final_reference-architectures__tab-Sources-1_1440x900.png",
+  "page": "reference-architectures__tab-Sources-1",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-04-T1",
+  "result": "PASS",
+  "description": "Reference architectures — tab Sources 1"
+ },
+ {
+  "id": "SS3-146",
+  "file": "screenshots/146_final_reference-architectures__tab-Evidence-5_1440x900.png",
+  "page": "reference-architectures__tab-Evidence-5",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-04-T2",
+  "result": "PASS",
+  "description": "Reference architectures — tab Evidence 5"
+ },
+ {
+  "id": "SS3-147",
+  "file": "screenshots/147_final_reference-architectures__tab-Coverage_1440x900.png",
+  "page": "reference-architectures__tab-Coverage",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-04-T3",
+  "result": "PASS",
+  "description": "Reference architectures — tab Coverage"
+ },
+ {
+  "id": "SS3-148",
+  "file": "screenshots/148_final_reference-architectures__tab-Architectures-1_1440x900.png",
+  "page": "reference-architectures__tab-Architectures-1",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-04-T4",
+  "result": "PASS",
+  "description": "Reference architectures — tab Architectures 1"
+ },
+ {
+  "id": "SS3-149",
+  "file": "screenshots/149_final_reference-architectures__tab-History_1440x900.png",
+  "page": "reference-architectures__tab-History",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-04-T5",
+  "result": "PASS",
+  "description": "Reference architectures — tab History"
+ },
+ {
+  "id": "SS3-150",
+  "file": "screenshots/150_final_architecture-comparison_1440x900.png",
+  "page": "architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05",
+  "result": "PASS",
+  "description": "Architecture comparison (populated QA3 project)"
+ },
+ {
+  "id": "SS3-151",
+  "file": "screenshots/151_final_architecture-comparison__tab-Candidates_1440x900.png",
+  "page": "architecture-comparison__tab-Candidates",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T1",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Candidates"
+ },
+ {
+  "id": "SS3-152",
+  "file": "screenshots/152_final_architecture-comparison__tab-Coverage_1440x900.png",
+  "page": "architecture-comparison__tab-Coverage",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T2",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Coverage"
+ },
+ {
+  "id": "SS3-153",
+  "file": "screenshots/153_final_architecture-comparison__tab-Decision-matrix_1440x900.png",
+  "page": "architecture-comparison__tab-Decision-matrix",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T3",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Decision matrix"
+ },
+ {
+  "id": "SS3-154",
+  "file": "screenshots/154_final_architecture-comparison__tab-Criteria_1440x900.png",
+  "page": "architecture-comparison__tab-Criteria",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T4",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Criteria"
+ },
+ {
+  "id": "SS3-155",
+  "file": "screenshots/155_final_architecture-comparison__tab-Risks_1440x900.png",
+  "page": "architecture-comparison__tab-Risks",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T5",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Risks"
+ },
+ {
+  "id": "SS3-156",
+  "file": "screenshots/156_final_architecture-comparison__tab-AI-recommendation_1440x900.png",
+  "page": "architecture-comparison__tab-AI-recommendation",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T6",
+  "result": "PASS",
+  "description": "Architecture comparison — tab AI recommendation"
+ },
+ {
+  "id": "SS3-157",
+  "file": "screenshots/157_final_architecture-comparison__tab-Selection-history_1440x900.png",
+  "page": "architecture-comparison__tab-Selection-history",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-05-T7",
+  "result": "PASS",
+  "description": "Architecture comparison — tab Selection history"
+ },
+ {
+  "id": "SS3-158",
+  "file": "screenshots/158_final_functional-blocks_1440x900.png",
+  "page": "functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06",
+  "result": "PASS",
+  "description": "Functional blocks (populated QA3 project)"
+ },
+ {
+  "id": "SS3-159",
+  "file": "screenshots/159_final_functional-blocks__tab-Overview_1440x900.png",
+  "page": "functional-blocks__tab-Overview",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T1",
+  "result": "PASS",
+  "description": "Functional blocks — tab Overview"
+ },
+ {
+  "id": "SS3-160",
+  "file": "screenshots/160_final_functional-blocks__tab-Diagram_1440x900.png",
+  "page": "functional-blocks__tab-Diagram",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T2",
+  "result": "PASS",
+  "description": "Functional blocks — tab Diagram"
+ },
+ {
+  "id": "SS3-161",
+  "file": "screenshots/161_final_functional-blocks__tab-Blocks_1440x900.png",
+  "page": "functional-blocks__tab-Blocks",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T3",
+  "result": "PASS",
+  "description": "Functional blocks — tab Blocks"
+ },
+ {
+  "id": "SS3-162",
+  "file": "screenshots/162_final_functional-blocks__tab-Dependencies_1440x900.png",
+  "page": "functional-blocks__tab-Dependencies",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T4",
+  "result": "PASS",
+  "description": "Functional blocks — tab Dependencies"
+ },
+ {
+  "id": "SS3-163",
+  "file": "screenshots/163_final_functional-blocks__tab-Interfaces_1440x900.png",
+  "page": "functional-blocks__tab-Interfaces",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T5",
+  "result": "PASS",
+  "description": "Functional blocks — tab Interfaces"
+ },
+ {
+  "id": "SS3-164",
+  "file": "screenshots/164_final_functional-blocks__tab-Requirement-allocation_1440x900.png",
+  "page": "functional-blocks__tab-Requirement-allocation",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T6",
+  "result": "PASS",
+  "description": "Functional blocks — tab Requirement allocation"
+ },
+ {
+  "id": "SS3-165",
+  "file": "screenshots/165_final_functional-blocks__tab-Missing-functions_1440x900.png",
+  "page": "functional-blocks__tab-Missing-functions",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T7",
+  "result": "PASS",
+  "description": "Functional blocks — tab Missing functions"
+ },
+ {
+  "id": "SS3-166",
+  "file": "screenshots/166_final_functional-blocks__tab-Engineering-issues_1440x900.png",
+  "page": "functional-blocks__tab-Engineering-issues",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T8",
+  "result": "PASS",
+  "description": "Functional blocks — tab Engineering issues"
+ },
+ {
+  "id": "SS3-167",
+  "file": "screenshots/167_final_functional-blocks__tab-Human-review_1440x900.png",
+  "page": "functional-blocks__tab-Human-review",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T9",
+  "result": "PASS",
+  "description": "Functional blocks — tab Human review"
+ },
+ {
+  "id": "SS3-168",
+  "file": "screenshots/168_final_functional-blocks__tab-Baseline-history_1440x900.png",
+  "page": "functional-blocks__tab-Baseline-history",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-06-T10",
+  "result": "PASS",
+  "description": "Functional blocks — tab Baseline history"
+ },
+ {
+  "id": "SS3-169",
+  "file": "screenshots/169_final_power-architecture_1440x900.png",
+  "page": "power-architecture",
+  "route": "/power-architecture",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-07",
+  "result": "PASS",
+  "description": "Power architecture (populated QA3 project)"
+ },
+ {
+  "id": "SS3-170",
+  "file": "screenshots/170_final_components_1440x900.png",
+  "page": "components",
+  "route": "/components",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-08",
+  "result": "PASS",
+  "description": "Component recommendations (populated QA3 project)"
+ },
+ {
+  "id": "SS3-171",
+  "file": "screenshots/171_final_component-selection_1440x900.png",
+  "page": "component-selection",
+  "route": "/component-selection",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-09",
+  "result": "PASS",
+  "description": "Human component selection (populated QA3 project)"
+ },
+ {
+  "id": "SS3-172",
+  "file": "screenshots/172_final_verification_1440x900.png",
+  "page": "verification",
+  "route": "/verification",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-10",
+  "result": "PASS",
+  "description": "Engineering verification (populated QA3 project)"
+ },
+ {
+  "id": "SS3-173",
+  "file": "screenshots/173_final_verification__tab-Requirement-Verification_1440x900.png",
+  "page": "verification__tab-Requirement-Verification",
+  "route": "/verification",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-10-T1",
+  "result": "PASS",
+  "description": "Engineering verification — tab Requirement Verification"
+ },
+ {
+  "id": "SS3-174",
+  "file": "screenshots/174_final_verification__tab-Hardware-Completeness_1440x900.png",
+  "page": "verification__tab-Hardware-Completeness",
+  "route": "/verification",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-10-T2",
+  "result": "PASS",
+  "description": "Engineering verification — tab Hardware Completeness"
+ },
+ {
+  "id": "SS3-175",
+  "file": "screenshots/175_final_traceability_1440x900.png",
+  "page": "traceability",
+  "route": "/traceability",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-11",
+  "result": "PASS",
+  "description": "Engineering traceability (populated QA3 project)"
+ },
+ {
+  "id": "SS3-176",
+  "file": "screenshots/176_final_system-diagram_1440x900.png",
+  "page": "system-diagram",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-12",
+  "result": "PASS",
+  "description": "System architecture diagram (populated QA3 project)"
+ },
+ {
+  "id": "SS3-177",
+  "file": "screenshots/177_final_ai-settings_1440x900.png",
+  "page": "ai-settings",
+  "route": "/ai-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-13",
+  "result": "PASS",
+  "description": "AI provider settings (populated QA3 project)"
+ },
+ {
+  "id": "SS3-178",
+  "file": "screenshots/178_final_project-settings_1440x900.png",
+  "page": "project-settings",
+  "route": "/project-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-14",
+  "result": "PASS",
+  "description": "Project settings (populated QA3 project)"
+ },
+ {
+  "id": "SS3-179",
+  "file": "screenshots/179_final_verification-view-completeness_1440x900.png",
+  "page": "verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-15",
+  "result": "PASS",
+  "description": "Hardware completeness (populated QA3 project)"
+ },
+ {
+  "id": "SS3-180",
+  "file": "screenshots/180_final_verification-view-completeness__tab-Requirement-Verification_1440x900.png",
+  "page": "verification-view-completeness__tab-Requirement-Verification",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-15-T1",
+  "result": "PASS",
+  "description": "Hardware completeness — tab Requirement Verification"
+ },
+ {
+  "id": "SS3-181",
+  "file": "screenshots/181_final_verification-view-completeness__tab-Hardware-Completeness_1440x900.png",
+  "page": "verification-view-completeness__tab-Hardware-Completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-15-T2",
+  "result": "PASS",
+  "description": "Hardware completeness — tab Hardware Completeness"
+ },
+ {
+  "id": "SS3-182",
+  "file": "screenshots/182_final_final-engineering-package_1440x900.png",
+  "page": "final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-16",
+  "result": "PASS",
+  "description": "Final engineering package (populated QA3 project)"
+ },
+ {
+  "id": "SS3-183",
+  "file": "screenshots/183_final_diagram_SYSTEM_OVERVIEW_1440x900.png",
+  "page": "diagram_SYSTEM_OVERVIEW",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-SYSTEM_OVERVIEW",
+  "result": "PASS",
+  "description": "System diagram SYSTEM_OVERVIEW: 15 nodes / 18 edges"
+ },
+ {
+  "id": "SS3-184",
+  "file": "screenshots/184_final_diagram_SYSTEM_OVERVIEW_node_inspector_1440x900.png",
+  "page": "diagram_SYSTEM_OVERVIEW_node_inspector",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-SYSTEM_OVERVIEW-NODE",
+  "result": "PASS",
+  "description": "Node inspector SYSTEM_OVERVIEW"
+ },
+ {
+  "id": "SS3-185",
+  "file": "screenshots/185_final_diagram_FUNCTIONAL_ARCHITECTURE_1440x900.png",
+  "page": "diagram_FUNCTIONAL_ARCHITECTURE",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-FUNCTIONAL_ARCHITECTURE",
+  "result": "PASS",
+  "description": "System diagram FUNCTIONAL_ARCHITECTURE: 10 nodes / 8 edges"
+ },
+ {
+  "id": "SS3-186",
+  "file": "screenshots/186_final_diagram_FUNCTIONAL_ARCHITECTURE_node_inspector_1440x900.png",
+  "page": "diagram_FUNCTIONAL_ARCHITECTURE_node_inspector",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-FUNCTIONAL_ARCHITECTURE-NODE",
+  "result": "PASS",
+  "description": "Node inspector FUNCTIONAL_ARCHITECTURE"
+ },
+ {
+  "id": "SS3-187",
+  "file": "screenshots/187_final_diagram_COMPONENT_ARCHITECTURE_1440x900.png",
+  "page": "diagram_COMPONENT_ARCHITECTURE",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-COMPONENT_ARCHITECTURE",
+  "result": "PASS",
+  "description": "System diagram COMPONENT_ARCHITECTURE: 13 nodes / 7 edges"
+ },
+ {
+  "id": "SS3-188",
+  "file": "screenshots/188_final_diagram_COMPONENT_ARCHITECTURE_node_inspector_1440x900.png",
+  "page": "diagram_COMPONENT_ARCHITECTURE_node_inspector",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-COMPONENT_ARCHITECTURE-NODE",
+  "result": "PASS",
+  "description": "Node inspector COMPONENT_ARCHITECTURE"
+ },
+ {
+  "id": "SS3-189",
+  "file": "screenshots/189_final_diagram_POWER_DISTRIBUTION_1440x900.png",
+  "page": "diagram_POWER_DISTRIBUTION",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-POWER_DISTRIBUTION",
+  "result": "PASS",
+  "description": "System diagram POWER_DISTRIBUTION: 4 nodes / 3 edges"
+ },
+ {
+  "id": "SS3-190",
+  "file": "screenshots/190_final_diagram_POWER_DISTRIBUTION_node_inspector_1440x900.png",
+  "page": "diagram_POWER_DISTRIBUTION_node_inspector",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-POWER_DISTRIBUTION-NODE",
+  "result": "PASS",
+  "description": "Node inspector POWER_DISTRIBUTION"
+ },
+ {
+  "id": "SS3-191",
+  "file": "screenshots/191_final_diagram_INTERFACE_ARCHITECTURE_1440x900.png",
+  "page": "diagram_INTERFACE_ARCHITECTURE",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-INTERFACE_ARCHITECTURE",
+  "result": "PASS",
+  "description": "System diagram INTERFACE_ARCHITECTURE: 10 nodes / 7 edges"
+ },
+ {
+  "id": "SS3-192",
+  "file": "screenshots/192_final_diagram_INTERFACE_ARCHITECTURE_node_inspector_1440x900.png",
+  "page": "diagram_INTERFACE_ARCHITECTURE_node_inspector",
+  "route": "/system-diagram",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIAG-INTERFACE_ARCHITECTURE-NODE",
+  "result": "PASS",
+  "description": "Node inspector INTERFACE_ARCHITECTURE"
+ },
+ {
+  "id": "SS3-193",
+  "file": "screenshots/193_final_engineering-requirements_dialog_1440x900.png",
+  "page": "engineering-requirements_dialog",
+  "route": "/engineering-requirements",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIALOG-engineering-requirements",
+  "result": "PASS",
+  "description": "Dialog/form opened on /engineering-requirements"
+ },
+ {
+  "id": "SS3-194",
+  "file": "screenshots/194_final_functional-blocks_dialog_1440x900.png",
+  "page": "functional-blocks_dialog",
+  "route": "/functional-blocks",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIALOG-functional-blocks",
+  "result": "PASS",
+  "description": "Dialog/form opened on /functional-blocks"
+ },
+ {
+  "id": "SS3-195",
+  "file": "screenshots/195_final_power-architecture_dialog_1440x900.png",
+  "page": "power-architecture_dialog",
+  "route": "/power-architecture",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIALOG-power-architecture",
+  "result": "PASS",
+  "description": "Dialog/form opened on /power-architecture"
+ },
+ {
+  "id": "SS3-196",
+  "file": "screenshots/196_final_component-selection_dialog_1440x900.png",
+  "page": "component-selection_dialog",
+  "route": "/component-selection",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DIALOG-component-selection",
+  "result": "PASS",
+  "description": "Dialog/form opened on /component-selection"
+ },
+ {
+  "id": "SS3-197",
+  "file": "screenshots/197_final_completeness_dashboard_metrics_1440x900.png",
+  "page": "completeness_dashboard_metrics",
+  "route": "/verification?view=completeness",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DEF004",
+  "result": "PASS",
+  "description": "Completeness dashboard: unallocated required blocks metric and explanatory note"
+ },
+ {
+  "id": "SS3-198",
+  "file": "screenshots/198_final_comparison_matrix_1440x900.png",
+  "page": "comparison_matrix",
+  "route": "/architecture-comparison",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-DEF005",
+  "result": "PASS",
+  "description": "Architecture comparison matrix incl. mandatory gap text"
+ },
+ {
+  "id": "SS3-199",
+  "file": "screenshots/199_final_ai_settings_initial_1440x900.png",
+  "page": "ai_settings_initial",
+  "route": "/ai-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-SEC-AI",
+  "result": "PASS",
+  "description": "AI settings before save (no key)"
+ },
+ {
+  "id": "SS3-200",
+  "file": "screenshots/200_final_ai_settings_after_save_1440x900.png",
+  "page": "ai_settings_after_save",
+  "route": "/ai-settings",
+  "viewport": "1440x900",
+  "test_case": "UI3-final-SEC-AI",
+  "result": "PASS",
+  "description": "AI settings after saving dummy key (key must not be visible)"
+ },
+ {
+  "id": "SS3-201",
+  "file": "screenshots/201_final_responsive_dashboard_390x844.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-dashboard",
+  "result": "PASS",
+  "description": "Responsive 390x844 Project dashboard"
+ },
+ {
+  "id": "SS3-202",
+  "file": "screenshots/202_final_responsive_requirements_390x844.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-requirements",
+  "result": "PASS",
+  "description": "Responsive 390x844 Product requirements"
+ },
+ {
+  "id": "SS3-203",
+  "file": "screenshots/203_final_responsive_engineering-requirements_390x844.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 390x844 Engineering requirements"
+ },
+ {
+  "id": "SS3-204",
+  "file": "screenshots/204_final_responsive_reference-architectures_390x844.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 390x844 Reference architectures"
+ },
+ {
+  "id": "SS3-205",
+  "file": "screenshots/205_final_responsive_architecture-comparison_390x844.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 390x844 Architecture comparison"
+ },
+ {
+  "id": "SS3-206",
+  "file": "screenshots/206_final_responsive_functional-blocks_390x844.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 390x844 Functional blocks"
+ },
+ {
+  "id": "SS3-207",
+  "file": "screenshots/207_final_responsive_power-architecture_390x844.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 390x844 Power architecture"
+ },
+ {
+  "id": "SS3-208",
+  "file": "screenshots/208_final_responsive_components_390x844.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-components",
+  "result": "PASS",
+  "description": "Responsive 390x844 Component recommendations"
+ },
+ {
+  "id": "SS3-209",
+  "file": "screenshots/209_final_responsive_component-selection_390x844.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-component-selection",
+  "result": "PASS",
+  "description": "Responsive 390x844 Human component selection"
+ },
+ {
+  "id": "SS3-210",
+  "file": "screenshots/210_final_responsive_verification_390x844.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-verification",
+  "result": "PASS",
+  "description": "Responsive 390x844 Engineering verification"
+ },
+ {
+  "id": "SS3-211",
+  "file": "screenshots/211_final_responsive_traceability_390x844.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-traceability",
+  "result": "PASS",
+  "description": "Responsive 390x844 Engineering traceability"
+ },
+ {
+  "id": "SS3-212",
+  "file": "screenshots/212_final_responsive_system-diagram_390x844.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 390x844 System architecture diagram"
+ },
+ {
+  "id": "SS3-213",
+  "file": "screenshots/213_final_responsive_ai-settings_390x844.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 390x844 AI provider settings"
+ },
+ {
+  "id": "SS3-214",
+  "file": "screenshots/214_final_responsive_project-settings_390x844.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-project-settings",
+  "result": "PASS",
+  "description": "Responsive 390x844 Project settings"
+ },
+ {
+  "id": "SS3-215",
+  "file": "screenshots/215_final_responsive_verification-view-completeness_390x844.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 390x844 Hardware completeness"
+ },
+ {
+  "id": "SS3-216",
+  "file": "screenshots/216_final_responsive_final-engineering-package_390x844.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "390x844",
+  "test_case": "RESP3-final-390-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 390x844 Final engineering package"
+ },
+ {
+  "id": "SS3-217",
+  "file": "screenshots/217_final_responsive_dashboard_768x1024.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-dashboard",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Project dashboard"
+ },
+ {
+  "id": "SS3-218",
+  "file": "screenshots/218_final_responsive_requirements_768x1024.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-requirements",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Product requirements"
+ },
+ {
+  "id": "SS3-219",
+  "file": "screenshots/219_final_responsive_engineering-requirements_768x1024.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Engineering requirements"
+ },
+ {
+  "id": "SS3-220",
+  "file": "screenshots/220_final_responsive_reference-architectures_768x1024.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Reference architectures"
+ },
+ {
+  "id": "SS3-221",
+  "file": "screenshots/221_final_responsive_architecture-comparison_768x1024.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Architecture comparison"
+ },
+ {
+  "id": "SS3-222",
+  "file": "screenshots/222_final_responsive_functional-blocks_768x1024.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Functional blocks"
+ },
+ {
+  "id": "SS3-223",
+  "file": "screenshots/223_final_responsive_power-architecture_768x1024.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Power architecture"
+ },
+ {
+  "id": "SS3-224",
+  "file": "screenshots/224_final_responsive_components_768x1024.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-components",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Component recommendations"
+ },
+ {
+  "id": "SS3-225",
+  "file": "screenshots/225_final_responsive_component-selection_768x1024.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-component-selection",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Human component selection"
+ },
+ {
+  "id": "SS3-226",
+  "file": "screenshots/226_final_responsive_verification_768x1024.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-verification",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Engineering verification"
+ },
+ {
+  "id": "SS3-227",
+  "file": "screenshots/227_final_responsive_traceability_768x1024.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-traceability",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Engineering traceability"
+ },
+ {
+  "id": "SS3-228",
+  "file": "screenshots/228_final_responsive_system-diagram_768x1024.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 768x1024 System architecture diagram"
+ },
+ {
+  "id": "SS3-229",
+  "file": "screenshots/229_final_responsive_ai-settings_768x1024.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 768x1024 AI provider settings"
+ },
+ {
+  "id": "SS3-230",
+  "file": "screenshots/230_final_responsive_project-settings_768x1024.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-project-settings",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Project settings"
+ },
+ {
+  "id": "SS3-231",
+  "file": "screenshots/231_final_responsive_verification-view-completeness_768x1024.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Hardware completeness"
+ },
+ {
+  "id": "SS3-232",
+  "file": "screenshots/232_final_responsive_final-engineering-package_768x1024.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "768x1024",
+  "test_case": "RESP3-final-768-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 768x1024 Final engineering package"
+ },
+ {
+  "id": "SS3-233",
+  "file": "screenshots/233_final_responsive_dashboard_1280x800.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-dashboard",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Project dashboard"
+ },
+ {
+  "id": "SS3-234",
+  "file": "screenshots/234_final_responsive_requirements_1280x800.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-requirements",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Product requirements"
+ },
+ {
+  "id": "SS3-235",
+  "file": "screenshots/235_final_responsive_engineering-requirements_1280x800.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Engineering requirements"
+ },
+ {
+  "id": "SS3-236",
+  "file": "screenshots/236_final_responsive_reference-architectures_1280x800.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Reference architectures"
+ },
+ {
+  "id": "SS3-237",
+  "file": "screenshots/237_final_responsive_architecture-comparison_1280x800.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Architecture comparison"
+ },
+ {
+  "id": "SS3-238",
+  "file": "screenshots/238_final_responsive_functional-blocks_1280x800.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Functional blocks"
+ },
+ {
+  "id": "SS3-239",
+  "file": "screenshots/239_final_responsive_power-architecture_1280x800.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Power architecture"
+ },
+ {
+  "id": "SS3-240",
+  "file": "screenshots/240_final_responsive_components_1280x800.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-components",
+  "result": "FAIL",
+  "description": "Responsive 1280x800 Component recommendations"
+ },
+ {
+  "id": "SS3-241",
+  "file": "screenshots/241_final_responsive_component-selection_1280x800.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-component-selection",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Human component selection"
+ },
+ {
+  "id": "SS3-242",
+  "file": "screenshots/242_final_responsive_verification_1280x800.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-verification",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Engineering verification"
+ },
+ {
+  "id": "SS3-243",
+  "file": "screenshots/243_final_responsive_traceability_1280x800.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-traceability",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Engineering traceability"
+ },
+ {
+  "id": "SS3-244",
+  "file": "screenshots/244_final_responsive_system-diagram_1280x800.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 1280x800 System architecture diagram"
+ },
+ {
+  "id": "SS3-245",
+  "file": "screenshots/245_final_responsive_ai-settings_1280x800.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 1280x800 AI provider settings"
+ },
+ {
+  "id": "SS3-246",
+  "file": "screenshots/246_final_responsive_project-settings_1280x800.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-project-settings",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Project settings"
+ },
+ {
+  "id": "SS3-247",
+  "file": "screenshots/247_final_responsive_verification-view-completeness_1280x800.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Hardware completeness"
+ },
+ {
+  "id": "SS3-248",
+  "file": "screenshots/248_final_responsive_final-engineering-package_1280x800.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "1280x800",
+  "test_case": "RESP3-final-1280-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 1280x800 Final engineering package"
+ },
+ {
+  "id": "SS3-249",
+  "file": "screenshots/249_final_responsive_reference-architectures_1440x900.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1440x900",
+  "test_case": "RESP3-final-1440-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 1440x900 Reference architectures"
+ },
+ {
+  "id": "SS3-250",
+  "file": "screenshots/250_final_responsive_dashboard_1920x1080.png",
+  "page": "responsive_dashboard",
+  "route": "/",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-dashboard",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Project dashboard"
+ },
+ {
+  "id": "SS3-251",
+  "file": "screenshots/251_final_responsive_requirements_1920x1080.png",
+  "page": "responsive_requirements",
+  "route": "/requirements",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-requirements",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Product requirements"
+ },
+ {
+  "id": "SS3-252",
+  "file": "screenshots/252_final_responsive_engineering-requirements_1920x1080.png",
+  "page": "responsive_engineering-requirements",
+  "route": "/engineering-requirements",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-engineering-requirements",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Engineering requirements"
+ },
+ {
+  "id": "SS3-253",
+  "file": "screenshots/253_final_responsive_reference-architectures_1920x1080.png",
+  "page": "responsive_reference-architectures",
+  "route": "/reference-architectures",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-reference-architectures",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Reference architectures"
+ },
+ {
+  "id": "SS3-254",
+  "file": "screenshots/254_final_responsive_architecture-comparison_1920x1080.png",
+  "page": "responsive_architecture-comparison",
+  "route": "/architecture-comparison",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-architecture-comparison",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Architecture comparison"
+ },
+ {
+  "id": "SS3-255",
+  "file": "screenshots/255_final_responsive_functional-blocks_1920x1080.png",
+  "page": "responsive_functional-blocks",
+  "route": "/functional-blocks",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-functional-blocks",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Functional blocks"
+ },
+ {
+  "id": "SS3-256",
+  "file": "screenshots/256_final_responsive_power-architecture_1920x1080.png",
+  "page": "responsive_power-architecture",
+  "route": "/power-architecture",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-power-architecture",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Power architecture"
+ },
+ {
+  "id": "SS3-257",
+  "file": "screenshots/257_final_responsive_components_1920x1080.png",
+  "page": "responsive_components",
+  "route": "/components",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-components",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Component recommendations"
+ },
+ {
+  "id": "SS3-258",
+  "file": "screenshots/258_final_responsive_component-selection_1920x1080.png",
+  "page": "responsive_component-selection",
+  "route": "/component-selection",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-component-selection",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Human component selection"
+ },
+ {
+  "id": "SS3-259",
+  "file": "screenshots/259_final_responsive_verification_1920x1080.png",
+  "page": "responsive_verification",
+  "route": "/verification",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-verification",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Engineering verification"
+ },
+ {
+  "id": "SS3-260",
+  "file": "screenshots/260_final_responsive_traceability_1920x1080.png",
+  "page": "responsive_traceability",
+  "route": "/traceability",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-traceability",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Engineering traceability"
+ },
+ {
+  "id": "SS3-261",
+  "file": "screenshots/261_final_responsive_system-diagram_1920x1080.png",
+  "page": "responsive_system-diagram",
+  "route": "/system-diagram",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-system-diagram",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 System architecture diagram"
+ },
+ {
+  "id": "SS3-262",
+  "file": "screenshots/262_final_responsive_ai-settings_1920x1080.png",
+  "page": "responsive_ai-settings",
+  "route": "/ai-settings",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-ai-settings",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 AI provider settings"
+ },
+ {
+  "id": "SS3-263",
+  "file": "screenshots/263_final_responsive_project-settings_1920x1080.png",
+  "page": "responsive_project-settings",
+  "route": "/project-settings",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-project-settings",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Project settings"
+ },
+ {
+  "id": "SS3-264",
+  "file": "screenshots/264_final_responsive_verification-view-completeness_1920x1080.png",
+  "page": "responsive_verification-view-completeness",
+  "route": "/verification?view=completeness",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-verification-view-completeness",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Hardware completeness"
+ },
+ {
+  "id": "SS3-265",
+  "file": "screenshots/265_final_responsive_final-engineering-package_1920x1080.png",
+  "page": "responsive_final-engineering-package",
+  "route": "/final-engineering-package",
+  "viewport": "1920x1080",
+  "test_case": "RESP3-final-1920-final-engineering-package",
+  "result": "PASS",
+  "description": "Responsive 1920x1080 Final engineering package"
+ },
+ {
+  "id": "SS3-266",
+  "file": "screenshots/266_final_def008_390_tab1_390x844.png",
+  "page": "def008_390_tab1",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-final-DEF008-TAB1",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 1"
+ },
+ {
+  "id": "SS3-267",
+  "file": "screenshots/267_final_def008_390_tab2_390x844.png",
+  "page": "def008_390_tab2",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-final-DEF008-TAB2",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 2"
+ },
+ {
+  "id": "SS3-268",
+  "file": "screenshots/268_final_def008_390_tab3_390x844.png",
+  "page": "def008_390_tab3",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-final-DEF008-TAB3",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 3"
+ },
+ {
+  "id": "SS3-269",
+  "file": "screenshots/269_final_def008_390_tab4_390x844.png",
+  "page": "def008_390_tab4",
+  "route": "/reference-architectures",
+  "viewport": "390x844",
+  "test_case": "UI3-final-DEF008-TAB4",
+  "result": "PASS",
+  "description": "Reference Architectures 390px tab 4"
+ }
+]

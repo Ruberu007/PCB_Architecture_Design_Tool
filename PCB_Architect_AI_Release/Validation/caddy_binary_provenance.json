@@ -1,0 +1,6 @@
+{
+  "source": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+  "version": "v2.11.9",
+  "sha256": "d075afc620376679a77b453399bf7ada264cab3280b2833e4ed1372abc0c1c13",
+  "vendor_sha512_and_asset_digest_verified": true
+}

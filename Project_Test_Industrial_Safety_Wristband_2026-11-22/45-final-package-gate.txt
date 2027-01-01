@@ -1,0 +1,96 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/final-engineering-package
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 summary 04. Component Engineering, Value: off
+						24 text 04. Component Engineering
+					25 summary 05. Engineering Validation, Value: off
+						26 text 05. Engineering Validation
+					27 summary 06. Traceability, Value: off
+						28 text 06. Traceability
+					29 summary 07. System Diagrams, Value: off
+						30 text 07. System Diagrams
+					31 container (expanded) Secondary Actions: Collapse
+						32 summary 08. Final Engineering Package, Value: on
+							33 text 08. Final Engineering Package
+						34 link Final Engineering Package, Value: tauri://localhost#/final-engineering-package
+					35 summary Settings, Value: off
+						36 text Settings
+				37 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			38 container
+				39 link Project, Value: tauri://localhost#/
+				40 text Industrial Safety Wristband — Test
+				41 text 08. Final Engineering Package
+				42 text Final Engineering Package
+				43 text 08. FINAL ENGINEERING PACKAGE
+				44 heading Final engineering package, Value: 1
+					45 text Final engineering package
+				46 text Review frozen architecture baselines and export supported engineering outputs.
+				47 text The configured model accepted the test. Engineering information remains unverified.
+				48 button Dismiss notification
+				49 container Engineering context
+					50 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					51 link Project actions, Value: tauri://localhost#/project-settings
+				52 heading Engineering handoff workspace, Value: 2
+					53 text Engineering handoff workspace
+				54 text Industrial Safety Wristband — Test · REVIEW REQUIRED
+				55 text Architecture approval is not production readiness. Functional connections are not verified electrical nets. UNKNOWN ≠ PASS.
+				56 text Current mutually compatible M2–M11 baselines required for approval. Partial diagrams remain review required.
+				57 text Engineer label
+				58 text field (settable) Engineer label
+				59 button Refresh architecture and package status
+				60 heading Final Architecture Package, Value: 2
+					61 text Final Architecture Package
+				62 text Engineering rationale
+				63 text entry area (settable) Engineering rationale, Value: [text entry area], Secondary Actions: Show Writing Tools
+				64 checkbox I acknowledge architecture approval is not manufacturing readiness., Value: 0
+				65 text I acknowledge architecture approval is not manufacturing readiness.
+				66 text Complete diagram reviews in 
+				67 link System Diagrams, Value: tauri://localhost#/system-diagram
+				68 text  before final approval.
+				69 text Five current approved diagram types are required. All unresolved issues and source outcomes remain in the frozen package.
+				70 button (disabled) Approve Final Architecture Baseline
+				71 button (disabled) Generate Engineering Package
+				72 text []
+				73 summary Review history, Value: off
+					74 text Review history
+				75 container Related engineering workspaces
+					76 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					77 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				78 text Local engineering services
+				79 text AI suggestions require evidence and engineer review.
+				80 button About & Acknowledgements
+		81 scroll bar (settable, float) 0
+	82 close button
+	83 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	84 minimize button
+	85 text PCB Architect AI
+86 menu bar
+	87 PCB Architect AI
+	88 File
+	89 Edit
+	90 View
+	91 Window
+	92 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/final-engineering-package

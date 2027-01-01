@@ -1,0 +1,50 @@
+{
+  "build_run": "42733103999",
+  "acceptance_commit": "7674343af42950515e5994ef3585561c92711199",
+  "run": 42739461987,
+  "url": "https://github.com/Ruberu007/PCB_Architecture_Design_Tool/actions/runs/42739461987",
+  "source_commit": "144d253afff852d34d0c0a2815a27af5ea027ef0",
+  "status": "BUILT_WITH_INSTALLED_NSIS_AND_DEB_LIFECYCLE_SMOKE_PASS",
+  "limits": [
+    "Unsigned candidates",
+    "MSI/AppImage/RPM runtime acceptance not performed",
+    "Existing security review gates still apply"
+  ],
+  "artifacts": [
+    {
+      "path": "Windows/installers/PCB Architect AI_0.1.0_x64_en-US.msi",
+      "sha256": "75e40f4012f965299f8518420c196e76c73792cda3984d990ad1dd496158aa73",
+      "bytes": 17047962,
+      "run": 42739461987,
+      "source_commit": "144d253afff852d34d0c0a2815a27af5ea027ef0"
+    },
+    {
+      "path": "Windows/installers/PCB Architect AI_0.1.0_x64-setup.exe",
+      "sha256": "6ebfe0088164b1669d10d1de34cb0fa7542d522c2aee6dbe82762fc889215219",
+      "bytes": 11019169,
+      "run": 42739461987,
+      "source_commit": "144d253afff852d34d0c0a2815a27af5ea027ef0"
+    },
+    {
+      "path": "Linux/RPM/PCB Architect AI-0.1.0-1.x86_64.rpm",
+      "sha256": "a8a4b775d93947779a6f1d3ccfd009b05f85400d3a9c5565e3f9ac8028b353b5",
+      "bytes": 19366761,
+      "run": 42739461987,
+      "source_commit": "144d253afff852d34d0c0a2815a27af5ea027ef0"
+    },
+    {
+      "path": "Linux/AppImage/PCB Architect AI_0.1.0_amd64.AppImage",
+      "sha256": "2125e14bdd464aa725b65236fefc2a4cf4bd0475c0e7513de10ad9caff84805a",
+      "bytes": 95521272,
+      "run": 42739461987,
+      "source_commit": "144d253afff852d34d0c0a2815a27af5ea027ef0"
+    },
+    {
+      "path": "Linux/Debian/PCB Architect AI_0.1.0_amd64.deb",
+      "sha256": "cf5b462de64316d9e117bd46f5fd40122217cc99d068ab76f27ce5b5bf81f05b",
+      "bytes": 19257252,
+      "run": 42739461987,
+      "source_commit": "144d253afff852d34d0c0a2815a27af5ea027ef0"
+    }
+  ]
+}

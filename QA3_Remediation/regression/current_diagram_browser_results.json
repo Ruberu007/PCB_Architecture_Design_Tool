@@ -1,0 +1,13 @@
+[
+  {
+    "state": "final",
+    "status": "PASS",
+    "nodes": 15,
+    "header": "SYSTEM_OVERVIEW · revision 1"
+  },
+  {
+    "state": "stale",
+    "status": "PASS",
+    "note": "Stale-only workspace offers no current diagram"
+  }
+]

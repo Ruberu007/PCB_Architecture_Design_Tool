@@ -1,0 +1,169 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/power-architecture
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 container (expanded) Secondary Actions: Collapse
+						22 summary 03. System Design, Value: on
+							23 text 03. System Design
+						24 link Functional Architecture, Value: tauri://localhost#/functional-blocks
+						25 link Power Architecture, Value: tauri://localhost#/power-architecture
+					26 summary 04. Component Engineering, Value: off
+						27 text 04. Component Engineering
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 03. System Design
+				43 text Power Architecture
+				44 text 03. SYSTEM DESIGN
+				45 heading Power architecture, Value: 1
+					46 text Power architecture
+				47 text Inspect source paths, supply rails, loads, and unresolved limits.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 text A current selected architecture and approved functional baseline are required. 
+				54 link Architecture Comparison, Value: tauri://localhost#/architecture-comparison
+				55 text  · 
+				56 link Functional Blocks, Value: tauri://localhost#/functional-blocks
+				57 text . Historical power records remain inspectable.
+				58 text Power architecture
+				59 text Not started
+				60 text No power baseline
+				61 text Average source power
+				62 text UNKNOWN
+				63 text Not calculated
+				64 text Peak source power
+				65 text UNKNOWN
+				66 text Scenario concurrency governs peaks
+				67 text Power warnings
+				68 text 0
+				69 text Not evaluated
+				70 text AI suggestion ≠ verified electrical value. Calculated estimate ≠ measured result. Average current ≠ peak current. Approved architecture ≠ verified hardware.
+				71 heading Power architecture overview, Value: 2
+					72 text Power architecture overview
+				73 text Create a power architecture from the approved functional baseline.
+				74 container
+					75 text Name
+					76 text field (settable) Name
+				77 container
+					78 text Description
+					79 text field (settable) Description
+				80 container
+					81 text Warning margin %
+					82 number field (settable) Warning margin %, Value: 20
+						83 stepper 0
+							84 unknown
+							85 unknown
+				86 button (disabled) Create power architecture
+				87 heading Power distribution tree, Value: 2
+					88 text Power distribution tree
+				89 text Backend graph · select a node or edge to inspect and edit. Layout is presentation only.
+				90 checkbox Show loads, Value: 1
+				91 text Show loads
+				92 checkbox Show conversion stages, Value: 1
+				93 text Show conversion stages
+				94 container Live power distribution tree
+					95 container
+						96 container Control Panel
+							97 button Zoom In
+							98 button Zoom Out
+							99 button Fit View
+							100 button Toggle Interactivity
+						101 image Mini Map
+						102 link React Flow attribution, Value: reactflow.dev/?utm_source=attribution
+				103 heading Engineering inputs, Value: 2
+					104 text Engineering inputs
+				105 text Every numeric input preserves unit, origin, evidence and rationale. Empty values mean UNKNOWN.
+				106 container Power input categories
+					107 toggle button Power sources, Value: on
+					108 toggle button Voltage rails, Value: off
+					109 toggle button Conversion stages, Value: off
+					110 toggle button Functional loads, Value: off
+					111 toggle button Operating modes, Value: off
+					112 toggle button Load current profiles, Value: off
+					113 toggle button Operating scenarios, Value: off
+					114 toggle button Source selection, Value: off
+					115 toggle button Power sequencing, Value: off
+					116 toggle button Battery parameters, Value: off
+					117 toggle button Charging requirements, Value: off
+				118 heading Power sources, Value: 3
+					119 text Power sources
+				120 button (disabled) Add source
+				121 table Power sources register
+					122 text Power sources register
+					123 row (selectable) ID / NAME
+ELECTRICAL INPUTS / RELATIONSHIPS
+PROVENANCE
+REVIEW
+ACTIONS
+				124 heading Power budget, Value: 2
+					125 text Power budget
+				126 text Typical, maximum and peak estimates are separate. Stale calculations retain their original frozen inputs.
+				127 text No calculation · NOT_VERIFIED · Insufficient data
+				128 heading Battery analysis, Value: 2
+					129 text Battery analysis
+				130 text Nominal energy and usable fraction are approximations; capacity does not guarantee runtime.
+				131 text No battery runtime calculation. Add battery parameters and calculate.
+				132 heading Calculation details, Value: 2
+					133 text Calculation details
+				134 text Formula inputs and outputs use SI units. Original quantities and evidence remain in the frozen input records.
+				135 heading Engineering issues, Value: 2
+					136 text Engineering issues
+				137 text Risk acceptance records a human decision and never changes an electrical calculation.
+				138 heading Human power architecture review, Value: 2
+					139 text Human power architecture review
+				140 text Validate current inputs before approving. Approval preserves a planning baseline and acknowledged exceptions.
+				141 text 0 approved records · 0 unapproved · 0 critical issues
+				142 button (disabled) Approve power architecture
+				143 container Related engineering workspaces
+					144 link Functional Architecture, Value: tauri://localhost#/functional-blocks
+					145 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					146 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				147 text Local engineering services
+				148 text AI suggestions require evidence and engineer review.
+				149 button About & Acknowledgements
+		150 scroll bar (settable, float) 0
+	151 close button
+	152 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	153 minimize button
+	154 text PCB Architect AI
+155 menu bar
+	156 PCB Architect AI
+	157 File
+	158 Edit
+	159 View
+	160 Window
+	161 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/power-architecture

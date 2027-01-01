@@ -1,0 +1,129 @@
+Window: "PCB Architect AI", App: PCB Architect AI.
+0 standard window PCB Architect AI, Secondary Actions: Raise
+	1 scroll area
+		2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/components
+			3 link Skip to engineering workspace, Value: tauri://localhost#workspace-main
+			4 container
+				5 text PCB Architect AI PROJECT
+				6 pop up button (collapsed) PROJECT, Value: Industrial Safety Wristband — Test, Secondary Actions: Expand
+				7 link OpenAI-compatible / gpt-5.4 Connection test passed · this session, Value: tauri://localhost#/ai-settings
+				8 link Open AI settings, Value: tauri://localhost#/ai-settings
+			9 container Application sidebar
+				10 button (expanded) Collapse sidebar, Secondary Actions: Collapse
+				11 text ENGINEERING WORKSPACE
+				12 text Industrial Safety Wristband — Test
+				13 text Local project · engineer review required
+				14 container Engineering navigation
+					15 summary Project, Value: off
+						16 text Project
+					17 summary 01. Requirements, Value: off
+						18 text 01. Requirements
+					19 summary 02. Architecture Research, Value: off
+						20 text 02. Architecture Research
+					21 summary 03. System Design, Value: off
+						22 text 03. System Design
+					23 container (expanded) Secondary Actions: Collapse
+						24 summary 04. Component Engineering, Value: on
+							25 text 04. Component Engineering
+						26 link Component Recommendations, Value: tauri://localhost#/components
+						27 link Human Component Selection, Value: tauri://localhost#/component-selection
+					28 summary 05. Engineering Validation, Value: off
+						29 text 05. Engineering Validation
+					30 summary 06. Traceability, Value: off
+						31 text 06. Traceability
+					32 summary 07. System Diagrams, Value: off
+						33 text 07. System Diagrams
+					34 summary 08. Final Engineering Package, Value: off
+						35 text 08. Final Engineering Package
+					36 summary Settings, Value: off
+						37 text Settings
+				38 text Local engineering workspace Evidence-backed engineering Engineer-controlled decisions
+			39 container
+				40 link Project, Value: tauri://localhost#/
+				41 text Industrial Safety Wristband — Test
+				42 text 04. Component Engineering
+				43 text Component Recommendations
+				44 text 04. COMPONENT ENGINEERING
+				45 heading Component recommendations, Value: 1
+					46 text Component recommendations
+				47 text Evaluate candidates against requirements and evidence.
+				48 text The configured model accepted the test. Engineering information remains unverified.
+				49 button Dismiss notification
+				50 container Engineering context
+					51 text Project verification:  Unverified Baseline approval: inspect the recorded stage review.
+					52 link Project actions, Value: tauri://localhost#/project-settings
+				53 text Current selected architecture, approved functional baseline and approved power baseline are required. Historical candidates remain inspectable. 
+				54 link Functional Blocks, Value: tauri://localhost#/functional-blocks
+				55 text  ·
+				56 link Power Architecture, Value: tauri://localhost#/power-architecture
+				57 text  · 
+				58 link Architecture Comparison, Value: tauri://localhost#/architecture-comparison
+				59 text Candidate components
+				60 text 0
+				61 text Research candidates; no final selection
+				62 text Confirmed identities
+				63 text 0
+				64 text Existence does not establish suitability
+				65 text Reviewed candidates
+				66 text 0
+				67 text Human candidate review
+				68 text Compatibility failures
+				69 text 0
+				70 text Mandatory failures remain visible
+				71 text AI RECOMMENDED ≠ ENGINEER SELECTED · UNKNOWN ≠ PASS · ABSOLUTE MAXIMUM ≠ RECOMMENDED OPERATING CONDITION
+				72 heading Component recommendations, Value: 2
+					73 text Component recommendations
+				74 text Search: MANUAL_URLS · Distributor availability: NOT_CONFIGURED · Functional UNKNOWN · Power UNKNOWN
+				75 button (disabled) Search Components
+				76 button (disabled) Manual Import
+				77 button (disabled) Compare Candidates
+				78 heading Functional blocks, Value: 2
+					79 text Functional blocks
+				80 text Research applies to the current approved functional baseline. Integrated/support functions may need a host component rather than an additional IC.
+				81 heading Research progress, Value: 2
+					82 text Research progress
+				83 text Live backend session state. Fetch, parsing or provider errors retain successful work and remain visible.
+				84 heading Component candidates, Value: 2
+					85 text Component candidates
+				86 text Exact manufacturer orderable MPNs retain package, temperature and ordering suffixes. A candidate is not a selected component.
+				87 text No real candidate found yet. Import a known exact MPN or configure component search.
+				88 heading Compatibility matrix, Value: 2
+					89 text Compatibility matrix
+				90 text Independent checks preserve missing evidence, operating conditions and mandatory failures.
+				91 heading Component comparison, Value: 2
+					92 text Component comparison
+				93 text Weighted ranking never overrides mandatory failures. Unknown weighted criteria produce an unknown score.
+				94 button (disabled) Configure ranking weights
+				95 button (disabled) Evaluate and rank candidates
+				96 table Candidate comparison
+					97 text Candidate comparison
+					98 row (selectable) CRITERION
+				99 heading AI recommendation, Value: 2
+					100 text AI recommendation
+				101 text Evidence-backed analysis is distinct from engineer review and final selection.
+				102 button (disabled) Generate AI recommendation
+				103 heading Human review and candidate baseline, Value: 2
+					104 text Human review and candidate baseline
+				105 text Record reviewed alternatives for the next milestone. This does not select a final MPN.
+				106 button (disabled) Record reviewed candidate list
+				107 container Related engineering workspaces
+					108 link Human Component Selection, Value: tauri://localhost#/component-selection
+					109 link Inspect traceability relationships, Value: tauri://localhost#/traceability
+					110 link Inspect system diagrams, Value: tauri://localhost#/system-diagram
+				111 text Local engineering services
+				112 text AI suggestions require evidence and engineer review.
+				113 button About & Acknowledgements
+		114 scroll bar (settable, float) 0
+	115 close button
+	116 full screen button Help: this button also has an action to zoom the window, Secondary Actions: zoom the window
+	117 minimize button
+	118 text PCB Architect AI
+119 menu bar
+	120 PCB Architect AI
+	121 File
+	122 Edit
+	123 View
+	124 Window
+	125 Help
+
+The focused UI element is 2 HTML content Description: PCB Architect AI, URL: tauri://localhost#/components
