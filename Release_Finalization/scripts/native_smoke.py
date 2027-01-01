@@ -186,6 +186,11 @@ def run(executable, output):
     finally:
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2))
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            logs = ''.join(path.read_text(errors='replace')[-800:] for path in sorted(root.glob('*.log')))
+            text = json.dumps(report) + ('' if report['status'] == 'PASS' else '\n' + logs)
+            level = 'notice' if report['status'] == 'PASS' else 'error'
+            print(f'::{level} title=Install and start test::' + text.replace('%', '%25').replace('\r', '').replace('\n', '%0A'), flush=True)
         for source in root.glob('*.log'):
             (output.parent / source.name).write_bytes(source.read_bytes())
 

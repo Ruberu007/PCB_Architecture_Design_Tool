@@ -95,11 +95,14 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
+          mkdir -p native-validation
+          exec > >(tee native-validation/macos-install.log) 2>&1
           shopt -s nullglob
           images=(desktop/target/${{ matrix.target }}/release/bundle/dmg/*.dmg)
           test "${#images[@]}" -eq 1
-          hdiutil attach "${images[0]}" -nobrowse -readonly -mountpoint "$RUNNER_TEMP/pcb-dmg"
+          # The image shows the license first and waits for an answer.
+          (yes || true) | PAGER=cat hdiutil attach "${images[0]}" -nobrowse -readonly -mountpoint "$RUNNER_TEMP/pcb-dmg" > /dev/null
           ditto "$RUNNER_TEMP/pcb-dmg/PCB Architect AI.app" "/Applications/PCB Architect AI.app"
           hdiutil detach "$RUNNER_TEMP/pcb-dmg"
           codesign --verify --deep --strict --verbose=2 "/Applications/PCB Architect AI.app"
@@ -119,6 +122,16 @@ jobs:
           executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
           test -x "$executable"
           xvfb-run -a dbus-run-session -- python Release_Finalization/scripts/native_smoke.py --executable "$executable" --output native-validation/linux-smoke.json
+      - name: Show why the macOS test failed
+        if: failure() && runner.os == 'macOS'
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          log=Path('native-validation/macos-install.log')
+          text=log.read_text(errors='replace')[-3000:] if log.exists() else 'No log'
+          print('::error title=macOS install log::'+text.replace('%','%25').replace('\r','').replace('\n','%0A'))
+          PY
       - name: Select built installer files
         if: always()
         run: python Release_Finalization/scripts/prepare_native_artifacts.py --bundle-root desktop/target/${{ matrix.target }}/release/bundle --platform ${{ matrix.platform }} --output native-packages
@@ -128,7 +141,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: PCB-Architect-AI-${{ matrix.label }}
+          name: PCB-Architect-AI-${{ matrix.label }}-${{ github.run_id }}
           path: native-packages/
           if-no-files-found: warn
           retention-days: 90
@@ -136,7 +149,20 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: native-validation-${{ matrix.label }}
+          name: native-validation-${{ matrix.label }}-${{ github.run_id }}
           path: native-validation/
           if-no-files-found: warn
           retention-days: 14
+  screens:
+    name: Read the text on the app screens
+    needs: native
+    if: ${{ !cancelled() && needs.native.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr imagemagick
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: native-validation-*
+          path: screens
+      - run: python3 Release_Finalization/scripts/read_screens.py screens

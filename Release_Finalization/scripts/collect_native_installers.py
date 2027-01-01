@@ -40,7 +40,7 @@ def main():
             file = folder / relative
             assert hashlib.sha256(file.read_bytes()).hexdigest() == item['sha256'], relative
         evidence = stage / f'{platform}-evidence'
-        download(gh, REPO, args.run, f'native-validation-{platform}-{args.run}', evidence)
+        download(gh, REPO, args.run, f'native-validation-{platform}-x64-{args.run}', evidence)
         smoke = json.loads((evidence / f'{evidence_name}-smoke.json').read_text())
         assert smoke['status'] == 'PASS', smoke
         target = release / 'Validation' / f'native-{platform}'

@@ -5,11 +5,6 @@ on:
       build_run:
         description: Native installer build run to validate
         required: true
-        default: '42733103999'
-  push:
-    branches: ['ci/native-installers-*']
-    paths:
-      - '.github/workflows/native-installer-acceptance.yml'
 permissions:
   contents: read
   actions: read
@@ -26,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
-      BUILD_RUN: ${{ inputs.build_run || '42733103999' }}
+      BUILD_RUN: ${{ inputs.build_run }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -48,8 +43,10 @@ jobs:
           else:raise SystemExit('Build artifact did not become available')
           subprocess.run(['gh','run','download',run,'--repo',repo,'--name',name,'--dir','incoming'],check=True)
           source=json.loads(subprocess.check_output(['gh','run','view',run,'--repo',repo,'--json','headSha,jobs,url'],text=True))
-          job=next(j for j in source['jobs'] if j['name']==f'{platform} x64')
-          for required in ['Run npm run lint --prefix frontend','Run npm test --prefix frontend','Run cargo test --workspace --locked','Run npm run build:desktop --prefix frontend','Build unsigned native installers']:
+          job=next(j for j in source['jobs'] if j['name']==f'{platform}-x64')
+          # The Linux server tests run in ci.yml.
+          tests=['Run cargo test --workspace --locked'] if platform=='Windows' else []
+          for required in tests+['Run npm run lint --prefix frontend','Run npm test --prefix frontend','Run npm run build:desktop --prefix frontend','Build unsigned native installers']:
               assert any(s['name']==required and s['conclusion']=='success' for s in job['steps']),required
           from pathlib import Path
           Path('incoming/Build_Provenance.json').write_text(json.dumps({'build_run':run,'source_commit':source['headSha'],'source_url':source['url'],'platform':platform,'regression_and_packaging_steps':'PASS'},indent=2))
@@ -62,7 +59,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb xdotool lsof dbus-x11
           shopt -s nullglob
-          packages=(incoming/deb/*.deb)
+          packages=(incoming/*.deb)
           test "${#packages[@]}" -eq 1
           sudo apt-get install -y "./${packages[0]}"
           executable=$(python -c 'import os,pathlib,subprocess; paths=subprocess.check_output(["dpkg-query","-L","pcb-architect-ai"],text=True).splitlines(); binaries=[p for p in paths if pathlib.Path(p).parent==pathlib.Path("/usr/bin") and pathlib.Path(p).is_file() and os.access(p,os.X_OK)]; assert len(binaries)==1,binaries; print(binaries[0])')
@@ -72,7 +69,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $installer = @(Get-ChildItem 'incoming/nsis/*-setup.exe')
+          $installer = @(Get-ChildItem 'incoming/*-setup.exe')
           if ($installer.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
           $destination = Join-Path $env:RUNNER_TEMP 'pcb-installed'
           $result = Start-Process -FilePath $installer[0].FullName -ArgumentList @('/S', "/D=$destination") -Wait -PassThru

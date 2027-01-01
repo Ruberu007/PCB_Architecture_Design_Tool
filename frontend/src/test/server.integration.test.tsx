@@ -36,7 +36,11 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
         response.writeHead(responseStatus, { 'Content-Type': 'application/json' });
         response.end(
           responseStatus === 200
-            ? JSON.stringify({ choices: [{ message: { content: 'OK' } }] })
+            ? JSON.stringify({
+                choices: [
+                  { message: { content: JSON.parse(body).response_format ? '{"ok":true}' : 'OK' } },
+                ],
+              })
             : JSON.stringify({
                 error: { message: 'Fixture authentication rejected test-credential-ui-only' },
               }),
@@ -70,7 +74,7 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
     expect(screen.getByLabelText(/^API key/)).toHaveValue('');
     expect(JSON.stringify(await aiApi.configuration())).not.toContain('test-credential-ui-only');
     expect(requests.at(-1)?.model).toBe('ui-test-model');
-    expect(requests.at(-1)?.messages.at(-1)?.content).toBe('Reply OK.');
+    expect(requests[0].messages.at(-1)?.content).toBe('Reply OK.');
     responseStatus = 401;
     await user.click(screen.getByRole('button', { name: 'Test connection' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Provider rejected the API key');
@@ -82,6 +86,8 @@ describe.skipIf(!process.env.PCB_TEST_API_BASE_URL)('UI against the existing Rus
     expect(screen.queryByText(/answered the test/)).not.toBeInTheDocument();
   });
   it('captures requirements through the real project endpoint without calling the provider', async () => {
+    // With a saved model the same button also starts the AI.
+    await aiApi.remove();
     window.location.hash = '#/requirements';
     render(<App />);
     const user = userEvent.setup();

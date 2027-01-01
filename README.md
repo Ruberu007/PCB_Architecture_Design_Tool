@@ -62,7 +62,7 @@ The app works on **macOS, Windows and Linux**. You do not need Rust, Node.js or 
 The files are not signed with a paid developer certificate, so your computer warns you once:
 
 - **Windows:** if "Windows protected your PC" appears, select **More info → Run anyway**.
-- **macOS:** open the `.dmg` file and drag the app to **Applications**. Open it once and close the warning. Then open **System Settings → Privacy & Security** and select **Open Anyway**.
+- **macOS:** open the `.dmg` file, accept the license and drag the app to **Applications**. Open it once and close the warning. Then open **System Settings → Privacy & Security** and select **Open Anyway**.
 - **Linux AppImage:** make the file executable first: `chmod +x *.AppImage`.
 
 Install only files that you downloaded from this repository. Each download contains `SHA256SUMS.txt`, so you can check the files.
